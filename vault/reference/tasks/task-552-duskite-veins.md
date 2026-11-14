@@ -3,7 +3,7 @@ id: task-552-duskite-veins
 description: "Global task: Duskite as a few long veins crossing rock, placed at random, about 300 per level instead of 1400 scattered."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Duskite in long veins, placed at random
 
@@ -28,7 +28,7 @@ Q3 - Non, dans la vidéo il arrivait que l'extractor détruise des gisements ( e
 ok pour tout le reste")
 - milestone: M2
 - next_step: task-552-01-vein-placement
-- started: open
+- started: 2026-11-14T14:29:46Z
 - waiting_for: none
 - result: open
 

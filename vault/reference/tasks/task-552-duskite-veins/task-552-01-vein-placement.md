@@ -3,7 +3,7 @@ id: task-552-01-vein-placement
 description: "Cpp: Place Duskite as veins per the decided values instead of the uniform deposit scatter, values in the ore table"
 parent: task-552-duskite-veins
 kind: task
-status: todo
+status: in-progress
 ---
 # Duskite in long veins, richer far from the spawn: cpp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-14T14:29:46Z
 - waiting_for: none
 - result: open
 

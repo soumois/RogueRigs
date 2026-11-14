@@ -14,6 +14,6 @@ A global task moves to [[tasks-done-index]] when it is done or cancelled (`vault
 
 
 
-- [[task-552-duskite-veins]] — Duskite as a few long veins crossing rock, placed at random, about 300 per level instead of 1400 scattered. Status todo.
+- [[task-552-duskite-veins]] — Duskite as a few long veins crossing rock, placed at random, about 300 per level instead of 1400 scattered. Status in-progress.
 - [[task-553-card-values-drgs]] — Upgrade values per tier set from DRGS: global about a third of targeted, lower move speed, wider purple to yellow gap. Status todo.
 - [[task-554-rarity-by-source]] — Own rarity weights per source: level-ups mostly grey and green, chest and shop blue and higher. Status todo.
