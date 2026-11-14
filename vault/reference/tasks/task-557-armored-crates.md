@@ -25,11 +25,11 @@ Owner, 2026-11-14 (verbatim): "Tu peux déjà poser les questions pour les piste
 - family: comportement
 - confirmed_by_owner: yes (2026-11-14, "Tout par défaut")
 - milestone: M2
-- next_step: task-557-06-capture
+- next_step: task-557-07-doc
 - started: 2026-11-14T17:15:46Z
 - waiting_for: none
-- executor_tokens: input 440, cache write 561432, cache read 61456491, output 153790
-- executor_usage: runs 1, turns 215, context start 16k peak 498k, resumes 2, 96 min, units 7.62 M, USD 18.18
+- executor_tokens: input 454, cache write 567281, cache read 64460334, output 155888
+- executor_usage: runs 1, turns 221, context start 16k peak 504k, resumes 3, 98 min, units 7.94 M, USD 18.85
 - planning_tokens: input 7, cache write 16919, cache read 242598, output 7458
 - planning_usage: a6d4903c "Plan Duskite veins and card balance" 1/8 (tasks 552, 553, 554, 555, 556, 557, 558, 559), units 0.08 M, USD 0.28
 - result: open

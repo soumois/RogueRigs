@@ -3,7 +3,7 @@ id: task-557-07-doc
 description: "Doc: Document the secondary objective and the armored crate"
 parent: task-557-armored-crates
 kind: task
-status: todo
+status: in-progress
 ---
 # Secondary objective per level, first type: armored crates opened only by explosions: doc
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-14T17:53:19Z
 - waiting_for: none
 - result: open
 
