@@ -28,6 +28,7 @@ agent-text  reference/agents/agent-text.md
 agents-index  reference/agents/agents-index.md
 aim-indicator  reference/gdd/art-audio/aim-indicator.md
 arena-grid  reference/gdd/terrain/arena-grid.md
+armored-crate-asset  reference/tech/pipelines/armored-crate-asset.md
 art-3d-lessons  reference/agents/art-3d-lessons.md
 art-audio-index  reference/gdd/art-audio/art-audio-index.md
 art-prompts  reference/gdd/art-audio/art-prompts.md

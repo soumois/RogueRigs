@@ -1,0 +1,29 @@
+{
+  "tris": 2208,
+  "dimensions_cm": [
+    130.2,
+    130.2,
+    100.0
+  ],
+  "materials": [
+    "band",
+    "beacon",
+    "seam",
+    "steel"
+  ],
+  "uv_layers": [
+    "LightMap",
+    "UVMap"
+  ],
+  "warnings": [],
+  "slots": [
+    "steel",
+    "band",
+    "seam",
+    "beacon"
+  ],
+  "footprint_cells": 2,
+  "cell_cm": 67,
+  "pivot": "bottom centre",
+  "source": "Art/Source/armored-crate/20261114-171825-armored-crate-1.png"
+}
