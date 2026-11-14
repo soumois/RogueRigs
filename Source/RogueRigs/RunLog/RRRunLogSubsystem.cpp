@@ -250,6 +250,7 @@ FString URRRunLogSubsystem::GetCellTypeName(ERRCellType Type)
 	case ERRCellType::HealOre: return TEXT("heal_ore");
 	case ERRCellType::SpecialOre: return TEXT("special_ore");
 	case ERRCellType::Barrel: return TEXT("barrel");
+	case ERRCellType::ArmoredCrate: return TEXT("armored_crate");
 	default: return StaticEnum<ERRCellType>()->GetNameStringByValue(static_cast<int64>(Type)).ToLower();
 	}
 }

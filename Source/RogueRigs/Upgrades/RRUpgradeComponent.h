@@ -114,6 +114,13 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Upgrades")
 	bool ApplyUpgrade(const FRRUpgradeCard& Card);
 
+	/**
+	 * Reward card given outside any offer (secondary objective luck, task-557): applies a player stat Card on the owner ASC, adds
+	 * it to the picked list (so the run snapshot replays it) and broadcasts OnUpgradeApplied, without ending the current offer.
+	 * False (logged) for a new-weapon or weapon card, or without an owner ASC.
+	 */
+	bool GrantRewardCard(const FRRUpgradeCard& Card);
+
 	/** Upgrades applied this run, in order (replay, stat sheet, run log). */
 	UFUNCTION(BlueprintPure, Category = "Upgrades")
 	const TArray<FRRUpgradeCard>& GetPickedUpgrades() const { return PickedUpgrades; }

@@ -162,7 +162,9 @@ namespace RRDigTests
 		{
 			// Rock and special ore are drawn by the pieces only; ore and heal ore also draw one crystal per cell (task-230-08).
 			// Task-234-03: ore or heal ore with deposit meshes draw one crystal per deposit, so their chunk visuals hold collision only.
+			// Task-557: armored crate cells are drawn by their crate actors, collision only too.
 			const bool bPieceType = Visual.MapKey == ERRCellType::Rock || Visual.MapKey == ERRCellType::SpecialOre
+				|| Visual.MapKey == ERRCellType::ArmoredCrate
 				|| ((Visual.MapKey == ERRCellType::Ore || Visual.MapKey == ERRCellType::HealOre) && FGridAccess::UsesDepositCrystalsOf(Grid, Visual.MapKey));
 			const bool bNeedsRender = !bPieceType && Visual.MapKey != ERRCellType::Floor && Visual.InstanceCells.Num() > 0;
 			const UInstancedStaticMeshComponent* Component = Visual.Render ? static_cast<const UInstancedStaticMeshComponent*>(Visual.Render.Get()) : Visual.Collision.Get();

@@ -55,6 +55,7 @@ namespace RRTestAccess
 		static TSubclassOf<ARRPickup>& OreClassRef(ARRArenaGrid* Grid) { return Grid->*(&FGridAccess::OrePickupClass); }
 		static bool& PlaceOreDepositsOf(ARRArenaGrid* Grid) { return Grid->*(&FGridAccess::bPlaceOreDeposits); }
 		static int32& OreSeedOf(ARRArenaGrid* Grid) { return Grid->*(&FGridAccess::OreSeed); }
+		static bool& PlaceArmoredCratesOf(ARRArenaGrid* Grid) { return Grid->*(&FGridAccess::bPlaceArmoredCrates); }
 
 		static const TArray<FRRGridPieceVisual>& PieceVisualsOf(const ARRArenaGrid* Grid) { return Grid->*(&FGridAccess::PieceVisuals); }
 		static const TArray<int32>& CornerVisuals(const ARRArenaGrid* Grid) { return Grid->*(&FGridAccess::CornerPieceVisual); }

@@ -15,6 +15,7 @@
 #include "GAS/RRBaseStatsLoader.h"
 #include "HAL/PlatformTime.h"
 #include "Grid/RRBarrelSource.h"
+#include "Objectives/RRArmoredCrate.h"
 #include "Grid/RRLayoutData.h"
 #include "Grid/RROreTypeRow.h"
 #include "Materials/MaterialInterface.h"
@@ -67,6 +68,10 @@ ARRArenaGrid::ARRArenaGrid()
 	HealOreCollision = CreateCollisionComponent(TEXT("HealOreCollision"));
 	SpecialOreCollision = CreateCollisionComponent(TEXT("SpecialOreCollision"));
 	BarrelCollision = CreateCollisionComponent(TEXT("BarrelCollision"));
+	// Armored crates (task-557): collision cells only, drawn by their actors (ArmoredCrateClass).
+	ArmoredCrateInstances = CreateGridComponent(TEXT("ArmoredCrateInstances"), /*bWithCollision*/ false);
+	ArmoredCrateCollision = CreateCollisionComponent(TEXT("ArmoredCrateCollision"));
+	ArmoredCrateClass = ARRArmoredCrate::StaticClass();
 
 	// The barrel collision keeps the shape it had before the decorative barrel mesh (task-107): the engine cylinder.
 	static ConstructorHelpers::FObjectFinder<UStaticMesh> DefaultBarrelCollisionMesh(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
@@ -148,6 +153,7 @@ void ARRArenaGrid::RebuildFromLayout()
 	}
 
 	BuildDeposits();
+	PlaceArmoredCrates();
 	BuildInstances();
 }
 
@@ -163,6 +169,8 @@ void ARRArenaGrid::ResetToEmpty()
 	Deposits.Reset();
 	PlacedDepositCounts.Reset();
 	PlacedVeinCounts.Reset();
+	ArmoredCrates.Reset();
+	CellCrateId.Reset();
 	ShakingCells.Reset();
 	ClearBarrelFuses();
 	ClearPendingCellDestructions();
@@ -228,6 +236,7 @@ void ARRArenaGrid::RunIncrementalUnit(int32 Unit)
 		LayoutName = IncrementalLayout->Name;
 		ApplyLayoutData(*IncrementalLayout);
 		BuildDeposits();
+		PlaceArmoredCrates();
 		return;
 	}
 	if (Unit == 1)
@@ -266,6 +275,7 @@ void ARRArenaGrid::RunIncrementalUnit(int32 Unit)
 		break;
 	default:
 		BuildBarrelShadows();
+		BeginArmoredCrates();
 		break;
 	}
 }
@@ -725,6 +735,7 @@ bool ARRArenaGrid::IsBlockType(ERRCellType Type)
 	case ERRCellType::HealOre:
 	case ERRCellType::SpecialOre:
 	case ERRCellType::Barrel:
+	case ERRCellType::ArmoredCrate:
 		return true;
 	default:
 		return false;
@@ -741,6 +752,7 @@ UHierarchicalInstancedStaticMeshComponent* ARRArenaGrid::GetTemplateComponent(ER
 	case ERRCellType::HealOre:    return HealOreInstances;
 	case ERRCellType::SpecialOre: return SpecialOreInstances;
 	case ERRCellType::Barrel:     return BarrelInstances;
+	case ERRCellType::ArmoredCrate: return ArmoredCrateInstances;
 	default:                      return nullptr;
 	}
 }
@@ -754,6 +766,7 @@ UInstancedStaticMeshComponent* ARRArenaGrid::GetTemplateCollisionComponent(ERRCe
 	case ERRCellType::HealOre:    return HealOreCollision;
 	case ERRCellType::SpecialOre: return SpecialOreCollision;
 	case ERRCellType::Barrel:     return BarrelCollision;
+	case ERRCellType::ArmoredCrate: return ArmoredCrateCollision;
 	default:                      return nullptr;
 	}
 }
@@ -768,6 +781,7 @@ int32 ARRArenaGrid::GetVisualSlot(ERRCellType MapKey)
 	case ERRCellType::HealOre:    return 3;
 	case ERRCellType::SpecialOre: return 4;
 	case ERRCellType::Barrel:     return 5;
+	case ERRCellType::ArmoredCrate: return 6;
 	default:                      return INDEX_NONE;
 	}
 }
@@ -913,6 +927,8 @@ float ARRArenaGrid::GetBlockMaxHealth(ERRCellType Type) const
 	case ERRCellType::HealOre:    return HealOreHealth;
 	case ERRCellType::SpecialOre: return SpecialOreHealth;
 	case ERRCellType::Barrel:     return BarrelHealth;
+	// Armored crates take no terrain damage (ApplyTerrainDamage refuses them); 1 marks a standing block.
+	case ERRCellType::ArmoredCrate: return 1.f;
 	default:                      return 0.f;
 	}
 }
@@ -962,11 +978,13 @@ void ARRArenaGrid::ClearAllInstances()
 	CornerPieceInstance.Reset();
 	CornerBroken.Reset();
 	ChunkCount = FIntPoint::ZeroValue;
+	DestroyArmoredCrateActors();
 
 	// Templates hold no instances (a level saved before chunking may still carry some).
 	const TArray<UInstancedStaticMeshComponent*> Templates = { FloorInstances.Get(), RockInstances.Get(), OreInstances.Get(),
 		HealOreInstances.Get(), SpecialOreInstances.Get(), BarrelInstances.Get(),
-		RockCollision.Get(), OreCollision.Get(), HealOreCollision.Get(), SpecialOreCollision.Get(), BarrelCollision.Get() };
+		RockCollision.Get(), OreCollision.Get(), HealOreCollision.Get(), SpecialOreCollision.Get(), BarrelCollision.Get(),
+		ArmoredCrateInstances.Get(), ArmoredCrateCollision.Get() };
 	for (UInstancedStaticMeshComponent* Component : Templates)
 	{
 		if (Component && Component->GetInstanceCount() > 0)
@@ -986,7 +1004,12 @@ FTransform ARRArenaGrid::GetFloorInstanceTransform(FIntPoint Cell) const
 
 float ARRArenaGrid::GetCellBlockTopHeight(FIntPoint Cell) const
 {
-	return IsValidCell(Cell) && Cells[GetCellIndex(Cell)] == ERRCellType::Barrel ? BarrelHeight : BlockHeight;
+	if (!IsValidCell(Cell))
+	{
+		return BlockHeight;
+	}
+	const ERRCellType Type = Cells[GetCellIndex(Cell)];
+	return Type == ERRCellType::Barrel ? BarrelHeight : (Type == ERRCellType::ArmoredCrate ? ArmoredCrateHeight : BlockHeight);
 }
 
 FTransform ARRArenaGrid::GetBlockInstanceTransform(FIntPoint Cell) const
@@ -1058,6 +1081,7 @@ void ARRArenaGrid::BuildInstances()
 	WriteCellCrystalPulseData();
 	BuildDepositCrystals();
 	BuildBarrelShadows();
+	BeginArmoredCrates();
 }
 
 void ARRArenaGrid::BeginBuildInstances()
@@ -1088,6 +1112,8 @@ void ARRArenaGrid::BeginBuildInstances()
 		{ ERRCellType::HealOre, OreCrystalMesh, HealOreCrystalMaterial, HealOreMesh, true },
 		{ ERRCellType::SpecialOre, SpecialOreMesh, SpecialOreMaterial, SpecialOreMesh, false },
 		{ ERRCellType::Barrel, BarrelMesh, BarrelMaterial, BarrelMesh, false },
+		// Armored crates (task-557): no per-cell rendering (the crate actors draw them), a rock cube per cell collides.
+		{ ERRCellType::ArmoredCrate, nullptr, nullptr, RockMesh, false },
 	};
 	// Deposits come from BuildDeposits on the same cells; a caller that replaced Cells (stress tool) gets none.
 	if (CellDepositId.Num() != Cells.Num())
@@ -1095,6 +1121,11 @@ void ARRArenaGrid::BeginBuildInstances()
 		CellDepositId.Init(INDEX_NONE, Cells.Num());
 		Deposits.Reset();
 		PlacedDepositCounts.Reset();
+	}
+	if (CellCrateId.Num() != Cells.Num())
+	{
+		CellCrateId.Init(INDEX_NONE, Cells.Num());
+		ArmoredCrates.Reset();
 	}
 	TSet<ERRCellType> ColoredTypes;
 	for (const FRRGridDeposit& Deposit : Deposits)
@@ -1177,7 +1208,7 @@ void ARRArenaGrid::BeginBuildInstances()
 
 	ChunkCells = FMath::Max(1, ChunkCells);
 	ChunkCount = FIntPoint(FMath::DivideAndRoundUp(GridWidth, ChunkCells), FMath::DivideAndRoundUp(GridHeight, ChunkCells));
-	constexpr int32 VisualSlotCount = 6;
+	constexpr int32 VisualSlotCount = 7;
 	ChunkVisuals.SetNum(VisualSlotCount * ChunkCount.X * ChunkCount.Y);
 }
 
@@ -1200,7 +1231,7 @@ void ARRArenaGrid::BuildCellChunk(int32 ChunkIndex)
 		TArray<FTransform> CollisionTransforms;
 		TArray<FIntPoint> BatchCells;
 	};
-	constexpr int32 VisualSlotCount = 6;
+	constexpr int32 VisualSlotCount = 7;
 	FBatch Batches[VisualSlotCount];
 	auto BatchOf = [&Batches](ERRCellType MapKey) -> FBatch*
 	{
@@ -1883,7 +1914,8 @@ bool ARRArenaGrid::HasCellRenderInstance(ERRCellType Type) const
 		// Per-cell crystal clusters only while the type has no deposit meshes (task-234-03).
 		return !UsesDepositCrystals(Type);
 	}
-	return !IsRockPieceType(Type);
+	// Armored crates (task-557) are drawn by their actors.
+	return !IsRockPieceType(Type) && Type != ERRCellType::ArmoredCrate;
 }
 
 void ARRArenaGrid::GetDepositMeshes(ERRCellType Type, TArray<UStaticMesh*>& OutMeshes) const
@@ -2456,7 +2488,9 @@ float ARRArenaGrid::GetCellHealth(FIntPoint Cell) const
 bool ARRArenaGrid::ApplyTerrainDamage(FIntPoint Cell, float Amount, ERRTerrainDamageSource Source)
 {
 	// A fusing barrel ignores every damage until it explodes.
-	if (Amount <= 0.f || !IsBlockCell(Cell) || !CellHealth.IsValidIndex(GetCellIndex(Cell)) || BarrelFuses.Contains(Cell))
+	// An armored crate (task-557) takes no terrain damage: only an explosion opens it (DestroyCell).
+	if (Amount <= 0.f || !IsBlockCell(Cell) || !CellHealth.IsValidIndex(GetCellIndex(Cell)) || BarrelFuses.Contains(Cell)
+		|| GetCellType(Cell) == ERRCellType::ArmoredCrate)
 	{
 		return false;
 	}
@@ -2589,6 +2623,12 @@ bool ARRArenaGrid::DestroyCell(FIntPoint Cell, ERRTerrainDamageSource Source)
 	// Whole deposit (task-187-01, ore-blocks): an explosion never leaves a deposit partly destroyed; nor does the extractor
 	// (task-372-01). The other standing blocks are read by id before Cell leaves the deposit; each goes through DestroySingleCell
 	// (no re-expansion), and a block already broken meanwhile (a listener, the explosion queue) is skipped there.
+	// Armored crate (task-557): only an explosion source (or the extractor) opens it, whole; anything else leaves it standing.
+	if (GetCellType(Cell) == ERRCellType::ArmoredCrate)
+	{
+		return BreaksDepositWhole(Source) && OpenArmoredCrate(GetArmoredCrateId(Cell), Source);
+	}
+
 	TArray<FIntPoint> DepositCells;
 	if (BreaksDepositWhole(Source) && GetDepositId(Cell) != INDEX_NONE)
 	{
@@ -2720,7 +2760,11 @@ bool ARRArenaGrid::DestroySingleCell(FIntPoint Cell, ERRTerrainDamageSource Sour
 	else
 	{
 		// Outside a deposit: one bundle per broken block whatever the source (start zone included: no protection, ore-blocks).
-		SpawnPickups(Cell, Type, DestroyDropCount, ChunkValue, HealValue, bExtractor);
+		// An armored crate cell drops nothing itself: OpenArmoredCrate pops the crate's Duskite.
+		if (Type != ERRCellType::ArmoredCrate)
+		{
+			SpawnPickups(Cell, Type, DestroyDropCount, ChunkValue, HealValue, bExtractor);
+		}
 	}
 
 	// Every destroyed barrel explodes, whatever destroyed it (shots, dig, another explosion), except under the extractor

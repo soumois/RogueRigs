@@ -377,7 +377,7 @@ int32 ARRDrone::SelectArcCells(const ARRArenaGrid* Grid, const FVector& MinerLoc
 		for (int32 X = FrontCell.X - Span; X <= FrontCell.X + Span; ++X)
 		{
 			const FIntPoint Cell(X, Y);
-			if (!Grid->IsBlockCell(Cell))
+			if (!Grid->IsDiggableCell(Cell))
 			{
 				continue;
 			}
@@ -433,7 +433,7 @@ int32 ARRDrone::SelectContactFallbackCells(const ARRArenaGrid* Grid, const FVect
 	double BestCosine = -2.0;
 	for (const FIntPoint& Cell : TouchingCells)
 	{
-		if (!Grid->IsBlockCell(Cell) || Candidates.ContainsByPredicate([&Cell](const TPair<FIntPoint, double>& Entry) { return Entry.Key == Cell; }))
+		if (!Grid->IsDiggableCell(Cell) || Candidates.ContainsByPredicate([&Cell](const TPair<FIntPoint, double>& Entry) { return Entry.Key == Cell; }))
 		{
 			continue;
 		}

@@ -566,6 +566,22 @@ bool URRUpgradeComponent::ApplyUpgrade(const FRRUpgradeCard& Card)
 	return true;
 }
 
+bool URRUpgradeComponent::GrantRewardCard(const FRRUpgradeCard& Card)
+{
+	UAbilitySystemComponent* ASC = GetOwnerASC();
+	if (Card.IsNewWeapon() || Card.Target != ERRUpgradeTarget::Player || !ASC)
+	{
+		UE_LOG(LogRogueRigs, Warning, TEXT("URRUpgradeComponent: reward card %s refused (player stat cards only, owner ASC required)."),
+			*UEnum::GetValueAsString(Card.Stat));
+		return false;
+	}
+	ApplyCardToASC(Card, *ASC);
+	// Recorded like a pick (run snapshot replay, run log), but the current offer, if any, stays open.
+	PickedUpgrades.Add(Card);
+	OnUpgradeApplied.Broadcast(Card);
+	return true;
+}
+
 bool URRUpgradeComponent::ApplyNewWeapon(const FRRUpgradeCard& Card)
 {
 	ARRMiner* Miner = Cast<ARRMiner>(GetOwner());

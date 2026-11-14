@@ -1,0 +1,45 @@
+// Rogue Rigs - DataTable row of one secondary objective type (SecondaryObjectives.csv, task-557): item counts, placement, drop and reward.
+
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Engine/DataTable.h"
+#include "RRSecondaryObjectiveRow.generated.h"
+
+/**
+ * One row of Content/RogueRigs/Data/Tables/SecondaryObjectives.csv (row name = objective type, e.g. ArmoredCrates; column names
+ * match the property names). Values provisional, owner 2026-11-14 (objective-variants, task-557 Q1 to Q3).
+ */
+USTRUCT(BlueprintType)
+struct ROGUERIGS_API FRRSecondaryObjectiveRow : public FTableRowBase
+{
+	GENERATED_BODY()
+
+	/** HUD counter label (ARMORED CRATES); the counter reads "<Label> <count>/<target>". */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Secondary Objective")
+	FString Label;
+
+	/** Items placed per level (armored crates: 4). Fewer when the layout has no room (logged). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Secondary Objective", meta = (ClampMin = "0"))
+	int32 ItemCount = 0;
+
+	/** Items to finish for the reward (armored crates: 3); capped at the items actually placed. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Secondary Objective", meta = (ClampMin = "1"))
+	int32 TargetCount = 1;
+
+	/** Armored crates: largest distance in cm from the crate centre to the centre of its nearest barrel (350). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Secondary Objective", meta = (ClampMin = "0"))
+	float BarrelMaxDistance = 0.f;
+
+	/** Smallest distance in cm between two item centres, so the items spread over the level (placement value, not an owner value). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Secondary Objective", meta = (ClampMin = "0"))
+	float MinItemSpacing = 0.f;
+
+	/** Armored crates: Duskite (value 1 pickups) popped when a crate opens (15). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Secondary Objective", meta = (ClampMin = "0"))
+	int32 DuskiteDrop = 0;
+
+	/** Luck points given for the rest of the run when the objective is finished (3, about one blue luck card). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Secondary Objective", meta = (ClampMin = "0"))
+	float LuckReward = 0.f;
+};

@@ -16,6 +16,8 @@ namespace RRBlockColors
 	inline const FLinearColor HealOre(0.9f, 0.06f, 0.05f, 1.f);
 	/** Barrel: orange. */
 	inline const FLinearColor Barrel(1.f, 0.35f, 0.05f, 1.f);
+	/** Armored crate (task-557): dark gunmetal steel. */
+	inline const FLinearColor ArmoredCrate(0.03f, 0.032f, 0.04f, 1.f);
 
 	/** Colour of Type; any other type gives Rock. */
 	inline FLinearColor ForType(ERRCellType Type)
@@ -29,6 +31,8 @@ namespace RRBlockColors
 			return HealOre;
 		case ERRCellType::Barrel:
 			return Barrel;
+		case ERRCellType::ArmoredCrate:
+			return ArmoredCrate;
 		default:
 			return Rock;
 		}
@@ -54,6 +58,7 @@ namespace RRBlockColors
 		case ERRCellType::SpecialOre:
 		case ERRCellType::HealOre:
 		case ERRCellType::Barrel:
+		case ERRCellType::ArmoredCrate:
 			return ForType(Type);
 		default:
 			return RockDebrisTones[((Tone % 3) + 3) % 3];

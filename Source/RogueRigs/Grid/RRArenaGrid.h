@@ -7,6 +7,7 @@
 #include "Grid/RRCellType.h"
 #include "RRArenaGrid.generated.h"
 
+class ARRArmoredCrate;
 class ARRPickup;
 class URRBarrelSource;
 class URRBlobShadowComponent;
@@ -325,6 +326,28 @@ struct FRRExplosionBrokenBlock
 	ERRCellType Type = ERRCellType::Rock;
 };
 
+/** One armored crate of the grid (task-557): four ArmoredCrate cells from MinCell to MinCell + (1, 1). */
+USTRUCT(BlueprintType)
+struct FRRGridArmoredCrate
+{
+	GENERATED_BODY()
+
+	/** Lowest corner cell of the 2 x 2 crate. */
+	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Armored Crate")
+	FIntPoint MinCell = FIntPoint::ZeroValue;
+
+	/** Distance in cm from the crate centre to the nearest barrel centre at placement. */
+	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Armored Crate")
+	float BarrelDistance = 0.f;
+
+	/** True once an explosion opened it (its cells are Floor). */
+	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Armored Crate")
+	bool bOpened = false;
+};
+
+/** Fired once when an armored crate opens: crate id, source (Barrel, Kamikaze or Extractor). */
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FRROnArmoredCrateOpenedSignature, int32, CrateId, ERRTerrainDamageSource, Source);
+
 /** Fired when a block takes terrain damage without necessarily being destroyed: cell, block type, damage applied (dig-seconds), source. */
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_FourParams(FRROnCellDamagedSignature, FIntPoint, Cell, ERRCellType, Type, float, Amount, ERRTerrainDamageSource, Source);
 
@@ -465,6 +488,41 @@ public:
 	/** Index of the first of the 3 per-instance custom data floats (R, G, B) holding the ore colour on deposit block HISMs. */
 	UFUNCTION(BlueprintPure, Category = "Grid|Deposits")
 	int32 GetOreColorCustomDataIndex() const { return OreColorCustomDataIndex; }
+
+	// --- Armored crates (task-557, objective-variants; implementation in RRArenaGridCrates.cpp) ---
+
+	/** Crate id of a standing crate cell; INDEX_NONE elsewhere (and once opened). */
+	UFUNCTION(BlueprintPure, Category = "Grid|Armored Crates")
+	int32 GetArmoredCrateId(FIntPoint Cell) const;
+
+	/** Crates placed at the last build. */
+	UFUNCTION(BlueprintPure, Category = "Grid|Armored Crates")
+	int32 GetArmoredCrateCount() const { return ArmoredCrates.Num(); }
+
+	/** Crates opened since the last build. */
+	UFUNCTION(BlueprintPure, Category = "Grid|Armored Crates")
+	int32 GetOpenedArmoredCrateCount() const;
+
+	/** Crate CrateId, or null. */
+	const FRRGridArmoredCrate* GetArmoredCrate(int32 CrateId) const { return ArmoredCrates.IsValidIndex(CrateId) ? &ArmoredCrates[CrateId] : nullptr; }
+
+	/** World centre of crate CrateId on the floor top (the corner shared by its 4 cells); zero for a bad id. */
+	UFUNCTION(BlueprintPure, Category = "Grid|Armored Crates")
+	FVector GetArmoredCrateCenter(int32 CrateId) const;
+
+	/** Display actor of crate CrateId (game worlds), or null. */
+	ARRArmoredCrate* GetArmoredCrateActor(int32 CrateId) const;
+
+	/** Secondary objective type drawn for the level at the last build (task-557). */
+	uint8 GetDrawnSecondaryObjective() const { return DrawnSecondaryObjective; }
+
+	/** True for a block the drone may dig: every block but an armored crate cell (task-557). */
+	UFUNCTION(BlueprintPure, Category = "Grid")
+	bool IsDiggableCell(FIntPoint Cell) const;
+
+	/** See FRROnArmoredCrateOpenedSignature. */
+	UPROPERTY(BlueprintAssignable, Category = "Grid|Armored Crates")
+	FRROnArmoredCrateOpenedSignature OnArmoredCrateOpened;
 
 	/** Path of the ore type table, relative to FPaths::ProjectContentDir(). */
 	static const TCHAR* OreTypesPath;
@@ -1501,6 +1559,18 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grid|Barrel Shadow", meta = (ClampMin = "0", UIMax = "3"))
 	float BarrelShadowScale = 1.2f;
 
+	/** Places the armored crates of the secondary objective at build when the level draws them (task-557); off = never placed. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grid|Armored Crates")
+	bool bPlaceArmoredCrates = true;
+
+	/** Collision top of an armored crate cell, the crate mesh height (100 cm, about a barrel). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grid|Armored Crates", meta = (ClampMin = "1.0", Units = "cm"))
+	float ArmoredCrateHeight = 100.f;
+
+	/** Display actor spawned per crate in game worlds (BP_ArmoredCrate in the arena grid Blueprint); null = no display. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grid|Armored Crates")
+	TSubclassOf<ARRArmoredCrate> ArmoredCrateClass;
+
 	// --- Components ---
 
 	/** Root: the grid origin (cell (0, 0) corner, floor top). */
@@ -1550,6 +1620,14 @@ protected:
 	/** Template of the barrel collision chunk ISMs (hidden, remove-at-swap); empty. */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Grid|Components")
 	TObjectPtr<UInstancedStaticMeshComponent> BarrelCollision;
+
+	/** Template of the armored crate cells (task-557): never drawn (the crate actors draw them); empty. */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Grid|Components")
+	TObjectPtr<UHierarchicalInstancedStaticMeshComponent> ArmoredCrateInstances;
+
+	/** Template of the armored crate collision chunk ISMs (hidden, remove-at-swap, rock cube shape); empty. */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Grid|Components")
+	TObjectPtr<UInstancedStaticMeshComponent> ArmoredCrateCollision;
 
 	// --- Loaded layout and runtime state (rebuilt from the file, not saved) ---
 
@@ -1675,6 +1753,32 @@ protected:
 
 	/** Destroys the shadow of the barrel in Cell, if any. */
 	void RemoveBarrelShadow(FIntPoint Cell);
+
+	/** Armored crates of the last build, id = index (task-557). */
+	UPROPERTY(VisibleInstanceOnly, Transient, Category = "Grid|State")
+	TArray<FRRGridArmoredCrate> ArmoredCrates;
+
+	/** Crate id per cell, row-major; INDEX_NONE outside crates and once opened. */
+	TArray<int32> CellCrateId;
+
+	/** Display actor per crate id (game worlds); destroyed on rebuild. */
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<ARRArmoredCrate>> ArmoredCrateActors;
+
+	/** ERRSecondaryObjectiveType drawn at the last BuildDeposits. */
+	uint8 DrawnSecondaryObjective = 0;
+
+	/** End of BuildDeposits: draws the level's secondary objective and, for armored crates, places them on layout floor. */
+	void PlaceArmoredCrates();
+
+	/** End of the build (game worlds): spawns the crate actors and starts the level's secondary objective. */
+	void BeginArmoredCrates();
+
+	/** Destroys the crate display actors. */
+	void DestroyArmoredCrateActors();
+
+	/** Opens crate CrateId with Source: its 4 cells become floor, Duskite pops, the actor opens, the objective counts. */
+	bool OpenArmoredCrate(int32 CrateId, ERRTerrainDamageSource Source);
 
 	/** Block cells marked as objective rocks (SetCellMarked). Reset on rebuild; a destroyed block leaves the set. */
 	TSet<FIntPoint> MarkedCells;

@@ -24,5 +24,10 @@ enum class ERRCellType : uint8
 	/** Barrel block standing on floor. */
 	Barrel,
 	/** The miner's start cell: open floor. */
-	Spawn
+	Spawn,
+	/**
+	 * One cell of a 2 x 2 armored crate (task-557, objective-variants): placed at build on layout floor, never in a layout file.
+	 * A block that the drone cannot dig and shots do not damage; only an explosion (or the extractor) opens the whole crate.
+	 */
+	ArmoredCrate
 };
