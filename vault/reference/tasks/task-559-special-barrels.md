@@ -27,7 +27,7 @@ Owner, 2026-11-14 (verbatim): "Tu peux déjà poser les questions pour les piste
 - milestone: M2
 - next_step: task-559-02-barrel-bp
 - started: 2026-11-14T20:50:45Z
-- waiting_for: owner go on Art/Source/special-barrel/20261114-215319-special-barrel-1.png
+- waiting_for: owner choice on special barrel visibility at the game camera (Saved/Captures/t559_02b/cR_zoom.png buried barrel = empty hole; cW_zoom.png wall barrel half hidden, beacon not seen; Saved/Captures/t559_02/cA_zoom.png steep view band and beacon seen): A keep, B beacon on a short mast above the rock top (proposed), C all 8 in walls
 - executor_tokens: input 54, cache write 59065, cache read 1190881, output 9455
 - executor_usage: runs 1, turns 24, context start 16k peak 71k, resumes 1, 7 min, units 0.24 M, USD 0.72
 - planning_tokens: input 7, cache write 16919, cache read 242598, output 7458

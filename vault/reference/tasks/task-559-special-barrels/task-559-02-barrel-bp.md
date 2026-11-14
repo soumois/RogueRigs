@@ -3,7 +3,7 @@ id: task-559-02-barrel-bp
 description: "Bp: Special barrel variant of the barrel asset with band and beacon"
 parent: task-559-special-barrels
 kind: task
-status: in-progress
+status: wait-answers
 ---
 # Secondary objective type: special barrels to find and destroy: bp
 
@@ -21,7 +21,7 @@ status: in-progress
 - runs: open
 - milestone: M2
 - started: 2026-11-14T20:57:21Z
-- waiting_for: none
+- waiting_for: owner choice on special barrel visibility at the game camera (Saved/Captures/t559_02b/cR_zoom.png buried barrel = empty hole; cW_zoom.png wall barrel half hidden, beacon not seen; Saved/Captures/t559_02/cA_zoom.png steep view band and beacon seen): A keep, B beacon on a short mast above the rock top (proposed), C all 8 in walls
 - result: open
 
 ## Relations
