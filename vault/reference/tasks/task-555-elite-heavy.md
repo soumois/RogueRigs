@@ -3,7 +3,7 @@ id: task-555-elite-heavy
 description: "Global task: An elite reinforced robot, starting with the heavy, replaces the console on levels 2 and 4: alert pause, top health bar, open-chest reward."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Elite heavy as the mandatory objective of levels 2 and 4
 
@@ -21,7 +21,7 @@ DRGS reference (relay): the elite came when the level bar was full, health bar a
 - confirmed_by_owner: yes (2026-11-14, "Tout par défaut")
 - milestone: M2
 - next_step: task-555-01-elite-core
-- started: open
+- started: 2026-11-14T15:00:45Z
 - waiting_for: none
 - result: open
 

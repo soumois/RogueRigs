@@ -3,7 +3,7 @@ id: task-555-01-elite-core
 description: "Cpp: Elite as mandatory objective of levels 2 and 4: trigger, alert pause, locator and letter, stats multipliers, health target, open-chest reward"
 parent: task-555-elite-heavy
 kind: task
-status: todo
+status: in-progress
 ---
 # Elite heavy as the mandatory objective of levels 2 and 4: cpp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-14T15:00:45Z
 - waiting_for: none
 - result: open
 

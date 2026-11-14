@@ -14,7 +14,7 @@ A global task moves to [[tasks-done-index]] when it is done or cancelled (`vault
 
 
 
-- [[task-555-elite-heavy]] — An elite reinforced robot, starting with the heavy, replaces the console on levels 2 and 4: alert pause, top health bar, open-chest reward. Status todo.
+- [[task-555-elite-heavy]] — An elite reinforced robot, starting with the heavy, replaces the console on levels 2 and 4: alert pause, top health bar, open-chest reward. Status in-progress.
 - [[task-556-elite-shooter]] — Second elite kind: a reinforced shooter firing at the ground, a timed danger zone to leave, lobbed shells over rock; runs after task-555. Status todo.
 - [[task-557-armored-crates]] — Optional counted objective drawn per level with a +3 luck reward; first type: armored crates only an explosion opens, dropping Duskite. Status todo.
 - [[task-558-black-boxes]] — Second secondary objective type: Rig wrecks buried in rock, dug out by the drone, each popping a magenta data chip; runs after task-557. Status todo.
