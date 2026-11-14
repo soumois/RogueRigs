@@ -3,7 +3,7 @@ id: task-556-03-capture
 description: "Capture: Elite shooter -game capture"
 parent: task-556-elite-shooter
 kind: task
-status: todo
+status: in-progress
 ---
 # Elite shooter: ground shots with a zone to leave, lobbed without line of sight: capture
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-14T16:06:36Z
 - waiting_for: none
 - result: open
 
