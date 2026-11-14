@@ -122,7 +122,7 @@ public:
 	void ReplayGlobalUpgrades(ARRWeapon& Weapon);
 
 	/**
-	 * Value of Stat at Tier from the table: GlobalValue, or GlobalValue x TargetedMultiplier when bTargeted. Returns false when
+	 * Value of Stat at Tier from the table: GlobalValue, or TargetedValue when bTargeted. Returns false when
 	 * the table has no such row.
 	 */
 	UFUNCTION(BlueprintPure, Category = "Upgrades")

@@ -1349,7 +1349,7 @@ bool FRRWeaponPierceUpgradeTest::RunTest(const FString& Parameters)
 	Rifle->GetAutoFireComponent()->StopFiring();
 	Upgrades->SetRandomSeed(20261005);
 
-	// Value rows (UpgradeValues.csv Pierce_Blue, Pierce_Purple, Pierce_Yellow): whole points, targeted = GlobalValue x TargetedMultiplier;
+	// Value rows (UpgradeValues.csv Pierce_Blue, Pierce_Purple, Pierce_Yellow): whole points, targeted = TargetedValue;
 	// none for grey or green.
 	float Expected[URRUpgradeComponent::TierCount] = {};
 	float ExpectedTargeted[URRUpgradeComponent::TierCount] = {};

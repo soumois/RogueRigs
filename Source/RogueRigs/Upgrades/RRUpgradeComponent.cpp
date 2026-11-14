@@ -171,7 +171,7 @@ bool URRUpgradeComponent::GetUpgradeValue(ERRUpgradeStat Stat, ERRUpgradeRarity 
 		return false;
 	}
 	const FRRUpgradeValueRow& Row = (*ByTier)[Rank].GetValue();
-	OutValue = bTargeted ? Row.GlobalValue * Row.TargetedMultiplier : Row.GlobalValue;
+	OutValue = bTargeted ? Row.TargetedValue : Row.GlobalValue;
 	return true;
 }
 

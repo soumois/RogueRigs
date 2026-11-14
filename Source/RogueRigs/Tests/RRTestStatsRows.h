@@ -138,11 +138,11 @@ namespace RRTestStats
 		return UpgradeValueRow(Test, FName(*Name));
 	}
 
-	/** Card value of Stat at Tier read from UpgradeValues.csv: GlobalValue, times TargetedMultiplier for a one-weapon card. */
+	/** Card value of Stat at Tier read from UpgradeValues.csv: GlobalValue, TargetedValue for a one-weapon card. */
 	inline float UpgradeCardValue(FAutomationTestBase& Test, ERRUpgradeStat Stat, ERRUpgradeRarity Tier, bool bTargeted)
 	{
 		const FRRUpgradeValueRow Row = UpgradeValueRow(Test, Stat, Tier);
-		return bTargeted ? Row.GlobalValue * Row.TargetedMultiplier : Row.GlobalValue;
+		return bTargeted ? Row.TargetedValue : Row.GlobalValue;
 	}
 
 	/** Row RowName of UpgradeRarities.csv (Grey to Yellow); a default row (zeros) and a test error when missing. */

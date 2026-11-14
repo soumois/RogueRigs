@@ -10,7 +10,7 @@
 /**
  * One row of Content/RogueRigs/Data/Tables/UpgradeValues.csv, one row per (stat, tier); row name <Stat>_<Tier> (e.g.
  * Damage_Blue). GlobalValue is the value of a player-stat card or an all-weapons card; a one-weapon card gives
- * GlobalValue x TargetedMultiplier (unused for player stats). A stat is offered at the tiers it has rows
+ * TargetedValue (unused for player stats). A stat is offered at the tiers it has rows
  * for (Pierce: blue, purple, yellow only).
  * Read once by URRUpgradeComponent.
  */
@@ -31,9 +31,12 @@ struct ROGUERIGS_API FRRUpgradeValueRow : public FTableRowBase
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Upgrade Value")
 	float GlobalValue = 0.f;
 
-	/** Factor applied to GlobalValue for a one-weapon card (upgrades: 1.5). */
+	/**
+	 * Value of a one-weapon card, set per row (upgrades gdd, owner 2026-11-14: global about a third of targeted). Player
+	 * stats have no one-weapon card: write GlobalValue.
+	 */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Upgrade Value")
-	float TargetedMultiplier = 1.f;
+	float TargetedValue = 0.f;
 
 	/** GAS operation: AddBase for points, MultiplyAdditive for percentages. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Upgrade Value")

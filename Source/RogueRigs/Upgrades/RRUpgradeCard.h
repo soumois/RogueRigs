@@ -74,7 +74,7 @@ enum class ERRUpgradeTarget : uint8
 	Player,
 	/** Every weapon the miner owns, and every weapon acquired later (global weapon upgrade, replayed on acquisition). */
 	AllWeapons,
-	/** One owned weapon (targeted weapon upgrade, value x TargetedMultiplier). */
+	/** One owned weapon (targeted weapon upgrade, value TargetedValue). */
 	Weapon
 };
 

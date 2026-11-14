@@ -71,7 +71,7 @@ namespace RRUpgradeTests
 		return ASC ? ASC->GetNumericAttribute(Attribute) : -1.f;
 	}
 
-	/** Card value of Stat at Tier from UpgradeValues.csv (GlobalValue, x TargetedMultiplier when bTargeted). */
+	/** Card value of Stat at Tier from UpgradeValues.csv (GlobalValue, TargetedValue when bTargeted). */
 	float CsvValue(FAutomationTestBase& Test, ERRUpgradeStat Stat, ERRUpgradeRarity Tier, bool bTargeted = false)
 	{
 		return RRTestStats::UpgradeCardValue(Test, Stat, Tier, bTargeted);
@@ -113,7 +113,8 @@ bool FRRUpgradeValueLookupTest::RunTest(const FString& Parameters)
 		return false;
 	}
 
-	// Every stat with a row per tier in UpgradeValues.csv ("<Stat>_<Tier>"): global = GlobalValue, targeted = GlobalValue x TargetedMultiplier.
+	// Every stat with a row per tier in UpgradeValues.csv ("<Stat>_<Tier>"): global = GlobalValue, targeted = TargetedValue; a weapon
+	// stat's targeted card stays stronger than its global one at equal tier (owner 2026-11-14).
 	const ERRUpgradeStat Stats[] = { ERRUpgradeStat::Damage, ERRUpgradeStat::FireRate, ERRUpgradeStat::ReloadSpeed, ERRUpgradeStat::CritChance,
 		ERRUpgradeStat::CritDamage, ERRUpgradeStat::MaxHealth, ERRUpgradeStat::MoveSpeed, ERRUpgradeStat::PickupRadius, ERRUpgradeStat::XPGain,
 		ERRUpgradeStat::MiningSpeed, ERRUpgradeStat::Luck };
@@ -130,7 +131,12 @@ bool FRRUpgradeValueLookupTest::RunTest(const FString& Parameters)
 			TestTrue(Label + TEXT(" global row"), S.Upgrades->GetUpgradeValue(Stat, Tier, false, Global));
 			TestTrue(Label + TEXT(" targeted row"), S.Upgrades->GetUpgradeValue(Stat, Tier, true, Targeted));
 			TestEqual(Label + TEXT(" global value = GlobalValue"), Global, Row.GlobalValue, 1e-5f);
-			TestEqual(Label + TEXT(" targeted = TargetedMultiplier x global"), Targeted, Row.GlobalValue * Row.TargetedMultiplier, 1e-5f);
+			TestEqual(Label + TEXT(" targeted = TargetedValue"), Targeted, Row.TargetedValue, 1e-5f);
+			if (Stat == ERRUpgradeStat::Damage || Stat == ERRUpgradeStat::FireRate || Stat == ERRUpgradeStat::ReloadSpeed
+				|| Stat == ERRUpgradeStat::CritChance || Stat == ERRUpgradeStat::CritDamage)
+			{
+				TestTrue(Label + TEXT(" targeted > global"), Targeted > Global);
+			}
 		}
 	}
 	float Unused = 0.f;
