@@ -26,5 +26,6 @@ Built in [[task-557-armored-crates]] (rules: [[objective-variants]] "Secondary o
 - [[sys-grid-deposits]] — the build step before the crate placement and the explosion-source rule.
 - [[sys-upgrades]] — the reward card path.
 - [[wbp-secondary-objective]] — the HUD panel Blueprint.
+- [[bp-armored-crate]] — the crate Blueprint and its materials.
 - [[armored-crate-asset]] — the crate mesh.
 - [[task-557-armored-crates]] — the task that built it.

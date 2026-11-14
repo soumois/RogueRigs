@@ -97,6 +97,7 @@ blueprints-ui-index  reference/tech/blueprints/ui/blueprints-ui-index.md
 blueprints-world-index  reference/tech/blueprints/world/blueprints-world-index.md
 bp-aim-laser-material  reference/tech/blueprints/fx/bp-aim-laser-material.md
 bp-arena-grid  reference/tech/blueprints/world/bp-arena-grid.md
+bp-armored-crate  reference/tech/blueprints/world/bp-armored-crate.md
 bp-asteroid-field  reference/tech/blueprints/world/bp-asteroid-field.md
 bp-asteroid-material  reference/tech/blueprints/world/bp-asteroid-material.md
 bp-barrel-explosion  reference/tech/blueprints/fx/bp-barrel-explosion.md
