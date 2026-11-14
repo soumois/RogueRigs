@@ -3,7 +3,7 @@ id: task-559-02-barrel-bp
 description: "Bp: Special barrel variant of the barrel asset with band and beacon"
 parent: task-559-special-barrels
 kind: task
-status: todo
+status: in-progress
 ---
 # Secondary objective type: special barrels to find and destroy: bp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-14T20:57:21Z
 - waiting_for: none
 - result: open
 
