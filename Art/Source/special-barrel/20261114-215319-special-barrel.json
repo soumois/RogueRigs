@@ -1,0 +1,27 @@
+{
+  "run_id": "20261114-215319-special-barrel",
+  "asset": "special-barrel",
+  "model": "gpt-image-2-image-to-image",
+  "aspect_ratio": "16:9",
+  "resolution": "1K",
+  "variants": 1,
+  "prompt_file": "Art/Source/special-barrel/prompts/02-preview-burst-sign.txt",
+  "prompt": "Keep this exact image: same two panels, same layout, same camera, same floor, rock wall, niches, miner and lighting, same two barrels with the same shapes, colours, blue-white-blue band and white beacon.\nOnly change one thing, on every barrel in both panels: the small yellow warning triangle with a black border must contain a black explosion burst (a jagged star-shaped blast with a few rays, like a bang symbol), not a radiation trefoil. No text in it.",
+  "refs": [
+    "Art/Source/special-barrel/20261114-215125-special-barrel-1.png"
+  ],
+  "tasks": [
+    {
+      "task_id": "bf01783d190c261e190b6b315254b0c5",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_000000002fec81fbbbe0734da5d67361.png"
+      ]
+    }
+  ],
+  "files": [
+    "Art/Source/special-barrel/20261114-215319-special-barrel-1.png"
+  ]
+}

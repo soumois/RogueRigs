@@ -1,0 +1,47 @@
+{
+  "run_id": "20261114-215319-special-barrel",
+  "items": [
+    {
+      "file": "20261114-215319-special-barrel-1.png",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "(1) Special barrel, colour and shape: orange stays clearly dominant (color-code, readability-rules 'orange means explodes'), the blue-white-blue band is a small saturated cobalt detail and not the enemy steel blue (colour principle), the white beacon glows on the lid, and the body is chunky with flat visible facets and rigid ribs (A1, A2); note for the owner: the lid shows only the cap and one bolt, without the Kessler-Voss logo plate and four bolts of barrel-asset, and the body reads as about 10 to 12 sides rather than 8.",
+      "correction": null
+    },
+    {
+      "file": "20261114-215319-special-barrel-1.png",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "(1) Special barrel, warning sign (and the ordinary barrel): the trefoil is gone; both signs are a yellow triangle with a black border and a black spiky burst, matching the owner exception in color-code; note that the burst has a small round centre that at a glance leans toward a starburst or laser pictogram, so compare it with T_Barrel_Warning.png when building, and on the special barrel the sign sits below the band instead of at mid-height between the rings.",
+      "correction": null
+    },
+    {
+      "file": "20261114-215319-special-barrel-1.png",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "(2) Readability, special vs ordinary: the glowing white beacon and the wide band set the special barrel apart from the ordinary one at once in both panels; at the steep near-vertical game camera (A12) the side band will be mostly hidden, so the lid beacon carries the difference and should be checked at game scale.",
+      "correction": null
+    },
+    {
+      "file": "20261114-215319-special-barrel-1.png",
+      "verdict": "fail",
+      "rule": "A12",
+      "reason": "(3) Scene context: the camera is a moderate oblique of roughly 50 degrees, not steep and near-vertical, and the miner stands at the lower left, not centred; same framing as the owner-approved armored-crate and black-box mockups, kept on purpose, but still a deviation.",
+      "correction": "Use a steep, near-vertical top-down camera with the miner in the centre and both barrels next to it."
+    },
+    {
+      "file": "20261114-215319-special-barrel-1.png",
+      "verdict": "fail",
+      "rule": "A6",
+      "reason": "(3) Scene context: the miner's visor and eye lights glow cyan, not amber, and the body is black and white with no visible patched teal plates or rust chips; same miner as the approved mockups, kept on purpose, but still a deviation.",
+      "correction": "Give the miner an amber visor and patched white and teal plates with rust chips."
+    },
+    {
+      "file": "20261114-215319-special-barrel-1.png",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "(3) Scene context, the rest: cartoon flagstone floor with dark cracks and pink rim (A13, leaning crimson rather than magenta-purple), rock with lilac top, thin orange-yellow rim and faceted violet sides (color-code), barrels set in wall niches along the path as barrel.md asks, no rubble, UI or stray text (A14), purple-grey blob shadows under actors (A12), and the right panel shows both barrels alone on plain light grey in three-quarter top view (A16).",
+      "correction": null
+    }
+  ]
+}
