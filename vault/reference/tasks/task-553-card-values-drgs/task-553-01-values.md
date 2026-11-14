@@ -3,7 +3,7 @@ id: task-553-01-values
 description: "Cpp: Set the decided upgrade values per stat, target and tier"
 parent: task-553-card-values-drgs
 kind: task
-status: todo
+status: in-progress
 ---
 # Upgrade card values based on DRGS at luck 0: cpp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-14T14:46:29Z
 - waiting_for: none
 - result: open
 

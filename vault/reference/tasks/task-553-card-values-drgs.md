@@ -3,7 +3,7 @@ id: task-553-card-values-drgs
 description: "Global task: Upgrade values per tier set from DRGS: global about a third of targeted, lower move speed, wider purple to yellow gap."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Upgrade card values based on DRGS at luck 0
 
@@ -28,7 +28,7 @@ Q3 - Non, dans la vidéo il arrivait que l'extractor détruise des gisements ( e
 ok pour tout le reste")
 - milestone: M2
 - next_step: task-553-01-values
-- started: open
+- started: 2026-11-14T14:46:29Z
 - waiting_for: none
 - result: open
 
