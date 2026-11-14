@@ -3,7 +3,7 @@ id: task-558-03-boxes-core
 description: "Cpp: Black box placement, digging, explosion freeing and data chip count"
 parent: task-558-black-boxes
 kind: task
-status: todo
+status: in-progress
 ---
 # Secondary objective type: buried black boxes to dig out: cpp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-14T18:15:19Z
 - waiting_for: none
 - result: open
 
