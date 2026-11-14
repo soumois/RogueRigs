@@ -3,7 +3,7 @@ id: task-556-04-doc
 description: "Doc: Document the elite shooter attack"
 parent: task-556-elite-shooter
 kind: task
-status: todo
+status: in-progress
 ---
 # Elite shooter: ground shots with a zone to leave, lobbed without line of sight: doc
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-14T16:13:20Z
 - waiting_for: none
 - result: open
 
