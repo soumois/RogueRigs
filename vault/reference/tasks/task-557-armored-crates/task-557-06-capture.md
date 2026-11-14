@@ -3,7 +3,7 @@ id: task-557-06-capture
 description: "Capture: Armored crate objective -game capture"
 parent: task-557-armored-crates
 kind: task
-status: todo
+status: in-progress
 ---
 # Secondary objective per level, first type: armored crates opened only by explosions: capture
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-14T17:51:15Z
 - waiting_for: none
 - result: open
 
