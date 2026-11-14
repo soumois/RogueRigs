@@ -21,7 +21,7 @@ namespace RRBlackBoxCommands
 	TAutoConsoleVariable<int32> CVarForceSecondaryObjective(
 		TEXT("rr.SecondaryObjective.Force"), 0,
 		TEXT("Secondary objective of the next grid builds (read by ARRArenaGrid::ChooseSecondaryObjective): 0 drawn (default), 1 armored crates, 2 black boxes. ")
-		TEXT("Set it before the level builds, e.g. -dpcvars=rr.SecondaryObjective.Force=2 on the command line."),
+		TEXT("Applies to the next builds (a run level); for the first level of a -game run use the command line switch -RRSecondaryObjective=2."),
 		ECVF_Cheat);
 
 	ARRArenaGrid* FindGrid(UWorld*& World)

@@ -6,6 +6,8 @@
 //
 // Usage: node Tools/capture/capture.js --name <Name> --exec "<ExecCmds>" [--prefix a,b] [--expect N] [--keep <regex>] [--ignore <regex>]
 //          [--map /Game/...] [--res 1600x900] [--force-res] [--timeout 240] [--max-lines 40] [--cols 3] [--no-sheet]
+//   --extra   space-separated extra engine arguments, e.g. "-dpcvars=rr.SecondaryObjective.Force=2" (a console variable set
+//             before the level builds; task-558)
 //   --force-res  passes -ForceRes: keeps --res even when it is larger than the desktop (the engine otherwise falls back
 //                to a smaller windowed size, 1600x900 on a 1920x1080 desktop; task-356-03)
 //   --name    output folder Saved/Captures/<Name>/ (run.log, copied PNGs, contact_sheet.png)
@@ -36,7 +38,7 @@ const GAME_CATEGORIES = ['LogRogueRigs', 'LogBlueprint', 'LogBlueprintUserMessag
 
 function usage(msg) {
   if (msg) console.error(`capture.js: ${msg}`);
-  console.error('Usage: node Tools/capture/capture.js --name <Name> --exec "<ExecCmds>" [--prefix a,b] [--expect N] [--keep <regex>] [--ignore <regex>] [--map <path>] [--res WxH] [--force-res] [--timeout s] [--max-lines N] [--cols N] [--no-sheet]');
+  console.error('Usage: node Tools/capture/capture.js --name <Name> --exec "<ExecCmds>" [--prefix a,b] [--expect N] [--keep <regex>] [--ignore <regex>] [--map <path>] [--res WxH] [--force-res] [--timeout s] [--max-lines N] [--cols N] [--no-sheet] [--extra "<engine args>"]');
   process.exit(2);
 }
 
@@ -177,7 +179,7 @@ async function main() {
   fs.mkdirSync(outDir, { recursive: true });
   const logPath = path.join(outDir, 'run.log');
 
-  const args = [UPROJECT, ...(map ? [map] : []), '-game', '-windowed', `-ResX=${resW}`, `-ResY=${resH}`, ...(a['force-res'] ? ['-ForceRes'] : []), '-nosplash', '-log', `-abslog=${logPath}`, `-ExecCmds=${a.exec}`];
+  const args = [UPROJECT, ...(map ? [map] : []), '-game', '-windowed', `-ResX=${resW}`, `-ResY=${resH}`, ...(a['force-res'] ? ['-ForceRes'] : []), '-nosplash', '-log', `-abslog=${logPath}`, ...(a.extra ? String(a.extra).split(/\s+/).filter(Boolean) : []), `-ExecCmds=${a.exec}`];
   const startMs = Date.now();
   const child = spawn(ENGINE, args, { stdio: 'ignore', windowsHide: false });
   const result = await new Promise((resolve) => {

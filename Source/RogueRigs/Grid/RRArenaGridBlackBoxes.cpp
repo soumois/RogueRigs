@@ -7,7 +7,9 @@
 #include "Engine/GameInstance.h"
 #include "Engine/World.h"
 #include "HAL/IConsoleManager.h"
+#include "Misc/CommandLine.h"
 #include "Misc/Crc.h"
+#include "Misc/Parse.h"
 #include "Objectives/RRBlackBox.h"
 #include "Objectives/RRSecondaryObjectiveSubsystem.h"
 #include "Pickups/RRPickupSubsystem.h"
@@ -35,13 +37,19 @@ uint8 ARRArenaGrid::ChooseSecondaryObjective() const
 	}
 #if !UE_BUILD_SHIPPING
 	// Captures and checks (rr.SecondaryObjective.Force, Debug/RRBlackBoxDebugCommands.cpp): 1 armored crates, 2 black boxes.
-	if (const IConsoleVariable* Force = IConsoleManager::Get().FindConsoleVariable(TEXT("rr.SecondaryObjective.Force")))
+	// The command line switch -RRSecondaryObjective=<n> works from the first build of a -game run (a console variable set by
+	// -ExecCmds or -dpcvars arrives after the map's grid is built).
+	int32 Value = 0;
+	if (!FParse::Value(FCommandLine::Get(), TEXT("RRSecondaryObjective="), Value))
 	{
-		const int32 Value = Force->GetInt();
-		if (Value > 0 && Value <= static_cast<int32>(ERRSecondaryObjectiveType::BlackBoxes))
+		if (const IConsoleVariable* Force = IConsoleManager::Get().FindConsoleVariable(TEXT("rr.SecondaryObjective.Force")))
 		{
-			return static_cast<uint8>(Value);
+			Value = Force->GetInt();
 		}
+	}
+	if (Value > 0 && Value <= static_cast<int32>(ERRSecondaryObjectiveType::BlackBoxes))
+	{
+		return static_cast<uint8>(Value);
 	}
 #endif
 	int32 Level = 1;

@@ -102,6 +102,7 @@ bp-armored-crate  reference/tech/blueprints/world/bp-armored-crate.md
 bp-asteroid-field  reference/tech/blueprints/world/bp-asteroid-field.md
 bp-asteroid-material  reference/tech/blueprints/world/bp-asteroid-material.md
 bp-barrel-explosion  reference/tech/blueprints/fx/bp-barrel-explosion.md
+bp-black-box  reference/tech/blueprints/world/bp-black-box.md
 bp-blob-shadow-material  reference/tech/blueprints/fx/bp-blob-shadow-material.md
 bp-bonus-chest  reference/tech/blueprints/world/bp-bonus-chest.md
 bp-bonus-chest-open  reference/tech/blueprints/fx/bp-bonus-chest-open.md

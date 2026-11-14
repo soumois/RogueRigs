@@ -13,6 +13,7 @@ Arena grid, objective console, bonus chest, shuttle, spawner and barrel asset: t
 - [[bp-objective-console]] — BP_ObjectiveConsole, the command console.
 - [[bp-bonus-chest]] — BP_BonusChest, the optional gold bonus chest.
 - [[bp-armored-crate]] — BP_ArmoredCrate, the secondary objective crate display, its materials and the blinking objective beacon.
+- [[bp-black-box]] — BP_BlackBox, the buried Rig wreck of the black box objective and its slot materials.
 - [[bp-extraction-shuttle]] — BP_ExtractionShuttle, the extraction shuttle (extractor body, four rotors, chevrons).
 - [[bp-enemy-spawner]] — BP_EnemySpawner, the enemy spawner placed in the arena.
 - [[bp-rock-slab-material]] — M_RockSlab and MI_RockSlab, the rock piece material (top texture, cracks, shake, broken sag).
