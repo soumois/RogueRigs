@@ -1,9 +1,9 @@
 ---
 id: task-556-elite-shooter
 description: "Global task: Second elite kind: a reinforced shooter firing at the ground, a timed danger zone to leave, lobbed shells over rock; runs after task-555."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Elite shooter: ground shots with a zone to leave, lobbed without line of sight
 
@@ -20,14 +20,14 @@ DRGS reference (relay): the elite came when the level bar was full, health bar a
 - family: comportement
 - confirmed_by_owner: yes (2026-11-14, "Tout par défaut")
 - milestone: M2
-- next_step: task-556-04-doc
+- next_step: none
 - started: 2026-11-14T15:43:03Z
 - waiting_for: none
-- executor_tokens: input 266, cache write 323812, cache read 22953256, output 90267
-- executor_usage: runs 2, turns 129, context start 17k peak 296k, resumes 5, 27 min, units 3.15 M, USD 8.02
+- executor_tokens: input 286, cache write 340724, cache read 26004565, output 96111
+- executor_usage: runs 2, turns 139, context start 17k peak 313k, resumes 5, 28 min, units 3.51 M, USD 8.83
 - planning_tokens: input 7, cache write 16919, cache read 242598, output 7458
 - planning_usage: a6d4903c "Plan Duskite veins and card balance" 1/8 (tasks 552, 553, 554, 555, 556, 557, 558, 559), units 0.08 M, USD 0.28
-- result: open
+- result: Done. Commit 5d3d9a5f. New sys-enemies-shooter-elite (ground shot rule, shell, impact, tunables, tests, gotchas); sys-enemies child added; sys-enemies-shooter, sys-objectives-elite (shooter kind, rr.Elite.Kind), sys-cheats (rr.Elite.Kind, rr.Elite.Place), sys-enemy-ai (sight chooses straight or lobbed) updated; bp-elite-shell and bp-shooter written in subtask 02. Lint clean.
 
 ## Questions
 Decided 2026-11-14 (owner "Tout par défaut"): every default below is accepted; values provisional, owner 2026-11-14.
@@ -43,7 +43,7 @@ Decided 2026-11-14 (owner "Tout par défaut"): every default below is accepted; 
 4. task-556-04-doc (vault/reference/tasks/task-556-elite-shooter/task-556-04-doc.md) — doc: Document the elite shooter attack
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-556-01-ground-shot]] — step 1, cpp.
 - [[task-556-02-shell-look]] — step 2, bp.
 - [[task-556-03-capture]] — step 3, capture.
