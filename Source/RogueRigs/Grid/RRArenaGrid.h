@@ -19,6 +19,7 @@ class UMaterialInterface;
 class UPrimitiveComponent;
 class USceneComponent;
 class UStaticMesh;
+class UStaticMeshComponent;
 struct FHitResult;
 struct FRROreTypeRow;
 struct FRRLayoutData;
@@ -346,6 +347,29 @@ struct FRRGridArmoredCrate
 	bool bOpened = false;
 };
 
+/** One special barrel of the grid (task-559): a Barrel cell made from layout rock, marked with the company band and the white beacon. */
+USTRUCT(BlueprintType)
+struct FRRGridSpecialBarrel
+{
+	GENERATED_BODY()
+
+	/** Its barrel cell. */
+	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Special Barrel")
+	FIntPoint Cell = FIntPoint::ZeroValue;
+
+	/** True for a barrel in a wall along a path (a floor cell beside it); false for one inside a rock mass. */
+	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Special Barrel")
+	bool bInWall = false;
+
+	/** Rock-piece cells all around it at placement (0 for a wall barrel): its depth inside the rock mass. */
+	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Special Barrel")
+	int32 BurialDepth = 0;
+
+	/** True once its cell was destroyed (it exploded, or the extractor removed it). */
+	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Special Barrel")
+	bool bDestroyed = false;
+};
+
 /** One black box of the grid (task-558): four BlackBox cells from MinCell to MinCell + (1, 1), a Rig wreck buried in rock. */
 USTRUCT(BlueprintType)
 struct FRRGridBlackBox
@@ -570,6 +594,26 @@ public:
 
 	/** Data chip pickup class the black boxes pop (BP_PickupXPBig by default). */
 	TSubclassOf<ARRPickup> GetBlackBoxChipClass() const { return BlackBoxChipClass; }
+
+	// --- Special barrels (task-559, objective-variants; implementation in RRArenaGridSpecialBarrels.cpp) ---
+
+	/** Special barrel id of a standing special barrel cell; INDEX_NONE elsewhere (and once destroyed). */
+	UFUNCTION(BlueprintPure, Category = "Grid|Special Barrels")
+	int32 GetSpecialBarrelId(FIntPoint Cell) const;
+
+	/** Special barrels placed at the last build. */
+	UFUNCTION(BlueprintPure, Category = "Grid|Special Barrels")
+	int32 GetSpecialBarrelCount() const { return SpecialBarrels.Num(); }
+
+	/** Special barrels destroyed since the last build. */
+	UFUNCTION(BlueprintPure, Category = "Grid|Special Barrels")
+	int32 GetDestroyedSpecialBarrelCount() const;
+
+	/** Special barrel SpecialBarrelId, or null. */
+	const FRRGridSpecialBarrel* GetSpecialBarrel(int32 SpecialBarrelId) const { return SpecialBarrels.IsValidIndex(SpecialBarrelId) ? &SpecialBarrels[SpecialBarrelId] : nullptr; }
+
+	/** Band and beacon marker of special barrel SpecialBarrelId (a component of the grid drawn with the barrel's transform), or null. */
+	UStaticMeshComponent* GetSpecialBarrelMarker(int32 SpecialBarrelId) const;
 
 	/** Path of the ore type table, relative to FPaths::ProjectContentDir(). */
 	static const TCHAR* OreTypesPath;
@@ -1634,6 +1678,13 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grid|Black Boxes", meta = (ClampMin = "0", Units = "cm"))
 	float BlackBoxChipHeight = 60.f;
 
+	/**
+	 * Marker drawn over each special barrel (task-559): the blue-white company band and the white beacon, a mesh built in the space
+	 * of BarrelMesh (SM_SpecialBarrelMarker), drawn with the barrel's render transform and its fuse shake; null = no marker.
+	 */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grid|Special Barrels")
+	TObjectPtr<UStaticMesh> SpecialBarrelMarkerMesh;
+
 	// --- Components ---
 
 	/** Root: the grid origin (cell (0, 0) corner, floor top). */
@@ -1882,6 +1933,35 @@ protected:
 
 	/** Opens black box BlackBoxId with Source: its 4 cells become floor, its data chip pops, the actor opens (the chip pickup counts). */
 	bool OpenBlackBox(int32 BlackBoxId, ERRTerrainDamageSource Source);
+
+	/** Special barrels of the last build, id = index (task-559). */
+	UPROPERTY(VisibleInstanceOnly, Transient, Category = "Grid|State")
+	TArray<FRRGridSpecialBarrel> SpecialBarrels;
+
+	/** Special barrel id per cell, row-major; INDEX_NONE elsewhere and once destroyed. */
+	TArray<int32> CellSpecialBarrelId;
+
+	/** Marker component per special barrel id (null once destroyed); destroyed on rebuild. */
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<UStaticMeshComponent>> SpecialBarrelMarkers;
+
+	/**
+	 * After PlaceBlackBoxes: for special barrels, turns layout rock cells into Barrel cells, half in walls along paths (a floor
+	 * cell beside them), half inside rock masses (BurialDepth cells of rock all around), spread MinItemSpacing apart.
+	 */
+	void PlaceSpecialBarrels();
+
+	/** End of the build: one marker component per standing special barrel (SpecialBarrelMarkerMesh). */
+	void BuildSpecialBarrelMarkers();
+
+	/** Destroys the marker components. */
+	void DestroySpecialBarrelMarkers();
+
+	/** Moves the marker of the special barrel in Cell (if any) to the barrel's render transform plus Offset (fuse and dig shake). */
+	void UpdateSpecialBarrelMarker(FIntPoint Cell, const FVector& Offset);
+
+	/** The barrel cell of a special barrel was destroyed by Source: its marker goes; it counts unless the extractor removed it. */
+	void OnSpecialBarrelDestroyed(FIntPoint Cell, ERRTerrainDamageSource Source);
 
 	/** Block cells marked as objective rocks (SetCellMarked). Reset on rebuild; a destroyed block leaves the set. */
 	TSet<FIntPoint> MarkedCells;

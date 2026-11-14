@@ -84,8 +84,9 @@ bool FRRArmoredCratePlacementTest::RunTest(const FString& Parameters)
 	{
 		return false;
 	}
-	// Task-558: the draw picks among the built types (armored crates, black boxes), the same for the same level and seed.
-	TestEqual(TEXT("draw: built types"), URRSecondaryObjectiveSubsystem::GetBuiltTypes().Num(), 2);
+	// Task-558, task-559: the draw picks among the built types (armored crates, black boxes, special barrels), the same for the
+	// same level and seed.
+	TestEqual(TEXT("draw: built types"), URRSecondaryObjectiveSubsystem::GetBuiltTypes().Num(), 3);
 	TestEqual(TEXT("draw: deterministic"), URRSecondaryObjectiveSubsystem::DrawType(3, 7), URRSecondaryObjectiveSubsystem::DrawType(3, 7));
 	{
 		TSet<ERRSecondaryObjectiveType> Drawn;
@@ -96,8 +97,8 @@ bool FRRArmoredCratePlacementTest::RunTest(const FString& Parameters)
 				Drawn.Add(URRSecondaryObjectiveSubsystem::DrawType(Level, Seed));
 			}
 		}
-		TestTrue(TEXT("draw: crates and black boxes both drawn over 32 level-seed pairs"), Drawn.Contains(ERRSecondaryObjectiveType::ArmoredCrates)
-			&& Drawn.Contains(ERRSecondaryObjectiveType::BlackBoxes));
+		TestTrue(TEXT("draw: crates, black boxes and special barrels all drawn over 32 level-seed pairs"), Drawn.Contains(ERRSecondaryObjectiveType::ArmoredCrates)
+			&& Drawn.Contains(ERRSecondaryObjectiveType::BlackBoxes) && Drawn.Contains(ERRSecondaryObjectiveType::SpecialBarrels));
 	}
 
 	const TCHAR* const Layouts[] = { FineLayoutName, TEXT("arena_l2"), TEXT("arena_l3"), TEXT("arena_l4") };

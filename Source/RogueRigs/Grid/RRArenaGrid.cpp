@@ -162,6 +162,7 @@ void ARRArenaGrid::RebuildFromLayout()
 	BuildDeposits();
 	PlaceArmoredCrates();
 	PlaceBlackBoxes();
+	PlaceSpecialBarrels();
 	BuildInstances();
 }
 
@@ -181,6 +182,8 @@ void ARRArenaGrid::ResetToEmpty()
 	CellCrateId.Reset();
 	BlackBoxes.Reset();
 	CellBlackBoxId.Reset();
+	SpecialBarrels.Reset();
+	CellSpecialBarrelId.Reset();
 	ShakingCells.Reset();
 	ClearBarrelFuses();
 	ClearPendingCellDestructions();
@@ -248,6 +251,7 @@ void ARRArenaGrid::RunIncrementalUnit(int32 Unit)
 		BuildDeposits();
 		PlaceArmoredCrates();
 		PlaceBlackBoxes();
+		PlaceSpecialBarrels();
 		return;
 	}
 	if (Unit == 1)
@@ -286,6 +290,7 @@ void ARRArenaGrid::RunIncrementalUnit(int32 Unit)
 		break;
 	default:
 		BuildBarrelShadows();
+		BuildSpecialBarrelMarkers();
 		BeginArmoredCrates();
 		break;
 	}
@@ -997,6 +1002,7 @@ void ARRArenaGrid::ClearAllInstances()
 	ChunkCount = FIntPoint::ZeroValue;
 	DestroyArmoredCrateActors();
 	DestroyBlackBoxActors();
+	DestroySpecialBarrelMarkers();
 
 	// Templates hold no instances (a level saved before chunking may still carry some).
 	const TArray<UInstancedStaticMeshComponent*> Templates = { FloorInstances.Get(), RockInstances.Get(), OreInstances.Get(),
@@ -1099,6 +1105,7 @@ void ARRArenaGrid::BuildInstances()
 	WriteCellCrystalPulseData();
 	BuildDepositCrystals();
 	BuildBarrelShadows();
+	BuildSpecialBarrelMarkers();
 	BeginArmoredCrates();
 }
 
@@ -1151,6 +1158,11 @@ void ARRArenaGrid::BeginBuildInstances()
 	{
 		CellBlackBoxId.Init(INDEX_NONE, Cells.Num());
 		BlackBoxes.Reset();
+	}
+	if (CellSpecialBarrelId.Num() != Cells.Num())
+	{
+		CellSpecialBarrelId.Init(INDEX_NONE, Cells.Num());
+		SpecialBarrels.Reset();
 	}
 	TSet<ERRCellType> ColoredTypes;
 	for (const FRRGridDeposit& Deposit : Deposits)
@@ -2816,6 +2828,12 @@ bool ARRArenaGrid::DestroySingleCell(FIntPoint Cell, ERRTerrainDamageSource Sour
 		}
 	}
 
+	// Special barrel (task-559): its marker goes with it and, unless the extractor removed it, it counts for the objective.
+	if (Type == ERRCellType::Barrel && CellSpecialBarrelId.IsValidIndex(Index) && CellSpecialBarrelId[Index] != INDEX_NONE)
+	{
+		OnSpecialBarrelDestroyed(Cell, Source);
+	}
+
 	// Every destroyed barrel explodes, whatever destroyed it (shots, dig, another explosion), except under the extractor
 	// (task-372-01); queued, never synchronous.
 	if (Type == ERRCellType::Barrel && !bExplosionAlreadyQueued && !bExtractor)
@@ -3446,6 +3464,7 @@ void ARRArenaGrid::StopShaking(FIntPoint Cell)
 			Component->UpdateInstanceTransform(CellInstanceIndex[Index], GetBlockRenderTransform(Cell), /*bWorldSpace*/ false,
 				/*bMarkRenderStateDirty*/ true, /*bTeleport*/ true);
 		}
+		UpdateSpecialBarrelMarker(Cell, FVector::ZeroVector);
 		if (IsRockPieceCell(Cell))
 		{
 			RefreshCellCornerPieceData(Cell);
@@ -3526,6 +3545,7 @@ void ARRArenaGrid::Tick(float DeltaSeconds)
 		Transform.AddToTranslation(Offset);
 		Component->UpdateInstanceTransform(CellInstanceIndex[Index], Transform, /*bWorldSpace*/ false,
 			/*bMarkRenderStateDirty*/ true, /*bTeleport*/ true);
+		UpdateSpecialBarrelMarker(Cell, Offset);
 	}
 
 	for (const int32 DepositId : ShakingDeposits)

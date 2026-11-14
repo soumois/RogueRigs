@@ -7,7 +7,7 @@
 #include "Objectives/RRSecondaryObjectiveRow.h"
 #include "RRSecondaryObjectiveSubsystem.generated.h"
 
-/** Secondary objective type of a level. Only the types built so far can be drawn (task-557: armored crates; task-558: black boxes; task-559 adds the last). */
+/** Secondary objective type of a level. Only the types built so far can be drawn (task-557: armored crates; task-558: black boxes; task-559: special barrels). */
 UENUM(BlueprintType)
 enum class ERRSecondaryObjectiveType : uint8
 {
@@ -16,7 +16,9 @@ enum class ERRSecondaryObjectiveType : uint8
 	/** Open armored crates with explosions (ARRArenaGrid crates). */
 	ArmoredCrates,
 	/** Dig out black boxes buried in rock and pick up their data chips (ARRArenaGrid black boxes, task-558). */
-	BlackBoxes
+	BlackBoxes,
+	/** Find and destroy the marked special barrels hidden in walls and rock masses (ARRArenaGrid special barrels, task-559). */
+	SpecialBarrels
 };
 
 /** Fired when the counter changes (and once at Begin): type, items done, items to do. */
@@ -42,7 +44,7 @@ public:
 	/** CSV of the secondary objective rows, Content-relative. */
 	static const TCHAR* TablePath;
 
-	/** Types that can be drawn now, in a fixed order (ArmoredCrates, BlackBoxes). */
+	/** Types that can be drawn now, in a fixed order (ArmoredCrates, BlackBoxes, SpecialBarrels). */
 	static TArray<ERRSecondaryObjectiveType> GetBuiltTypes();
 
 	/** Deterministic draw among GetBuiltTypes for a run level (1-based) and a seed: same level and seed, same type. */

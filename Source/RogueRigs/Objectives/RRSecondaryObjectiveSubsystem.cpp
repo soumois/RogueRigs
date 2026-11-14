@@ -22,7 +22,7 @@ bool URRSecondaryObjectiveSubsystem::DoesSupportWorldType(const EWorldType::Type
 
 TArray<ERRSecondaryObjectiveType> URRSecondaryObjectiveSubsystem::GetBuiltTypes()
 {
-	return { ERRSecondaryObjectiveType::ArmoredCrates, ERRSecondaryObjectiveType::BlackBoxes };
+	return { ERRSecondaryObjectiveType::ArmoredCrates, ERRSecondaryObjectiveType::BlackBoxes, ERRSecondaryObjectiveType::SpecialBarrels };
 }
 
 ERRSecondaryObjectiveType URRSecondaryObjectiveSubsystem::DrawType(int32 LevelIndex, int32 Seed)
@@ -48,6 +48,7 @@ FName URRSecondaryObjectiveSubsystem::GetRowName(ERRSecondaryObjectiveType Type)
 	{
 	case ERRSecondaryObjectiveType::ArmoredCrates: return FName(TEXT("ArmoredCrates"));
 	case ERRSecondaryObjectiveType::BlackBoxes:    return FName(TEXT("BlackBoxes"));
+	case ERRSecondaryObjectiveType::SpecialBarrels: return FName(TEXT("SpecialBarrels"));
 	default:                                       return NAME_None;
 	}
 }

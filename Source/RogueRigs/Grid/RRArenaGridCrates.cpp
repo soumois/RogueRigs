@@ -248,7 +248,8 @@ void ARRArenaGrid::BeginArmoredCrates()
 	{
 		const ERRSecondaryObjectiveType Type = static_cast<ERRSecondaryObjectiveType>(DrawnSecondaryObjective);
 		const int32 Items = Type == ERRSecondaryObjectiveType::ArmoredCrates ? ArmoredCrates.Num()
-			: (Type == ERRSecondaryObjectiveType::BlackBoxes ? BlackBoxes.Num() : 0);
+			: (Type == ERRSecondaryObjectiveType::BlackBoxes ? BlackBoxes.Num()
+			: (Type == ERRSecondaryObjectiveType::SpecialBarrels ? SpecialBarrels.Num() : 0));
 		Objective->Begin(Type, Items);
 	}
 }

@@ -341,8 +341,10 @@ void URRLayoutLoaderSubsystem::ReadBackCounts()
 		{
 			const FIntPoint Cell(X, Y);
 			// An ore table deposit turns layout rock into its ore type (sys-grid-deposits): count it as the rock of the file. An
-			// armored crate (task-557) stands on layout floor: count it as that floor. A black box (task-558) lies in layout rock.
-			const ERRCellType Type = LoadedGrid->IsTableDepositCell(Cell) || LoadedGrid->GetBlackBoxId(Cell) != INDEX_NONE ? ERRCellType::Rock
+			// armored crate (task-557) stands on layout floor: count it as that floor. A black box (task-558) and a special barrel
+			// (task-559) lie in layout rock.
+			const ERRCellType Type = LoadedGrid->IsTableDepositCell(Cell) || LoadedGrid->GetBlackBoxId(Cell) != INDEX_NONE
+				|| LoadedGrid->GetSpecialBarrelId(Cell) != INDEX_NONE ? ERRCellType::Rock
 				: (LoadedGrid->GetArmoredCrateId(Cell) != INDEX_NONE ? ERRCellType::Floor : LoadedGrid->GetCellType(Cell));
 			const int32 Index = static_cast<int32>(Type);
 			if (Index >= 0 && Index < CellTypeCount)
