@@ -14,4 +14,4 @@ A global task moves to [[tasks-done-index]] when it is done or cancelled (`vault
 
 
 
-- [[task-559-special-barrels]] — Third secondary objective type: marked company barrels hidden in walls and rock, X to destroy; runs after task-557. Status wait-answers.
+- [[task-559-special-barrels]] — Third secondary objective type: marked company barrels hidden in walls and rock, X to destroy; runs after task-557. Status in-progress.
