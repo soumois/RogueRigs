@@ -7,14 +7,16 @@
 #include "Objectives/RRSecondaryObjectiveRow.h"
 #include "RRSecondaryObjectiveSubsystem.generated.h"
 
-/** Secondary objective type of a level. Only the types built so far can be drawn (task-557: armored crates; tasks 558, 559 add the others). */
+/** Secondary objective type of a level. Only the types built so far can be drawn (task-557: armored crates; task-558: black boxes; task-559 adds the last). */
 UENUM(BlueprintType)
 enum class ERRSecondaryObjectiveType : uint8
 {
 	/** No secondary objective this level (no item placed, or no grid). */
 	None,
 	/** Open armored crates with explosions (ARRArenaGrid crates). */
-	ArmoredCrates
+	ArmoredCrates,
+	/** Dig out black boxes buried in rock and pick up their data chips (ARRArenaGrid black boxes, task-558). */
+	BlackBoxes
 };
 
 /** Fired when the counter changes (and once at Begin): type, items done, items to do. */
@@ -40,7 +42,7 @@ public:
 	/** CSV of the secondary objective rows, Content-relative. */
 	static const TCHAR* TablePath;
 
-	/** Types that can be drawn now, in a fixed order (task-557: ArmoredCrates only). */
+	/** Types that can be drawn now, in a fixed order (ArmoredCrates, BlackBoxes). */
 	static TArray<ERRSecondaryObjectiveType> GetBuiltTypes();
 
 	/** Deterministic draw among GetBuiltTypes for a run level (1-based) and a seed: same level and seed, same type. */
@@ -58,7 +60,7 @@ public:
 	 */
 	void Begin(ERRSecondaryObjectiveType Type, int32 ItemsPlaced);
 
-	/** One item of Type finished (a crate opened): counts it when Type is the active type; completes at the target. */
+	/** One item of Type finished (a crate opened, a black box data chip picked up): counts it when Type is the active type; completes at the target. */
 	void ReportItemDone(ERRSecondaryObjectiveType Type);
 
 	UFUNCTION(BlueprintPure, Category = "Secondary Objective")

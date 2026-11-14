@@ -8,6 +8,7 @@
 #include "RRArenaGrid.generated.h"
 
 class ARRArmoredCrate;
+class ARRBlackBox;
 class ARRPickup;
 class URRBarrelSource;
 class URRBlobShadowComponent;
@@ -345,6 +346,25 @@ struct FRRGridArmoredCrate
 	bool bOpened = false;
 };
 
+/** One black box of the grid (task-558): four BlackBox cells from MinCell to MinCell + (1, 1), a Rig wreck buried in rock. */
+USTRUCT(BlueprintType)
+struct FRRGridBlackBox
+{
+	GENERATED_BODY()
+
+	/** Lowest corner cell of the 2 x 2 black box. */
+	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Black Box")
+	FIntPoint MinCell = FIntPoint::ZeroValue;
+
+	/** Rock-piece cells all around the 2 x 2 at placement (at least the row BurialDepth): its depth inside the rock mass. */
+	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Black Box")
+	int32 BurialDepth = 0;
+
+	/** True once dug out or freed by an explosion (its cells are Floor, its data chip popped). */
+	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Black Box")
+	bool bOpened = false;
+};
+
 /** Fired once when an armored crate opens: crate id, source (Barrel, Kamikaze or Extractor). */
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FRROnArmoredCrateOpenedSignature, int32, CrateId, ERRTerrainDamageSource, Source);
 
@@ -523,6 +543,33 @@ public:
 	/** See FRROnArmoredCrateOpenedSignature. */
 	UPROPERTY(BlueprintAssignable, Category = "Grid|Armored Crates")
 	FRROnArmoredCrateOpenedSignature OnArmoredCrateOpened;
+
+	// --- Black boxes (task-558, objective-variants; implementation in RRArenaGridBlackBoxes.cpp) ---
+
+	/** Black box id of a standing black box cell; INDEX_NONE elsewhere (and once opened). */
+	UFUNCTION(BlueprintPure, Category = "Grid|Black Boxes")
+	int32 GetBlackBoxId(FIntPoint Cell) const;
+
+	/** Black boxes placed at the last build. */
+	UFUNCTION(BlueprintPure, Category = "Grid|Black Boxes")
+	int32 GetBlackBoxCount() const { return BlackBoxes.Num(); }
+
+	/** Black boxes opened since the last build. */
+	UFUNCTION(BlueprintPure, Category = "Grid|Black Boxes")
+	int32 GetOpenedBlackBoxCount() const;
+
+	/** Black box BlackBoxId, or null. */
+	const FRRGridBlackBox* GetBlackBox(int32 BlackBoxId) const { return BlackBoxes.IsValidIndex(BlackBoxId) ? &BlackBoxes[BlackBoxId] : nullptr; }
+
+	/** World centre of black box BlackBoxId on the floor top (the corner shared by its 4 cells); zero for a bad id. */
+	UFUNCTION(BlueprintPure, Category = "Grid|Black Boxes")
+	FVector GetBlackBoxCenter(int32 BlackBoxId) const;
+
+	/** Display actor of black box BlackBoxId (game worlds), or null. */
+	ARRBlackBox* GetBlackBoxActor(int32 BlackBoxId) const;
+
+	/** Data chip pickup class the black boxes pop (BP_PickupXPBig by default). */
+	TSubclassOf<ARRPickup> GetBlackBoxChipClass() const { return BlackBoxChipClass; }
 
 	/** Path of the ore type table, relative to FPaths::ProjectContentDir(). */
 	static const TCHAR* OreTypesPath;
@@ -1571,6 +1618,22 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grid|Armored Crates")
 	TSubclassOf<ARRArmoredCrate> ArmoredCrateClass;
 
+	/** Dig time of a black box in dig-seconds at mining speed 1, its 4 cells dug as one like an ore deposit (task-558: 2 s, as OreHealth). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grid|Black Boxes", meta = (ClampMin = "0.01"))
+	float BlackBoxHealth = 2.f;
+
+	/** Display actor spawned per black box in game worlds (BP_BlackBox in the arena grid Blueprint); null = no display. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grid|Black Boxes")
+	TSubclassOf<ARRBlackBox> BlackBoxClass;
+
+	/** Data chip a black box pops when it opens (the big XP chip, BP_PickupXPBig); its XP is the SecondaryObjectives.csv ChipXP. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grid|Black Boxes")
+	TSubclassOf<ARRPickup> BlackBoxChipClass;
+
+	/** Height above the floor top where the data chip pops from (inside the wreck, under its top). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grid|Black Boxes", meta = (ClampMin = "0", Units = "cm"))
+	float BlackBoxChipHeight = 60.f;
+
 	// --- Components ---
 
 	/** Root: the grid origin (cell (0, 0) corner, floor top). */
@@ -1628,6 +1691,14 @@ protected:
 	/** Template of the armored crate collision chunk ISMs (hidden, remove-at-swap, rock cube shape); empty. */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Grid|Components")
 	TObjectPtr<UInstancedStaticMeshComponent> ArmoredCrateCollision;
+
+	/** Template of the black box cells (task-558): never drawn (the black box actors draw them); empty. */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Grid|Components")
+	TObjectPtr<UHierarchicalInstancedStaticMeshComponent> BlackBoxInstances;
+
+	/** Template of the black box collision chunk ISMs (hidden, remove-at-swap, rock cube shape); empty. */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Grid|Components")
+	TObjectPtr<UInstancedStaticMeshComponent> BlackBoxCollision;
 
 	// --- Loaded layout and runtime state (rebuilt from the file, not saved) ---
 
@@ -1779,6 +1850,38 @@ protected:
 
 	/** Opens crate CrateId with Source: its 4 cells become floor, Duskite pops, the actor opens, the objective counts. */
 	bool OpenArmoredCrate(int32 CrateId, ERRTerrainDamageSource Source);
+
+	/**
+	 * Secondary objective type of this build (ERRSecondaryObjectiveType value): ForcedSecondaryObjective when set, else the
+	 * rr.SecondaryObjective.Force console variable when above 0 (non-shipping), else the draw of the run level and OreSeed.
+	 */
+	uint8 ChooseSecondaryObjective() const;
+
+	/** Tests: forces the secondary objective type of the next builds (ERRSecondaryObjectiveType value); 0 = drawn. */
+	uint8 ForcedSecondaryObjective = 0;
+
+	/** Black boxes of the last build, id = index (task-558). */
+	UPROPERTY(VisibleInstanceOnly, Transient, Category = "Grid|State")
+	TArray<FRRGridBlackBox> BlackBoxes;
+
+	/** Black box id per cell, row-major; INDEX_NONE outside black boxes and once opened. */
+	TArray<int32> CellBlackBoxId;
+
+	/** Display actor per black box id (game worlds); destroyed on rebuild. */
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<ARRBlackBox>> BlackBoxActors;
+
+	/** After PlaceArmoredCrates: for black boxes, places them on layout rock at least BurialDepth cells inside a rock mass. */
+	void PlaceBlackBoxes();
+
+	/** End of the build (game worlds), before the objective starts: spawns the black box actors. */
+	void BeginBlackBoxes();
+
+	/** Destroys the black box display actors. */
+	void DestroyBlackBoxActors();
+
+	/** Opens black box BlackBoxId with Source: its 4 cells become floor, its data chip pops, the actor opens (the chip pickup counts). */
+	bool OpenBlackBox(int32 BlackBoxId, ERRTerrainDamageSource Source);
 
 	/** Block cells marked as objective rocks (SetCellMarked). Reset on rebuild; a destroyed block leaves the set. */
 	TSet<FIntPoint> MarkedCells;

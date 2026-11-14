@@ -229,6 +229,16 @@ public:
 	bool IsSpawnAtRest() const { return bSpawnAtRest; }
 
 	/**
+	 * Makes this life a secondary objective item (task-558, black box data chip): InType is the ERRSecondaryObjectiveType value
+	 * whose counter Collect advances (URRSecondaryObjectiveSubsystem::ReportItemDone); 0 = none. Call before the life starts
+	 * (deferred spawn or pool OnInit); cleared at pool release.
+	 */
+	void SetSecondaryObjectiveItem(uint8 InType) { SecondaryObjectiveItem = InType; }
+
+	/** ERRSecondaryObjectiveType value this life counts for when collected; 0 = none. */
+	uint8 GetSecondaryObjectiveItem() const { return SecondaryObjectiveItem; }
+
+	/**
 	 * Gives this life a scale pop (task-309-01, bonus chest chips). Call before the life starts (deferred spawn or pool OnInit);
 	 * the pop starts at the first motion update (after the pool read the root template scale) and is cleared at pool release.
 	 */
@@ -736,6 +746,9 @@ protected:
 
 	/** True when SetSpawnAtRest asked the life to start in Rest, without pop (cleared at pool release). */
 	bool bSpawnAtRest = false;
+
+	/** See SetSecondaryObjectiveItem (cleared at pool release). */
+	uint8 SecondaryObjectiveItem = 0;
 
 	/** True while a life runs (see IsLifeStarted). */
 	bool bLifeStarted = false;

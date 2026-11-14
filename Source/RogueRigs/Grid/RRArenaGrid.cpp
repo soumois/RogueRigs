@@ -16,6 +16,7 @@
 #include "HAL/PlatformTime.h"
 #include "Grid/RRBarrelSource.h"
 #include "Objectives/RRArmoredCrate.h"
+#include "Objectives/RRBlackBox.h"
 #include "Grid/RRLayoutData.h"
 #include "Grid/RROreTypeRow.h"
 #include "Materials/MaterialInterface.h"
@@ -72,6 +73,12 @@ ARRArenaGrid::ARRArenaGrid()
 	ArmoredCrateInstances = CreateGridComponent(TEXT("ArmoredCrateInstances"), /*bWithCollision*/ false);
 	ArmoredCrateCollision = CreateCollisionComponent(TEXT("ArmoredCrateCollision"));
 	ArmoredCrateClass = ARRArmoredCrate::StaticClass();
+	// Black boxes (task-558): collision cells only, drawn by their actors (BlackBoxClass); the data chip is the big XP chip.
+	BlackBoxInstances = CreateGridComponent(TEXT("BlackBoxInstances"), /*bWithCollision*/ false);
+	BlackBoxCollision = CreateCollisionComponent(TEXT("BlackBoxCollision"));
+	BlackBoxClass = ARRBlackBox::StaticClass();
+	static ConstructorHelpers::FClassFinder<ARRPickup> DefaultBlackBoxChipClass(TEXT("/Game/RogueRigs/Blueprints/Pickups/BP_PickupXPBig"));
+	BlackBoxChipClass = DefaultBlackBoxChipClass.Class;
 
 	// The barrel collision keeps the shape it had before the decorative barrel mesh (task-107): the engine cylinder.
 	static ConstructorHelpers::FObjectFinder<UStaticMesh> DefaultBarrelCollisionMesh(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
@@ -154,6 +161,7 @@ void ARRArenaGrid::RebuildFromLayout()
 
 	BuildDeposits();
 	PlaceArmoredCrates();
+	PlaceBlackBoxes();
 	BuildInstances();
 }
 
@@ -171,6 +179,8 @@ void ARRArenaGrid::ResetToEmpty()
 	PlacedVeinCounts.Reset();
 	ArmoredCrates.Reset();
 	CellCrateId.Reset();
+	BlackBoxes.Reset();
+	CellBlackBoxId.Reset();
 	ShakingCells.Reset();
 	ClearBarrelFuses();
 	ClearPendingCellDestructions();
@@ -237,6 +247,7 @@ void ARRArenaGrid::RunIncrementalUnit(int32 Unit)
 		ApplyLayoutData(*IncrementalLayout);
 		BuildDeposits();
 		PlaceArmoredCrates();
+		PlaceBlackBoxes();
 		return;
 	}
 	if (Unit == 1)
@@ -736,6 +747,7 @@ bool ARRArenaGrid::IsBlockType(ERRCellType Type)
 	case ERRCellType::SpecialOre:
 	case ERRCellType::Barrel:
 	case ERRCellType::ArmoredCrate:
+	case ERRCellType::BlackBox:
 		return true;
 	default:
 		return false;
@@ -753,6 +765,7 @@ UHierarchicalInstancedStaticMeshComponent* ARRArenaGrid::GetTemplateComponent(ER
 	case ERRCellType::SpecialOre: return SpecialOreInstances;
 	case ERRCellType::Barrel:     return BarrelInstances;
 	case ERRCellType::ArmoredCrate: return ArmoredCrateInstances;
+	case ERRCellType::BlackBox:   return BlackBoxInstances;
 	default:                      return nullptr;
 	}
 }
@@ -767,6 +780,7 @@ UInstancedStaticMeshComponent* ARRArenaGrid::GetTemplateCollisionComponent(ERRCe
 	case ERRCellType::SpecialOre: return SpecialOreCollision;
 	case ERRCellType::Barrel:     return BarrelCollision;
 	case ERRCellType::ArmoredCrate: return ArmoredCrateCollision;
+	case ERRCellType::BlackBox:   return BlackBoxCollision;
 	default:                      return nullptr;
 	}
 }
@@ -782,6 +796,7 @@ int32 ARRArenaGrid::GetVisualSlot(ERRCellType MapKey)
 	case ERRCellType::SpecialOre: return 4;
 	case ERRCellType::Barrel:     return 5;
 	case ERRCellType::ArmoredCrate: return 6;
+	case ERRCellType::BlackBox:   return 7;
 	default:                      return INDEX_NONE;
 	}
 }
@@ -929,6 +944,8 @@ float ARRArenaGrid::GetBlockMaxHealth(ERRCellType Type) const
 	case ERRCellType::Barrel:     return BarrelHealth;
 	// Armored crates take no terrain damage (ApplyTerrainDamage refuses them); 1 marks a standing block.
 	case ERRCellType::ArmoredCrate: return 1.f;
+	// Black boxes (task-558): dug like an ore deposit, the 4 cells as one.
+	case ERRCellType::BlackBox:   return BlackBoxHealth;
 	default:                      return 0.f;
 	}
 }
@@ -979,12 +996,13 @@ void ARRArenaGrid::ClearAllInstances()
 	CornerBroken.Reset();
 	ChunkCount = FIntPoint::ZeroValue;
 	DestroyArmoredCrateActors();
+	DestroyBlackBoxActors();
 
 	// Templates hold no instances (a level saved before chunking may still carry some).
 	const TArray<UInstancedStaticMeshComponent*> Templates = { FloorInstances.Get(), RockInstances.Get(), OreInstances.Get(),
 		HealOreInstances.Get(), SpecialOreInstances.Get(), BarrelInstances.Get(),
 		RockCollision.Get(), OreCollision.Get(), HealOreCollision.Get(), SpecialOreCollision.Get(), BarrelCollision.Get(),
-		ArmoredCrateInstances.Get(), ArmoredCrateCollision.Get() };
+		ArmoredCrateInstances.Get(), ArmoredCrateCollision.Get(), BlackBoxInstances.Get(), BlackBoxCollision.Get() };
 	for (UInstancedStaticMeshComponent* Component : Templates)
 	{
 		if (Component && Component->GetInstanceCount() > 0)
@@ -1114,6 +1132,8 @@ void ARRArenaGrid::BeginBuildInstances()
 		{ ERRCellType::Barrel, BarrelMesh, BarrelMaterial, BarrelMesh, false },
 		// Armored crates (task-557): no per-cell rendering (the crate actors draw them), a rock cube per cell collides.
 		{ ERRCellType::ArmoredCrate, nullptr, nullptr, RockMesh, false },
+		// Black boxes (task-558): drawn by their wreck actors, a rock cube per cell collides.
+		{ ERRCellType::BlackBox, nullptr, nullptr, RockMesh, false },
 	};
 	// Deposits come from BuildDeposits on the same cells; a caller that replaced Cells (stress tool) gets none.
 	if (CellDepositId.Num() != Cells.Num())
@@ -1126,6 +1146,11 @@ void ARRArenaGrid::BeginBuildInstances()
 	{
 		CellCrateId.Init(INDEX_NONE, Cells.Num());
 		ArmoredCrates.Reset();
+	}
+	if (CellBlackBoxId.Num() != Cells.Num())
+	{
+		CellBlackBoxId.Init(INDEX_NONE, Cells.Num());
+		BlackBoxes.Reset();
 	}
 	TSet<ERRCellType> ColoredTypes;
 	for (const FRRGridDeposit& Deposit : Deposits)
@@ -1208,7 +1233,7 @@ void ARRArenaGrid::BeginBuildInstances()
 
 	ChunkCells = FMath::Max(1, ChunkCells);
 	ChunkCount = FIntPoint(FMath::DivideAndRoundUp(GridWidth, ChunkCells), FMath::DivideAndRoundUp(GridHeight, ChunkCells));
-	constexpr int32 VisualSlotCount = 7;
+	constexpr int32 VisualSlotCount = 8;
 	ChunkVisuals.SetNum(VisualSlotCount * ChunkCount.X * ChunkCount.Y);
 }
 
@@ -1231,7 +1256,7 @@ void ARRArenaGrid::BuildCellChunk(int32 ChunkIndex)
 		TArray<FTransform> CollisionTransforms;
 		TArray<FIntPoint> BatchCells;
 	};
-	constexpr int32 VisualSlotCount = 7;
+	constexpr int32 VisualSlotCount = 8;
 	FBatch Batches[VisualSlotCount];
 	auto BatchOf = [&Batches](ERRCellType MapKey) -> FBatch*
 	{
@@ -1914,8 +1939,8 @@ bool ARRArenaGrid::HasCellRenderInstance(ERRCellType Type) const
 		// Per-cell crystal clusters only while the type has no deposit meshes (task-234-03).
 		return !UsesDepositCrystals(Type);
 	}
-	// Armored crates (task-557) are drawn by their actors.
-	return !IsRockPieceType(Type) && Type != ERRCellType::ArmoredCrate;
+	// Armored crates (task-557) and black boxes (task-558) are drawn by their actors.
+	return !IsRockPieceType(Type) && Type != ERRCellType::ArmoredCrate && Type != ERRCellType::BlackBox;
 }
 
 void ARRArenaGrid::GetDepositMeshes(ERRCellType Type, TArray<UStaticMesh*>& OutMeshes) const
@@ -2350,6 +2375,25 @@ int32 ARRArenaGrid::GetDepositCells(FIntPoint Cell, TArray<FIntPoint>& OutCells)
 	{
 		return 0;
 	}
+	// A black box (task-558) is dug as one, like a deposit: its standing cells, Cell first.
+	const int32 BlackBoxId = GetBlackBoxId(Cell);
+	if (BlackBoxId != INDEX_NONE)
+	{
+		OutCells.Add(Cell);
+		const FIntPoint Min = BlackBoxes[BlackBoxId].MinCell;
+		for (int32 DY = 0; DY < 2; ++DY)
+		{
+			for (int32 DX = 0; DX < 2; ++DX)
+			{
+				const FIntPoint Member = Min + FIntPoint(DX, DY);
+				if (Member != Cell && GetBlackBoxId(Member) == BlackBoxId)
+				{
+					OutCells.Add(Member);
+				}
+			}
+		}
+		return OutCells.Num();
+	}
 	const int32 DepositId = GetDepositId(Cell);
 	if (DepositId == INDEX_NONE)
 	{
@@ -2628,6 +2672,11 @@ bool ARRArenaGrid::DestroyCell(FIntPoint Cell, ERRTerrainDamageSource Source)
 	{
 		return BreaksDepositWhole(Source) && OpenArmoredCrate(GetArmoredCrateId(Cell), Source);
 	}
+	// Black box (task-558): any destruction (the drone dig at 0, an explosion, the extractor) opens it whole.
+	if (GetCellType(Cell) == ERRCellType::BlackBox)
+	{
+		return OpenBlackBox(GetBlackBoxId(Cell), Source);
+	}
 
 	TArray<FIntPoint> DepositCells;
 	if (BreaksDepositWhole(Source) && GetDepositId(Cell) != INDEX_NONE)
@@ -2760,8 +2809,8 @@ bool ARRArenaGrid::DestroySingleCell(FIntPoint Cell, ERRTerrainDamageSource Sour
 	else
 	{
 		// Outside a deposit: one bundle per broken block whatever the source (start zone included: no protection, ore-blocks).
-		// An armored crate cell drops nothing itself: OpenArmoredCrate pops the crate's Duskite.
-		if (Type != ERRCellType::ArmoredCrate)
+		// An armored crate or black box cell drops nothing itself: OpenArmoredCrate pops the crate's Duskite, OpenBlackBox the data chip.
+		if (Type != ERRCellType::ArmoredCrate && Type != ERRCellType::BlackBox)
 		{
 			SpawnPickups(Cell, Type, DestroyDropCount, ChunkValue, HealValue, bExtractor);
 		}

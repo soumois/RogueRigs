@@ -38,6 +38,16 @@ ARRPickup* URRPickupSubsystem::RequestSpawn(TSubclassOf<ARRPickup> PickupClass, 
 	});
 }
 
+ARRPickup* URRPickupSubsystem::RequestObjectiveXPChip(TSubclassOf<ARRPickup> PickupClass, const FVector& Location, float XPAmount, uint8 ObjectiveType, bool bAtRest)
+{
+	return AcquirePickup(PickupClass, Location, nullptr, [XPAmount, ObjectiveType, bAtRest](ARRPickup* Pickup)
+	{
+		Pickup->SetXPAmount(XPAmount);
+		Pickup->SetSecondaryObjectiveItem(ObjectiveType);
+		Pickup->SetSpawnAtRest(bAtRest);
+	});
+}
+
 ARRPickup* URRPickupSubsystem::RequestXPCube(TSubclassOf<ARRPickup> PickupClass, const FVector& Location, float XPAmount, float PopYawDegrees,
 	const FRRPickupScalePop& ScalePop)
 {

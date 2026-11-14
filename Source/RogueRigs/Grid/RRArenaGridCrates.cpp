@@ -75,7 +75,9 @@ void ARRArenaGrid::PlaceArmoredCrates()
 		return;
 	}
 
-	// The level's secondary objective (objective-variants): drawn from the run level and the grid seed.
+	// The level's secondary objective (objective-variants): drawn from the run level and the grid seed (ChooseSecondaryObjective).
+	const ERRSecondaryObjectiveType Type = static_cast<ERRSecondaryObjectiveType>(ChooseSecondaryObjective());
+	DrawnSecondaryObjective = static_cast<uint8>(Type);
 	int32 Level = 1;
 	if (const UWorld* World = GetWorld())
 	{
@@ -87,8 +89,6 @@ void ARRArenaGrid::PlaceArmoredCrates()
 			}
 		}
 	}
-	const ERRSecondaryObjectiveType Type = URRSecondaryObjectiveSubsystem::DrawType(Level, OreSeed);
-	DrawnSecondaryObjective = static_cast<uint8>(Type);
 	FRRSecondaryObjectiveRow Row;
 	if (Type != ERRSecondaryObjectiveType::ArmoredCrates || !URRSecondaryObjectiveSubsystem::GetRow(Type, Row) || Row.ItemCount <= 0)
 	{
@@ -243,10 +243,13 @@ void ARRArenaGrid::BeginArmoredCrates()
 			}
 		}
 	}
+	BeginBlackBoxes();
 	if (URRSecondaryObjectiveSubsystem* Objective = World->GetSubsystem<URRSecondaryObjectiveSubsystem>())
 	{
 		const ERRSecondaryObjectiveType Type = static_cast<ERRSecondaryObjectiveType>(DrawnSecondaryObjective);
-		Objective->Begin(Type, Type == ERRSecondaryObjectiveType::ArmoredCrates ? ArmoredCrates.Num() : 0);
+		const int32 Items = Type == ERRSecondaryObjectiveType::ArmoredCrates ? ArmoredCrates.Num()
+			: (Type == ERRSecondaryObjectiveType::BlackBoxes ? BlackBoxes.Num() : 0);
+		Objective->Begin(Type, Items);
 	}
 }
 

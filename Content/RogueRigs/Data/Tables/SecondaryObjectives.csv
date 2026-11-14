@@ -1,2 +1,3 @@
-Name,Label,ItemCount,TargetCount,BarrelMaxDistance,MinItemSpacing,DuskiteDrop,LuckReward
-ArmoredCrates,ARMORED CRATES,4,3,350,1500,15,3
+Name,Label,ItemCount,TargetCount,BarrelMaxDistance,MinItemSpacing,DuskiteDrop,LuckReward,ChipXP,BurialDepth
+ArmoredCrates,ARMORED CRATES,4,3,350,1500,15,3,0,0
+BlackBoxes,BLACK BOXES,4,3,0,1500,0,3,8,3

@@ -15,6 +15,7 @@
 #include "GAS/RRHealthAttributeSet.h"
 #include "Kismet/GameplayStatics.h"
 #include "Objectives/RRRunFlowSubsystem.h"
+#include "Objectives/RRSecondaryObjectiveSubsystem.h"
 #include "Particles/ParticleSystemComponent.h"
 #include "PhysicalMaterials/PhysicalMaterial.h"
 #include "Pickups/RRPickupSubsystem.h"
@@ -331,6 +332,7 @@ void ARRPickup::OnPoolReleased_Implementation()
 	PopYawDegrees = 0.f;
 	bHasPopYaw = false;
 	bSpawnAtRest = false;
+	SecondaryObjectiveItem = 0;
 }
 
 void ARRPickup::EndPlay(const EEndPlayReason::Type EndPlayReason)
@@ -787,6 +789,14 @@ void ARRPickup::Collect(ARRMiner* Miner)
 
 	if (Miner)
 	{
+		// Secondary objective item (task-558, black box data chip): its pickup counts on the level's counter.
+		if (SecondaryObjectiveItem != 0)
+		{
+			if (URRSecondaryObjectiveSubsystem* Objective = GetWorld() ? GetWorld()->GetSubsystem<URRSecondaryObjectiveSubsystem>() : nullptr)
+			{
+				Objective->ReportItemDone(static_cast<ERRSecondaryObjectiveType>(SecondaryObjectiveItem));
+			}
+		}
 		if (PickupType == ERRPickupType::XP && Miner->GetProgression())
 		{
 			Miner->GetProgression()->AddXP(XPAmount);

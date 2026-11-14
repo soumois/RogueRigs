@@ -42,4 +42,12 @@ struct ROGUERIGS_API FRRSecondaryObjectiveRow : public FTableRowBase
 	/** Luck points given for the rest of the run when the objective is finished (3, about one blue luck card). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Secondary Objective", meta = (ClampMin = "0"))
 	float LuckReward = 0.f;
+
+	/** Black boxes (task-558): raw XP of the data chip (the big XP chip) a black box pops when it opens (8). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Secondary Objective", meta = (ClampMin = "0"))
+	float ChipXP = 0.f;
+
+	/** Black boxes (task-558): rock cells all around the 2 x 2 wreck at placement, so it lies at least this deep inside a rock mass (3). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Secondary Objective", meta = (ClampMin = "0"))
+	int32 BurialDepth = 0;
 };

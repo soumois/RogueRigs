@@ -44,6 +44,8 @@ namespace RRArmoredCrateTests
 		FGridAccess::LayoutNameOf(Grid) = Layout;
 		FGridAccess::CellSizeOf(Grid) = FineCellSize;
 		FGridAccess::PlaceArmoredCratesOf(Grid) = bPlaceCrates;
+		// Task-558: the draw also gives black boxes; these tests are about the crates.
+		FGridAccess::ForcedSecondaryObjectiveOf(Grid) = static_cast<uint8>(ERRSecondaryObjectiveType::ArmoredCrates);
 		if (!FGridAccess::OreClassRef(Grid))
 		{
 			FGridAccess::OreClassRef(Grid) = LoadTestClass<ARRPickup>(Test, OrePickupClassPath);
@@ -82,7 +84,21 @@ bool FRRArmoredCratePlacementTest::RunTest(const FString& Parameters)
 	{
 		return false;
 	}
-	TestEqual(TEXT("draw: armored crates are the only built type"), URRSecondaryObjectiveSubsystem::DrawType(3, 7), ERRSecondaryObjectiveType::ArmoredCrates);
+	// Task-558: the draw picks among the built types (armored crates, black boxes), the same for the same level and seed.
+	TestEqual(TEXT("draw: built types"), URRSecondaryObjectiveSubsystem::GetBuiltTypes().Num(), 2);
+	TestEqual(TEXT("draw: deterministic"), URRSecondaryObjectiveSubsystem::DrawType(3, 7), URRSecondaryObjectiveSubsystem::DrawType(3, 7));
+	{
+		TSet<ERRSecondaryObjectiveType> Drawn;
+		for (int32 Level = 1; Level <= 4; ++Level)
+		{
+			for (int32 Seed = 1; Seed <= 8; ++Seed)
+			{
+				Drawn.Add(URRSecondaryObjectiveSubsystem::DrawType(Level, Seed));
+			}
+		}
+		TestTrue(TEXT("draw: crates and black boxes both drawn over 32 level-seed pairs"), Drawn.Contains(ERRSecondaryObjectiveType::ArmoredCrates)
+			&& Drawn.Contains(ERRSecondaryObjectiveType::BlackBoxes));
+	}
 
 	const TCHAR* const Layouts[] = { FineLayoutName, TEXT("arena_l2"), TEXT("arena_l3"), TEXT("arena_l4") };
 	for (const TCHAR* const Layout : Layouts)
