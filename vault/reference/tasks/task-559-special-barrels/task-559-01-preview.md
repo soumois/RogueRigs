@@ -1,0 +1,28 @@
+---
+id: task-559-01-preview
+description: "Art: Special barrel look mockup, owner go"
+parent: task-559-special-barrels
+kind: task
+status: todo
+---
+# Secondary objective type: special barrels to find and destroy: art
+
+- goal: Special barrel look mockup, owner go
+- agent: art
+- depends_on: none
+- inputs: barrel (vault/reference/gdd/terrain/barrel.md), barrel-asset (vault/reference/tech/pipelines/barrel-asset.md), color-code (vault/reference/gdd/art-audio/color-code.md)
+- expected_output: see done_when
+- done_when: One mockup labelled keep or temporary, shown to the owner; ends on the owner go.
+- editor_state: decided by the Executor
+- token_ceiling: open
+- model: open
+- tokens: open
+- usage: open
+- runs: open
+- milestone: M2
+- started: open
+- waiting_for: none
+- result: open
+
+## Relations
+- [[task-559-special-barrels]] — parent global task.
