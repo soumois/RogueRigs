@@ -3,7 +3,7 @@ id: task-558-04-wreck-bp
 description: "Bp: Wreck Blueprint with the model and beacon"
 parent: task-558-black-boxes
 kind: task
-status: todo
+status: in-progress
 ---
 # Secondary objective type: buried black boxes to dig out: bp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-14T18:27:17Z
 - waiting_for: none
 - result: open
 
