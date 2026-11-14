@@ -19,6 +19,7 @@ WBP_HUD and its eight panels plus the HUD refactor audit.
 - [[wbp-minimap-locator]] — WBP_MinimapLocator, minimap in its riveted frame, markers and locator arrow with distance, a sub-widget of WBP_HUD.
 - [[wbp-ore-counter]] — WBP_OreCounter, ore icon and number in the radar frame plate, a sub-widget of WBP_HUD.
 - [[wbp-elite-health-bar]] — WBP_EliteHealthBar, the red ELITE HEAVY health bar at the top centre in the riveted frame while an elite lives, a sub-widget of WBP_HUD.
+- [[wbp-secondary-objective]] — WBP_SecondaryObjective, the ARMORED CRATES 1/3 counter top right and the completion banner, a sub-widget of WBP_HUD.
 - [[wbp-loading]] — WBP_Loading, full-screen loading screen between levels, not a sub-widget of WBP_HUD.
 - [[wbp-intermission]] — WBP_Intermission, recap screen between run levels with a reserved shop area and the Continue button.
 - [[wbp-intermission]] — WBP_Intermission, recap screen between run levels with a reserved shop area and the Continue button.

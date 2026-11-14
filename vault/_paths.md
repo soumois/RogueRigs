@@ -387,6 +387,7 @@ sys-objectives-elite  reference/tech/systems/world/sys-objectives/sys-objectives
 sys-objectives-events  reference/tech/systems/world/sys-objectives/sys-objectives-events.md
 sys-objectives-ore-counter  reference/tech/systems/world/sys-objectives/sys-objectives-ore-counter.md
 sys-objectives-run-flow  reference/tech/systems/world/sys-objectives/sys-objectives-run-flow.md
+sys-objectives-secondary  reference/tech/systems/world/sys-objectives/sys-objectives-secondary.md
 sys-objectives-shuttle  reference/tech/systems/world/sys-objectives/sys-objectives-shuttle.md
 sys-options  reference/tech/systems/ui/sys-options.md
 sys-pause-menu  reference/tech/systems/ui/sys-pause-menu.md
@@ -482,6 +483,7 @@ wbp-options  reference/tech/blueprints/ui/wbp-options.md
 wbp-ore-counter  reference/tech/blueprints/ui/wbp-ore-counter.md
 wbp-pause-menu  reference/tech/blueprints/ui/wbp-pause-menu.md
 wbp-run-lost  reference/tech/blueprints/ui/wbp-run-lost.md
+wbp-secondary-objective  reference/tech/blueprints/ui/wbp-secondary-objective.md
 wbp-shop-card  reference/tech/blueprints/ui/wbp-shop-card.md
 wbp-shop-screen  reference/tech/blueprints/ui/wbp-shop-screen.md
 wbp-shop-screen-indicator  reference/tech/blueprints/ui/wbp-shop-screen-indicator.md
