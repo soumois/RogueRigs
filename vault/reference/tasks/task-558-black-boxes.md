@@ -25,11 +25,11 @@ Owner, 2026-11-14 (verbatim): "Tu peux déjà poser les questions pour les piste
 - family: comportement
 - confirmed_by_owner: yes (2026-11-14, "Tout par défaut")
 - milestone: M2
-- next_step: task-558-04-wreck-bp
+- next_step: task-558-05-capture
 - started: 2026-11-14T17:55:41Z
 - waiting_for: owner go on Art/Source/black-box-wreck/20261114-185849-black-box-wreck-1.png
-- executor_tokens: input 220, cache write 367246, cache read 17153307, output 85495
-- executor_usage: runs 1, turns 107, context start 16k peak 312k, resumes 1, 32 min, units 2.60 M, USD 6.98
+- executor_tokens: input 274, cache write 724725, cache read 25255697, output 102483
+- executor_usage: runs 1, turns 133, context start 16k peak 357k, resumes 3, 172 min, units 3.94 M, USD 10.73
 - planning_tokens: input 7, cache write 16919, cache read 242598, output 7458
 - planning_usage: a6d4903c "Plan Duskite veins and card balance" 1/8 (tasks 552, 553, 554, 555, 556, 557, 558, 559), units 0.08 M, USD 0.28
 - result: open
