@@ -29,6 +29,25 @@ namespace RREliteDebug
 		UE_LOG(LogRogueRigs, Log, TEXT("rr.Elite.Health %.2f: %s."), Fraction, bDone ? TEXT("set") : TEXT("refused (no living elite)"));
 	}
 
+	/** rr.Elite.Place <X> <Y>: teleports the living elite to world X, Y (its height kept), for visual checks (task-556 lob capture). */
+	static void Place(const TArray<FString>& Args, UWorld* World)
+	{
+		URRRunFlowSubsystem* RunFlow = World ? World->GetSubsystem<URRRunFlowSubsystem>() : nullptr;
+		ARREnemy* Elite = RunFlow ? RunFlow->GetElite() : nullptr;
+		if (!Elite || Args.Num() < 2)
+		{
+			UE_LOG(LogRogueRigs, Log, TEXT("rr.Elite.Place: refused (no living elite or missing X Y)."));
+			return;
+		}
+		const FVector Location(FCString::Atof(*Args[0]), FCString::Atof(*Args[1]), Elite->GetActorLocation().Z);
+		Elite->SetActorLocation(Location, false, nullptr, ETeleportType::TeleportPhysics);
+		UE_LOG(LogRogueRigs, Log, TEXT("rr.Elite.Place: %s at %s."), *Elite->GetName(), *Elite->GetActorLocation().ToCompactString());
+	}
+
+	static FAutoConsoleCommandWithWorldAndArgs PlaceCommand(TEXT("rr.Elite.Place"),
+		TEXT("rr.Elite.Place <X> <Y>: teleports the living elite to world X, Y, height kept (visual checks, task-556)."),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&Place), ECVF_Cheat);
+
 	static FAutoConsoleCommandWithWorldAndArgs SkipCommand(TEXT("rr.Elite.Skip"),
 		TEXT("Elite level only (see rr.Elite.Force): the alert jumps to the elite threshold and the elite spawns now (task-555)."),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&Skip), ECVF_Cheat);
