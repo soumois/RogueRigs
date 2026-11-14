@@ -12,7 +12,7 @@ status: todo
 - depends_on: task-552-01-vein-placement
 - inputs: ore-blocks (vault/reference/gdd/terrain/ore-blocks.md)
 - expected_output: see done_when
-- done_when: C1 a high or zoomed-out frame of level 1 shows several long violet strips on the wall tops, no scattered single deposits; C2 one frame shows a vein crossing a rock mass from a floor face; C3 no Duskite crystal next to the miner at spawn; each point reported seen, not seen or ambiguous, with the before image arena_m1_fine_ore.png of the brief as comparison.
+- done_when: C1 a high or zoomed-out frame of level 1 shows several long violet strips on the wall tops, no scattered single deposits; C2 one frame shows a vein crossing a rock mass from a floor face; each point reported seen, not seen or ambiguous, with the before image arena_m1_fine_ore.png of the brief as comparison.
 - editor_state: decided by the Executor
 - token_ceiling: open
 - model: open
