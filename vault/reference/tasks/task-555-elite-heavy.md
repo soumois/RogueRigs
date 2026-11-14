@@ -3,11 +3,11 @@ id: task-555-elite-heavy
 description: "Global task: An elite reinforced robot, starting with the heavy, replaces the console on levels 2 and 4: alert pause, top health bar, open-chest reward."
 parent: tasks-to-do-index
 kind: task
-status: wait-answers
+status: todo
 ---
 # Elite heavy as the mandatory objective of levels 2 and 4
 
-- request: Owner framing (DRGS comparison, lead 4, verbatim): "Le 4 pourrait être un autre objective que le piratage ou en supplément, que proposes tu pour que ça ne soit pas trop compliqué à implémenter"
+- request: Owner framing (DRGS comparison, lead 4, verbatim): "Le 4 pourrait être un autre objective que le piratage ou en supplément, que proposes tu pour que ça ne soit pas trop compliqué à implémenter". Owner answer 2026-11-14 (relayed by the main session, verbatim): "Tout par défaut" = the plan and the defaults of Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9 accepted.
 Main session proposal shown to him: "Je propose un heavy d'élite qui réutilise presque tout l'existant : - L'ennemi : le heavy actuel, agrandi (×1,5), teinté, avec beaucoup plus de PV. Il garde son IA et son télégraphe de frappe au sol. - Le déclenchement : au dernier palier de la barre d'alerte, comme un objectif obligatoire. La barre se met en pause, comme pour la console. - La récompense : à sa mort, il laisse tomber le coffre bonus déjà ouvert, avec un tirage violet minimum. - Ce qui est neuf : une barre de vie en haut de l'écran, un multiplicateur de taille et de PV, et le déclencheur. Je le mettrais en alternance avec le piratage (par exemple console aux niveaux 1 et 3, élite aux niveaux 2 et 4) plutôt qu'en supplément : un niveau doit durer 3 à 4 minutes, et cumuler les deux l'allongerait. Un point à trancher : le GDD dit aujourd'hui que « le heavy n'est pas un boss ». Une élite n'est pas le boss, mais il faudra l'écrire comme telle."
 Owner answer (verbatim): "Piste 4 :
 Tu peux aussi faire le tireur, juste il viserait au sol et on verrait une zone au sol qu'on aurait x temps pour sortir de la zone. S'il n' a pas de ligne de vue, il pourrait trier en cloche"
@@ -18,15 +18,15 @@ DRGS reference (relay): the elite came when the level bar was full, health bar a
 - gdd_check: Read level-flow, objective-console, objective-variants, objective-bonus-chest, enemy-heavy, enemy-shooter, milestones, wishlist. Conflicts: level-flow and objective-console require at least one console per level (alternation replaces it, Q2); enemy-heavy says the heavy is not a boss (elite written as not the boss, Q8); enemy-heavy caps the collision radius at 80 uu for the 3-cell corridors (elite scaled on screen only, Q4). Open: elite kinds, trigger, stats, health, reward, health bar: defaults Q1 to Q7. Scope: milestones end with M3 (submission 2026-11-09): post-submission work, Q9. The owner's 'aussi fait le tireur' is read as a second elite kind, planned as task-556 (Q1). Owner word: no captures asked; captures kept because the HUD and robots change on screen (orchestrator-lessons 2026-10-16). No code read.
 - verification_level: standard
 - family: comportement
-- confirmed_by_owner: no (plan and questions handed back 2026-11-14)
+- confirmed_by_owner: yes (2026-11-14, "Tout par défaut")
 - milestone: M2
 - next_step: task-555-01-elite-core
 - started: open
-- waiting_for: Owner answers Q1 to Q9 of task-555, with those of tasks 556 to 559.
+- waiting_for: none
 - result: open
 
 ## Questions
-Asked 2026-11-14, each with a default; open until the owner answers.
+Decided 2026-11-14 (owner "Tout par défaut"): every default below is accepted; values provisional, owner 2026-11-14.
 - Q1 Élites : le tireur en plus du heavy, pas à la place ; à chaque niveau d'élite, l'un des deux est tiré au hasard. Le tireur d'élite est la tâche 556. Défaut : les deux.
 - Q2 Place dans le niveau : en alternance avec la console (console aux niveaux 1 et 3, élite aux niveaux 2 et 4), pas en supplément, pour garder un niveau à 3-4 min. Défaut : alternance.
 - Q3 Déclenchement : l'élite arrive quand la barre d'alerte atteint 80 %, hors de l'écran comme la console ; la barre reste en pause jusqu'à sa mort ; lettre E sur la barre d'alerte et flèche au bord de l'écran quand il est hors écran. Défaut : oui.

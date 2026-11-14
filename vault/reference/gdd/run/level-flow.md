@@ -12,7 +12,7 @@ status: approved
    - an enemy swarm;
    - a bonus chest ([[objective-bonus-chest]]);
    - a command console ([[objective-console]]).
-   Every level has at least one console.
+   Every level has one mandatory objective: the console on levels 1 and 3, an elite robot on levels 2 and 4 (owner 2026-11-14, provisional, replaces "at least one console per level", [[objective-variants]]); each level also draws one optional secondary objective.
 3. **Mandatory objective.** While a console is not hacked, the alert bar is paused. Difficulty keeps rising, so the player cannot farm XP indefinitely.
 4. **Extraction.** When the bar is full and no mandatory objective is pending, the shuttle lands: [[extraction]].
 

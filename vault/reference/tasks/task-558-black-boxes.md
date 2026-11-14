@@ -3,11 +3,11 @@ id: task-558-black-boxes
 description: "Global task: Second secondary objective type: Rig wrecks buried in rock, dug out by the drone, each popping a magenta data chip; runs after task-557."
 parent: tasks-to-do-index
 kind: task
-status: wait-answers
+status: todo
 ---
 # Secondary objective type: buried black boxes to dig out
 
-- request: Owner framing (DRGS comparison, lead 5, verbatim): "Pour le 5, j'aime bien l'idée mais je ne veux pas non plus être un clone de DRGS, qu'est-ce que tu proposerais comme idée ?" (DRGS original: a counted collection objective on the HUD, "Collectez fleur d'apoca 0/6").
+- request: Owner framing (DRGS comparison, lead 5, verbatim): "Pour le 5, j'aime bien l'idée mais je ne veux pas non plus être un clone de DRGS, qu'est-ce que tu proposerais comme idée ?" (DRGS original: a counted collection objective on the HUD, "Collectez fleur d'apoca 0/6"). Owner answer 2026-11-14 (relayed by the main session, verbatim): "Tout par défaut" = the plan and the defaults of Q1, Q2 accepted.
 Main session proposal shown to him: "1. Coffres blindés (ma préférence). Des blocs que le drone ne peut pas creuser et que seule une explosion ouvre. Il faut y attirer un kamikaze ou y amener un baril. Ils lâchent un gros paquet de Duskite. DRGS n'a rien de tel, et ça réutilise la grille, les explosions et l'éjection des morceaux. 2. Boîtes noires enfouies. Des épaves de Rigs prises dans la roche, à dégager en creusant pour récupérer leur puce de données (ta puce magenta existe déjà). Par exemple 3 par niveau, avec une récompense de chance ou un reroll gratuit à la boutique. 3. Relais de la compagnie. Des antennes à détruire au tir, qui ralentissent la montée de l'alerte ou affaiblissent la prochaine horde. Ce n'est plus de la collecte, mais un choix de risque."
 Owner answer (verbatim): "Piste 5 : 
 Ok pour la 1
@@ -23,15 +23,15 @@ Owner, 2026-11-14 (verbatim): "Tu peux déjà poser les questions pour les piste
 - gdd_check: Read objective-variants, ore-blocks, xp-level-up. The data chip reuses the big XP chip (no new pickup). Open: counts, burial, opening, look: defaults Q1 and Q2. Depends on task-557. No code read.
 - verification_level: standard
 - family: comportement
-- confirmed_by_owner: no (plan and questions handed back 2026-11-14)
+- confirmed_by_owner: yes (2026-11-14, "Tout par défaut")
 - milestone: M2
 - next_step: task-558-01-preview
 - started: open
-- waiting_for: Owner answers Q1 and Q2 of task-558, with those of tasks 555 to 557 and 559.
+- waiting_for: none
 - result: open
 
 ## Questions
-Asked 2026-11-14, each with a default; open until the owner answers.
+Decided 2026-11-14 (owner "Tout par défaut"): every default below is accepted; values provisional, owner 2026-11-14.
 - Q1 Boîtes noires : 4 par niveau, 3 à récupérer ; épave de Rig de 2x2 cases enfouie à au moins 3 cases dans une masse de roche ; une fois atteinte, le drone la creuse comme un gisement (2 s), ou une explosion la libère ; elle lâche une puce de données magenta (la grosse puce d'XP, 8 XP) dont le ramassage compte. Défaut : oui.
 - Q2 Look : morceau d'épave de Rig qui dépasse du haut du mur, avec le feu blanc clignotant commun ; une maquette t'est montrée avant de construire. Défaut : oui.
 

@@ -7,7 +7,7 @@ status: approved
 ---
 # Objective: command console
 
-- Triggered by an alert tier; at least one per level ([[level-flow]]).
+- Triggered by an alert tier; on levels 1 and 3, levels 2 and 4 have an elite instead (owner 2026-11-14, provisional; was at least one per level) ([[level-flow]], [[objective-variants]]).
 - The console is dropped outside the miner's view radius, but not at the far end of the level.
 - The rocks around it are marked and must be destroyed before hacking. Only the drone and explosions break rock ([[destruction-rules]]), so clearing them costs digging time.
 - Hack rules:

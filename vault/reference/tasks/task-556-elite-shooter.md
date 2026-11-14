@@ -3,11 +3,11 @@ id: task-556-elite-shooter
 description: "Global task: Second elite kind: a reinforced shooter firing at the ground, a timed danger zone to leave, lobbed shells over rock; runs after task-555."
 parent: tasks-to-do-index
 kind: task
-status: wait-answers
+status: todo
 ---
 # Elite shooter: ground shots with a zone to leave, lobbed without line of sight
 
-- request: Owner framing (DRGS comparison, lead 4, verbatim): "Le 4 pourrait être un autre objective que le piratage ou en supplément, que proposes tu pour que ça ne soit pas trop compliqué à implémenter"
+- request: Owner framing (DRGS comparison, lead 4, verbatim): "Le 4 pourrait être un autre objective que le piratage ou en supplément, que proposes tu pour que ça ne soit pas trop compliqué à implémenter". Owner answer 2026-11-14 (relayed by the main session, verbatim): "Tout par défaut" = the plan and the defaults of Q1, Q2, Q3, Q4 accepted.
 Main session proposal shown to him: "Je propose un heavy d'élite qui réutilise presque tout l'existant : - L'ennemi : le heavy actuel, agrandi (×1,5), teinté, avec beaucoup plus de PV. Il garde son IA et son télégraphe de frappe au sol. - Le déclenchement : au dernier palier de la barre d'alerte, comme un objectif obligatoire. La barre se met en pause, comme pour la console. - La récompense : à sa mort, il laisse tomber le coffre bonus déjà ouvert, avec un tirage violet minimum. - Ce qui est neuf : une barre de vie en haut de l'écran, un multiplicateur de taille et de PV, et le déclencheur. Je le mettrais en alternance avec le piratage (par exemple console aux niveaux 1 et 3, élite aux niveaux 2 et 4) plutôt qu'en supplément : un niveau doit durer 3 à 4 minutes, et cumuler les deux l'allongerait. Un point à trancher : le GDD dit aujourd'hui que « le heavy n'est pas un boss ». Une élite n'est pas le boss, mais il faudra l'écrire comme telle."
 Owner answer (verbatim): "Piste 4 :
 Tu peux aussi faire le tireur, juste il viserait au sol et on verrait une zone au sol qu'on aurait x temps pour sortir de la zone. S'il n' a pas de ligne de vue, il pourrait trier en cloche"
@@ -18,15 +18,15 @@ DRGS reference (relay): the elite came when the level bar was full, health bar a
 - gdd_check: Read enemy-shooter, objective-variants. Conflict: enemy-shooter's shots stop on rock; the lobbed shell flies over it (elite only). Open, asked by the main session and unanswered: does the impact break rock (Q3, default no, like the shooter shots and the heavy slam). Zone radius, delay and cadence: defaults Q1 and Q4. Depends on task-555. No code read.
 - verification_level: standard
 - family: comportement
-- confirmed_by_owner: no (plan and questions handed back 2026-11-14)
+- confirmed_by_owner: yes (2026-11-14, "Tout par défaut")
 - milestone: M2
 - next_step: task-556-01-ground-shot
 - started: open
-- waiting_for: Owner answers Q1 to Q4 of task-556, with those of tasks 555 and 557 to 559.
+- waiting_for: none
 - result: open
 
 ## Questions
-Asked 2026-11-14, each with a default; open until the owner answers.
+Decided 2026-11-14 (owner "Tout par défaut"): every default below is accepted; values provisional, owner 2026-11-14.
 - Q1 Tir au sol : il vise la position du mineur au moment du tir ; une zone de danger orange de 250 uu de rayon apparaît au sol et un second cercle grandit jusqu'au bord en 1,5 s ; l'impact blesse le mineur seulement s'il est encore dedans. Défaut : oui.
 - Q2 Ligne de vue : avec, obus rapide en ligne droite ; sans, obus en cloche par-dessus la roche, même zone et même délai ; il ne tire que s'il est à l'écran, comme le tireur normal. Défaut : oui.
 - Q3 Roche : l'impact ne détruit pas la roche (comme les tirs du tireur et la frappe du heavy) et ne touche pas les robots ; l'autre choix ferait de lui une source d'explosion qui casse aussi les filons. Défaut : ne détruit pas.

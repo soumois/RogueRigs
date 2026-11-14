@@ -13,6 +13,7 @@ kind: note
 - Grenades, with limited charges.
 - Glowing weak point on the heavy robot's back (rewards manual aim).
 - Boss objective, with a boss entity still to define.
+- Company relays (owner 2026-11-14, DRGS lead 5 idea 3, later): antennas to destroy that slow the alert or weaken the next horde, only with a new turret enemy defending them, otherwise it is shooting a health sponge.
 - Player armor stat.
 - Robots knocked into the void by explosions or shotgun knockback.
 - Ice, burn/DoT, other elements and immunities, elemental reactions (explosion, lightning, tornado).

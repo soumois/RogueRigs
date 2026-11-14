@@ -7,7 +7,7 @@ status: approved
 ---
 # Heavy
 
-- role: slow robot with high health; a tougher regular enemy, not a boss.
+- role: slow robot with high health; a tougher regular enemy, not a boss. Its elite version ([[objective-variants]], owner 2026-11-14) is a reinforced heavy, not the boss either.
 - locomotion: biped
 - rig: rigid parts, one bone per part
 - parts (provisional, owner 2026-10-22, decided, not built yet: tasks 281 to 288): 10 rigid parts as the chaser: head and torso, pelvis, 2 upper arms, 2 forearms with fist, 2 thighs, 2 lower legs with foot; the same parts feed the death debris ([[enemy-death]])

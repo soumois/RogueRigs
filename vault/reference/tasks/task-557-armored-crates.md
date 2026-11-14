@@ -3,11 +3,11 @@ id: task-557-armored-crates
 description: "Global task: Optional counted objective drawn per level with a +3 luck reward; first type: armored crates only an explosion opens, dropping Duskite."
 parent: tasks-to-do-index
 kind: task
-status: wait-answers
+status: todo
 ---
 # Secondary objective per level, first type: armored crates opened only by explosions
 
-- request: Owner framing (DRGS comparison, lead 5, verbatim): "Pour le 5, j'aime bien l'idée mais je ne veux pas non plus être un clone de DRGS, qu'est-ce que tu proposerais comme idée ?" (DRGS original: a counted collection objective on the HUD, "Collectez fleur d'apoca 0/6").
+- request: Owner framing (DRGS comparison, lead 5, verbatim): "Pour le 5, j'aime bien l'idée mais je ne veux pas non plus être un clone de DRGS, qu'est-ce que tu proposerais comme idée ?" (DRGS original: a counted collection objective on the HUD, "Collectez fleur d'apoca 0/6"). Owner answer 2026-11-14 (relayed by the main session, verbatim): "Tout par défaut" = the plan and the defaults of Q1, Q2, Q3, Q4, Q5 accepted.
 Main session proposal shown to him: "1. Coffres blindés (ma préférence). Des blocs que le drone ne peut pas creuser et que seule une explosion ouvre. Il faut y attirer un kamikaze ou y amener un baril. Ils lâchent un gros paquet de Duskite. DRGS n'a rien de tel, et ça réutilise la grille, les explosions et l'éjection des morceaux. 2. Boîtes noires enfouies. Des épaves de Rigs prises dans la roche, à dégager en creusant pour récupérer leur puce de données (ta puce magenta existe déjà). Par exemple 3 par niveau, avec une récompense de chance ou un reroll gratuit à la boutique. 3. Relais de la compagnie. Des antennes à détruire au tir, qui ralentissent la montée de l'alerte ou affaiblissent la prochaine horde. Ce n'est plus de la collecte, mais un choix de risque."
 Owner answer (verbatim): "Piste 5 : 
 Ok pour la 1
@@ -23,15 +23,15 @@ Owner, 2026-11-14 (verbatim): "Tu peux déjà poser les questions pour les piste
 - gdd_check: Read objective-variants, level-flow, barrel, ore-economy, wishlist. Not a conflict: armored crates are a new grid object type besides rock, ore, heal ore and barrel. Open: how secondary objectives fit the level, reward, counts, crate rules and look: defaults Q1 to Q4. Relays (lead 5 idea 3) need a new turret enemy: asked, default later (Q5, wishlist). Look to find: preview gate with owner go before building. Same scope note as task-555 Q9. No code read.
 - verification_level: standard
 - family: comportement
-- confirmed_by_owner: no (plan and questions handed back 2026-11-14)
+- confirmed_by_owner: yes (2026-11-14, "Tout par défaut")
 - milestone: M2
 - next_step: task-557-01-preview
 - started: open
-- waiting_for: Owner answers Q1 to Q5 of task-557, with those of tasks 555, 556, 558 and 559.
+- waiting_for: none
 - result: open
 
 ## Questions
-Asked 2026-11-14, each with a default; open until the owner answers.
+Decided 2026-11-14 (owner "Tout par défaut"): every default below is accepted; values provisional, owner 2026-11-14.
 - Q1 Place : chaque niveau tire un objectif secondaire parmi les types (coffres blindés, boîtes noires, barils spéciaux), facultatif, sans pause de la barre d'alerte, affiché en compteur sur le HUD (ex. ARMORED CRATES 0/3). Défaut : oui.
 - Q2 Récompense de fin : +3 de chance pour le reste de la partie (environ une carte chance bleue), annoncée par un bandeau ; non fini à l'extraction = rien. Défaut : oui.
 - Q3 Coffres blindés : 4 par niveau, 3 à ouvrir ; objet de 2x2 cases que le drone ne peut pas creuser et que les tirs n'abîment pas ; seule une explosion (baril, kamikaze) l'ouvre ; au moins un baril à moins de 350 uu de chacun ; il lâche 15 Duskite. Défaut : oui.
