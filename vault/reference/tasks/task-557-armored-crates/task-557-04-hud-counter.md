@@ -3,7 +3,7 @@ id: task-557-04-hud-counter
 description: "Bp: Secondary objective HUD counter and completion banner"
 parent: task-557-armored-crates
 kind: task
-status: todo
+status: in-progress
 ---
 # Secondary objective per level, first type: armored crates opened only by explosions: bp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-14T17:40:42Z
 - waiting_for: none
 - result: open
 
