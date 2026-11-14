@@ -1,9 +1,9 @@
 ---
 id: task-555-elite-heavy
 description: "Global task: An elite reinforced robot, starting with the heavy, replaces the console on levels 2 and 4: alert pause, top health bar, open-chest reward."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Elite heavy as the mandatory objective of levels 2 and 4
 
@@ -20,14 +20,14 @@ DRGS reference (relay): the elite came when the level bar was full, health bar a
 - family: comportement
 - confirmed_by_owner: yes (2026-11-14, "Tout par défaut")
 - milestone: M2
-- next_step: task-555-05-doc
+- next_step: none
 - started: 2026-11-14T15:00:45Z
 - waiting_for: none
-- executor_tokens: input 382, cache write 538763, cache read 65611898, output 150117
-- executor_usage: runs 1, turns 191, context start 17k peak 551k, resumes 0, 39 min, units 7.99 M, USD 18.82
+- executor_tokens: input 408, cache write 565370, cache read 72971915, output 158136
+- executor_usage: runs 1, turns 204, context start 17k peak 578k, resumes 0, 41 min, units 8.79 M, USD 20.59
 - planning_tokens: input 7, cache write 16919, cache read 242598, output 7458
 - planning_usage: a6d4903c "Plan Duskite veins and card balance" 1/8 (tasks 552, 553, 554, 555, 556, 557, 558, 559), units 0.08 M, USD 0.28
-- result: open
+- result: Done. Done (5c6fb59b). New sys-objectives-elite (elite levels, trigger 0.8, off-screen spawn outside the spawner, MakeElite, pause, locator, health events, open chest with the Elite source, data and gotchas). Updated sys-objectives (hub line and child), sys-objectives-console-chest (OpenAsReward, RewardSource), sys-upgrades (Elite source, EliteWeight), sys-hud-events (URREliteHealthBarWidget, new enum values), sys-enemies-heavy (MakeElite, OnEliteApplied), sys-run-log-writer (elite event), sys-cheats (rr.Elite.*). The bp nodes (wbp-elite-health-bar, wbp-hud, wbp-alert-objectives, wbp-minimap-locator, bp-heavy, bp-robot-meshy-material) were written in subtasks 02 to 04. Lint clean. Budget overrun: see subtask 01.
 
 ## Questions
 Decided 2026-11-14 (owner "Tout par défaut"): every default below is accepted; values provisional, owner 2026-11-14.
@@ -49,7 +49,7 @@ Decided 2026-11-14 (owner "Tout par défaut"): every default below is accepted; 
 5. task-555-05-doc (vault/reference/tasks/task-555-elite-heavy/task-555-05-doc.md) — doc: Document the elite system
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-555-01-elite-core]] — step 1, cpp.
 - [[task-555-02-health-bar]] — step 2, bp.
 - [[task-555-03-heavy-look]] — step 3, bp.
