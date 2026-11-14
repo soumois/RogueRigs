@@ -3,7 +3,7 @@ id: task-557-02-model
 description: "3d: Armored crate model from the approved mockup"
 parent: task-557-armored-crates
 kind: task
-status: todo
+status: in-progress
 ---
 # Secondary objective per level, first type: armored crates opened only by explosions: 3d
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-14T17:15:52Z
 - waiting_for: none
 - result: open
 

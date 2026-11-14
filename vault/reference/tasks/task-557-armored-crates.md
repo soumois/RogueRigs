@@ -3,7 +3,7 @@ id: task-557-armored-crates
 description: "Global task: Optional counted objective drawn per level with a +3 luck reward; first type: armored crates only an explosion opens, dropping Duskite."
 parent: tasks-to-do-index
 kind: task
-status: wait-answers
+status: in-progress
 ---
 # Secondary objective per level, first type: armored crates opened only by explosions
 
@@ -25,9 +25,13 @@ Owner, 2026-11-14 (verbatim): "Tu peux déjà poser les questions pour les piste
 - family: comportement
 - confirmed_by_owner: yes (2026-11-14, "Tout par défaut")
 - milestone: M2
-- next_step: task-557-01-preview
-- started: 2026-11-14T16:15:20Z
-- waiting_for: owner go on Art/Source/armored-crate/20261114-171825-armored-crate-1.png
+- next_step: task-557-02-model
+- started: 2026-11-14T17:15:46Z
+- waiting_for: none
+- executor_tokens: input 58, cache write 141085, cache read 1334722, output 10084
+- executor_usage: runs 1, turns 26, context start 16k peak 78k, resumes 1, 61 min, units 0.36 M, USD 1.17
+- planning_tokens: input 7, cache write 16919, cache read 242598, output 7458
+- planning_usage: a6d4903c "Plan Duskite veins and card balance" 1/8 (tasks 552, 553, 554, 555, 556, 557, 558, 559), units 0.08 M, USD 0.28
 - result: open
 
 ## Questions
