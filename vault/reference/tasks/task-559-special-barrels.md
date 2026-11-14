@@ -1,9 +1,9 @@
 ---
 id: task-559-special-barrels
 description: "Global task: Third secondary objective type: marked company barrels hidden in walls and rock, X to destroy; runs after task-557."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Secondary objective type: special barrels to find and destroy
 
@@ -25,14 +25,14 @@ Owner, 2026-11-14 (verbatim): "Tu peux déjà poser les questions pour les piste
 - family: comportement
 - confirmed_by_owner: yes (2026-11-14, "Tout par défaut")
 - milestone: M2
-- next_step: task-559-05-doc
+- next_step: none
 - started: 2026-11-14T21:14:31Z
 - waiting_for: none
-- executor_tokens: input 246, cache write 290799, cache read 21094060, output 88760
-- executor_usage: runs 1, turns 119, context start 16k peak 303k, resumes 2, 25 min, units 2.92 M, USD 7.45
+- executor_tokens: input 258, cache write 310445, cache read 22971557, output 95073
+- executor_usage: runs 1, turns 125, context start 16k peak 323k, resumes 2, 26 min, units 3.16 M, USD 8.05
 - planning_tokens: input 7, cache write 16919, cache read 242598, output 7458
 - planning_usage: a6d4903c "Plan Duskite veins and card balance" 1/8 (tasks 552, 553, 554, 555, 556, 557, 558, 559), units 0.08 M, USD 0.28
-- result: open
+- result: Done. 569f8d52: new sys-objectives-special-barrels; updated sys-objectives, sys-objectives-secondary, sys-grid-barrels, bp-arena-grid (SpecialBarrelMarkerMesh), barrel-asset (marker mesh and materials), sys-automation-tests (SpecialBarrel family). Lint clean. Budget ALERT: see 02.
 
 ## Questions
 Decided 2026-11-14 (owner "Tout par défaut"): every default below is accepted; values provisional, owner 2026-11-14.
@@ -47,7 +47,7 @@ Decided 2026-11-14 (owner "Tout par défaut"): every default below is accepted; 
 5. task-559-05-doc (vault/reference/tasks/task-559-special-barrels/task-559-05-doc.md) — doc: Document the special barrels
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-559-01-preview]] — step 1, art.
 - [[task-559-02-barrel-bp]] — step 2, bp.
 - [[task-559-03-barrels-core]] — step 3, cpp.
