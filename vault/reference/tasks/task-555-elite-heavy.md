@@ -20,11 +20,11 @@ DRGS reference (relay): the elite came when the level bar was full, health bar a
 - family: comportement
 - confirmed_by_owner: yes (2026-11-14, "Tout par défaut")
 - milestone: M2
-- next_step: task-555-02-health-bar
+- next_step: task-555-03-heavy-look
 - started: 2026-11-14T15:00:45Z
 - waiting_for: none
-- executor_tokens: input 168, cache write 322871, cache read 17715067, output 78673
-- executor_usage: runs 1, turns 84, context start 17k peak 335k, resumes 0, 16 min, units 2.57 M, USD 6.73
+- executor_tokens: input 292, cache write 447682, cache read 42781702, output 117550
+- executor_usage: runs 1, turns 146, context start 17k peak 460k, resumes 0, 25 min, units 5.43 M, USD 13.15
 - planning_tokens: input 7, cache write 16919, cache read 242598, output 7458
 - planning_usage: a6d4903c "Plan Duskite veins and card balance" 1/8 (tasks 552, 553, 554, 555, 556, 557, 558, 559), units 0.08 M, USD 0.28
 - result: open
