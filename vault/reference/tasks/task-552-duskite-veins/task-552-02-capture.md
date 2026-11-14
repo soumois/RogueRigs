@@ -3,7 +3,7 @@ id: task-552-02-capture
 description: "Capture: Level 1 -game capture of the veins"
 parent: task-552-duskite-veins
 kind: task
-status: todo
+status: in-progress
 ---
 # Duskite in long veins, richer far from the spawn: capture
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-14T14:40:59Z
 - waiting_for: none
 - result: open
 
