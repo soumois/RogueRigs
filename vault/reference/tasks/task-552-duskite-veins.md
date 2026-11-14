@@ -10,7 +10,7 @@ status: todo
 - request: applique le 1,2,3. Owner answer 2026-11-14 (relayed by the main session, verbatim): "task-552
 Q3 - Non, dans la vidéo il arrivait que l'extractor détruise des gisements ( et on avait plus qu'à les récolter ), je préfére garder totalement aléatoire dans le positionnement ( sans aucun calcule par rapport à la position de départ )
 
-ok pour tout le reste" = the plan and the defaults of Q1, Q2, Q3, Q4, Q5 accepted.
+ok pour tout le reste" = the plan and the defaults of Q1, Q2, Q4, Q5 accepted; Q3 refused and replaced by fully random placement (see gdd_check).
 
 Le 7 est clairement quelque chose que je veux implémenter, mais plus tard. ( tout comme le fait, que je voudrais rajouter des armes, des éléments et des catégories d'arme ( ex : laser, projectile, tour, explosive , ect ...))
 
@@ -36,10 +36,10 @@ ok pour tout le reste")
 Decided 2026-11-14 (owner "task-552
 Q3 - Non, dans la vidéo il arrivait que l'extractor détruise des gisements ( et on avait plus qu'à les récolter ), je préfére garder totalement aléatoire dans le positionnement ( sans aucun calcule par rapport à la position de départ )
 
-ok pour tout le reste"): every default below is accepted; values provisional, owner 2026-11-14.
+ok pour tout le reste"): every default below is accepted except Q3, refused; values provisional, owner 2026-11-14.
 - Q1 Unité du filon : une bande de 2 cases de large faite de gisements 2x2 alignés, chacun miné d'un coup comme aujourd'hui (2 s, 4 Duskite) ; l'alternative est un bloc miné à la fois (pépite par bloc comme DRGS, change le minage). Défaut : gisements 2x2 alignés.
 - Q2 Quantité par niveau : environ 14 filons et environ 300 Duskite (aujourd'hui ~1 400 sur la carte, tu en as miné ~60 par niveau ; DRGS 3-4 filons de ~20 minés par plongée). Défaut : 14 filons, ~300 Duskite.
-- Q3 Plus riche loin du départ : aucun filon à moins de 1 000 uu du point d'arrivée ; longueur de 3 gisements (12 Duskite) près du départ jusqu'à 8 gisements (32) au plus loin. Défaut : oui, ces valeurs.
+- Q3 Plus riche loin du départ : aucun filon à moins de 1 000 uu du point d'arrivée ; longueur de 3 gisements (12 Duskite) près du départ jusqu'à 8 gisements (32) au plus loin. Défaut : oui, ces valeurs. Refused by the owner: placement fully random, nothing computed from the start position; vein length random 3 to 8 deposits (planner reading, provisional).
 - Q4 Tracé : le filon part d'une face de sol et traverse la masse de roche, jusqu'à ressortir de l'autre côté quand elle est assez fine, droit ou avec un seul coude. Défaut : oui.
 - Q5 Prix de la boutique (25/40/60/80/100, reroll 15 puis +5) : inchangés pour l'instant, à régler après avoir joué avec les filons (DRGS ~14/29/40/63, reroll 5). Défaut : inchangés.
 
