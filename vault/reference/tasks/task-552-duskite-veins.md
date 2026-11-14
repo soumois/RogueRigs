@@ -27,11 +27,11 @@ Q3 - Non, dans la vidéo il arrivait que l'extractor détruise des gisements ( e
 
 ok pour tout le reste")
 - milestone: M2
-- next_step: task-552-02-capture
+- next_step: task-552-03-doc
 - started: 2026-11-14T14:29:46Z
 - waiting_for: none
-- executor_tokens: input 80, cache write 130709, cache read 3430448, output 47446
-- executor_usage: runs 1, turns 40, context start 17k peak 131k, resumes 0, 11 min, units 0.74 M, USD 2.29
+- executor_tokens: input 124, cache write 168963, cache read 6529215, output 58287
+- executor_usage: runs 1, turns 61, context start 17k peak 169k, resumes 1, 15 min, units 1.16 M, USD 3.32
 - planning_tokens: input 7, cache write 16919, cache read 242598, output 7458
 - planning_usage: a6d4903c "Plan Duskite veins and card balance" 1/8 (tasks 552, 553, 554, 555, 556, 557, 558, 559), units 0.08 M, USD 0.28
 - result: open

@@ -3,7 +3,7 @@ id: task-552-03-doc
 description: "Doc: Update the deposit placement doc"
 parent: task-552-duskite-veins
 kind: task
-status: todo
+status: in-progress
 ---
 # Duskite in long veins, richer far from the spawn: doc
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-14T14:44:38Z
 - waiting_for: none
 - result: open
 
