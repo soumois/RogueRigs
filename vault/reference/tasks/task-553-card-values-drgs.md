@@ -3,11 +3,14 @@ id: task-553-card-values-drgs
 description: "Global task: Upgrade values per tier set from DRGS: global about a third of targeted, lower move speed, wider purple to yellow gap."
 parent: tasks-to-do-index
 kind: task
-status: wait-answers
+status: todo
 ---
 # Upgrade card values based on DRGS at luck 0
 
-- request: applique le 1,2,3
+- request: applique le 1,2,3. Owner answer 2026-11-14 (relayed by the main session, verbatim): "task-552
+Q3 - Non, dans la vidéo il arrivait que l'extractor détruise des gisements ( et on avait plus qu'à les récolter ), je préfére garder totalement aléatoire dans le positionnement ( sans aucun calcule par rapport à la position de départ )
+
+ok pour tout le reste" = the plan and the defaults of Q1, Q2 accepted.
 
 Le 7 est clairement quelque chose que je veux implémenter, mais plus tard. ( tout comme le fait, que je voudrais rajouter des armes, des éléments et des catégories d'arme ( ex : laser, projectile, tour, explosive , ect ...))
 
@@ -19,15 +22,21 @@ Lead 2 as shown to the owner: "Valeurs des cartes : baisser les bonus globaux ve
 - gdd_check: Read upgrades, rarities. rarities had 'Values: open' (now pointed to upgrades); upgrades held the 2026-10-05 global values with TargetedMultiplier 1.5 on every row: replaced (edit). Owner: luck 0 is based on DRGS, luck grows later through a stat improvement between levels (wishlist edit); luck changes the tier odds, which is task-554, not the values. DRGS gaps (epic and legendary of some stats) filled by extrapolation: proposed in Q1. No code read.
 - verification_level: light
 - family: comportement
-- confirmed_by_owner: no (plan and questions handed back 2026-11-14)
+- confirmed_by_owner: yes (2026-11-14, "task-552
+Q3 - Non, dans la vidéo il arrivait que l'extractor détruise des gisements ( et on avait plus qu'à les récolter ), je préfére garder totalement aléatoire dans le positionnement ( sans aucun calcule par rapport à la position de départ )
+
+ok pour tout le reste")
 - milestone: M2
 - next_step: task-553-01-values
 - started: open
-- waiting_for: Owner answers Q1 and Q2 (value table, luck card values).
+- waiting_for: none
 - result: open
 
 ## Questions
-Asked 2026-11-14, each with a default; open until the owner answers.
+Decided 2026-11-14 (owner "task-552
+Q3 - Non, dans la vidéo il arrivait que l'extractor détruise des gisements ( et on avait plus qu'à les récolter ), je préfére garder totalement aléatoire dans le positionnement ( sans aucun calcule par rapport à la position de départ )
+
+ok pour tout le reste"): every default below is accepted; values provisional, owner 2026-11-14.
 - Q1 Valeurs gris / vert / bleu / violet / jaune : dégâts, cadence, rechargement global 3/5/8/12/17 %, ciblé 10/15/25/35/50 % ; chance de critique global 3/6/9/12/15, ciblé 5/9/14/18/23 ; dégâts critiques global 5/10/15/20/30 %, ciblé 8/15/23/30/45 % ; vitesse de déplacement 2/4/6/9/12 % ; vie max +12/+25/+35/+50/+65 (base 100) ; rayon de ramassage 15/25/35/45/60 % ; gain d'XP 4/7/10/14/20 % ; vitesse de minage 5/8/11/15/20 %. Défaut : cette table.
 - Q2 Chance (luck) : cartes inchangées 1/2/3/4/5 (l'échelle de chance de Rogue Rigs n'est pas celle de DRGS) ; perforation inchangée. Défaut : inchangées.
 

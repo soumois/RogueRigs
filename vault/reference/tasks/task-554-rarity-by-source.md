@@ -3,11 +3,14 @@ id: task-554-rarity-by-source
 description: "Global task: Own rarity weights per source: level-ups mostly grey and green, chest and shop blue and higher."
 parent: tasks-to-do-index
 kind: task
-status: wait-answers
+status: todo
 ---
 # Card rarity weights by source: level-up low, chest and shop high
 
-- request: applique le 1,2,3
+- request: applique le 1,2,3. Owner answer 2026-11-14 (relayed by the main session, verbatim): "task-552
+Q3 - Non, dans la vidéo il arrivait que l'extractor détruise des gisements ( et on avait plus qu'à les récolter ), je préfére garder totalement aléatoire dans le positionnement ( sans aucun calcule par rapport à la position de départ )
+
+ok pour tout le reste" = the plan and the defaults of Q1, Q2, Q3 accepted.
 
 Le 7 est clairement quelque chose que je veux implémenter, mais plus tard. ( tout comme le fait, que je voudrais rajouter des armes, des éléments et des catégories d'arme ( ex : laser, projectile, tour, explosive , ect ...))
 
@@ -19,15 +22,21 @@ Lead 3 as shown to the owner: "Haute rareté par source : level-up surtout gris 
 - gdd_check: Read rarities, run-shop, objective-bonus-chest, xp-level-up, upgrades. Conflicts: rarities has one weight table for every source and the chest adds a temporary +3 luck; run-shop draws like a level-up: all three replaced (edits). Owner: luck 0 based on DRGS, luck formula weight x (1 + k luck)^rank kept (k 0.1) so more luck gives better cards more often; the stat improvement between levels that raises luck goes to the wishlist. Side effect to know: piercing (blue and higher, M2) becomes rare on level-ups. No code read; no capture since no layout or look changes.
 - verification_level: standard
 - family: comportement
-- confirmed_by_owner: no (plan and questions handed back 2026-11-14)
+- confirmed_by_owner: yes (2026-11-14, "task-552
+Q3 - Non, dans la vidéo il arrivait que l'extractor détruise des gisements ( et on avait plus qu'à les récolter ), je préfére garder totalement aléatoire dans le positionnement ( sans aucun calcule par rapport à la position de départ )
+
+ok pour tout le reste")
 - milestone: M2
 - next_step: task-554-01-weights
 - started: open
-- waiting_for: Owner answers Q1 to Q3 (weights per source, chest luck bonus, reroll table).
+- waiting_for: none
 - result: open
 
 ## Questions
-Asked 2026-11-14, each with a default; open until the owner answers.
+Decided 2026-11-14 (owner "task-552
+Q3 - Non, dans la vidéo il arrivait que l'extractor détruise des gisements ( et on avait plus qu'à les récolter ), je préfére garder totalement aléatoire dans le positionnement ( sans aucun calcule par rapport à la position de départ )
+
+ok pour tout le reste"): every default below is accepted; values provisional, owner 2026-11-14.
 - Q1 Poids de base gris / vert / bleu / violet / jaune à chance 0 : level-up 46/42/6/4/2 ; boutique 0/10/65/15/10 ; coffre bonus 0/0/20/60/20. La formule de chance actuelle reste appliquée partout. Défaut : ces poids.
 - Q2 Coffre bonus : son bonus temporaire de +3 chance est retiré, remplacé par sa propre table. Défaut : retiré.
 - Q3 Un reroll tire dans la table de son écran (level-up, boutique ou coffre). Défaut : oui.

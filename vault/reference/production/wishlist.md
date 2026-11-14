@@ -18,6 +18,8 @@ kind: note
 - Ice, burn/DoT, other elements and immunities, elemental reactions (explosion, lightning, tornado).
 - Projectile behaviors: bounce, homing, explode on impact.
 - Ore scattered through the rock (owner 2026-10-08, next task, after the DRGS video): nuggets embedded in rock blocks so ore drips during the whole dig (about 3 chunks per second in DRGS) instead of 3 × 3 ore veins.
+- Weapon level milestones (owner 2026-11-14, DRGS video of 2026-11-13, lead 7, wanted later): every 6 levels of a weapon, one transforming choice. To come together with more weapons, elements and weapon categories (laser, projectile, tower, explosive...).
+- Stat improvement between levels (owner 2026-11-14, planned later): raises luck among other stats, so better cards come more often ([[rarities]]).
 
 ## Art
 - Block faces that depend on neighbours (owner, after handover-2026-10-06; for the final block assets): a face with no neighbouring block gets a decoration layer so the wall is not smooth. One mesh variant per count of free faces (1, 2, 3, 4), rotated per instance toward the free sides instead of one mesh per direction; 2 free faces needs a corner and an opposite variant. Later: cracked blocks near the wall edge.

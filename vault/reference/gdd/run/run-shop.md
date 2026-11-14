@@ -12,7 +12,7 @@ Owner 2026-10-17, provisional; catalogue, prices and reroll decided by the owner
 - Opens on the cards screen of the [[intermission]], between two levels only (not after level 4, owner 2026-10-26). Buying is optional.
 - Purchases last for the current run only. Upgrades that apply to every run belong to the meta shop ([[ore-economy]]), a separate system.
 - Currency: the ore collected during the run (the current ore counter; at the intermission all of it is secured).
-- Catalogue: 5 upgrade cards at once, drawn like a level-up offer with the miner's luck ([[rarities]]), stat cards only (no new-weapon card).
+- Catalogue: 5 upgrade cards at once, drawn with the miner's luck from the shop's own rarity weights, mostly blue and higher (owner 2026-11-14, provisional, [[task-554-rarity-by-source]]; was drawn like a level-up offer) ([[rarities]]), stat cards only (no new-weapon card).
 - Prices by rarity: grey 25, green 40, blue 60, purple 80, yellow 100 (the owner's "blanche, verte, bleue, épique, légendaire").
 - Several cards may be bought; a bought card applies at once, carries into the next levels like a picked card ([[run-structure]]) and leaves its slot empty. A card the miner cannot pay is greyed.
 - Reroll: redraws the 5 slots; same cost rule as the level-up reroll ([[xp-level-up]]): 15, then +5 per further reroll; its own count, back to 15 at each intermission.
