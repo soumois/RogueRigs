@@ -3,7 +3,7 @@ id: task-559-01-preview
 description: "Art: Special barrel look mockup, owner go"
 parent: task-559-special-barrels
 kind: task
-status: in-progress
+status: wait-answers
 ---
 # Secondary objective type: special barrels to find and destroy: art
 
@@ -21,7 +21,7 @@ status: in-progress
 - runs: open
 - milestone: M2
 - started: 2026-11-14T20:50:45Z
-- waiting_for: none
+- waiting_for: owner go on Art/Source/special-barrel/20261114-215319-special-barrel-1.png
 - result: open
 
 ## Relations
