@@ -380,6 +380,7 @@ sys-main-menu  reference/tech/systems/ui/sys-main-menu.md
 sys-music  reference/tech/systems/core/sys-music.md
 sys-objectives  reference/tech/systems/world/sys-objectives.md
 sys-objectives-console-chest  reference/tech/systems/world/sys-objectives/sys-objectives-console-chest.md
+sys-objectives-elite  reference/tech/systems/world/sys-objectives/sys-objectives-elite.md
 sys-objectives-events  reference/tech/systems/world/sys-objectives/sys-objectives-events.md
 sys-objectives-ore-counter  reference/tech/systems/world/sys-objectives/sys-objectives-ore-counter.md
 sys-objectives-run-flow  reference/tech/systems/world/sys-objectives/sys-objectives-run-flow.md

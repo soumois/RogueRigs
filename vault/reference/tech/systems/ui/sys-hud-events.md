@@ -23,8 +23,11 @@ kind: doc
 - implements: [[hud-refactor-audit]] (event-driven sub-widgets).
 - gotchas: per-frame values stay per frame (reload and recharge progress while `bReloading` / `bRecharging`, vignette fade while it runs, locator arrow pulse); the minimap and the arrow placement are event driven since task-103-01. A hook override in Blueprint must unbind the previous object's events itself. The old `URRHUDWidget` display events and its NativeTick alert-bar refresh are unchanged until WBP_HUD is split. Tests `RogueRigs.HUD.Events*`, `HUD.MinimapEvents`, `HUD.LocatorEvents`, `HUD.VignetteWarmUpOnce` ([[sys-automation-tests]]).
 
+- elite panel (task-555-01): `URREliteHealthBarWidget` (`UI/RREliteHealthBarWidget.*`, parent of [[wbp-elite-health-bar]]) binds the run flow `OnEliteChanged` and `OnEliteHealthChanged` in its native `BindToRunFlow` (a Blueprint subclass must not override that hook), reads `GetEliteHealth` there, shows itself (SelfHitTestInvisible) with `EliteNameText` and `EliteHealthBar` percent while an elite lives, collapses otherwise; no tick. Locator target `ERRLocatorTarget::Elite` and alert-bar event `ERRAlertBarEventType::Elite` were added at the end of their enums ([[sys-objectives-elite]]).
+
 ## Relations
 - [[sys-hud]] — parent: the HUD root that binds the panels.
+- [[sys-objectives-elite]] — the elite events the elite panel binds.
 - [[hud-refactor-missing-events]] — the event list this implements.
 - [[sys-hud-pressure]] — the older HUD pressure events these replace for panels.
 - [[sys-automation-tests]] — the RogueRigs.HUD.Events* tests.
