@@ -14,5 +14,4 @@ A global task moves to [[tasks-done-index]] when it is done or cancelled (`vault
 
 
 
-- [[task-558-black-boxes]] — Second secondary objective type: Rig wrecks buried in rock, dug out by the drone, each popping a magenta data chip; runs after task-557. Status wait-answers.
 - [[task-559-special-barrels]] — Third secondary objective type: marked company barrels hidden in walls and rock, X to destroy; runs after task-557. Status todo.

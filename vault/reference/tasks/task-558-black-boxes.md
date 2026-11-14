@@ -1,9 +1,9 @@
 ---
 id: task-558-black-boxes
 description: "Global task: Second secondary objective type: Rig wrecks buried in rock, dug out by the drone, each popping a magenta data chip; runs after task-557."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: wait-answers
+status: done
 ---
 # Secondary objective type: buried black boxes to dig out
 
@@ -25,14 +25,14 @@ Owner, 2026-11-14 (verbatim): "Tu peux déjà poser les questions pour les piste
 - family: comportement
 - confirmed_by_owner: yes (2026-11-14, "Tout par défaut")
 - milestone: M2
-- next_step: task-558-06-doc
+- next_step: none
 - started: 2026-11-14T17:55:41Z
-- waiting_for: owner go on Art/Source/black-box-wreck/20261114-185849-black-box-wreck-1.png
-- executor_tokens: input 286, cache write 732875, cache read 27421045, output 105177
-- executor_usage: runs 1, turns 139, context start 16k peak 366k, resumes 3, 173 min, units 4.18 M, USD 11.25
+- waiting_for: none
+- executor_tokens: input 304, cache write 746838, cache read 30765795, output 112478
+- executor_usage: runs 1, turns 148, context start 16k peak 380k, resumes 3, 174 min, units 4.57 M, USD 12.14
 - planning_tokens: input 7, cache write 16919, cache read 242598, output 7458
 - planning_usage: a6d4903c "Plan Duskite veins and card balance" 1/8 (tasks 552, 553, 554, 555, 556, 557, 558, 559), units 0.08 M, USD 0.28
-- result: open
+- result: Done. Created sys-objectives-black-boxes (choice and forcing switch, placement, dig as one, opening, chip count, debug, measures). Updated sys-objectives-secondary (types, CSV columns, choice, 8 visual slots), sys-objectives hub, sys-grid (BlackBox cell type), sys-grid-deposits (dig as one), sys-automation-tests (BlackBox family, updated expectations), tool-capture (--extra). bp-black-box and bp-arena-grid written at 04. Lint clean. Budget ALERT noted (standard budget passed at 03).
 
 ## Questions
 Decided 2026-11-14 (owner "Tout par défaut"): every default below is accepted; values provisional, owner 2026-11-14.
@@ -48,7 +48,7 @@ Decided 2026-11-14 (owner "Tout par défaut"): every default below is accepted; 
 6. task-558-06-doc (vault/reference/tasks/task-558-black-boxes/task-558-06-doc.md) — doc: Document the black boxes
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-558-01-preview]] — step 1, art.
 - [[task-558-02-model]] — step 2, 3d.
 - [[task-558-03-boxes-core]] — step 3, cpp.
