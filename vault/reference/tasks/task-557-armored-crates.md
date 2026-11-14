@@ -32,7 +32,7 @@ Owner, 2026-11-14 (verbatim): "Tu peux déjà poser les questions pour les piste
 - executor_usage: runs 1, turns 228, context start 16k peak 516k, resumes 3, 99 min, units 8.34 M, USD 19.75
 - planning_tokens: input 7, cache write 16919, cache read 242598, output 7458
 - planning_usage: a6d4903c "Plan Duskite veins and card balance" 1/8 (tasks 552, 553, 554, 555, 556, 557, 558, 559), units 0.08 M, USD 0.28
-- result: Done. sys-objectives-secondary (new: subsystem, CSV, luck card, grid cells, placement, opening, actor, HUD class, debug commands, measures, unverified), sys-grid, sys-grid-deposits, sys-upgrades (GrantRewardCard), sys-automation-tests (ArmoredCrate family); bp nodes written in subtasks 04-05 (wbp-secondary-objective, wbp-hud, bp-armored-crate, bp-arena-grid). Lint clean.
+- result: A1-A6 pass. Secondary objective per level (drawn, only armored crates built), HUD counter ARMORED CRATES n/3 and banner, +3 luck card kept for the run; 4 crates per level (2x2 grid cells, no dig, no shot damage, explosion or extractor opens, barrel within 350 uu, 15 Duskite); look approved at the preview (owner Go), seen in -game with the blinking white beacon at 4 resolutions. Console, elite, veins unchanged (their tests pass); Dig expectation updated for collision-only crate cells. Budget overrun (standard 90 turns / 1.5 M; about 228 turns / 8.3 M): new grid cell type with placement, objective subsystem, HUD class, reward path, materials and Blueprints in one task, two long headless test runs and one correction each on the preview, HUD plate and crate tones.
 
 ## Questions
 Decided 2026-11-14 (owner "Tout par défaut"): every default below is accepted; values provisional, owner 2026-11-14.
