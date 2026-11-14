@@ -16,6 +16,7 @@ The robot Blueprints: chaser, shield chaser, kamikaze, shooter, heavy.
 - [[bp-kamikaze]] — BP_Kamikaze, the kamikaze robot.
 - [[bp-shooter]] — BP_Shooter and BP_ShooterProjectile, the shooter robot.
 - [[bp-heavy]] — BP_Heavy, the heavy slam robot.
+- [[bp-elite-shell]] — BP_EliteShell, the elite shooter's shell and impact look.
 - [[bp-robot-readability]] — brightness, saturation, roughness and rim parameters that stop the robots burning.
 - [[bp-robot-eye-material]] — M_RobotEye, MF_RobotAnimWPO and four instances for the robot eye slot.
 - [[bp-robot-meshy-material]] — M_RobotMeshy, body and eye instances for the heavy, kamikaze, shooter and chaser v2 meshes.

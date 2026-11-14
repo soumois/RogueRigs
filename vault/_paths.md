@@ -113,6 +113,7 @@ bp-dig-impact  reference/tech/blueprints/fx/bp-dig-impact.md
 bp-drone  reference/tech/blueprints/player/bp-drone.md
 bp-drone-materials  reference/tech/blueprints/player/bp-drone-materials.md
 bp-drone-thruster  reference/tech/blueprints/fx/bp-drone-thruster.md
+bp-elite-shell  reference/tech/blueprints/enemies/bp-elite-shell.md
 bp-enemy-spawner  reference/tech/blueprints/world/bp-enemy-spawner.md
 bp-explosion-fx  reference/tech/blueprints/fx/bp-explosion-fx.md
 bp-explosion-fx-barrel  reference/tech/blueprints/fx/bp-explosion-fx-barrel.md
