@@ -46,8 +46,8 @@ namespace RROreDepositTests
 	/** Blueprint ore pickup, used when BP_ArenaGrid has no OrePickupClass. */
 	const TCHAR* const OrePickupClassPath = TEXT("/Game/RogueRigs/Blueprints/Pickups/BP_PickupOre.BP_PickupOre_C");
 
-	/** Spawns BP_ArenaGrid on the game layout (arena_m1_fine, 67 uu) with ore deposits on or off and the given seed. */
-	ARRArenaGrid* SpawnOreGrid(FAutomationTestBase& Test, const FTestWorld& TestWorld, bool bPlaceDeposits, int32 Seed = 1)
+	/** Spawns BP_ArenaGrid on a 240 x 240 level layout (default the game layout arena_m1_fine, 67 uu) with ore deposits on or off and the given seed. */
+	ARRArenaGrid* SpawnOreGrid(FAutomationTestBase& Test, const FTestWorld& TestWorld, bool bPlaceDeposits, int32 Seed = 1, const FString& Layout = FineLayoutName)
 	{
 		UClass* GridClass = LoadTestClass<ARRArenaGrid>(Test, ArenaGridClassPath);
 		if (!GridClass)
@@ -60,7 +60,7 @@ namespace RROreDepositTests
 		{
 			return nullptr;
 		}
-		FGridAccess::LayoutNameOf(Grid) = FineLayoutName;
+		FGridAccess::LayoutNameOf(Grid) = Layout;
 		FGridAccess::CellSizeOf(Grid) = FineCellSize;
 		FGridAccess::PlaceOreDepositsOf(Grid) = bPlaceDeposits;
 		FGridAccess::OreSeedOf(Grid) = Seed;
@@ -69,7 +69,7 @@ namespace RROreDepositTests
 			FGridAccess::OreClassRef(Grid) = LoadTestClass<ARRPickup>(Test, OrePickupClassPath);
 		}
 		Grid->FinishSpawning(Origin);
-		Test.TestTrue(TEXT("fine layout loaded"), Grid->GetGridSize() == FIntPoint(240, 240));
+		Test.TestTrue(*FString::Printf(TEXT("layout %s loaded"), *Layout), Grid->GetGridSize() == FIntPoint(240, 240));
 		return Grid;
 	}
 
@@ -151,7 +151,7 @@ bool FRROreTableRowTest::RunTest(const FString& Parameters)
 {
 	using namespace RROreDepositTests;
 
-	// OreTypes.csv, row Duskite (owner 2026-10-10, renamed 2026-10-11): a share of the rock, square deposits, a chunk value, no colour (alpha 0, violet material kept).
+	// OreTypes.csv, row Duskite (owner 2026-10-10, renamed 2026-10-11; veins task-552): a vein target, a vein count cap, a length range, square deposits, a chunk value, no colour (alpha 0, violet material kept).
 	// The numbers live in the CSV (task-420): the row must be usable; RogueRigs.Ore.Placement derives its checks from it.
 	FRROreTypeRow Duskite;
 	if (!TestTrue(TEXT("row Duskite found in OreTypes.csv"), ARRArenaGrid::GetOreType(DuskiteId, Duskite)))
@@ -159,7 +159,9 @@ bool FRROreTableRowTest::RunTest(const FString& Parameters)
 		return false;
 	}
 	TestEqual(TEXT("Duskite is the Ore block type"), Duskite.CellType, ERRCellType::Ore);
-	TestTrue(TEXT("Duskite share of rock in (0, 1)"), Duskite.RockShare > 0.f && Duskite.RockShare < 1.f);
+	TestTrue(TEXT("Duskite vein block target > 0"), Duskite.VeinBlockTarget > 0);
+	TestTrue(TEXT("Duskite vein count cap > 0"), Duskite.VeinCountMax > 0);
+	TestTrue(TEXT("Duskite vein lengths 1 <= min <= max"), Duskite.VeinLengthMin >= 1 && Duskite.VeinLengthMin <= Duskite.VeinLengthMax);
 	TestTrue(TEXT("Duskite deposits are at least 1 x 1"), Duskite.GroupSize >= 1);
 	TestTrue(TEXT("Duskite chunk value > 0"), Duskite.ChunkValue > 0);
 	TestTrue(TEXT("Duskite writes no colour (alpha 0)"), Duskite.Color.A <= 0.f);
@@ -176,130 +178,256 @@ bool FRROrePlacementTest::RunTest(const FString& Parameters)
 {
 	using namespace RROreDepositTests;
 
-	FTestWorld TestWorld;
-	ARRArenaGrid* Grid = SpawnOreGrid(*this, TestWorld, /*bPlaceDeposits*/ true);
-	ARRArenaGrid* Plain = SpawnOreGrid(*this, TestWorld, /*bPlaceDeposits*/ false);
-	ARRArenaGrid* Same = SpawnOreGrid(*this, TestWorld, /*bPlaceDeposits*/ true);
-	if (!Grid || !Plain || !Same)
-	{
-		return false;
-	}
-
-	// Count: RockShare of the layout rock in GroupSize x GroupSize groups (Duskite row of OreTypes.csv).
+	// Veins (task-552, ore-blocks owner 2026-11-14): checked on the 4 level layouts, figures reported against the baseline of
+	// the uniform scatter (359 / 375 / 387 / 381 single deposits).
 	const FRROreTypeRow DuskiteRow = RRTestStats::OreRow(*this, RRTestStats::DuskiteRow);
-	const int32 GroupCells = DuskiteRow.GroupSize * DuskiteRow.GroupSize;
+	const int32 Size = DuskiteRow.GroupSize;
+	const int32 GroupCells = Size * Size;
 	if (!TestTrue(TEXT("CSV: Duskite GroupSize >= 1"), GroupCells >= 1))
 	{
 		return false;
 	}
-	int32 PlainRock = 0;
-	for (int32 Y = 0; Y < 240; ++Y)
-	{
-		for (int32 X = 0; X < 240; ++X)
-		{
-			PlainRock += Plain->GetCellType(FIntPoint(X, Y)) == ERRCellType::Rock ? 1 : 0;
-		}
-	}
-	const int32 Expected = FMath::RoundToInt32(DuskiteRow.RockShare * PlainRock / static_cast<float>(GroupCells));
-	const TArray<int32> Ids = GetTableDepositIds(Grid);
-	const int32 Placed = Grid->GetPlacedDepositCount(DuskiteId);
-	UE_LOG(LogRogueRigs, Display, TEXT("RogueRigs.Ore.Placement: %d Duskite deposits on arena_m1_fine (%d rock blocks, expected %d)."), Placed, PlainRock, Expected);
-	AddInfo(FString::Printf(TEXT("%d Duskite deposits on arena_m1_fine (%d rock blocks, expected %d)"), Placed, PlainRock, Expected));
-	TestEqual(TEXT("placed count = RockShare x rock / GroupSize^2"), Placed, Expected);
-	TestEqual(TEXT("one table deposit per placed count"), Ids.Num(), Placed);
-	TestEqual(TEXT("no deposit without the table"), GetTableDepositIds(Plain).Num(), 0);
+	const TCHAR* const Layouts[] = { FineLayoutName, TEXT("arena_l2"), TEXT("arena_l3"), TEXT("arena_l4") };
+	const int32 Baseline[] = { 359, 375, 387, 381 };
 
-	// Shape and overlap: each deposit is a 2 x 2 square of Duskite, every cell was rock in the plain layout (never heal ore,
-	// barrel, floor or void), no cell in two deposits, and the cell's id is its deposit.
-	TSet<FIntPoint> Seen;
-	int32 Errors = 0;
-	for (const int32 Id : Ids)
+	for (int32 LayoutIndex = 0; LayoutIndex < UE_ARRAY_COUNT(Layouts); ++LayoutIndex)
 	{
-		const FRRGridDeposit& Deposit = *Grid->GetDeposit(Id);
-		FIntPoint Min(TNumericLimits<int32>::Max(), TNumericLimits<int32>::Max());
-		FIntPoint Max(TNumericLimits<int32>::Min(), TNumericLimits<int32>::Min());
-		bool bOk = Deposit.Cells.Num() == GroupCells && Deposit.OreId == DuskiteId && Deposit.CellType == ERRCellType::Ore && Deposit.ChunkValue == DuskiteRow.ChunkValue;
-		for (const FIntPoint& Cell : Deposit.Cells)
+		const FString Layout = Layouts[LayoutIndex];
+		FTestWorld TestWorld;
+		ARRArenaGrid* Grid = SpawnOreGrid(*this, TestWorld, /*bPlaceDeposits*/ true, 1, Layout);
+		ARRArenaGrid* Plain = SpawnOreGrid(*this, TestWorld, /*bPlaceDeposits*/ false, 1, Layout);
+		ARRArenaGrid* Same = SpawnOreGrid(*this, TestWorld, /*bPlaceDeposits*/ true, 1, Layout);
+		if (!Grid || !Plain || !Same)
 		{
-			Min = FIntPoint(FMath::Min(Min.X, Cell.X), FMath::Min(Min.Y, Cell.Y));
-			Max = FIntPoint(FMath::Max(Max.X, Cell.X), FMath::Max(Max.Y, Cell.Y));
-			bool bAlreadySeen = false;
-			Seen.Add(Cell, &bAlreadySeen);
-			bOk &= !bAlreadySeen && Grid->GetCellType(Cell) == ERRCellType::Ore && Plain->GetCellType(Cell) == ERRCellType::Rock
-				&& Grid->GetDepositId(Cell) == Id && Grid->IsTableDepositCell(Cell);
+			return false;
 		}
-		bOk &= Max - Min == FIntPoint(DuskiteRow.GroupSize - 1, DuskiteRow.GroupSize - 1);
-		if (!bOk && ++Errors <= 5)
+		const FIntPoint GridSize = Grid->GetGridSize();
+		auto IsOpenIn = [Plain, GridSize](FIntPoint Cell)
 		{
-			AddError(FString::Printf(TEXT("deposit %d is not a GroupSize square of Duskite on rock (%d cells, from %s to %s)"), Id, Deposit.Cells.Num(), *Min.ToString(), *Max.ToString()));
-		}
-	}
-	TestEqual(TEXT("every deposit is a GroupSize square of Duskite on former rock"), Errors, 0);
-	TestEqual(TEXT("Duskite cells = GroupSize^2 x deposits"), Seen.Num(), GroupCells * Ids.Num());
+			const bool bInside = Cell.X >= 0 && Cell.Y >= 0 && Cell.X < GridSize.X && Cell.Y < GridSize.Y;
+			const ERRCellType Type = bInside ? Plain->GetCellType(Cell) : ERRCellType::Void;
+			return Type == ERRCellType::Floor || Type == ERRCellType::Spawn;
+		};
 
-	// Heal veins and barrels are untouched: same cells as the plain build.
-	int32 Changed = 0;
-	for (int32 Y = 0; Y < 240; ++Y)
-	{
-		for (int32 X = 0; X < 240; ++X)
+		// Group the table deposits by vein, in placement order (deposit ids follow the walk).
+		const TArray<int32> Ids = GetTableDepositIds(Grid);
+		const int32 VeinCount = Grid->GetPlacedVeinCount(DuskiteId);
+		TArray<TArray<int32>> Veins;
+		Veins.SetNum(VeinCount);
+		int32 Errors = 0;
+		TSet<FIntPoint> Seen;
+		for (const int32 Id : Ids)
 		{
-			const ERRCellType PlainType = Plain->GetCellType(FIntPoint(X, Y));
-			if ((PlainType == ERRCellType::HealOre || PlainType == ERRCellType::Barrel) && Grid->GetCellType(FIntPoint(X, Y)) != PlainType)
+			const FRRGridDeposit& Deposit = *Grid->GetDeposit(Id);
+			FIntPoint Min(TNumericLimits<int32>::Max(), TNumericLimits<int32>::Max());
+			FIntPoint Max(TNumericLimits<int32>::Min(), TNumericLimits<int32>::Min());
+			bool bOk = Deposit.Cells.Num() == GroupCells && Deposit.OreId == DuskiteId && Deposit.CellType == ERRCellType::Ore
+				&& Deposit.ChunkValue == DuskiteRow.ChunkValue && Veins.IsValidIndex(Deposit.VeinId);
+			for (const FIntPoint& Cell : Deposit.Cells)
 			{
-				++Changed;
+				Min = FIntPoint(FMath::Min(Min.X, Cell.X), FMath::Min(Min.Y, Cell.Y));
+				Max = FIntPoint(FMath::Max(Max.X, Cell.X), FMath::Max(Max.Y, Cell.Y));
+				bool bAlreadySeen = false;
+				Seen.Add(Cell, &bAlreadySeen);
+				bOk &= !bAlreadySeen && Grid->GetCellType(Cell) == ERRCellType::Ore && Plain->GetCellType(Cell) == ERRCellType::Rock
+					&& Grid->GetDepositId(Cell) == Id && Grid->IsTableDepositCell(Cell);
+			}
+			bOk &= Max - Min == FIntPoint(Size - 1, Size - 1);
+			if (bOk)
+			{
+				Veins[Deposit.VeinId].Add(Id);
+			}
+			else if (++Errors <= 5)
+			{
+				AddError(FString::Printf(TEXT("%s: deposit %d is not a GroupSize square of Duskite on rock in a vein (%d cells, vein %d)"), *Layout, Id, Deposit.Cells.Num(), Deposit.VeinId));
 			}
 		}
-	}
-	TestEqual(TEXT("heal ore and barrel cells unchanged"), Changed, 0);
+		TestEqual(*FString::Printf(TEXT("%s: every deposit is a GroupSize square of Duskite on former rock, in a vein"), *Layout), Errors, 0);
+		TestEqual(*FString::Printf(TEXT("%s: one table deposit per placed count"), *Layout), Ids.Num(), Grid->GetPlacedDepositCount(DuskiteId));
 
-	// Deterministic: same layout, table and seed give the same deposits.
-	const TArray<int32> SameIds = GetTableDepositIds(Same);
-	bool bSame = SameIds.Num() == Ids.Num();
-	for (int32 Index = 0; bSame && Index < Ids.Num(); ++Index)
-	{
-		bSame = Grid->GetDeposit(Ids[Index])->Cells == Same->GetDeposit(SameIds[Index])->Cells;
-	}
-	TestTrue(TEXT("same seed, same deposits"), bSame);
-
-	// Mining unit: every block of a deposit returns its 4 blocks, never a touching deposit's (deposits may touch).
-	int32 Touching = 0;
-	int32 WrongUnits = 0;
-	TArray<FIntPoint> Unit;
-	for (const int32 Id : Ids)
-	{
-		for (const FIntPoint& Cell : Grid->GetDeposit(Id)->Cells)
+		// A1: each vein is a chain of squares GroupSize apart, straight or with one bend, starting on an open floor face; veins
+		// never touch (no Duskite of another vein in the 8-neighbourhood), so no isolated deposit remains.
+		const FVector SpawnCenter = Grid->GetCellCenter(Grid->GetSpawnCell().X, Grid->GetSpawnCell().Y);
+		TMap<int32, int32> LengthCounts;
+		int32 ShapeErrors = 0;
+		int32 Bent = 0;
+		int32 Crossing = 0;
+		double Nearest = TNumericLimits<double>::Max();
+		TArray<TPair<double, int32>> VeinDistances;
+		for (int32 Vein = 0; Vein < Veins.Num(); ++Vein)
 		{
-			if (Grid->GetDepositCells(Cell, Unit) != 4 || !Unit.ContainsByPredicate([Id, Grid](const FIntPoint& C) { return Grid->GetDepositId(C) == Id; }))
+			const TArray<int32>& Chain = Veins[Vein];
+			TArray<FIntPoint> Anchors;
+			for (const int32 Id : Chain)
 			{
-				++WrongUnits;
+				FIntPoint Anchor(TNumericLimits<int32>::Max(), TNumericLimits<int32>::Max());
+				for (const FIntPoint& Cell : Grid->GetDeposit(Id)->Cells)
+				{
+					Anchor = FIntPoint(FMath::Min(Anchor.X, Cell.X), FMath::Min(Anchor.Y, Cell.Y));
+				}
+				Anchors.Add(Anchor);
 			}
-			for (const FIntPoint Step : { FIntPoint(1, 0), FIntPoint(0, 1) })
+			LengthCounts.FindOrAdd(Chain.Num())++;
+			bool bOk = Chain.Num() >= DuskiteRow.VeinLengthMin && Chain.Num() <= DuskiteRow.VeinLengthMax;
+			int32 Turns = 0;
+			for (int32 K = 1; K < Anchors.Num(); ++K)
 			{
-				const int32 Other = Grid->GetDepositId(Cell + Step);
-				Touching += Other != INDEX_NONE && Other != Id ? 1 : 0;
+				const FIntPoint Step = Anchors[K] - Anchors[K - 1];
+				bOk &= FMath::Abs(Step.X) + FMath::Abs(Step.Y) == Size && (Step.X == 0 || Step.Y == 0);
+				if (K >= 2 && Step != Anchors[K - 1] - Anchors[K - 2])
+				{
+					++Turns;
+				}
+			}
+			bOk &= Turns <= 1;
+			Bent += Turns > 0 ? 1 : 0;
+			// Start: the side of the first square facing away from the second is open floor along its whole width.
+			if (Anchors.Num() >= 2)
+			{
+				const FIntPoint Dir = (Anchors[1] - Anchors[0]) / Size;
+				bool bBackOpen = true;
+				for (int32 K = 0; K < Size; ++K)
+				{
+					const FIntPoint Back = Dir.X != 0
+						? FIntPoint(Dir.X > 0 ? Anchors[0].X - 1 : Anchors[0].X + Size, Anchors[0].Y + K)
+						: FIntPoint(Anchors[0].X + K, Dir.Y > 0 ? Anchors[0].Y - 1 : Anchors[0].Y + Size);
+					bBackOpen &= IsOpenIn(Back);
+				}
+				bOk &= bBackOpen;
+				const FIntPoint LastDir = (Anchors.Last() - Anchors[Anchors.Num() - 2]) / Size;
+				const FIntPoint Front = Anchors.Last() + LastDir * Size;
+				bool bOut = false;
+				for (int32 DY = 0; DY < Size; ++DY)
+				{
+					for (int32 DX = 0; DX < Size; ++DX)
+					{
+						bOut |= IsOpenIn(Front + FIntPoint(DX, DY));
+					}
+				}
+				Crossing += bOut ? 1 : 0;
+			}
+			// No Duskite of another vein around any cell of this vein.
+			for (const int32 Id : Chain)
+			{
+				for (const FIntPoint& Cell : Grid->GetDeposit(Id)->Cells)
+				{
+					for (int32 DY = -1; DY <= 1; ++DY)
+					{
+						for (int32 DX = -1; DX <= 1; ++DX)
+						{
+							const int32 Other = Grid->GetDepositId(Cell + FIntPoint(DX, DY));
+							bOk &= Other == INDEX_NONE || !Grid->GetDeposit(Other)->bPlacedFromTable || Grid->GetDeposit(Other)->VeinId == Vein;
+						}
+					}
+				}
+			}
+			double VeinNearest = TNumericLimits<double>::Max();
+			for (const int32 Id : Chain)
+			{
+				VeinNearest = FMath::Min(VeinNearest, FVector::Dist2D(GetDepositCenter(Grid, *Grid->GetDeposit(Id)), SpawnCenter));
+			}
+			Nearest = FMath::Min(Nearest, VeinNearest);
+			VeinDistances.Emplace(VeinNearest, Chain.Num());
+			if (!bOk && ++ShapeErrors <= 5)
+			{
+				AddError(FString::Printf(TEXT("%s: vein %d (%d deposits from %s) breaks the vein shape (length, chain, one bend, floor start, no touching vein)"),
+					*Layout, Vein, Chain.Num(), Anchors.Num() > 0 ? *Anchors[0].ToString() : TEXT("-")));
 			}
 		}
-	}
-	AddInfo(FString::Printf(TEXT("%d touching deposit edges"), Touching));
-	TestEqual(TEXT("each deposit block mines exactly its 4 blocks"), WrongUnits, 0);
+		TestEqual(*FString::Printf(TEXT("%s: every vein has the vein shape"), *Layout), ShapeErrors, 0);
 
-	// Consoles mark every rock in their zone, table deposit blocks included (objective-console, owner 2026-10-13).
-	if (Ids.Num() > 0)
-	{
-		const FIntPoint Center = Grid->GetDeposit(Ids[0])->Cells[0];
-		const TArray<FIntPoint> Markable = GetDefault<ARRConsole>()->FindMarkableCells(Grid, Center);
-		TestTrue(TEXT("console marks rocks around a deposit"), Markable.Num() > 0);
-		TestTrue(TEXT("console marks the deposit block at its centre"), Markable.Contains(Center));
-	}
+		// A2: about 14 veins (12 to 16) and about 300 Duskite (250 to 350).
+		const int32 Duskite = Ids.Num() * GroupCells * DuskiteRow.ChunkValue;
+		TestTrue(*FString::Printf(TEXT("%s: 12 to 16 veins (%d)"), *Layout, VeinCount), VeinCount >= 12 && VeinCount <= 16);
+		TestTrue(*FString::Printf(TEXT("%s: 250 to 350 Duskite (%d)"), *Layout, Duskite), Duskite >= 250 && Duskite <= 350);
 
-	// Colour (task-100-01): row Duskite has alpha 0, so no deposit carries a colour and the grid writes no ore colour into the
-	// instance custom data; the crystals keep the violet of their own material.
-	int32 Coloured = 0;
-	for (const int32 Id : Ids)
-	{
-		Coloured += Grid->GetDeposit(Id)->bHasColor ? 1 : 0;
+		// A5 figures (information): lengths, crossings, nearest vein to the spawn, mean length per third of the distance range.
+		FString Lengths;
+		LengthCounts.KeySort([](int32 A, int32 B) { return A < B; });
+		for (const TPair<int32, int32>& Pair : LengthCounts)
+		{
+			Lengths += FString::Printf(TEXT(" %dx%d"), Pair.Value, Pair.Key);
+		}
+		VeinDistances.Sort([](const TPair<double, int32>& A, const TPair<double, int32>& B) { return A.Key < B.Key; });
+		FString Thirds;
+		for (int32 Third = 0; Third < 3; ++Third)
+		{
+			const int32 From = VeinDistances.Num() * Third / 3;
+			const int32 To = VeinDistances.Num() * (Third + 1) / 3;
+			int32 Sum = 0;
+			for (int32 K = From; K < To; ++K)
+			{
+				Sum += VeinDistances[K].Value;
+			}
+			Thirds += FString::Printf(TEXT(" %.1f"), To > From ? static_cast<float>(Sum) / (To - From) : 0.f);
+		}
+		const FString Figures = FString::Printf(TEXT("%s: %d veins, %d deposits, %d Duskite (baseline %d single deposits = %d); lengths (count x deposits):%s; %d bent, %d crossing; nearest vein to spawn %.0f uu; mean length near/mid/far third:%s"),
+			*Layout, VeinCount, Ids.Num(), Duskite, Baseline[LayoutIndex], Baseline[LayoutIndex] * GroupCells, *Lengths, Bent, Crossing, Nearest, *Thirds);
+		UE_LOG(LogRogueRigs, Display, TEXT("RogueRigs.Ore.Placement: %s"), *Figures);
+		AddInfo(Figures);
+
+		// A4: heal veins and barrels untouched (same cells as the plain build).
+		int32 Changed = 0;
+		for (int32 Y = 0; Y < GridSize.Y; ++Y)
+		{
+			for (int32 X = 0; X < GridSize.X; ++X)
+			{
+				const ERRCellType PlainType = Plain->GetCellType(FIntPoint(X, Y));
+				if ((PlainType == ERRCellType::HealOre || PlainType == ERRCellType::Barrel) && Grid->GetCellType(FIntPoint(X, Y)) != PlainType)
+				{
+					++Changed;
+				}
+			}
+		}
+		TestEqual(*FString::Printf(TEXT("%s: heal ore and barrel cells unchanged"), *Layout), Changed, 0);
+		TestEqual(*FString::Printf(TEXT("%s: no deposit without the table"), *Layout), GetTableDepositIds(Plain).Num(), 0);
+
+		// Deterministic: same layout, table and seed give the same deposits.
+		const TArray<int32> SameIds = GetTableDepositIds(Same);
+		bool bSame = SameIds.Num() == Ids.Num();
+		for (int32 Index = 0; bSame && Index < Ids.Num(); ++Index)
+		{
+			bSame = Grid->GetDeposit(Ids[Index])->Cells == Same->GetDeposit(SameIds[Index])->Cells;
+		}
+		TestTrue(*FString::Printf(TEXT("%s: same seed, same deposits"), *Layout), bSame);
+
+		if (LayoutIndex != 0)
+		{
+			continue;
+		}
+
+		// Level 1 only. Mining unit: every block of a deposit returns its 4 blocks, never a neighbouring deposit's.
+		int32 WrongUnits = 0;
+		TArray<FIntPoint> Unit;
+		for (const int32 Id : Ids)
+		{
+			for (const FIntPoint& Cell : Grid->GetDeposit(Id)->Cells)
+			{
+				if (Grid->GetDepositCells(Cell, Unit) != GroupCells || !Unit.ContainsByPredicate([Id, Grid](const FIntPoint& C) { return Grid->GetDepositId(C) == Id; }))
+				{
+					++WrongUnits;
+				}
+			}
+		}
+		TestEqual(TEXT("each deposit block mines exactly its 4 blocks"), WrongUnits, 0);
+
+		// Consoles mark every rock in their zone, table deposit blocks included (objective-console, owner 2026-10-13).
+		if (Ids.Num() > 0)
+		{
+			const FIntPoint Center = Grid->GetDeposit(Ids[0])->Cells[0];
+			const TArray<FIntPoint> Markable = GetDefault<ARRConsole>()->FindMarkableCells(Grid, Center);
+			TestTrue(TEXT("console marks rocks around a deposit"), Markable.Num() > 0);
+			TestTrue(TEXT("console marks the deposit block at its centre"), Markable.Contains(Center));
+		}
+
+		// Colour (task-100-01): row Duskite has alpha 0, so no deposit carries a colour.
+		int32 Coloured = 0;
+		for (const int32 Id : Ids)
+		{
+			Coloured += Grid->GetDeposit(Id)->bHasColor ? 1 : 0;
+		}
+		TestEqual(TEXT("no Duskite deposit writes a colour"), Coloured, 0);
 	}
-	TestEqual(TEXT("no Duskite deposit writes a colour"), Coloured, 0);
 	return true;
 }
 
@@ -544,7 +672,7 @@ bool FRROreHealVeinTest::RunTest(const FString& Parameters)
 		return false;
 	}
 	TestEqual(TEXT("row Heal is the HealOre block type"), HealRow.CellType, ERRCellType::HealOre);
-	TestNearlyEqual(TEXT("row Heal never placed on rock (veins come from the layout)"), HealRow.RockShare, 0.f);
+	TestNearlyEqual(TEXT("row Heal never placed on rock (veins come from the layout)"), static_cast<float>(HealRow.VeinBlockTarget), 0.f);
 	TestTrue(TEXT("row Heal: HealValue > 0 HP per pickup"), HealRow.HealValue > 0.f);
 	TestTrue(TEXT("row Heal writes no colour (alpha 0)"), HealRow.Color.A <= 0.f);
 

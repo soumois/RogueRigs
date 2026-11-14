@@ -1,4 +1,4 @@
-// Rogue Rigs - DataTable row holding one ore type (OreTypes.csv): share of the rock, deposit size, chunk value, heal value, colour.
+// Rogue Rigs - DataTable row holding one ore type (OreTypes.csv): veins (target blocks, vein count cap, length range), deposit size, chunk value, heal value, colour.
 
 #pragma once
 
@@ -9,8 +9,9 @@
 
 /**
  * One row of Content/RogueRigs/Data/Tables/OreTypes.csv (row name = ore id, e.g. Duskite). Column names match the property
- * names. Read by ARRArenaGrid at build: RockShare of the layout's rock blocks become deposits of GroupSize x GroupSize blocks
- * of CellType, placed deterministically from the cell and the grid's OreSeed (ore-blocks, owner 2026-10-10).
+ * names. Read by ARRArenaGrid at build: the row's veins (task-552, ore-blocks owner 2026-11-14) are strips GroupSize cells wide
+ * of GroupSize x GroupSize deposits of CellType in a row, each starting at a floor face and running into the rock, placed
+ * deterministically from the layout and the grid's OreSeed, never from the spawn position.
  */
 USTRUCT(BlueprintType)
 struct ROGUERIGS_API FRROreTypeRow : public FTableRowBase
@@ -21,9 +22,24 @@ struct ROGUERIGS_API FRROreTypeRow : public FTableRowBase
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ore Type")
 	ERRCellType CellType = ERRCellType::Ore;
 
-	/** Share of the layout's rock blocks turned into this ore (0.08 = 8 %); the deposit count is RockShare x rock blocks / GroupSize^2, rounded. 0 = never placed. */
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ore Type", meta = (ClampMin = "0", ClampMax = "1"))
-	float RockShare = 0.f;
+	/**
+	 * Ore blocks the veins of this type aim for on a layout (task-552: 300, about 300 Duskite at ChunkValue 1). Veins are
+	 * placed until their blocks reach this target or VeinCountMax veins stand; the last vein may overshoot it. 0 = never placed.
+	 */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ore Type", meta = (ClampMin = "0"))
+	int32 VeinBlockTarget = 0;
+
+	/** Most veins of this type on a layout (task-552: 16, top of the decided 12 to 16). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ore Type", meta = (ClampMin = "0"))
+	int32 VeinCountMax = 0;
+
+	/** Fewest deposits in a vein (task-552: 3). Lengths are drawn from a shuffled bag of every value from VeinLengthMin to VeinLengthMax. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ore Type", meta = (ClampMin = "1"))
+	int32 VeinLengthMin = 3;
+
+	/** Most deposits in a vein (task-552: 8). A vein that comes out on the far floor face of a thin rock mass ends there, shorter. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ore Type", meta = (ClampMin = "1"))
+	int32 VeinLengthMax = 8;
 
 	/** Side of a deposit in blocks (2 = 2 x 2). Every block of a deposit is mined as one. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ore Type", meta = (ClampMin = "1"))

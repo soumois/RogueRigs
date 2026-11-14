@@ -260,7 +260,7 @@ struct FRRGridDepositVisual
 
 /**
  * One deposit: blocks of one type mined as one (ore-blocks, heal-ore). Ore table deposits are GroupSize x GroupSize squares
- * placed at build (OreTypes.csv); layout veins (ore or heal ore cells written in the layout) are their 4-connected groups.
+ * laid in veins at build (OreTypes.csv, task-552); layout veins (ore or heal ore cells written in the layout) are their 4-connected groups.
  * A deposit is identified by its id (index in ARRArenaGrid::Deposits), never by neighbouring blocks: deposits may touch.
  */
 USTRUCT(BlueprintType)
@@ -299,6 +299,10 @@ struct FRRGridDeposit
 	/** True when the deposit came from the ore table placement (not from the layout file). */
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Deposit")
 	bool bPlacedFromTable = false;
+
+	/** Vein of the ore table placement the deposit belongs to (task-552: index in placement order, per ore type); INDEX_NONE for layout veins. */
+	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Deposit")
+	int32 VeinId = INDEX_NONE;
 
 	/**
 	 * Pickups already popped from the deposit (task-235-01, loot over the dig): out of ARRArenaGrid::GetDepositPickupCount;
@@ -453,6 +457,10 @@ public:
 	/** Number of deposits placed from the ore table row OreId at the last build. */
 	UFUNCTION(BlueprintPure, Category = "Grid|Deposits")
 	int32 GetPlacedDepositCount(FName OreId) const;
+
+	/** Number of veins placed from the ore table row OreId at the last build (task-552). */
+	UFUNCTION(BlueprintPure, Category = "Grid|Deposits")
+	int32 GetPlacedVeinCount(FName OreId) const;
 
 	/** Index of the first of the 3 per-instance custom data floats (R, G, B) holding the ore colour on deposit block HISMs. */
 	UFUNCTION(BlueprintPure, Category = "Grid|Deposits")
@@ -761,14 +769,23 @@ protected:
 
 	/**
 	 * Builds Deposits and CellDepositId from the freshly loaded Cells: first the layout veins (4-connected Ore and HealOre
-	 * groups, as the former vein flood fill), then, when bPlaceOreDeposits, every OreTypes.csv row with a RockShare: its
-	 * deposits of GroupSize x GroupSize rock blocks (turned into the row CellType), chosen by a hash of the anchor cell, OreSeed
-	 * and the ore id, so the result depends only on the layout, the table and the seed. Logs the count per ore type.
+	 * groups, as the former vein flood fill), then, when bPlaceOreDeposits, every OreTypes.csv row with a VeinBlockTarget: its
+	 * veins of GroupSize x GroupSize deposits on rock (turned into the row CellType, PlaceOreVeins), chosen by hashes of the
+	 * start cell, OreSeed, the ore id and the layout name, so the result depends only on the layout, the table and the seed
+	 * (never on the spawn position, owner 2026-11-14). Logs the veins and deposits per ore type.
 	 */
 	void BuildDeposits();
 
-	/** Places the deposits of one ore type row on rock blocks (see BuildDeposits); OriginalRockCount sets the target. Returns the count placed. */
-	int32 PlaceOreDeposits(FName OreId, const FRROreTypeRow& Row, int32 OriginalRockCount);
+	/**
+	 * Places the veins of one ore type row (task-552, ore-blocks owner 2026-11-14). A vein is a strip GroupSize cells wide of
+	 * GroupSize x GroupSize deposits in a row: it starts on a square of rock whose back side touches open floor (Floor or
+	 * Spawn) along its whole width and runs away from it, straight or with one bend (a drawn bend, or one forced bend on an
+	 * obstacle), for its drawn length; it ends early, crossing the mass, when its next square reaches open floor (kept when at
+	 * least VeinLengthMin long). Every square is all rock with no other vein's ore in its 8-neighbourhood (veins never touch).
+	 * Lengths come from a shuffled bag of VeinLengthMin..VeinLengthMax; starts are tried in hash order. Veins are added until
+	 * their blocks reach VeinBlockTarget or VeinCountMax veins stand. Returns the deposits placed; OutVeins the veins.
+	 */
+	int32 PlaceOreVeins(FName OreId, const FRROreTypeRow& Row, int32& OutVeins);
 
 	/** Writes the ore colour of every deposit with a row into the custom data of its rendering instances (OreColorCustomDataIndex). */
 	void WriteDepositColors();
@@ -1575,6 +1592,10 @@ protected:
 	/** Deposits placed per ore type row at the last build. */
 	UPROPERTY(VisibleInstanceOnly, Transient, Category = "Grid|State")
 	TMap<FName, int32> PlacedDepositCounts;
+
+	/** Veins placed per ore type row at the last build (task-552). */
+	UPROPERTY(VisibleInstanceOnly, Transient, Category = "Grid|State")
+	TMap<FName, int32> PlacedVeinCounts;
 
 	/** Dig drops already spawned per cell, row-major; compared with the DropInterval multiples crossed. */
 	UPROPERTY(Transient)

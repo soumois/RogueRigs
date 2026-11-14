@@ -162,6 +162,7 @@ void ARRArenaGrid::ResetToEmpty()
 	CellDepositId.Reset();
 	Deposits.Reset();
 	PlacedDepositCounts.Reset();
+	PlacedVeinCounts.Reset();
 	ShakingCells.Reset();
 	ClearBarrelFuses();
 	ClearPendingCellDestructions();
@@ -279,6 +280,7 @@ void ARRArenaGrid::BuildDeposits()
 	CellDepositId.Init(INDEX_NONE, Cells.Num());
 	Deposits.Reset();
 	PlacedDepositCounts.Reset();
+	PlacedVeinCounts.Reset();
 
 	// Ore type rows sorted by id, so placement order (and result) never depends on the table's map order.
 	const UDataTable* Table = FRRBaseStatsLoader::GetCachedTable(OreTypesPath, FRROreTypeRow::StaticStruct());
@@ -335,54 +337,71 @@ void ARRArenaGrid::BuildDeposits()
 		}
 	}
 
-	// 2. Ore table deposits on the layout rock; every row's share is taken from the rock count before any placement.
+	// 2. Ore table veins on the layout rock (task-552).
 	if (!bPlaceOreDeposits)
 	{
 		return;
 	}
-	int32 RockCount = 0;
-	for (const ERRCellType Type : Cells)
-	{
-		RockCount += Type == ERRCellType::Rock ? 1 : 0;
-	}
 	for (const TPair<FName, const FRROreTypeRow*>& Row : Rows)
 	{
-		if (Row.Value->RockShare <= 0.f)
+		if (Row.Value->VeinBlockTarget <= 0 || Row.Value->VeinCountMax <= 0)
 		{
 			continue;
 		}
-		const int32 Placed = PlaceOreDeposits(Row.Key, *Row.Value, RockCount);
+		int32 Veins = 0;
+		const int32 Placed = PlaceOreVeins(Row.Key, *Row.Value, Veins);
 		PlacedDepositCounts.Add(Row.Key, Placed);
-		UE_LOG(LogRogueRigs, Log, TEXT("ARRArenaGrid %s: %d %s deposits of %d x %d placed on layout %s (share %.3f of %d rock blocks, seed %d)."),
-			*GetName(), Placed, *Row.Key.ToString(), Row.Value->GroupSize, Row.Value->GroupSize, *LayoutName, Row.Value->RockShare, RockCount, OreSeed);
+		PlacedVeinCounts.Add(Row.Key, Veins);
+		const int32 Size = FMath::Max(1, Row.Value->GroupSize);
+		UE_LOG(LogRogueRigs, Log, TEXT("ARRArenaGrid %s: %d %s veins, %d deposits of %d x %d (%d blocks, target %d) placed on layout %s (seed %d)."),
+			*GetName(), Veins, *Row.Key.ToString(), Placed, Size, Size, Placed * Size * Size, Row.Value->VeinBlockTarget, *LayoutName, OreSeed);
 	}
 }
 
-int32 ARRArenaGrid::PlaceOreDeposits(FName OreId, const FRROreTypeRow& Row, int32 OriginalRockCount)
+int32 ARRArenaGrid::PlaceOreVeins(FName OreId, const FRROreTypeRow& Row, int32& OutVeins)
 {
+	using RRArenaGridPrivate::MixHash;
+	OutVeins = 0;
 	const int32 Size = FMath::Max(1, Row.GroupSize);
 	if (!IsBlockType(Row.CellType) || Row.CellType == ERRCellType::Rock || Row.CellType == ERRCellType::Barrel)
 	{
-		UE_LOG(LogRogueRigs, Error, TEXT("ARRArenaGrid: ore type %s has CellType %s, not an ore block type; no deposit placed."),
+		UE_LOG(LogRogueRigs, Error, TEXT("ARRArenaGrid: ore type %s has CellType %s, not an ore block type; no vein placed."),
 			*OreId.ToString(), *UEnum::GetValueAsString(Row.CellType));
 		return 0;
 	}
-	const int32 Target = FMath::RoundToInt32(Row.RockShare * OriginalRockCount / static_cast<float>(Size * Size));
-	if (Target <= 0 || GridWidth < Size || GridHeight < Size)
+	const int32 LengthMin = FMath::Max(1, Row.VeinLengthMin);
+	const int32 LengthMax = FMath::Max(LengthMin, Row.VeinLengthMax);
+	if (GridWidth < Size || GridHeight < Size)
 	{
 		return 0;
 	}
 
-	// Every anchor (top-left cell) whose Size x Size square is all rock, scored by a hash of the anchor, the seed and the ore id.
-	const uint32 OreHash = FCrc::StrCrc32(*OreId.ToString().ToLower());
-	const uint32 SeedHash = RRArenaGridPrivate::MixHash(static_cast<uint32>(OreSeed) ^ OreHash);
-	auto IsFreeRockSquare = [this, Size](int32 AnchorX, int32 AnchorY)
+	// Directions in the order +X, +Y, -X, -Y; a bend turns by one step either way.
+	static const FIntPoint Dirs[] = { FIntPoint(1, 0), FIntPoint(0, 1), FIntPoint(-1, 0), FIntPoint(0, -1) };
+	auto TypeAt = [this](int32 X, int32 Y)
+	{
+		return IsValidCell(FIntPoint(X, Y)) ? Cells[GetCellIndex(FIntPoint(X, Y))] : ERRCellType::Void;
+	};
+	auto IsOpen = [](ERRCellType Type) { return Type == ERRCellType::Floor || Type == ERRCellType::Spawn; };
+	// A square is free when all rock and no ore of another vein (or layout ore) lies in its 8-neighbourhood: veins never touch.
+	TSet<int32> OwnCells;
+	auto IsFreeSquare = [&](int32 X, int32 Y)
 	{
 		for (int32 DY = 0; DY < Size; ++DY)
 		{
 			for (int32 DX = 0; DX < Size; ++DX)
 			{
-				if (Cells[GetCellIndex(FIntPoint(AnchorX + DX, AnchorY + DY))] != ERRCellType::Rock)
+				if (TypeAt(X + DX, Y + DY) != ERRCellType::Rock)
+				{
+					return false;
+				}
+			}
+		}
+		for (int32 DY = -1; DY <= Size; ++DY)
+		{
+			for (int32 DX = -1; DX <= Size; ++DX)
+			{
+				if (TypeAt(X + DX, Y + DY) == Row.CellType && !OwnCells.Contains(GetCellIndex(FIntPoint(X + DX, Y + DY))))
 				{
 					return false;
 				}
@@ -390,63 +409,206 @@ int32 ARRArenaGrid::PlaceOreDeposits(FName OreId, const FRROreTypeRow& Row, int3
 		}
 		return true;
 	};
-	TArray<TPair<uint32, int32>> Candidates;
-	for (int32 Y = 0; Y + Size <= GridHeight; ++Y)
+	auto HasOpenCell = [&](int32 X, int32 Y)
 	{
-		for (int32 X = 0; X + Size <= GridWidth; ++X)
-		{
-			if (IsFreeRockSquare(X, Y))
-			{
-				const uint32 Score = RRArenaGridPrivate::MixHash(RRArenaGridPrivate::MixHash(SeedHash + static_cast<uint32>(X)) + static_cast<uint32>(Y));
-				Candidates.Emplace(Score, GetCellIndex(FIntPoint(X, Y)));
-			}
-		}
-	}
-	Candidates.Sort([](const TPair<uint32, int32>& A, const TPair<uint32, int32>& B)
-	{
-		return A.Key != B.Key ? A.Key < B.Key : A.Value < B.Value;
-	});
-
-	// Greedy in score order: an anchor is kept while its whole square is still rock (earlier deposits claim cells).
-	int32 Placed = 0;
-	for (const TPair<uint32, int32>& Candidate : Candidates)
-	{
-		if (Placed >= Target)
-		{
-			break;
-		}
-		const int32 AnchorX = Candidate.Value % GridWidth;
-		const int32 AnchorY = Candidate.Value / GridWidth;
-		if (!IsFreeRockSquare(AnchorX, AnchorY))
-		{
-			continue;
-		}
-		const int32 DepositId = Deposits.AddDefaulted();
-		FRRGridDeposit& Deposit = Deposits[DepositId];
-		Deposit.OreId = OreId;
-		Deposit.CellType = Row.CellType;
-		Deposit.ChunkValue = Row.ChunkValue;
-		Deposit.HealValue = Row.HealValue;
-		Deposit.Color = Row.Color;
-		Deposit.bHasColor = Row.Color.A > 0.f;
-		Deposit.bPlacedFromTable = true;
 		for (int32 DY = 0; DY < Size; ++DY)
 		{
 			for (int32 DX = 0; DX < Size; ++DX)
 			{
-				const FIntPoint Cell(AnchorX + DX, AnchorY + DY);
-				Cells[GetCellIndex(Cell)] = Row.CellType;
-				CellDepositId[GetCellIndex(Cell)] = DepositId;
-				Deposit.Cells.Add(Cell);
+				if (IsOpen(TypeAt(X + DX, Y + DY)))
+				{
+					return true;
+				}
 			}
 		}
-		++Placed;
-	}
-	if (Placed < Target)
+		return false;
+	};
+	// The back side of the square (opposite to the direction) is open floor along its whole width.
+	auto IsBackOpen = [&](int32 X, int32 Y, int32 Dir)
 	{
-		UE_LOG(LogRogueRigs, Warning, TEXT("ARRArenaGrid: only %d of %d %s deposits fit on layout %s."), Placed, Target, *OreId.ToString(), *LayoutName);
+		const FIntPoint D = Dirs[Dir];
+		for (int32 K = 0; K < Size; ++K)
+		{
+			const FIntPoint Back = D.X != 0
+				? FIntPoint(D.X > 0 ? X - 1 : X + Size, Y + K)
+				: FIntPoint(X + K, D.Y > 0 ? Y - 1 : Y + Size);
+			if (!IsOpen(TypeAt(Back.X, Back.Y)))
+			{
+				return false;
+			}
+		}
+		return true;
+	};
+
+	// Starts: every (square, direction) whose square is free rock and whose back side is open floor, scored by a hash of the
+	// square, the direction, the seed and the ore id (no spawn term: placement is fully random, owner 2026-11-14).
+	const uint32 OreHash = FCrc::StrCrc32(*OreId.ToString().ToLower());
+	const uint32 SeedHash = MixHash(static_cast<uint32>(OreSeed) ^ OreHash);
+	TArray<TPair<uint32, int32>> Starts;
+	for (int32 Y = 0; Y + Size <= GridHeight; ++Y)
+	{
+		for (int32 X = 0; X + Size <= GridWidth; ++X)
+		{
+			if (!IsFreeSquare(X, Y))
+			{
+				continue;
+			}
+			for (int32 Dir = 0; Dir < 4; ++Dir)
+			{
+				if (IsBackOpen(X, Y, Dir))
+				{
+					const uint32 Score = MixHash(MixHash(MixHash(SeedHash + static_cast<uint32>(X)) + static_cast<uint32>(Y)) + static_cast<uint32>(Dir));
+					Starts.Emplace(Score, GetCellIndex(FIntPoint(X, Y)) * 4 + Dir);
+				}
+			}
+		}
 	}
-	return Placed;
+	Starts.Sort([](const TPair<uint32, int32>& A, const TPair<uint32, int32>& B)
+	{
+		return A.Key != B.Key ? A.Key < B.Key : A.Value < B.Value;
+	});
+
+	// Lengths: a bag holding every length once, shuffled by a hash of the seed, the ore id and the layout name, refilled when empty.
+	uint32 BagHash = MixHash(SeedHash ^ FCrc::StrCrc32(*LayoutName.ToLower()));
+	TArray<int32> Bag;
+	auto DrawLength = [&]()
+	{
+		if (Bag.IsEmpty())
+		{
+			for (int32 Length = LengthMin; Length <= LengthMax; ++Length)
+			{
+				Bag.Add(Length);
+			}
+			for (int32 I = Bag.Num() - 1; I > 0; --I)
+			{
+				BagHash = MixHash(BagHash + 1u);
+				Bag.Swap(I, static_cast<int32>(BagHash % static_cast<uint32>(I + 1)));
+			}
+		}
+		return Bag.Pop(EAllowShrinking::No);
+	};
+
+	const int32 BlocksPerDeposit = Size * Size;
+	int32 PlacedDeposits = 0;
+	TArray<FIntPoint> Squares;
+	while (OutVeins < Row.VeinCountMax && PlacedDeposits * BlocksPerDeposit < Row.VeinBlockTarget)
+	{
+		const int32 Wanted = DrawLength();
+		bool bPlaced = false;
+		for (const TPair<uint32, int32>& Start : Starts)
+		{
+			const int32 StartDir = Start.Value % 4;
+			const int32 StartIndex = Start.Value / 4;
+			FIntPoint Pos(StartIndex % GridWidth, StartIndex / GridWidth);
+			OwnCells.Reset();
+			if (!IsFreeSquare(Pos.X, Pos.Y))
+			{
+				continue;
+			}
+			// Drawn bend: about half of the veins turn once after a random deposit (never before the second, so the vein first
+			// goes straight into the rock away from its floor face), to a random side.
+			const uint32 BendHash = MixHash(MixHash(Start.Key ^ 0x9e3779b9u));
+			int32 BendAt = (BendHash & 1u) != 0 && Wanted > 2 ? 2 + static_cast<int32>((BendHash >> 1) % static_cast<uint32>(Wanted - 2)) : Wanted;
+			const int32 TurnedDir = (StartDir + (((BendHash >> 16) & 1u) != 0 ? 1 : 3)) % 4;
+			int32 Dir = StartDir;
+			bool bCrossed = false;
+			Squares.Reset();
+			auto Claim = [&](FIntPoint Square)
+			{
+				for (int32 DY = 0; DY < Size; ++DY)
+				{
+					for (int32 DX = 0; DX < Size; ++DX)
+					{
+						OwnCells.Add(GetCellIndex(FIntPoint(Square.X + DX, Square.Y + DY)));
+					}
+				}
+				Squares.Add(Square);
+			};
+			Claim(Pos);
+			for (int32 Step = 1; Step < Wanted; ++Step)
+			{
+				if (Step == BendAt)
+				{
+					Dir = TurnedDir;
+				}
+				FIntPoint Next = Pos + Dirs[Dir] * Size;
+				if (!IsFreeSquare(Next.X, Next.Y))
+				{
+					if (HasOpenCell(Next.X, Next.Y))
+					{
+						bCrossed = true; // out on the far floor face: the vein crosses the mass and ends here
+						break;
+					}
+					if (BendAt < Wanted || Step < 2)
+					{
+						break; // already bent once, or still leaving the floor face
+					}
+					// Forced bend on an obstacle: the drawn side first, then the other.
+					bool bTurned = false;
+					for (const int32 TryDir : { TurnedDir, (TurnedDir + 2) % 4 })
+					{
+						const FIntPoint Side = Pos + Dirs[TryDir] * Size;
+						if (IsFreeSquare(Side.X, Side.Y))
+						{
+							Dir = TryDir;
+							BendAt = Step;
+							Next = Side;
+							bTurned = true;
+							break;
+						}
+					}
+					if (!bTurned)
+					{
+						break;
+					}
+				}
+				Claim(Next);
+				Pos = Next;
+			}
+			if (Squares.Num() < Wanted && !(bCrossed && Squares.Num() >= LengthMin))
+			{
+				continue;
+			}
+
+			const int32 VeinId = OutVeins;
+			for (const FIntPoint& Square : Squares)
+			{
+				const int32 DepositId = Deposits.AddDefaulted();
+				FRRGridDeposit& Deposit = Deposits[DepositId];
+				Deposit.OreId = OreId;
+				Deposit.CellType = Row.CellType;
+				Deposit.ChunkValue = Row.ChunkValue;
+				Deposit.HealValue = Row.HealValue;
+				Deposit.Color = Row.Color;
+				Deposit.bHasColor = Row.Color.A > 0.f;
+				Deposit.bPlacedFromTable = true;
+				Deposit.VeinId = VeinId;
+				for (int32 DY = 0; DY < Size; ++DY)
+				{
+					for (int32 DX = 0; DX < Size; ++DX)
+					{
+						const FIntPoint Cell(Square.X + DX, Square.Y + DY);
+						Cells[GetCellIndex(Cell)] = Row.CellType;
+						CellDepositId[GetCellIndex(Cell)] = DepositId;
+						Deposit.Cells.Add(Cell);
+					}
+				}
+			}
+			PlacedDeposits += Squares.Num();
+			++OutVeins;
+			bPlaced = true;
+			UE_LOG(LogRogueRigs, Verbose, TEXT("ARRArenaGrid: %s vein %d from %s, %d of %d deposits%s."),
+				*OreId.ToString(), VeinId, *Squares[0].ToString(), Squares.Num(), Wanted, bCrossed ? TEXT(", crosses the mass") : TEXT(""));
+			break;
+		}
+		if (!bPlaced)
+		{
+			UE_LOG(LogRogueRigs, Warning, TEXT("ARRArenaGrid: no room for a %s vein of %d deposits on layout %s (%d veins placed)."),
+				*OreId.ToString(), Wanted, *LayoutName, OutVeins);
+			break;
+		}
+	}
+	return PlacedDeposits;
 }
 
 void ARRArenaGrid::WriteDepositColors()
@@ -2201,6 +2363,12 @@ bool ARRArenaGrid::IsTableDepositCell(FIntPoint Cell) const
 int32 ARRArenaGrid::GetPlacedDepositCount(FName OreId) const
 {
 	const int32* Count = PlacedDepositCounts.Find(OreId);
+	return Count ? *Count : 0;
+}
+
+int32 ARRArenaGrid::GetPlacedVeinCount(FName OreId) const
+{
+	const int32* Count = PlacedVeinCounts.Find(OreId);
 	return Count ? *Count : 0;
 }
 
