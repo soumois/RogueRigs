@@ -3,7 +3,7 @@ id: task-558-01-preview
 description: "Art: Black box wreck look mockup, owner go"
 parent: task-558-black-boxes
 kind: task
-status: todo
+status: in-progress
 ---
 # Secondary objective type: buried black boxes to dig out: art
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-14T17:55:41Z
 - waiting_for: none
 - result: open
 

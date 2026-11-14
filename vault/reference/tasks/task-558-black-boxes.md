@@ -3,7 +3,7 @@ id: task-558-black-boxes
 description: "Global task: Second secondary objective type: Rig wrecks buried in rock, dug out by the drone, each popping a magenta data chip; runs after task-557."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Secondary objective type: buried black boxes to dig out
 
@@ -26,7 +26,7 @@ Owner, 2026-11-14 (verbatim): "Tu peux déjà poser les questions pour les piste
 - confirmed_by_owner: yes (2026-11-14, "Tout par défaut")
 - milestone: M2
 - next_step: task-558-01-preview
-- started: open
+- started: 2026-11-14T17:55:41Z
 - waiting_for: none
 - result: open
 
