@@ -34,7 +34,7 @@ ok pour tout le reste")
 - executor_usage: runs 1, turns 43, context start 16k peak 148k, resumes 0, 7 min, units 0.79 M, USD 2.30
 - planning_tokens: input 7, cache write 16919, cache read 242598, output 7458
 - planning_usage: a6d4903c "Plan Duskite veins and card balance" 1/8 (tasks 552, 553, 554, 555, 556, 557, 558, 559), units 0.08 M, USD 0.28
-- result: Done. Commit 10ddfb2e. sys-upgrades: ERRUpgradeSource, tier draw per source (GetTierWeights/DrawTier Source, OfferSource kept by Reroll), measured shares, chest QueueBonusChoice() with PendingSources and +3 luck removed, DrawStatCardsWithOwnerLuck Source (shop), entry points and UpgradeRarities.csv columns. Lint clean.
+- result: Done. Each card source draws its own rarity weights (UpgradeRarities.csv LevelUpWeight/ShopWeight/ChestWeight, k 0.1 kept); reroll keeps its screen's table; chest +3 luck removed. 10 000 draws, luck 0: level-up 87.78 % grey or green; shop 0 grey, 90.10 % blue+; chest 100 % blue+, 79.93 % purple+. Luck 5: blue+ level-up 12.22 to 25.35 %, shop 90.10 to 94.60 %; chest blue+ saturated at 100 % (A3 as written cannot hold for the chest), its purple+ rises 79.93 to 87.26 %. A5 unchanged (weapon-card, pierce, shop price tests pass). Build ok, 33 targeted tests pass. Commits 3141a705, 10ddfb2e.
 
 ## Questions
 Decided 2026-11-14 (owner "task-552
