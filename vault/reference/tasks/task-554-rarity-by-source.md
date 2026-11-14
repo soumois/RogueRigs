@@ -1,0 +1,42 @@
+---
+id: task-554-rarity-by-source
+description: "Global task: Own rarity weights per source: level-ups mostly grey and green, chest and shop blue and higher."
+parent: tasks-to-do-index
+kind: task
+status: wait-answers
+---
+# Card rarity weights by source: level-up low, chest and shop high
+
+- request: applique le 1,2,3
+
+Le 7 est clairement quelque chose que je veux implémenter, mais plus tard. ( tout comme le fait, que je voudrais rajouter des armes, des éléments et des catégories d'arme ( ex : laser, projectile, tour, explosive , ect ...))
+
+pour le 2, je n'avais pas encore d'amélioration de chance dans DRGS, prends en compte qu'avec de la chance en plus lorsqu'on implémentera l'amélioration de caractéristique entre les niveau, on pourrait avoir parfois de meilleur carte plus souvent. ( mais pour le niveau 0 de luck, tu peux te baser sur DRGS )
+
+Lead 3 as shown to the owner: "Haute rareté par source : level-up surtout gris et vert, bleu et plus via le coffre bonus et la boutique." DRGS counts in the relay brief of 2026-11-14 (33 level-up cards: 15 common, 14 uncommon, 1 rare, 1 epic, 1 legendary; loot crate 3 epic; shops 7 rare, 1 uncommon, 1 epic, 1 legendary).
+- goal: High-rarity cards come mostly from the bonus chest and the shop; level-up offers are mostly grey and green at luck 0, and luck still makes better cards more frequent on every source.
+- acceptance: A1 Level-up, run shop and bonus chest each draw from their own base weights (Q1). A2 Measured on 10 000 draws at luck 0: level-up at least 85 % grey or green; shop no grey and at least 75 % blue or higher; chest only blue or higher and at least 70 % purple or higher. A3 At luck 5 each source gives a higher share of blue or higher than at luck 0. A4 A reroll draws from the table of its own screen; the chest no longer adds +3 luck (Q2). A5 Unchanged: new-weapon cards on levels 5, 10, 15, effects always yellow, piercing blue and higher, shop prices. A6 Build and existing tests pass, only expectations broken by the change updated.
+- gdd_check: Read rarities, run-shop, objective-bonus-chest, xp-level-up, upgrades. Conflicts: rarities has one weight table for every source and the chest adds a temporary +3 luck; run-shop draws like a level-up: all three replaced (edits). Owner: luck 0 based on DRGS, luck formula weight x (1 + k luck)^rank kept (k 0.1) so more luck gives better cards more often; the stat improvement between levels that raises luck goes to the wishlist. Side effect to know: piercing (blue and higher, M2) becomes rare on level-ups. No code read; no capture since no layout or look changes.
+- verification_level: standard
+- family: comportement
+- confirmed_by_owner: no (plan and questions handed back 2026-11-14)
+- milestone: M2
+- next_step: task-554-01-weights
+- started: open
+- waiting_for: Owner answers Q1 to Q3 (weights per source, chest luck bonus, reroll table).
+- result: open
+
+## Questions
+Asked 2026-11-14, each with a default; open until the owner answers.
+- Q1 Poids de base gris / vert / bleu / violet / jaune à chance 0 : level-up 46/42/6/4/2 ; boutique 0/10/65/15/10 ; coffre bonus 0/0/20/60/20. La formule de chance actuelle reste appliquée partout. Défaut : ces poids.
+- Q2 Coffre bonus : son bonus temporaire de +3 chance est retiré, remplacé par sa propre table. Défaut : retiré.
+- Q3 Un reroll tire dans la table de son écran (level-up, boutique ou coffre). Défaut : oui.
+
+## Subtasks
+1. task-554-01-weights (vault/reference/tasks/task-554-rarity-by-source/task-554-01-weights.md) — cpp: Draw each card source from its own rarity weights, values in the rarity table
+2. task-554-02-doc (vault/reference/tasks/task-554-rarity-by-source/task-554-02-doc.md) — doc: Update the upgrade system doc for the per-source draw
+
+## Relations
+- [[tasks-to-do-index]] — parent index.
+- [[task-554-01-weights]] — step 1, cpp.
+- [[task-554-02-doc]] — step 2, doc.
