@@ -23,6 +23,10 @@ Uniform grey rim; geometric light-metal chips; tileable blob mask (cow spots); v
 - C++ ([[sys-grid]]): barrels render with a uniform scale from the mesh bounds (fits one cell and `BlockHeight`), bottom at z 0; `BarrelCollisionMesh` keeps the collision on the cylinder; barrel cells keep a floor slab (`HasFloorSlab`), so a destroyed barrel adds no second floor.
 - Fuse blink (task-197-03, provisional, owner 2026-10-16): `M_BarrelPaint` reads PerInstanceCustomData index 4 (`dataIndex` 4, default 0; the fuse progress 0..1 written by the grid, see [[sys-grid-barrels]]) and drives MP_EmissiveColor = lerp(BlinkColorOrange (1, 0.4, 0.05), BlinkColorWhite (1, 0.95, 0.85), blink) x blink x BlinkIntensity (3). blink = saturate(0.5 + 0.5 sin(2 pi phase)) x saturate(1000 x progress); phase = FuseDuration x (BlinkRateStart x p + (BlinkRateEnd - BlinkRateStart) x p^2 / 2), the integral of a rate rising linearly from BlinkRateStart 2 Hz to BlinkRateEnd 12 Hz over FuseDuration 1.5 s (keep equal to `BarrelFuseSeconds`), about 10.5 blinks per fuse. Parameters group FuseBlink, all on the master so every MI_Barrel_* inherits them; at progress 0 the emissive is exactly 0 (gate), and non-instanced meshes read the default 0, so ring, lid, cap and band instances keep their look without a switch. Orange follows [[color-code]] (red stays enemy fire). `bUsedWithInstancedStaticMeshes` set on the master. Compiles; not viewed in game (no capture) and the PIE fuse read-back is unverified: MCP cannot call `DestroyCell`.
 
+## Special barrel marker (task-559)
+- `Art/Meshes/special-barrel/SM_SpecialBarrelMarker.fbx` (Blender route, `Tools/art/blender/special_barrel_marker.py`, 256 triangles), built in SM_Barrel space so it takes the barrel render transform: a blue-white-blue band (z 102 to 122 cm, upper body, clear of the warning sign, 0.6 cm off the facets) and a white beacon on a mast at (-2, -21) on the lid (light top 222 cm, about 165 uu in game; mast added on owner choice 2026-11-14, "B : mât", so the light shows above the rock top). Slots band_blue, band_white, housing, beacon.
+- Unreal (`/Game/RogueRigs/Art/SpecialBarrel/`, `Tools/unreal/setup_special_barrel.py`): MI_SpecialBarrel_BandBlue (linear 0.014 / 0.078 / 0.69), BandWhite (0.80 / 0.80 / 0.78), Housing (0.06 / 0.065 / 0.075), instances of M_ArmoredCrate; beacon slot MI_ObjectiveBeacon (shared blinking white). Approved mockup: `Art/Source/special-barrel/20261114-215319-special-barrel-1.png`. Grid side: [[sys-objectives-special-barrels]].
+
 ## Open
 An unused third UV channel from the importer; two MapCheck usage-flag warnings on the sticker and warning materials, not re-run. `vault/assets/barrel.png` is the validated source image but no longer matches the mesh.
 
@@ -36,4 +40,5 @@ An unused third UV channel from the importer; two MapCheck usage-flag warnings o
 - [[sys-grid-barrels]] — the fuse progress custom data the body blink reads.
 - [[barrel-asset-history]] — task map, what was superseded, Kie credits spent.
 - [[art-style-guide]] — the texture charter A1 and the text rule A14.
+- [[sys-objectives-special-barrels]] — where the special barrel marker is drawn.
 - [[color-code]] — barrel orange and the warning-sign exception.

@@ -393,6 +393,7 @@ sys-objectives-ore-counter  reference/tech/systems/world/sys-objectives/sys-obje
 sys-objectives-run-flow  reference/tech/systems/world/sys-objectives/sys-objectives-run-flow.md
 sys-objectives-secondary  reference/tech/systems/world/sys-objectives/sys-objectives-secondary.md
 sys-objectives-shuttle  reference/tech/systems/world/sys-objectives/sys-objectives-shuttle.md
+sys-objectives-special-barrels  reference/tech/systems/world/sys-objectives/sys-objectives-special-barrels.md
 sys-options  reference/tech/systems/ui/sys-options.md
 sys-pause-menu  reference/tech/systems/ui/sys-pause-menu.md
 sys-pickups  reference/tech/systems/world/sys-pickups.md

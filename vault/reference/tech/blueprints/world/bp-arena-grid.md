@@ -28,6 +28,7 @@ kind: doc
 - rock_piece_variants (task-480-03): class defaults list SM_RockSlab_{Edge,Outer,Inner,Diagonal}_01 and _02 in RockPieceMeshes, Full_01 alone; set by Tools/unreal/rock_slab_variants_assign.py ([[tool-unreal-reimport]]). The existing corner hash picks the variant.
 - armored_crates (task-557-05): class default ArmoredCrateClass = BP_ArmoredCrate_C ([[bp-armored-crate]]); bPlaceArmoredCrates true and ArmoredCrateHeight 100 stay at the C++ defaults; the crate cells and their collision template are C++ ([[sys-objectives-secondary]]).
 - black_boxes (task-558-04): class default BlackBoxClass = BP_BlackBox_C ([[bp-black-box]]); BlackBoxChipClass stays at the C++ default BP_PickupXPBig, BlackBoxHealth 2 and BlackBoxChipHeight 60 at the C++ defaults; set headless by `Tools/unreal/setup_black_box.py` ([[sys-objectives-secondary]]).
+- special_barrels (task-559-02): class default SpecialBarrelMarkerMesh = /Game/RogueRigs/Art/SpecialBarrel/SM_SpecialBarrelMarker (band and mast beacon drawn over each special barrel with the barrel render transform, [[sys-objectives-special-barrels]], [[barrel-asset]]); set headless by `Tools/unreal/setup_special_barrel.py`, read back. Seen in -game: Saved/Captures/t559_04/c1_crop.png.
 
 ## Relations
 - [[bp-black-box]] — the black box display it spawns through BlackBoxClass.
@@ -43,3 +44,4 @@ kind: doc
 - [[bp-space-background]] — space background actor placed in the same map.
 - [[bp-asteroid-field]] — asteroid field actor placed in the same map.
 - [[bp-armored-crate]] — the crate Blueprint it spawns.
+- [[sys-objectives-special-barrels]] — the special barrel marker it holds.

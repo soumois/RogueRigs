@@ -22,6 +22,7 @@ kind: doc
 - [[sys-objectives-elite]] — elite robot objective: elite levels, trigger at 0.8, MakeElite, health events, open chest. Open to change elites.
 - [[sys-objectives-secondary]] — secondary objective per level: draw, counter, luck reward card, HUD panel, armored crate grid object. Open to change secondary objectives or crates.
 - [[sys-objectives-black-boxes]] — black boxes: BlackBox cells buried in rock, dug as one, data chip counted on pickup. Open to change black boxes.
+- [[sys-objectives-special-barrels]] — special barrels: Barrel cells made from rock in walls and rock masses, band and mast beacon marker, destruction count. Open to change special barrels.
 - [[sys-objectives-events]] — Blueprint events and HUD locator functions fed by the run flow. Open to wire objective visuals.
 - [[systems-index]] — parent index.
 - [[objective-console]] — gameplay spec of the console.
