@@ -34,7 +34,7 @@ ok pour tout le reste")
 - executor_usage: runs 1, turns 38, context start 16k peak 93k, resumes 0, 5 min, units 0.41 M, USD 1.19
 - planning_tokens: input 7, cache write 16919, cache read 242598, output 7458
 - planning_usage: a6d4903c "Plan Duskite veins and card balance" 1/8 (tasks 552, 553, 554, 555, 556, 557, 558, 559), units 0.08 M, USD 0.28
-- result: Done. sys-upgrades data line: TargetedValue per row replaces TargetedMultiplier 1.5, values cited from UpgradeValues.csv only (no copied numbers), GetUpgradeValue rule, pierce TargetedValue = GlobalValue; Relations note ValueLookup checks targeted > global. Lint clean. Commit ca0ca9c7.
+- result: A1 UpgradeValues.csv gives the Q1 values for every stat, target and tier, luck and pierce unchanged; A2 targeted > global for every weapon stat at equal tier (RogueRigs.Upgrades.ValueLookup); A3 one launch: level-up cards and pause stats show the new whole values (Saved/Captures/task553-values2/contact_sheet.png); A4 build ok, RogueRigs.Upgrades, Weapons.Pierce, Shotgun, Text pass. Row field TargetedMultiplier replaced by TargetedValue. sys-upgrades updated.
 
 ## Questions
 Decided 2026-11-14 (owner "task-552
