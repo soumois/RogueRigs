@@ -3,7 +3,7 @@ id: task-559-special-barrels
 description: "Global task: Third secondary objective type: marked company barrels hidden in walls and rock, X to destroy; runs after task-557."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Secondary objective type: special barrels to find and destroy
 
@@ -26,7 +26,7 @@ Owner, 2026-11-14 (verbatim): "Tu peux déjà poser les questions pour les piste
 - confirmed_by_owner: yes (2026-11-14, "Tout par défaut")
 - milestone: M2
 - next_step: task-559-01-preview
-- started: open
+- started: 2026-11-14T20:50:45Z
 - waiting_for: none
 - result: open
 
