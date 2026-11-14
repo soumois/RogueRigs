@@ -45,8 +45,8 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FRROnShopSlotBoughtSignature, int
  * Intermission shop (run-shop, intermission). Game instance subsystem driven by URRRunTransitionSubsystem: OpenShop when the
  * intermission starts (before OnIntermissionStarted, so the widget finds the offer at once), CloseShop on Continue or a run reset.
  *
- * Offer: URRShopSettings::ShopCardCount (5) stat cards drawn like a level-up offer with the miner's luck
- * (URRUpgradeComponent::DrawStatCardsWithOwnerLuck: no new-weapon card), each priced by its tier (URRShopSettings).
+ * Offer: URRShopSettings::ShopCardCount (5) stat cards drawn with the miner's luck and the shop rarity weights
+ * (URRUpgradeComponent::DrawStatCardsWithOwnerLuck, source Shop: no new-weapon card), each priced by its tier (URRShopSettings).
  * Buy: refused when the slot is empty, out of range or unaffordable; else applies the card to the miner
  * (URRUpgradeComponent::ApplyUpgrade), pays its price with URRRunFlowSubsystem::SpendOre (carried first, then secured; carried is
  * 0 at the intermission), adds it to the pending run snapshot (URRRunSubsystem::AppendCardToPendingSnapshot) so the next level's

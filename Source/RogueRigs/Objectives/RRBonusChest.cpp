@@ -523,11 +523,11 @@ void ARRBonusChest::GrantReward()
 	XPBurstChipsSpawned = SpawnXPBurst(ChipScalePop);
 	const int32 OreChunks = PopOreChunks();
 	URRLevelUpComponent* LevelUp = bMinerAlive ? Miner->GetLevelUp() : nullptr;
-	const bool bChoiceQueued = LevelUp && LevelUp->QueueBonusChoice(BonusLuck);
+	const bool bChoiceQueued = LevelUp && LevelUp->QueueBonusChoice();
 
-	UE_LOG(LogRogueRigs, Log, TEXT("%s: reward %.1f XP, %d XP chip(s) of %.1f, %d ore chunk(s), upgrade choice %s (+%.1f luck)."), *GetName(), RewardXP,
+	UE_LOG(LogRogueRigs, Log, TEXT("%s: reward %.1f XP, %d XP chip(s) of %.1f, %d ore chunk(s), upgrade choice %s (chest rarity weights)."), *GetName(), RewardXP,
 		XPBurstChipsSpawned, XPBurstChipXP, OreChunks,
-		bChoiceQueued ? TEXT("queued") : TEXT("not queued"), BonusLuck);
+		bChoiceQueued ? TEXT("queued") : TEXT("not queued"));
 	OnRewardGranted(RewardXP, OreChunks, bChoiceQueued);
 }
 

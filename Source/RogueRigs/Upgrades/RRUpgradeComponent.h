@@ -25,7 +25,7 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FRROnUpgradeAppliedSignature, const 
  * DrawWeight (damage, fire rate, reload 3, others 1;
  * weapon stats only while the miner owns a weapon), then a target uniformly among that stat's targets (player stats: the
  * player; weapon stats: all weapons or one weapon of ARRMiner::GetWeapons, so a new weapon becomes a target by itself),
- * then a tier by the luck-weighted draw; when the stat has no row at the drawn tier (Pierce below blue) that choice is
+ * then a tier by the luck-weighted draw of the offer's source (level-up, shop, bonus chest: own base weights); when the stat has no row at the drawn tier (Pierce below blue) that choice is
  * dropped for this offer and the card is drawn again from the other choices. Two cards of one offer never share stat and target. Reroll replaces the offer
  * (any number of times; the caller pays it) with cards sharing no (stat, target) with it. ApplyUpgrade ends the offer.
  * New-weapon cards (upgrades gdd, owner 2026-10-06 third test): only on offers for a level that is a multiple of
@@ -58,16 +58,16 @@ public:
 	URRUpgradeComponent();
 
 	/**
-	 * Builds a new offer of up to CardCount distinct cards drawn with Luck (the owner's Luck plus any chest bonus; see
-	 * BuildOfferWithOwnerLuck), stores it as the current offer and re-arms the reroll. Returns the cards (fewer when the
-	 * pool is smaller, empty when the tables failed to load).
+	 * Builds a new offer of up to CardCount distinct cards drawn with Luck and the rarity weights of Source (level-up, shop or
+	 * bonus chest), stores it as the current offer and re-arms the reroll (which keeps Luck and Source). Returns the cards
+	 * (fewer when the pool is smaller, empty when the tables failed to load).
 	 */
 	UFUNCTION(BlueprintCallable, Category = "Upgrades")
-	TArray<FRRUpgradeCard> BuildOffer(int32 CardCount, float Luck, int32 OfferLevel = 0);
+	TArray<FRRUpgradeCard> BuildOffer(int32 CardCount, float Luck, int32 OfferLevel = 0, ERRUpgradeSource Source = ERRUpgradeSource::LevelUp);
 
-	/** BuildOffer with the owner's current Luck attribute + BonusLuck (a bonus chest's temporary luck), for OfferLevel (0 = not a level-up). */
+	/** BuildOffer with the owner's current Luck attribute, for OfferLevel (0 = not a level-up) and Source. */
 	UFUNCTION(BlueprintCallable, Category = "Upgrades")
-	TArray<FRRUpgradeCard> BuildOfferWithOwnerLuck(int32 CardCount = 3, float BonusLuck = 0.f, int32 OfferLevel = 0);
+	TArray<FRRUpgradeCard> BuildOfferWithOwnerLuck(int32 CardCount = 3, int32 OfferLevel = 0, ERRUpgradeSource Source = ERRUpgradeSource::LevelUp);
 
 	/**
 	 * New-weapon cards of an offer for OfferLevel with Acquirable weapons left: min(MaxNewWeaponCardsPerOffer, Acquirable) on a
@@ -81,7 +81,7 @@ public:
 	float GetStatDrawWeight(ERRUpgradeStat Stat) const;
 
 	/**
-	 * Replaces the current offer with the same number of cards drawn with the offer's luck, none sharing stat and target with
+	 * Replaces the current offer with the same number of cards drawn with the offer's luck and source, none sharing stat and target with
 	 * the replaced cards (if the pool is too small, only identical cards are excluded). No limit per offer: the caller pays
 	 * (URRLevelUpComponent::RequestReroll, ore, URRRerollCostLibrary). Returns false (offer unchanged) without a current offer.
 	 */
@@ -89,11 +89,11 @@ public:
 	bool Reroll(TArray<FRRUpgradeCard>& OutCards);
 
 	/**
-	 * Draws up to CardCount stat cards with the owner's current Luck, like a level-up offer but with no new-weapon card (offer
-	 * level 0), none sharing stat and target with Excluded (if the pool is too small, only identical cards are excluded). Does
-	 * not touch the current offer: for an offer held by its caller (the intermission shop, URRIntermissionShopSubsystem).
+	 * Draws up to CardCount stat cards with the owner's current Luck and the rarity weights of Source, with no new-weapon card
+	 * (offer level 0), none sharing stat and target with Excluded (if the pool is too small, only identical cards are excluded).
+	 * Does not touch the current offer: for an offer held by its caller (the intermission shop, URRIntermissionShopSubsystem).
 	 */
-	TArray<FRRUpgradeCard> DrawStatCardsWithOwnerLuck(int32 CardCount, const TArray<FRRUpgradeCard>& Excluded);
+	TArray<FRRUpgradeCard> DrawStatCardsWithOwnerLuck(int32 CardCount, const TArray<FRRUpgradeCard>& Excluded, ERRUpgradeSource Source);
 
 	/** True while a current offer exists (the cost check belongs to the caller). */
 	UFUNCTION(BlueprintPure, Category = "Upgrades")
@@ -128,13 +128,17 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Upgrades")
 	bool GetUpgradeValue(ERRUpgradeStat Stat, ERRUpgradeRarity Tier, bool bTargeted, float& OutValue) const;
 
-	/** Normalized draw weight of each tier at Luck, index = rank (all 0 when the rarity table failed to load). */
+	/** Normalized draw weight of each tier at Luck for Source, index = rank (all 0 when the rarity table failed to load). */
 	UFUNCTION(BlueprintPure, Category = "Upgrades")
-	TArray<float> GetTierWeights(float Luck) const;
+	TArray<float> GetTierWeights(float Luck, ERRUpgradeSource Source = ERRUpgradeSource::LevelUp) const;
 
-	/** Draws one tier with the luck-weighted odds, from the component's random stream. */
+	/** Draws one tier with the luck-weighted odds of Source, from the component's random stream. */
 	UFUNCTION(BlueprintCallable, Category = "Upgrades")
-	ERRUpgradeRarity DrawTier(float Luck);
+	ERRUpgradeRarity DrawTier(float Luck, ERRUpgradeSource Source = ERRUpgradeSource::LevelUp);
+
+	/** Source of the current offer (reused by Reroll). */
+	UFUNCTION(BlueprintPure, Category = "Upgrades")
+	ERRUpgradeSource GetOfferSource() const { return OfferSource; }
 
 	/**
 	 * Builds a card with its value and UI texts. TargetWeapon is used only for a Weapon target; the target must match the stat
@@ -207,7 +211,7 @@ protected:
 	 * Draws a full offer of up to CardCount cards (see the class comment): new-weapon slots first, then stat cards from the
 	 * choices not matching Excluded (all choices when too few remain). Excluded weapon classes are not offered again.
 	 */
-	TArray<FRRUpgradeCard> DrawOffer(int32 CardCount, float Luck, const TArray<FRRUpgradeCard>& Excluded);
+	TArray<FRRUpgradeCard> DrawOffer(int32 CardCount, float Luck, ERRUpgradeSource Source, const TArray<FRRUpgradeCard>& Excluded);
 
 	/** Applies a new-weapon card: ARRMiner::AddWeapon if the miner can acquire the class. False (logged) otherwise. */
 	bool ApplyNewWeapon(const FRRUpgradeCard& Card);
@@ -215,8 +219,8 @@ protected:
 	/** Records Picked, ends the current offer and broadcasts OnUpgradeApplied. */
 	void FinishPick(const FRRUpgradeCard& Picked);
 
-	/** Draws up to CardCount cards from Choices without replacement (each with its own tier drawn at Luck). */
-	TArray<FRRUpgradeCard> DrawCards(TArray<FChoice> Choices, int32 CardCount, float Luck);
+	/** Draws up to CardCount cards from Choices without replacement (each with its own tier drawn at Luck for Source). */
+	TArray<FRRUpgradeCard> DrawCards(TArray<FChoice> Choices, int32 CardCount, float Luck, ERRUpgradeSource Source);
 
 	/** Applies one card's GE (and the Health raise for MaxHealth) on ASC. */
 	void ApplyCardToASC(const FRRUpgradeCard& Card, UAbilitySystemComponent& ASC);
@@ -236,8 +240,11 @@ protected:
 	/** Table rows by stat and tier rank (TierCount entries, unset when the tier has no row); a stat is offerable when one is set. */
 	TMap<ERRUpgradeStat, TArray<TOptional<FRRUpgradeValueRow>>> ValueRows;
 
-	/** Base weight and luck factor per tier rank (0 when the tier is missing). */
-	float BaseWeights[TierCount] = {};
+	/** Number of card sources (ERRUpgradeSource). */
+	static constexpr int32 SourceCount = 3;
+
+	/** Base weight per source and tier rank (0 when the tier is missing). */
+	float BaseWeights[SourceCount][TierCount] = {};
 
 	/** Luck factor k per tier rank. */
 	float LuckFactors[TierCount] = {};
@@ -270,6 +277,9 @@ protected:
 
 	/** Luck the current offer was drawn with (reused by Reroll). */
 	float OfferLuck = 0.f;
+
+	/** Source the current offer was drawn for (reused by Reroll: a reroll draws from the table of its own screen). */
+	ERRUpgradeSource OfferSource = ERRUpgradeSource::LevelUp;
 
 	/** True between BuildOffer and ApplyUpgrade. */
 	bool bHasOffer = false;

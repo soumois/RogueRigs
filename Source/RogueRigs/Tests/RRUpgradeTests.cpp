@@ -187,7 +187,8 @@ bool FRRUpgradeRarityDistributionTest::RunTest(const FString& Parameters)
 		return false;
 	}
 
-	// UpgradeRarities.csv: luck 0 draws each tier by BaseWeight; luck L by BaseWeight x (1 + LuckFactor x L)^rank; both normalised.
+	// UpgradeRarities.csv, level-up source (LevelUpWeight; the shop and chest columns: RogueRigs.Upgrades.RaritySources): luck 0 draws
+	// each tier by its base weight; luck L by base weight x (1 + LuckFactor x L)^rank; both normalised.
 	float Luck0[5] = {};
 	float Luck10[5] = {};
 	double Total0 = 0.0;
@@ -195,8 +196,8 @@ bool FRRUpgradeRarityDistributionTest::RunTest(const FString& Parameters)
 	for (int32 Rank = 0; Rank < 5; ++Rank)
 	{
 		const FRRUpgradeRarityRow Rarity = RRTestStats::RarityRow(*this, static_cast<ERRUpgradeRarity>(Rank));
-		Luck0[Rank] = Rarity.BaseWeight;
-		Luck10[Rank] = Rarity.BaseWeight * FMath::Pow(FMath::Max(0.f, 1.f + Rarity.LuckFactor * 10.f), static_cast<float>(Rank));
+		Luck0[Rank] = Rarity.LevelUpWeight;
+		Luck10[Rank] = Rarity.LevelUpWeight * FMath::Pow(FMath::Max(0.f, 1.f + Rarity.LuckFactor * 10.f), static_cast<float>(Rank));
 		Total0 += Luck0[Rank];
 		Total10 += Luck10[Rank];
 	}
@@ -240,6 +241,125 @@ bool FRRUpgradeRarityDistributionTest::RunTest(const FString& Parameters)
 		}
 	}
 	TestTrue(FString::Printf(TEXT("luck 10 shifts the draw up (mean rank %.3f > %.3f)"), MeanRank[1], MeanRank[0]), MeanRank[1] > MeanRank[0] + 0.5);
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRRUpgradeRaritySourcesTest, "RogueRigs.Upgrades.RaritySources",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+
+bool FRRUpgradeRaritySourcesTest::RunTest(const FString& Parameters)
+{
+	FTestWorld TestWorld;
+	FUpgradeSetup S;
+	if (!SpawnUpgradeSetup(*this, TestWorld, S))
+	{
+		return false;
+	}
+
+	// Each source draws from its own CSV column (rarities, owner 2026-11-14): weights read back per source.
+	const ERRUpgradeSource Sources[] = { ERRUpgradeSource::LevelUp, ERRUpgradeSource::Shop, ERRUpgradeSource::Chest };
+	for (const ERRUpgradeSource Source : Sources)
+	{
+		double Total = 0.0;
+		float Expected[5] = {};
+		for (int32 Rank = 0; Rank < 5; ++Rank)
+		{
+			Expected[Rank] = RRTestStats::RarityRow(*this, static_cast<ERRUpgradeRarity>(Rank)).GetBaseWeight(Source);
+			Total += Expected[Rank];
+		}
+		if (!TestTrue(TEXT("CSV: source weights > 0"), Total > 0.0))
+		{
+			return false;
+		}
+		const TArray<float> Weights = S.Upgrades->GetTierWeights(0.f, Source);
+		for (int32 Rank = 0; Rank < 5; ++Rank)
+		{
+			TestEqual(FString::Printf(TEXT("%s luck 0 weight rank %d"), *UEnum::GetValueAsString(Source), Rank), Weights[Rank],
+				static_cast<float>(Expected[Rank] / Total), 1e-5f);
+		}
+	}
+
+	// Shares on 10 000 draws at luck 0 and luck 5 (task-554 A2, A3).
+	constexpr int32 Draws = 10000;
+	double HighShare[3][2] = {};
+	for (int32 SourceIndex = 0; SourceIndex < 3; ++SourceIndex)
+	{
+		const ERRUpgradeSource Source = Sources[SourceIndex];
+		for (int32 Pass = 0; Pass < 2; ++Pass)
+		{
+			const float Luck = Pass == 0 ? 0.f : 5.f;
+			S.Upgrades->SetRandomSeed(20261114);
+			int32 Counts[5] = {};
+			for (int32 Index = 0; Index < Draws; ++Index)
+			{
+				++Counts[static_cast<int32>(S.Upgrades->DrawTier(Luck, Source))];
+			}
+			const auto Share = [&Counts](int32 From, int32 To)
+			{
+				int32 Sum = 0;
+				for (int32 Rank = From; Rank <= To; ++Rank)
+				{
+					Sum += Counts[Rank];
+				}
+				return static_cast<double>(Sum) / Draws;
+			};
+			// The chest is already 100 % blue or higher at luck 0: its luck gain shows on purple or higher.
+			HighShare[SourceIndex][Pass] = Source == ERRUpgradeSource::Chest ? Share(3, 4) : Share(2, 4);
+			AddInfo(FString::Printf(TEXT("%s luck %.0f: grey %.2f %%, green %.2f %%, blue %.2f %%, purple %.2f %%, yellow %.2f %%; grey+green %.2f %%, blue+ %.2f %%, purple+ %.2f %%"),
+				*UEnum::GetValueAsString(Source), Luck, Share(0, 0) * 100.0, Share(1, 1) * 100.0, Share(2, 2) * 100.0, Share(3, 3) * 100.0,
+				Share(4, 4) * 100.0, Share(0, 1) * 100.0, Share(2, 4) * 100.0, Share(3, 4) * 100.0));
+			if (Pass != 0)
+			{
+				continue;
+			}
+			switch (Source)
+			{
+			case ERRUpgradeSource::LevelUp:
+				TestTrue(TEXT("level-up luck 0: at least 85 % grey or green"), Share(0, 1) >= 0.85);
+				break;
+			case ERRUpgradeSource::Shop:
+				TestEqual(TEXT("shop luck 0: no grey"), Counts[0], 0);
+				TestTrue(TEXT("shop luck 0: at least 75 % blue or higher"), Share(2, 4) >= 0.75);
+				break;
+			case ERRUpgradeSource::Chest:
+				TestEqual(TEXT("chest luck 0: only blue or higher"), Counts[0] + Counts[1], 0);
+				TestTrue(TEXT("chest luck 0: at least 70 % purple or higher"), Share(3, 4) >= 0.70);
+				break;
+			}
+		}
+		TestTrue(FString::Printf(TEXT("%s: luck 5 gives more %s than luck 0 (%.4f > %.4f)"), *UEnum::GetValueAsString(Source),
+			Source == ERRUpgradeSource::Chest ? TEXT("purple or higher") : TEXT("blue or higher"),
+			HighShare[SourceIndex][1], HighShare[SourceIndex][0]), HighShare[SourceIndex][1] > HighShare[SourceIndex][0]);
+	}
+
+	// A chest offer and its rerolls keep the chest table: only blue or higher; no weapon card at level 0.
+	S.Upgrades->SetRandomSeed(20261114);
+	TArray<FRRUpgradeCard> Cards = S.Upgrades->BuildOffer(3, 0.f, 0, ERRUpgradeSource::Chest);
+	TestTrue(TEXT("chest offer drawn"), !Cards.IsEmpty());
+	TestTrue(TEXT("offer source is the chest"), S.Upgrades->GetOfferSource() == ERRUpgradeSource::Chest);
+	int32 LowChestCards = 0;
+	for (int32 Reroll = 0; Reroll <= 50; ++Reroll)
+	{
+		for (const FRRUpgradeCard& Card : Cards)
+		{
+			LowChestCards += (Card.IsNewWeapon() || Card.Tier < ERRUpgradeRarity::Blue) ? 1 : 0;
+		}
+		S.Upgrades->Reroll(Cards);
+	}
+	TestEqual(TEXT("chest offer and 50 rerolls: no card below blue"), LowChestCards, 0);
+	TestTrue(TEXT("reroll keeps the chest source"), S.Upgrades->GetOfferSource() == ERRUpgradeSource::Chest);
+
+	// The shop draw (detached) uses the shop table and leaves the current offer's source alone.
+	int32 GreyShopCards = 0;
+	for (int32 Draw = 0; Draw < 50; ++Draw)
+	{
+		for (const FRRUpgradeCard& Card : S.Upgrades->DrawStatCardsWithOwnerLuck(5, {}, ERRUpgradeSource::Shop))
+		{
+			GreyShopCards += Card.Tier == ERRUpgradeRarity::Grey ? 1 : 0;
+		}
+	}
+	TestEqual(TEXT("shop draws: no grey card"), GreyShopCards, 0);
+	TestTrue(TEXT("shop draw keeps the current offer source"), S.Upgrades->GetOfferSource() == ERRUpgradeSource::Chest);
 	return true;
 }
 

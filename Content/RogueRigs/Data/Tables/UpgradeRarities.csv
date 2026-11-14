@@ -1,6 +1,6 @@
-Name,BaseWeight,LuckFactor
-Grey,50,0.1
-Green,30,0.1
-Blue,13,0.1
-Purple,5,0.1
-Yellow,2,0.1
+Name,LevelUpWeight,ShopWeight,ChestWeight,LuckFactor
+Grey,46,0,0,0.1
+Green,42,10,0,0.1
+Blue,6,65,20,0.1
+Purple,4,15,60,0.1
+Yellow,2,10,20,0.1

@@ -25,7 +25,7 @@ class URRBlobShadowComponent;
  * XPGain stat applies like any XP; skipped when the amount is 0, the default since owner 2026-10-23), the ARRConsole XP burst
  * (XPBurstChipCount 3 big chips of XPBurstChipXP 8, XPBurstSpawnRadius out, each with ChipScalePop; bXPBurstOnComplete false),
  * OreChunkCount ore pickups popped around it (OrePickupClass, none = the grid's ore pickup),
- * and one upgrade choice drawn with the miner's luck + BonusLuck for that draw only (URRLevelUpComponent::QueueBonusChoice).
+ * and one upgrade choice drawn with the miner's luck and the bonus chest rarity weights (URRLevelUpComponent::QueueBonusChoice).
  * Blueprint events: the console ones (OnHackProgress, OnHackStateChanged) plus OnLidSlam, OnLidOpened and OnRewardGranted.
  * Not abstract: works headless (without Lid, Latch or Interior slot the timeline, events and reward still run).
  * Opening sequence (task-309-01, owner 2026-10-23 provisional), timed by the chest tick from the completion, chest only (no time
@@ -65,10 +65,6 @@ public:
 	/** Ore pickups popped by the reward. */
 	UFUNCTION(BlueprintPure, Category = "Bonus Chest")
 	int32 GetOreChunkCount() const { return OreChunkCount; }
-
-	/** Luck added to the reward's upgrade draw only. */
-	UFUNCTION(BlueprintPure, Category = "Bonus Chest")
-	float GetBonusLuck() const { return BonusLuck; }
 
 	/** Lock light colour last computed for the current state (written on the LockLight instance when it exists). */
 	UFUNCTION(BlueprintPure, Category = "Bonus Chest|Lock Light")
@@ -232,10 +228,6 @@ protected:
 	/** Ore pickup class of the reward. None = the grid's ore pickup (ARRArenaGrid::GetDropPickupClass(Ore)). */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Bonus Chest")
 	TSubclassOf<ARRPickup> OrePickupClass;
-
-	/** Luck added to the reward's upgrade draw only (objective-bonus-chest: +3, provisional; rarities). */
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Bonus Chest")
-	float BonusLuck = 3.f;
 
 	/** Lock light colour while Idle (and Locked): red, the console Locked red (task-308, owner 2026-10-23, provisional). */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Bonus Chest|Lock Light")

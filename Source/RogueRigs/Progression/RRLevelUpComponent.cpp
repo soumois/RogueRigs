@@ -81,7 +81,7 @@ void URRLevelUpComponent::EndPlay(const EEndPlayReason::Type EndPlayReason)
 	bAwaitingChoice = false;
 	PendingChoices = 0;
 	PendingLevels.Reset();
-	PendingBonusLuck.Reset();
+	PendingSources.Reset();
 	Super::EndPlay(EndPlayReason);
 }
 
@@ -126,7 +126,7 @@ void URRLevelUpComponent::HandleLevelUp(int32 NewLevel)
 	{
 		return;
 	}
-	QueueChoice(NewLevel, 0.f);
+	QueueChoice(NewLevel, ERRUpgradeSource::LevelUp);
 }
 
 void URRLevelUpComponent::PlayLevelUpBurst()
@@ -212,21 +212,21 @@ void URRLevelUpComponent::PushNearbyRobots()
 	}
 }
 
-bool URRLevelUpComponent::QueueBonusChoice(float BonusLuck)
+bool URRLevelUpComponent::QueueBonusChoice()
 {
 	if (bChoicesBlocked || IsOwnerDead())
 	{
 		return false;
 	}
-	QueueChoice(0, BonusLuck);
+	QueueChoice(0, ERRUpgradeSource::Chest);
 	return true;
 }
 
-void URRLevelUpComponent::QueueChoice(int32 OfferLevel, float BonusLuck)
+void URRLevelUpComponent::QueueChoice(int32 OfferLevel, ERRUpgradeSource Source)
 {
 	++PendingChoices;
 	PendingLevels.Add(OfferLevel);
-	PendingBonusLuck.Add(BonusLuck);
+	PendingSources.Add(Source);
 	// A running delay or an open screen picks the new choice up through the queue.
 	if (!bAwaitingChoice && !IsChoiceDelayActive())
 	{
@@ -274,7 +274,7 @@ void URRLevelUpComponent::HandleChoiceDelayElapsed()
 		// The run is over: no choice screen.
 		PendingChoices = 0;
 		PendingLevels.Reset();
-		PendingBonusLuck.Reset();
+		PendingSources.Reset();
 		return;
 	}
 	EnterChoicePause();
@@ -286,8 +286,8 @@ void URRLevelUpComponent::ShowNextOffer()
 {
 	URRUpgradeComponent* Upgrades = UpgradeComponent.Get();
 	const int32 OfferLevel = PendingLevels.IsEmpty() ? 0 : PendingLevels[0];
-	const float BonusLuck = PendingBonusLuck.IsEmpty() ? 0.f : PendingBonusLuck[0];
-	const TArray<FRRUpgradeCard> Cards = Upgrades ? Upgrades->BuildOfferWithOwnerLuck(CardCount, BonusLuck, OfferLevel) : TArray<FRRUpgradeCard>();
+	const ERRUpgradeSource Source = PendingSources.IsEmpty() ? ERRUpgradeSource::LevelUp : PendingSources[0];
+	const TArray<FRRUpgradeCard> Cards = Upgrades ? Upgrades->BuildOfferWithOwnerLuck(CardCount, OfferLevel, Source) : TArray<FRRUpgradeCard>();
 	if (Cards.IsEmpty())
 	{
 		UE_LOG(LogRogueRigs, Error, TEXT("URRLevelUpComponent: no upgrade card could be offered on %s; choice skipped."), *GetNameSafe(GetOwner()));
@@ -320,9 +320,9 @@ bool URRLevelUpComponent::ChooseUpgrade(int32 Index)
 	{
 		PendingLevels.RemoveAt(0);
 	}
-	if (!PendingBonusLuck.IsEmpty())
+	if (!PendingSources.IsEmpty())
 	{
-		PendingBonusLuck.RemoveAt(0);
+		PendingSources.RemoveAt(0);
 	}
 	if (PendingChoices > 0)
 	{
@@ -366,7 +366,7 @@ void URRLevelUpComponent::CloseChoice()
 {
 	PendingChoices = 0;
 	PendingLevels.Reset();
-	PendingBonusLuck.Reset();
+	PendingSources.Reset();
 	const bool bWasAwaiting = bAwaitingChoice;
 	bAwaitingChoice = false;
 	if (bWasAwaiting)

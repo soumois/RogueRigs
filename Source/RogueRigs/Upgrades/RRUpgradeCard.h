@@ -66,6 +66,18 @@ enum class ERRUpgradeRarity : uint8
 	Yellow
 };
 
+/** Screen an offer is drawn for: each source has its own rarity base weights (UpgradeRarities.csv, rarities). */
+UENUM(BlueprintType)
+enum class ERRUpgradeSource : uint8
+{
+	/** Level-up screen (column LevelUpWeight): mostly grey and green. */
+	LevelUp,
+	/** Intermission run shop (column ShopWeight): blue and higher. */
+	Shop,
+	/** Bonus chest reward (column ChestWeight): blue and higher, mostly purple. */
+	Chest
+};
+
 /** Who receives an upgrade. */
 UENUM(BlueprintType)
 enum class ERRUpgradeTarget : uint8

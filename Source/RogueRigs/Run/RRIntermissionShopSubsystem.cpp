@@ -94,7 +94,7 @@ void URRIntermissionShopSubsystem::DrawSlots(const TArray<FRRUpgradeCard>& Exclu
 	}
 	const int32 CardCount = FMath::Max(1, GetDefault<URRShopSettings>()->ShopCardCount);
 	TArray<FString> Parts;
-	for (const FRRUpgradeCard& Card : Upgrades->DrawStatCardsWithOwnerLuck(CardCount, Excluded))
+	for (const FRRUpgradeCard& Card : Upgrades->DrawStatCardsWithOwnerLuck(CardCount, Excluded, ERRUpgradeSource::Shop))
 	{
 		FRRShopSlot& Slot = Slots.AddDefaulted_GetRef();
 		Slot.Card = Card;

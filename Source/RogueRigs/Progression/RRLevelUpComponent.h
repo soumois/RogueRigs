@@ -101,11 +101,11 @@ public:
 
 	/**
 	 * Queues one extra choice that is not a level-up (bonus chest, objective-bonus-chest): offer level 0 (no weapon card), drawn with
-	 * the owner luck + BonusLuck for that offer only (its reroll keeps it). No heal, no OnLevelUpEffect; same delay, pause and
-	 * chaining as a level-up choice. Returns false when choices are blocked (run over) or the owner is dead.
+	 * the owner luck and the bonus chest rarity weights (source Chest; its reroll keeps them). No heal, no OnLevelUpEffect; same
+	 * delay, pause and chaining as a level-up choice. Returns false when choices are blocked (run over) or the owner is dead.
 	 */
 	UFUNCTION(BlueprintCallable, Category = "LevelUp")
-	bool QueueBonusChoice(float BonusLuck);
+	bool QueueBonusChoice();
 
 	/** True once CancelChoices ran: no more choice screens. */
 	UFUNCTION(BlueprintPure, Category = "LevelUp")
@@ -168,8 +168,8 @@ protected:
 	UFUNCTION()
 	void HandleLevelUp(int32 NewLevel);
 
-	/** Adds one owed choice (offer level, bonus luck) and arms the delay when none is running or open. */
-	void QueueChoice(int32 OfferLevel, float BonusLuck);
+	/** Adds one owed choice (offer level, card source) and arms the delay when none is running or open. */
+	void QueueChoice(int32 OfferLevel, ERRUpgradeSource Source);
 
 	/** Applies HealEffectClass with SetByCaller Data.Heal = HealFraction x MaxHealth to the owner's ASC (skipped when dead). */
 	void ApplyLevelUpHeal();
@@ -275,8 +275,8 @@ protected:
 	/** Level of each owed choice, oldest first (the open screen's level first): weapon cards come on levels 5, 10, 15... */
 	TArray<int32> PendingLevels;
 
-	/** Bonus luck of each owed choice, parallel to PendingLevels (0 for a level-up, the chest bonus for a chest choice). */
-	TArray<float> PendingBonusLuck;
+	/** Card source of each owed choice, parallel to PendingLevels (LevelUp for a level-up, Chest for a bonus chest choice). */
+	TArray<ERRUpgradeSource> PendingSources;
 
 	/** Rerolls paid since the last level-up screen opened; reset by ShowNextOffer for a level-up offer (OfferLevel > 0). */
 	int32 RerollCount = 0;

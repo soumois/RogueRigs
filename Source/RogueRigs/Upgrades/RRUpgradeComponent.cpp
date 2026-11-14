@@ -45,7 +45,10 @@ void URRUpgradeComponent::LoadTables()
 	StatDrawWeights.Reset();
 	for (int32 Rank = 0; Rank < TierCount; ++Rank)
 	{
-		BaseWeights[Rank] = 0.f;
+		for (int32 Source = 0; Source < SourceCount; ++Source)
+		{
+			BaseWeights[Source][Rank] = 0.f;
+		}
 		LuckFactors[Rank] = 0.f;
 	}
 
@@ -94,7 +97,10 @@ void URRUpgradeComponent::LoadTables()
 				UE_LOG(LogRogueRigs, Warning, TEXT("URRUpgradeComponent: unknown tier row '%s' in %s."), *Pair.Key.ToString(), UpgradeRaritiesPath);
 				continue;
 			}
-			BaseWeights[Rank] = FMath::Max(Row->BaseWeight, 0.f);
+			for (int32 Source = 0; Source < SourceCount; ++Source)
+			{
+				BaseWeights[Source][Rank] = FMath::Max(Row->GetBaseWeight(static_cast<ERRUpgradeSource>(Source)), 0.f);
+			}
 			LuckFactors[Rank] = Row->LuckFactor;
 		}
 	}
@@ -175,15 +181,16 @@ bool URRUpgradeComponent::GetUpgradeValue(ERRUpgradeStat Stat, ERRUpgradeRarity 
 	return true;
 }
 
-TArray<float> URRUpgradeComponent::GetTierWeights(float Luck) const
+TArray<float> URRUpgradeComponent::GetTierWeights(float Luck, ERRUpgradeSource Source) const
 {
 	TArray<float> Weights;
 	Weights.SetNumZeroed(TierCount);
+	const int32 SourceIndex = FMath::Clamp(static_cast<int32>(Source), 0, SourceCount - 1);
 	double Total = 0.0;
 	for (int32 Rank = 0; Rank < TierCount; ++Rank)
 	{
 		const double Growth = FMath::Max(0.0, 1.0 + static_cast<double>(LuckFactors[Rank]) * Luck);
-		const double Weight = BaseWeights[Rank] * FMath::Pow(Growth, static_cast<double>(Rank));
+		const double Weight = BaseWeights[SourceIndex][Rank] * FMath::Pow(Growth, static_cast<double>(Rank));
 		Weights[Rank] = static_cast<float>(Weight);
 		Total += Weight;
 	}
@@ -197,9 +204,9 @@ TArray<float> URRUpgradeComponent::GetTierWeights(float Luck) const
 	return Weights;
 }
 
-ERRUpgradeRarity URRUpgradeComponent::DrawTier(float Luck)
+ERRUpgradeRarity URRUpgradeComponent::DrawTier(float Luck, ERRUpgradeSource Source)
 {
-	const TArray<float> Weights = GetTierWeights(Luck);
+	const TArray<float> Weights = GetTierWeights(Luck, Source);
 	float Roll = RandomStream.FRand();
 	for (int32 Rank = 0; Rank < TierCount; ++Rank)
 	{
@@ -364,7 +371,7 @@ TArray<URRUpgradeComponent::FChoice> URRUpgradeComponent::GatherChoices(const TA
 	return Choices;
 }
 
-TArray<FRRUpgradeCard> URRUpgradeComponent::DrawCards(TArray<FChoice> Choices, int32 CardCount, float Luck)
+TArray<FRRUpgradeCard> URRUpgradeComponent::DrawCards(TArray<FChoice> Choices, int32 CardCount, float Luck, ERRUpgradeSource Source)
 {
 	TArray<FRRUpgradeCard> Cards;
 	while (Cards.Num() < CardCount && !Choices.IsEmpty())
@@ -391,7 +398,7 @@ TArray<FRRUpgradeCard> URRUpgradeComponent::DrawCards(TArray<FChoice> Choices, i
 
 		// MakeCard fails when the stat has no row at the drawn tier (Pierce below blue): the choice is dropped for this offer.
 		FRRUpgradeCard Card;
-		if (MakeCard(Choice.Stat, DrawTier(Luck), Choice.Target, Choice.Weapon, Card))
+		if (MakeCard(Choice.Stat, DrawTier(Luck, Source), Choice.Target, Choice.Weapon, Card))
 		{
 			Cards.Add(Card);
 		}
@@ -414,7 +421,7 @@ int32 URRUpgradeComponent::GetNewWeaponCardCount(int32 InOfferLevel, int32 Acqui
 	return FMath::Clamp(Acquirable, 0, MaxNewWeaponCardsPerOffer);
 }
 
-TArray<FRRUpgradeCard> URRUpgradeComponent::DrawOffer(int32 CardCount, float Luck, const TArray<FRRUpgradeCard>& Excluded)
+TArray<FRRUpgradeCard> URRUpgradeComponent::DrawOffer(int32 CardCount, float Luck, ERRUpgradeSource Source, const TArray<FRRUpgradeCard>& Excluded)
 {
 	// New-weapon slots first, only on weapon levels. Nothing is drawn from the stream otherwise, so stat draws keep their sequence.
 	TArray<FRRWeaponCatalogueEntry> Candidates;
@@ -451,7 +458,7 @@ TArray<FRRUpgradeCard> URRUpgradeComponent::DrawOffer(int32 CardCount, float Luc
 		// Pool too small for fresh choices: allow the same (stat, target) again; a card may then differ only by tier.
 		Choices = GatherChoices({});
 	}
-	const TArray<FRRUpgradeCard> StatCards = DrawCards(MoveTemp(Choices), StatCount, Luck);
+	const TArray<FRRUpgradeCard> StatCards = DrawCards(MoveTemp(Choices), StatCount, Luck, Source);
 
 	TArray<FRRUpgradeCard> Cards;
 	int32 NextWeapon = 0;
@@ -470,11 +477,12 @@ TArray<FRRUpgradeCard> URRUpgradeComponent::DrawOffer(int32 CardCount, float Luc
 	return Cards;
 }
 
-TArray<FRRUpgradeCard> URRUpgradeComponent::BuildOffer(int32 CardCount, float Luck, int32 InOfferLevel)
+TArray<FRRUpgradeCard> URRUpgradeComponent::BuildOffer(int32 CardCount, float Luck, int32 InOfferLevel, ERRUpgradeSource Source)
 {
 	OfferLevel = InOfferLevel;
-	CurrentOffer = DrawOffer(CardCount, Luck, {});
+	CurrentOffer = DrawOffer(CardCount, Luck, Source, {});
 	OfferLuck = Luck;
+	OfferSource = Source;
 	bHasOffer = true;
 	if (CurrentOffer.Num() < CardCount)
 	{
@@ -483,17 +491,17 @@ TArray<FRRUpgradeCard> URRUpgradeComponent::BuildOffer(int32 CardCount, float Lu
 	return CurrentOffer;
 }
 
-TArray<FRRUpgradeCard> URRUpgradeComponent::BuildOfferWithOwnerLuck(int32 CardCount, float BonusLuck, int32 InOfferLevel)
+TArray<FRRUpgradeCard> URRUpgradeComponent::BuildOfferWithOwnerLuck(int32 CardCount, int32 InOfferLevel, ERRUpgradeSource Source)
 {
-	return BuildOffer(CardCount, GetOwnerLuck() + BonusLuck, InOfferLevel);
+	return BuildOffer(CardCount, GetOwnerLuck(), InOfferLevel, Source);
 }
 
-TArray<FRRUpgradeCard> URRUpgradeComponent::DrawStatCardsWithOwnerLuck(int32 CardCount, const TArray<FRRUpgradeCard>& Excluded)
+TArray<FRRUpgradeCard> URRUpgradeComponent::DrawStatCardsWithOwnerLuck(int32 CardCount, const TArray<FRRUpgradeCard>& Excluded, ERRUpgradeSource Source)
 {
-	// Offer level 0 holds no new-weapon card; the current offer and its level are left as they were.
+	// Offer level 0 holds no new-weapon card; the current offer, its level and its source are left as they were.
 	const int32 SavedOfferLevel = OfferLevel;
 	OfferLevel = 0;
-	TArray<FRRUpgradeCard> Cards = DrawOffer(FMath::Max(0, CardCount), GetOwnerLuck(), Excluded);
+	TArray<FRRUpgradeCard> Cards = DrawOffer(FMath::Max(0, CardCount), GetOwnerLuck(), Source, Excluded);
 	OfferLevel = SavedOfferLevel;
 	return Cards;
 }
@@ -506,7 +514,7 @@ bool URRUpgradeComponent::Reroll(TArray<FRRUpgradeCard>& OutCards)
 		return false;
 	}
 
-	CurrentOffer = DrawOffer(CurrentOffer.Num(), OfferLuck, CurrentOffer);
+	CurrentOffer = DrawOffer(CurrentOffer.Num(), OfferLuck, OfferSource, CurrentOffer);
 	OutCards = CurrentOffer;
 	return true;
 }
