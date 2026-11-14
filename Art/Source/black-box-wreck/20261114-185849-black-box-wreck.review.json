@@ -1,0 +1,47 @@
+{
+  "run_id": "20261114-185849-black-box-wreck",
+  "items": [
+    {
+      "file": "20261114-185849-black-box-wreck-1.png",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "(1) Wreck, both panels: still mismatched white and teal plates with rust chips, rivets, bolted repairs, chunky flat-faceted volumes and a rigid gripper arm, so it reads as Rig (A1, A2, A6, A7), with a clean white beacon dome; the black box line now glows pink-magenta, closer to the data chip it drops and clearly apart from the Duskite violet, and as a small detail it is fine under the colour principle.",
+      "correction": null
+    },
+    {
+      "file": "20261114-185849-black-box-wreck-1.png",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "(2) Readability, what kind of object it is: the white and teal mass with its white beacon showing through an opening in the lilac rock top still reads as something buried to dig out, distinct from plain rock, Duskite ore, the orange barrel and the grey armored crate.",
+      "correction": null
+    },
+    {
+      "file": "20261114-185849-black-box-wreck-1.png",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "(2) Readability, rock state: the dark cracks are gone and the rock top around the wreck is smooth lilac, so it reads as intact rock (readability-rules, color-code); only two or three very faint pale hairlines remain at the lower-left corner of the opening, which read as cut seams rather than cracks at this size and should be checked at game scale.",
+      "correction": null
+    },
+    {
+      "file": "20261114-185849-black-box-wreck-1.png",
+      "verdict": "fail",
+      "rule": "A12",
+      "reason": "(3) Scene context: the camera is still a moderate oblique of roughly 50 degrees, not steep and near-vertical, and the miner is at the lower left, not in the centre; this is the same framing as the owner-approved armored-crate mockup, kept on purpose, but it is still a deviation.",
+      "correction": "Use a steep, near-vertical top-down camera with the miner in the centre and the wreck next to it."
+    },
+    {
+      "file": "20261114-185849-black-box-wreck-1.png",
+      "verdict": "fail",
+      "rule": "A6",
+      "reason": "(3) Scene context: the miner's visor and eye lights still glow cyan-teal, not amber, and the body is mostly black and white with no visible rust or patched teal plates; same miner as the approved armored-crate mockup, kept on purpose, but still a deviation.",
+      "correction": "Give the miner an amber visor and patched white and teal plates with rust chips."
+    },
+    {
+      "file": "20261114-185849-black-box-wreck-1.png",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "(3) Scene context, the rest: magenta-purple cartoon flagstones with dark cracks and a pink rim (A13); rock with lilac top, thin orange-yellow rim and faceted violet sides (color-code); no rubble, UI or text (A14); purple-grey blob shadow under the miner (A12); right panel is the object alone on plain light grey in three-quarter top view (A16).",
+      "correction": null
+    }
+  ]
+}

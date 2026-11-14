@@ -3,7 +3,7 @@ id: task-558-01-preview
 description: "Art: Black box wreck look mockup, owner go"
 parent: task-558-black-boxes
 kind: task
-status: in-progress
+status: wait-answers
 ---
 # Secondary objective type: buried black boxes to dig out: art
 
@@ -21,8 +21,8 @@ status: in-progress
 - runs: open
 - milestone: M2
 - started: 2026-11-14T17:55:41Z
-- waiting_for: none
-- result: open
+- waiting_for: owner go on Art/Source/black-box-wreck/20261114-185849-black-box-wreck-1.png
+- result: Mockup kept: Art/Source/black-box-wreck/20261114-185849-black-box-wreck-1.png (prompts 01, 02; 2 Kie runs, about 12 credits; first candidate temporary in Saved/Scratch/black-box-wreck). Critic: wreck pass after one correction (rock-top cracks removed, black box line magenta); context fails left (camera angle A12, miner visor A6), same context as the approved crate mockup. Waiting for the owner go.
 
 ## Relations
 - [[task-558-black-boxes]] — parent global task.

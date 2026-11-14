@@ -1,0 +1,27 @@
+{
+  "run_id": "20261114-185849-black-box-wreck",
+  "asset": "black-box-wreck",
+  "model": "gpt-image-2-image-to-image",
+  "aspect_ratio": "16:9",
+  "resolution": "1K",
+  "variants": 1,
+  "prompt_file": "Art/Source/black-box-wreck/prompts/02-preview-no-cracks.txt",
+  "prompt": "Keep this exact image: same two panels, same layout, same camera, same floor, rock plateau, miner and lighting, same wreck shape, colours and beacon in both panels.\nOnly change two things:\n1. Left panel: the violet rock top around the wreck must be smooth and intact, with no cracks at all (no dark crack lines radiating from the wreck). The wreck simply comes out of a clean, tight opening in the flat rock top, the rock surface meeting the wreck plates neatly.\n2. Both panels: the thin light line on the edges of the small black box on top of the wreck must glow bright pink-magenta (hot magenta, clearly pinker than the violet rock), not violet or purple.",
+  "refs": [
+    "Art/Source/black-box-wreck/20261114-185622-black-box-wreck-1.png"
+  ],
+  "tasks": [
+    {
+      "task_id": "1ee60c7588cf9d4030fac42972d42b7c",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_000000004cdc81f597419fd06d5ea19a.png"
+      ]
+    }
+  ],
+  "files": [
+    "Art/Source/black-box-wreck/20261114-185849-black-box-wreck-1.png"
+  ]
+}
