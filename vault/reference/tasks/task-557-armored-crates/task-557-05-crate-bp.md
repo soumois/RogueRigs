@@ -3,7 +3,7 @@ id: task-557-05-crate-bp
 description: "Bp: Armored crate Blueprint with the model and blinking beacon"
 parent: task-557-armored-crates
 kind: task
-status: todo
+status: in-progress
 ---
 # Secondary objective per level, first type: armored crates opened only by explosions: bp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-14T17:49:18Z
 - waiting_for: none
 - result: open
 
