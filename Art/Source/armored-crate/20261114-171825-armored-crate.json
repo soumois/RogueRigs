@@ -1,0 +1,27 @@
+{
+  "run_id": "20261114-171825-armored-crate",
+  "asset": "armored-crate",
+  "model": "gpt-image-2-image-to-image",
+  "aspect_ratio": "16:9",
+  "resolution": "1K",
+  "variants": 1,
+  "prompt_file": "Art/Source/armored-crate/prompts/02-preview-beacon-white.txt",
+  "prompt": "Keep this exact image: same two panels, same layout, same camera, same floor, rocks, miner, barrel and lighting, same crate shape in both panels.\nOnly change the crate in the left panel: its beacon on the top centre of the lid must glow pure bright white with a soft white halo, exactly like the beacon in the right panel (no violet, no lilac in the beacon), and its steel bands and corner caps must be the same clean dark gunmetal grey as in the right panel (no brown, no bronze, no rust, no wear). The violet glow stays only in the seams between the lid and the body and between the side plates.",
+  "refs": [
+    "Art/Source/armored-crate/20261114-171609-armored-crate-1.png"
+  ],
+  "tasks": [
+    {
+      "task_id": "db4823f6c3bf0d9a546eb6a5ed834e00",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000ebf881f99538f65b0f9c2d5a.png"
+      ]
+    }
+  ],
+  "files": [
+    "Art/Source/armored-crate/20261114-171825-armored-crate-1.png"
+  ]
+}

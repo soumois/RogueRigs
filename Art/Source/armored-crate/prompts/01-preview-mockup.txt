@@ -1,0 +1,11 @@
+Image 1 is an in-game frame of our game (top-down roguelite, violet rock plateaus with a glowing orange top rim, dark magenta-purple cracked floor). Image 2 is our explosive barrel. Same art style as these images.
+
+Make one 16:9 design mockup of a new object, the ARMORED CRATE, in two panels side by side, no text, no UI, no labels:
+
+Left panel (about two thirds of the width): an in-game view in the exact look, camera and scale of Image 1 (steep top-down camera, almost vertical, slight perspective, strong directional light with lifted shadows so everything stays readable). On the dark magenta-purple cracked floor next to a violet rock plateau, one armored crate sits on the ground. Its footprint is a square exactly two rock cells wide, about as wide as two barrels side by side, and it is about as tall as the barrel. One orange barrel (Image 2) stands close to it. The small white-and-teal miner robot from Image 1 stands a little further away for scale. The crate must read at once from this camera as a heavy sealed object that is clearly not a rock, not an ore deposit and not a barrel. Remove the HUD of Image 1 entirely.
+
+Right panel (about one third of the width): the same armored crate alone, three-quarter top view, plain light grey background, even light, centred with a margin.
+
+Crate design: a squat, almost cubic heavy vault crate of dark reinforced steel (dark gunmetal grey, darker and heavier than the barrel lid), chunky blocky volumes with large flat facets, facets clearly visible, no smoothing, flat-shaded low-poly, clean industrial corporate look, spotless, no rust, no wear, no hazard stripes. Thick steel bands cross the lid and wrap down each side, with big rivets along the bands and the edges; bevelled reinforced corner caps. The seams between the lid and the body and between the side plates glow with the Duskite violet of the ore crystals (a thin bright violet light leaking out of the seams, like a treasure sealed inside). On the top centre of the lid, a small round beacon housing with a bright pure white light (the blinking white beacon of objective items), with a soft white halo. No lock with a red light, no handles, no yellow logo, no orange, no red, no green.
+
+Rigid mechanical parts only, no cloth, no organic forms, no text anywhere, no pebbles or rubble on the floor.

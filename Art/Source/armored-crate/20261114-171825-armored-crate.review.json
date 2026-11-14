@@ -1,0 +1,82 @@
+{
+  "run_id": "20261114-171825-armored-crate",
+  "items": [
+    {
+      "file": "20261114-171825-armored-crate-1.png",
+      "verdict": "pass",
+      "rule": "color-code",
+      "reason": "Crate beacon, left panel: now a pure white light with a white halo and no violet tint, matching the right panel and the approved white beacon common to secondary objective items; it no longer repeats the Duskite ore glow (previous fail fixed).",
+      "correction": null
+    },
+    {
+      "file": "20261114-171825-armored-crate-1.png",
+      "verdict": "pass",
+      "rule": "A7",
+      "reason": "Crate straps, bands and corner caps, left panel: now clean dark gunmetal with no brown, bronze or rust tint, matching the right panel (previous fail fixed).",
+      "correction": null
+    },
+    {
+      "file": "20261114-171825-armored-crate-1.png",
+      "verdict": "pass",
+      "rule": "A1",
+      "reason": "Both panels show a chunky cube with large flat bevelled facets, riveted bands and blocky corner caps; no smoothing, and the texture does not hide facets or silhouette.",
+      "correction": null
+    },
+    {
+      "file": "20261114-171825-armored-crate-1.png",
+      "verdict": "pass",
+      "rule": "A2",
+      "reason": "Rigid plates, bands and rivets only, no cloth or organic forms.",
+      "correction": null
+    },
+    {
+      "file": "20261114-171825-armored-crate-1.png",
+      "verdict": "pass",
+      "rule": "A14",
+      "reason": "No UI, captions or text in either panel; the barrel pictograms are not text.",
+      "correction": null
+    },
+    {
+      "file": "20261114-171825-armored-crate-1.png",
+      "verdict": "pass",
+      "rule": "A16",
+      "reason": "Right panel: crate alone on plain light grey, three-quarter top view.",
+      "correction": null
+    },
+    {
+      "file": "20261114-171825-armored-crate-1.png",
+      "verdict": "pass",
+      "rule": "readability-rules",
+      "reason": "The dark steel crate reads apart from the lilac rock and the violet ore by value and shape and apart from the orange barrel; no acid green, steel blue, red, orange or rarity colour on it, and the violet seams are the owner-approved Duskite detail.",
+      "correction": null
+    },
+    {
+      "file": "20261114-171825-armored-crate-1.png",
+      "verdict": "fail",
+      "rule": "A12",
+      "reason": "Context, unchanged: the left panel still uses a roughly 45-degree isometric camera with the miner left of centre instead of the steep near-vertical game camera with the miner centred.",
+      "correction": "Left panel: steep near-vertical top-down camera, miner centred, crate and barrel beside it, purple-grey blob shadows under each actor."
+    },
+    {
+      "file": "20261114-171825-armored-crate-1.png",
+      "verdict": "fail",
+      "rule": "A6",
+      "reason": "Context, unchanged: the miner has cyan eye lights and clean white and dark grey plates instead of the amber visor and patched white and teal plates with rust chips.",
+      "correction": "Left panel: miner with amber visor, patched white and teal plates with rust chips, backpack."
+    },
+    {
+      "file": "20261114-171825-armored-crate-1.png",
+      "verdict": "fail",
+      "rule": "color-code",
+      "reason": "Context, unchanged: the barrel shows black burst pictograms printed on the orange instead of the owner's yellow triangle sign with a black border and black burst.",
+      "correction": "Left panel: barrel warning sign as a yellow triangle with a black border and a black burst."
+    },
+    {
+      "file": "20261114-171825-armored-crate-1.png",
+      "verdict": "fail",
+      "rule": "A13",
+      "reason": "Context, reassessed (passed in the previous review): the floor base reads crimson-maroon with red-glowing cracks rather than the magenta-purple flagstones with dark cracks and pink rims of the owner texture, and red on the floor brushes the red reserved for enemy fire and healing.",
+      "correction": "Left panel: floor of magenta-purple cartoon flagstones with dark cracks and a thin pink rim highlight, no red glow in the cracks."
+    }
+  ]
+}

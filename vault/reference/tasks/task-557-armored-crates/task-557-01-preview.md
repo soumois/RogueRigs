@@ -3,7 +3,7 @@ id: task-557-01-preview
 description: "Art: Armored crate look mockup with the white beacon, owner go"
 parent: task-557-armored-crates
 kind: task
-status: in-progress
+status: wait-answers
 ---
 # Secondary objective per level, first type: armored crates opened only by explosions: art
 
@@ -21,7 +21,7 @@ status: in-progress
 - runs: open
 - milestone: M2
 - started: 2026-11-14T16:15:20Z
-- waiting_for: none
+- waiting_for: owner go on Art/Source/armored-crate/20261114-171825-armored-crate-1.png
 - result: open
 
 ## Relations
