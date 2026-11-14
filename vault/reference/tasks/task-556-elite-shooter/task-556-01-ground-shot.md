@@ -3,7 +3,7 @@ id: task-556-01-ground-shot
 description: "Cpp: Elite shooter ground shot: target zone, delay, straight or lobbed shell, impact damage"
 parent: task-556-elite-shooter
 kind: task
-status: todo
+status: in-progress
 ---
 # Elite shooter: ground shots with a zone to leave, lobbed without line of sight: cpp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-14T15:43:03Z
 - waiting_for: none
 - result: open
 

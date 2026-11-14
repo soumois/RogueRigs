@@ -3,7 +3,7 @@ id: task-556-elite-shooter
 description: "Global task: Second elite kind: a reinforced shooter firing at the ground, a timed danger zone to leave, lobbed shells over rock; runs after task-555."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Elite shooter: ground shots with a zone to leave, lobbed without line of sight
 
@@ -21,7 +21,7 @@ DRGS reference (relay): the elite came when the level bar was full, health bar a
 - confirmed_by_owner: yes (2026-11-14, "Tout par défaut")
 - milestone: M2
 - next_step: task-556-01-ground-shot
-- started: open
+- started: 2026-11-14T15:43:03Z
 - waiting_for: none
 - result: open
 
