@@ -3,7 +3,7 @@ id: task-555-02-health-bar
 description: "Bp: Elite health bar widget at the top centre of the HUD"
 parent: task-555-elite-heavy
 kind: task
-status: todo
+status: in-progress
 ---
 # Elite heavy as the mandatory objective of levels 2 and 4: bp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-14T15:16:40Z
 - waiting_for: none
 - result: open
 
