@@ -21,6 +21,7 @@ kind: doc
 - [[sys-objectives-ore-counter]] — carried and secured ore, extraction and loss, OnOreChanged. Open to change ore counting.
 - [[sys-objectives-elite]] — elite robot objective: elite levels, trigger at 0.8, MakeElite, health events, open chest. Open to change elites.
 - [[sys-objectives-secondary]] — secondary objective per level: draw, counter, luck reward card, HUD panel, armored crate grid object. Open to change secondary objectives or crates.
+- [[sys-objectives-black-boxes]] — black boxes: BlackBox cells buried in rock, dug as one, data chip counted on pickup. Open to change black boxes.
 - [[sys-objectives-events]] — Blueprint events and HUD locator functions fed by the run flow. Open to wire objective visuals.
 - [[systems-index]] — parent index.
 - [[objective-console]] — gameplay spec of the console.
