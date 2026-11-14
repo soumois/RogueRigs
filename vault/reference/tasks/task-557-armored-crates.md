@@ -1,9 +1,9 @@
 ---
 id: task-557-armored-crates
 description: "Global task: Optional counted objective drawn per level with a +3 luck reward; first type: armored crates only an explosion opens, dropping Duskite."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Secondary objective per level, first type: armored crates opened only by explosions
 
@@ -25,14 +25,14 @@ Owner, 2026-11-14 (verbatim): "Tu peux déjà poser les questions pour les piste
 - family: comportement
 - confirmed_by_owner: yes (2026-11-14, "Tout par défaut")
 - milestone: M2
-- next_step: task-557-07-doc
+- next_step: none
 - started: 2026-11-14T17:15:46Z
 - waiting_for: none
-- executor_tokens: input 454, cache write 567281, cache read 64460334, output 155888
-- executor_usage: runs 1, turns 221, context start 16k peak 504k, resumes 3, 98 min, units 7.94 M, USD 18.85
+- executor_tokens: input 468, cache write 579139, cache read 68021218, output 162259
+- executor_usage: runs 1, turns 228, context start 16k peak 516k, resumes 3, 99 min, units 8.34 M, USD 19.75
 - planning_tokens: input 7, cache write 16919, cache read 242598, output 7458
 - planning_usage: a6d4903c "Plan Duskite veins and card balance" 1/8 (tasks 552, 553, 554, 555, 556, 557, 558, 559), units 0.08 M, USD 0.28
-- result: open
+- result: Done. sys-objectives-secondary (new: subsystem, CSV, luck card, grid cells, placement, opening, actor, HUD class, debug commands, measures, unverified), sys-grid, sys-grid-deposits, sys-upgrades (GrantRewardCard), sys-automation-tests (ArmoredCrate family); bp nodes written in subtasks 04-05 (wbp-secondary-objective, wbp-hud, bp-armored-crate, bp-arena-grid). Lint clean.
 
 ## Questions
 Decided 2026-11-14 (owner "Tout par défaut"): every default below is accepted; values provisional, owner 2026-11-14.
@@ -52,7 +52,7 @@ Decided 2026-11-14 (owner "Tout par défaut"): every default below is accepted; 
 7. task-557-07-doc (vault/reference/tasks/task-557-armored-crates/task-557-07-doc.md) — doc: Document the secondary objective and the armored crate
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-557-01-preview]] — step 1, art.
 - [[task-557-02-model]] — step 2, 3d.
 - [[task-557-03-objective-core]] — step 3, cpp.
