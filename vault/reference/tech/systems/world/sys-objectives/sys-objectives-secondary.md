@@ -17,7 +17,8 @@ Built in [[task-557-armored-crates]] (rules: [[objective-variants]] "Secondary o
 - HUD: `URRSecondaryObjectiveWidget` (`UI/RRSecondaryObjectiveWidget.h`, a `URRHUDPanelWidget`): binds the subsystem at construct; `CounterText` / `CounterPanel` show the counter while active (collapsed otherwise); at completion `BannerText` = "ARMORED CRATES COMPLETE  +3 LUCK" and `BannerPanel` show for `BannerSeconds` 4. Hooks `OnCounterShown`, `OnBannerShown`. Blueprint: [[wbp-secondary-objective]].
 - other touches: layout loader counts crate cells as file floor; run log type name `armored_crate`; debris colour `RRBlockColors::ArmoredCrate`.
 - debug (not shipping, `Debug/RRArmoredCrateDebugCommands.cpp`): `rr.Crate.List`, `rr.Crate.Goto <id> [distance]`, `rr.Crate.Blast <id>` (lights the barrel nearest to the crate).
-- tests: `RogueRigs.ArmoredCrate.Placement`, `.Opening`, `.Objective` ([[sys-automation-tests]]); measures below.
+- tests: `RogueRigs.ArmoredCrate.Placement`, `.Opening`, `.Objective` ([[sys-automation-tests]]). Measured (seed 1, level 1, nearest barrel per crate in uu): arena_m1_fine 345 / 345 / 171 / 345 (214 candidate spots); arena_l2 237 / 303 / 332 / 195 (209); arena_l3 171 / 195 / 171 / 237 (294); arena_l4 255 / 171 / 171 / 332 (206); 4 crates on each. The legacy arena_m1 (200 uu cells) gets none: no free square lies within 350 uu of a barrel. Seen in -game (task-557-05, -06): crate with violet seams and blinking beacon, opened by a lit barrel 1.5 s later, Duskite pops, counter and banner at 1280 x 720, 1920 x 1080, 1920 x 1200 and 2560 x 1080.
+- unverified: a crate opened by a kamikaze or under the extractor in -game (tests only); the luck card on the next level after an extraction (snapshot replay not run with this card).
 
 ## Relations
 - [[sys-objectives]] — parent hub.
