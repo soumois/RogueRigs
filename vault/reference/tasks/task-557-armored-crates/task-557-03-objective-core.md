@@ -3,7 +3,7 @@ id: task-557-03-objective-core
 description: "Cpp: Secondary objective draw, counter data and luck reward; armored crate grid object, placement, explosion-only opening and Duskite drop"
 parent: task-557-armored-crates
 kind: task
-status: todo
+status: in-progress
 ---
 # Secondary objective per level, first type: armored crates opened only by explosions: cpp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-14T17:24:29Z
 - waiting_for: none
 - result: open
 
