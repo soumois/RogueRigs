@@ -3,7 +3,7 @@ id: task-554-01-weights
 description: "Cpp: Draw each card source from its own rarity weights, values in the rarity table"
 parent: task-554-rarity-by-source
 kind: task
-status: todo
+status: in-progress
 ---
 # Card rarity weights by source: level-up low, chest and shop high: cpp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-14T14:52:37Z
 - waiting_for: none
 - result: open
 

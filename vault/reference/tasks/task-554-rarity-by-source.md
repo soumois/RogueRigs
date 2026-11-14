@@ -3,7 +3,7 @@ id: task-554-rarity-by-source
 description: "Global task: Own rarity weights per source: level-ups mostly grey and green, chest and shop blue and higher."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Card rarity weights by source: level-up low, chest and shop high
 
@@ -28,7 +28,7 @@ Q3 - Non, dans la vidéo il arrivait que l'extractor détruise des gisements ( e
 ok pour tout le reste")
 - milestone: M2
 - next_step: task-554-01-weights
-- started: open
+- started: 2026-11-14T14:52:37Z
 - waiting_for: none
 - result: open
 
