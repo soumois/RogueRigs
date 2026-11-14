@@ -1,0 +1,36 @@
+{
+  "tris": 1162,
+  "dimensions_cm": [
+    130.0,
+    108.526,
+    196.0
+  ],
+  "materials": [
+    "beacon",
+    "box",
+    "chip",
+    "metal",
+    "rust",
+    "teal",
+    "white"
+  ],
+  "uv_layers": [
+    "LightMap",
+    "UVMap"
+  ],
+  "warnings": [],
+  "slots": [
+    "white",
+    "teal",
+    "metal",
+    "rust",
+    "box",
+    "chip",
+    "beacon"
+  ],
+  "footprint_cells": 2,
+  "cell_cm": 67,
+  "rock_top_cm": 153.0,
+  "pivot": "bottom centre",
+  "source": "Art/Source/black-box-wreck/20261114-185849-black-box-wreck-1.png"
+}

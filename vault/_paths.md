@@ -88,6 +88,7 @@ audio-direction  reference/gdd/art-audio/audio-direction.md
 barrel  reference/gdd/terrain/barrel.md
 barrel-asset  reference/tech/pipelines/barrel-asset.md
 barrel-asset-history  reference/tech/pipelines/barrel-asset-history.md
+black-box-wreck-asset  reference/tech/pipelines/black-box-wreck-asset.md
 blender-asset-route  reference/tech/pipelines/blender-asset-route.md
 blueprints-enemies-index  reference/tech/blueprints/enemies/blueprints-enemies-index.md
 blueprints-fx-index  reference/tech/blueprints/fx/blueprints-fx-index.md

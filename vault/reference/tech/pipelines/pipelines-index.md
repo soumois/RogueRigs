@@ -26,6 +26,7 @@ kind: note
 - [[tool-capture]] — Tools/capture scripts: capture.js, sheet.js comparison sheets and crops, commands.js rr.* list, ffmpeg finder.
 - [[barrel-asset]] — the barrel as built and integrated: files, slots, decals, wear, rejected approaches, Unreal side.
 - [[armored-crate-asset]] — the armored crate objective item (Blender route): mockup, prompts, script, FBX, Unreal mesh and slots.
+- [[black-box-wreck-asset]] — the black box wreck objective item (Blender route): mockup, prompts, script, FBX, Unreal mesh and slots.
 - [[asteroid-asset]] — the four background asteroid meshes (Blender route): files, budget, seeds, rebuild command.
 - [[kie-image-workflow]] — Kie.ai image generation in practice: hosts, variables, costs, permissions, rules.
 - [[miner-mixamo-clips]] — the nine Mixamo clips of the miner: measures per clip (direction, speed), in-place method, FBX export settings.
