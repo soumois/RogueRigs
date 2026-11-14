@@ -3,7 +3,7 @@ id: task-559-04-capture
 description: "Capture: Special barrel objective -game capture"
 parent: task-559-special-barrels
 kind: task
-status: todo
+status: in-progress
 ---
 # Secondary objective type: special barrels to find and destroy: capture
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-14T21:14:50Z
 - waiting_for: none
 - result: open
 
