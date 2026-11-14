@@ -32,6 +32,7 @@
 #include "Components/CapsuleComponent.h"
 #include "Enemies/RREnemy.h"
 #include "Enemies/RRHeavy.h"
+#include "Enemies/RRShooter.h"
 #include "GAS/RRHealthAttributeSet.h"
 #include "HAL/IConsoleManager.h"
 
@@ -42,6 +43,11 @@ namespace RRRunFlowElite
 	/** rr.Elite.Force (cheat): -1 = the config decides (EliteLevels), 1 = every level is an elite level, 0 = none. */
 	static TAutoConsoleVariable<int32> CVarEliteForce(TEXT("rr.Elite.Force"), -1,
 		TEXT("Elite levels (task-555): -1 = config EliteLevels (2 and 4), 1 = every level has an elite instead of the console, 0 = never. Read when the objective triggers."),
+		ECVF_Cheat);
+
+	/** rr.Elite.Kind (cheat): -1 = random draw, else the index in EliteKinds (0 heavy, 1 shooter), clamped. */
+	static TAutoConsoleVariable<int32> CVarEliteKind(TEXT("rr.Elite.Kind"), -1,
+		TEXT("Elite kind (task-556): -1 = random draw among the config EliteKinds, 0 = heavy, 1 = shooter. Read when the elite is drawn."),
 		ECVF_Cheat);
 
 	/** A living elite moving less than this (uu) since the last locator broadcast does not re-send it (the elite moves every frame). */
@@ -58,6 +64,12 @@ FRRRunFlowConfig::FRRRunFlowConfig()
 	FRREliteKind& Heavy = EliteKinds.AddDefaulted_GetRef();
 	Heavy.EnemyClass = ARRHeavy::StaticClass();
 	Heavy.DisplayName = LOCTEXT("EliteHeavyName", "ELITE HEAVY");
+	// The elite shooter (task-556, owner 2026-11-14, provisional): same health, scale and knockback rule; its attack is the ground
+	// shot of ARRShooter (zone radius 250 uu), so its firing range stays the CSV AttackRange.
+	FRREliteKind& Shooter = EliteKinds.AddDefaulted_GetRef();
+	Shooter.EnemyClass = ARRShooter::StaticClass();
+	Shooter.DisplayName = LOCTEXT("EliteShooterName", "ELITE SHOOTER");
+	Shooter.AttackRangeScale = 1.f;
 }
 
 void URRRunFlowSubsystem::Initialize(FSubsystemCollectionBase& Collection)
@@ -407,7 +419,8 @@ ARREnemy* URRRunFlowSubsystem::DropElite()
 	}
 	if (EliteKindIndex == INDEX_NONE)
 	{
-		EliteKindIndex = RandomStream.RandRange(0, Config.EliteKinds.Num() - 1);
+		const int32 ForcedKind = RRRunFlowElite::CVarEliteKind.GetValueOnGameThread();
+		EliteKindIndex = ForcedKind >= 0 ? FMath::Min(ForcedKind, Config.EliteKinds.Num() - 1) : RandomStream.RandRange(0, Config.EliteKinds.Num() - 1);
 		EliteState = ERREliteState::Arriving;
 	}
 	const FRREliteKind& Kind = Config.EliteKinds[FMath::Clamp(EliteKindIndex, 0, Config.EliteKinds.Num() - 1)];

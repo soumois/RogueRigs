@@ -39,7 +39,7 @@ struct ROGUERIGS_API FRREliteKind
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Elite", meta = (ClampMin = 0.1))
 	float VisualScale = 1.5f;
 
-	/** Attack area multiplier (heavy: slam radius, AttackRange): 1.5. Damage unchanged. */
+	/** Attack area multiplier (heavy: slam radius, AttackRange): 1.5; shooter 1 (its ground shot zone has its own radius). Damage unchanged. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Elite", meta = (ClampMin = 0))
 	float AttackRangeScale = 1.5f;
 
@@ -58,7 +58,7 @@ struct ROGUERIGS_API FRRRunFlowConfig
 {
 	GENERATED_BODY()
 
-	/** Defaults below; EliteKinds holds the elite heavy (needs the heavy class, so the constructor lives in RRRunFlowSubsystem.cpp). */
+	/** Defaults below; EliteKinds holds the elite heavy and the elite shooter (needs the robot classes, so the constructor lives in RRRunFlowSubsystem.cpp). */
 	FRRRunFlowConfig();
 
 	/** Seconds of time alone to fill the alert bar from 0 to 1 (M1: 240 s). */
@@ -112,7 +112,7 @@ struct ROGUERIGS_API FRRRunFlowConfig
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Run Flow|Elite", meta = (ClampMin = 0, ClampMax = 1))
 	float EliteAlertThreshold = 0.8f;
 
-	/** Elite kinds; one is drawn at random on each elite level (only the heavy until task-556 adds the shooter). Empty = console. */
+	/** Elite kinds; one is drawn at random on each elite level (heavy, shooter: task-556; cheat rr.Elite.Kind forces one). Empty = console. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Run Flow|Elite")
 	TArray<FRREliteKind> EliteKinds;
 

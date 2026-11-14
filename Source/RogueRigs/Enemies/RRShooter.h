@@ -7,6 +7,7 @@
 #include "RRShooter.generated.h"
 
 class ARRArenaGrid;
+class ARREliteShell;
 class ARRMiner;
 class ARRProjectile;
 class UGameplayEffect;
@@ -51,6 +52,9 @@ enum class ERRShooterState : uint8
  * 0.3 s, then held); a cancelled aim returns to the movement clip (rest held); a shot skips that return and plays FireClipId
  * (3, clamped: recoil, back to the aim pose by FireClipDuration 0.2 s), whose end (OnAnimClipEnded) plays the movement clip.
  * Death leaves the clip.
+ * Elite (task-556, objective-variants): once MakeElite ran, the laser shots are replaced by ground shots (UpdateEliteBehavior,
+ * FireGroundShot, ARREliteShell): a danger zone of GroundShotRadius at the miner's position, impact GroundShotDelay later, one shot
+ * every GroundShotInterval, straight shell with sight, lobbed over rock without, only while on screen and within AttackRange.
  */
 UCLASS(Blueprintable)
 class ROGUERIGS_API ARRShooter : public ARREnemy
@@ -114,6 +118,25 @@ public:
 	/** World time (s) at which the last aim started; negative before the first. */
 	double GetLastAimStartTime() const { return LastAimStartTime; }
 
+	/**
+	 * Impact of an elite ground shot (ARREliteShell at the end of its delay): the miner is hurt (DamageEffectClass, Stats.Damage)
+	 * only if his centre is within Radius of Center (2D). Never touches terrain or robots. False when nothing was applied or this
+	 * robot is dead.
+	 */
+	bool ResolveGroundShotImpact(const FVector& Center, float Radius);
+
+	/** Last elite ground shot still in flight (null otherwise). */
+	ARREliteShell* GetLastGroundShot() const { return LastGroundShot.Get(); }
+
+	/** Elite ground shot: danger zone radius (uu). */
+	float GetGroundShotRadius() const { return GroundShotRadius; }
+
+	/** Elite ground shot: seconds from the shot to the impact. */
+	float GetGroundShotDelay() const { return GroundShotDelay; }
+
+	/** Elite ground shot: seconds between two shots. */
+	float GetGroundShotInterval() const { return GroundShotInterval; }
+
 protected:
 	/** Sets the movement arrival distance from the preferred distance and enters Approach. */
 	virtual void BeginPlay() override;
@@ -160,6 +183,23 @@ protected:
 
 	/** Spawns one ProjectileClass shot at Target's current position with the flat damage spec. */
 	void Fire(const ARRMiner* Target);
+
+	/**
+	 * Elite step (task-556), replaces the laser shots: the movement rules are unchanged; when the target is within Stats.AttackRange,
+	 * the robot on screen and GroundShotInterval passed since the last shot (the first at once), FireGroundShot. Line of sight is
+	 * not needed (lobbed without it). While a straight shell waits for its launch the robot stays in Aim facing the zone.
+	 */
+	void UpdateEliteBehavior(ARRMiner* Target, float Distance);
+
+	/**
+	 * Spawns GroundShotShellClass at the target's position on the floor: straight (GroundShotStraightSpeed) with grid sight, lobbed
+	 * (GroundShotLobApexHeight) without; impact GroundShotDelay later. Straight: Aim (aim clip, OnAimStart, no laser) until the
+	 * shell leaves, then the fire clip and OnFire; lobbed: the fire clip and OnFire at once.
+	 */
+	void FireGroundShot(ARRMiner* Target);
+
+	/** Turns the robot (yaw only) toward a world location. */
+	void FaceLocation(const FVector& Location);
 
 	/** Turns the robot (yaw only) toward Target. */
 	void FaceTarget(const AActor* Target);
@@ -228,6 +268,39 @@ protected:
 	/** Seconds the fire clip plays before the movement clip returns (the recoil is back to the aim pose at 0.2 s). */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Shooter|Animation", meta = (ClampMin = 0, Units = "s"))
 	float FireClipDuration = 0.2f;
+
+	/** Elite ground shot (task-556): shell actor (a Blueprint subclass for the mesh and the impact effect). Default: the native ARREliteShell. */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Shooter|Elite")
+	TSubclassOf<ARREliteShell> GroundShotShellClass;
+
+	/** Elite ground shot: danger zone radius (uu), 250 (objective-variants Q1, provisional, owner 2026-11-14). */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Shooter|Elite", meta = (ClampMin = 0, Units = "cm"))
+	float GroundShotRadius = 250.f;
+
+	/** Elite ground shot: seconds from the shot (zone shown) to the impact, 1.5 (Q1, provisional, owner 2026-11-14). */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Shooter|Elite", meta = (ClampMin = 0, Units = "s"))
+	float GroundShotDelay = 1.5f;
+
+	/** Elite ground shot: seconds between two shots, 2.5 (Q4, provisional, owner 2026-11-14). */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Shooter|Elite", meta = (ClampMin = 0.1, Units = "s"))
+	float GroundShotInterval = 2.5f;
+
+	/** Elite ground shot with sight: speed of the straight shell (uu/s), fast: 2 x the regular shot (EnemyStats ProjectileSpeed 1200). */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Shooter|Elite", meta = (ClampMin = 1))
+	float GroundShotStraightSpeed = 2400.f;
+
+	/** Elite ground shot without sight: apex of the lobbed shell above the higher end (uu), well over the rock blocks. */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Shooter|Elite", meta = (ClampMin = 0, Units = "cm"))
+	float GroundShotLobApexHeight = 600.f;
+
+	/** Elite: world time (s) at which the straight shell leaves and the aim ends. */
+	double GroundShotAimEndTime = -1.0;
+
+	/** Elite: centre of the zone aimed at by the running aim. */
+	FVector GroundShotCenter = FVector::ZeroVector;
+
+	/** Last elite ground shot still in flight. */
+	TWeakObjectPtr<ARREliteShell> LastGroundShot;
 
 	/** True while the shot path leaves Aim: EnterState skips the movement clip, Fire plays FireClipId instead. */
 	bool bLeavingAimForShot = false;

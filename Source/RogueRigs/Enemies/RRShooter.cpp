@@ -10,6 +10,7 @@
 #include "FlowField/RREnemyMovementComponent.h"
 #include "Grid/RRArenaGrid.h"
 #include "Player/RRMiner.h"
+#include "Projectiles/RREliteShell.h"
 #include "Projectiles/RREnemyProjectile.h"
 #include "RogueRigs.h"
 #include "World/RRWorld.h"
@@ -29,6 +30,7 @@ ARRShooter::ARRShooter(const FObjectInitializer& ObjectInitializer)
 	RestClipId = 2.f;
 	DamageEffectClass = URRGE_DamageFlat::StaticClass();
 	ProjectileClass = ARREnemyProjectile::StaticClass();
+	GroundShotShellClass = ARREliteShell::StaticClass();
 
 	// 1.0 x the miner's capsule (enemy-shooter size, provisional). Editable in the Blueprint.
 	GetCapsuleComponent()->InitCapsuleSize(34.f, 88.f);
@@ -186,6 +188,11 @@ void ARRShooter::UpdateBehavior(float DeltaSeconds)
 	const float Distance = FVector::Dist2D(Location, TargetLocation);
 	const ARRArenaGrid* Grid = GetGrid();
 	bHasSight = Grid && Distance <= Stats.AttackRange && Grid->HasLineOfSight(Location, TargetLocation);
+	if (IsElite())
+	{
+		UpdateEliteBehavior(Target, Distance);
+		return;
+	}
 	const bool bCanFire = bHasSight && IsOnScreen();
 	const double Now = GetWorld()->GetTimeSeconds();
 
@@ -326,6 +333,113 @@ void ARRShooter::Fire(const ARRMiner* Target)
 	ARRProjectile::SpawnProjectile(GetWorld(), ProjectileClass, FTransform(Direction.Rotation(), Origin), this, this,
 		MakeDamageSpec(DamageEffectClass, Stats.Damage), Stats.ProjectileSpeed, Lifetime);
 	OnFire();
+}
+
+void ARRShooter::UpdateEliteBehavior(ARRMiner* Target, float Distance)
+{
+	const double Now = GetWorld()->GetTimeSeconds();
+	if (State == ERRShooterState::Aim)
+	{
+		// Committed: the zone is down, the robot waits facing it until the straight shell leaves.
+		FaceLocation(GroundShotCenter);
+		if (Now + TimeTolerance >= GroundShotAimEndTime)
+		{
+			bLeavingAimForShot = true;
+			EnterState(ERRShooterState::Hold);
+			bLeavingAimForShot = false;
+			PlayClip(FireClipId, FireClipDuration);
+			OnFire();
+		}
+		return;
+	}
+
+	const bool bReady = ShotCount == 0 || Now + TimeTolerance >= LastShotTime + GroundShotInterval;
+	if (bReady && Distance <= Stats.AttackRange && IsOnScreen())
+	{
+		FireGroundShot(Target);
+		if (State == ERRShooterState::Aim)
+		{
+			return;
+		}
+	}
+	UpdateMovement(Target, Distance);
+}
+
+void ARRShooter::FireGroundShot(ARRMiner* Target)
+{
+	const UWorld* World = GetWorld();
+	const double Now = World->GetTimeSeconds();
+	++ShotCount;
+	LastShotTime = Now;
+
+	// The zone lies on the floor at the miner's position at the shot (the grid's floor height; the miner's feet without a grid).
+	const FVector TargetLocation = Target->GetActorLocation();
+	const ARRArenaGrid* Grid = CachedGrid.Get();
+	const float FloorZ = Grid ? static_cast<float>(Grid->GetActorLocation().Z)
+		: static_cast<float>(TargetLocation.Z - Target->GetSimpleCollisionHalfHeight());
+	GroundShotCenter = FVector(TargetLocation.X, TargetLocation.Y, FloorZ);
+	const bool bLobbed = !bHasSight;
+	FaceLocation(GroundShotCenter);
+
+	ARREliteShell* Shell = nullptr;
+	if (GroundShotShellClass)
+	{
+		FActorSpawnParameters Params;
+		Params.Owner = this;
+		Params.Instigator = this;
+		Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+		Shell = GetWorld()->SpawnActor<ARREliteShell>(GroundShotShellClass, GroundShotCenter, FRotator::ZeroRotator, Params);
+	}
+	if (!Shell)
+	{
+		UE_LOG(LogRogueRigs, Warning, TEXT("%s: no elite ground shot (shell class %s)."), *GetName(), *GetNameSafe(GroundShotShellClass));
+		PlayClip(FireClipId, FireClipDuration);
+		OnFire();
+		return;
+	}
+	Shell->InitShot(this, GetAimOrigin(), GroundShotCenter, GroundShotRadius, GroundShotDelay, bLobbed, GroundShotStraightSpeed, GroundShotLobApexHeight);
+	LastGroundShot = Shell;
+	UE_LOG(LogRogueRigs, Verbose, TEXT("%s: elite ground shot %d at t=%.3f, %s, launch in %.2f s."), *GetName(), ShotCount, Now,
+		bLobbed ? TEXT("lobbed") : TEXT("straight"), Shell->GetLaunchDelay());
+
+	if (Shell->GetLaunchDelay() > 0.f)
+	{
+		// Straight: aim pose until the shell leaves (no laser: the zone is the telegraph).
+		GroundShotAimEndTime = Now + Shell->GetLaunchDelay();
+		EnterState(ERRShooterState::Aim);
+		AimTarget = Target;
+		LastAimStartTime = Now;
+		OnAimStart(Target);
+	}
+	else
+	{
+		PlayClip(FireClipId, FireClipDuration);
+		OnFire();
+	}
+}
+
+bool ARRShooter::ResolveGroundShotImpact(const FVector& Center, float Radius)
+{
+	if (IsDead())
+	{
+		return false;
+	}
+	ARRMiner* Target = FindTarget();
+	if (!Target || FVector::Dist2D(Target->GetActorLocation(), Center) > Radius)
+	{
+		return false;
+	}
+	// Only the miner: no terrain damage, no robot damage (task-556 Q3).
+	return ApplyDamageSpecTo(Target->GetAbilitySystemComponent(), DamageEffectClass, Stats.Damage);
+}
+
+void ARRShooter::FaceLocation(const FVector& Location)
+{
+	const FVector ToLocation = Location - GetActorLocation();
+	if (!ToLocation.IsNearlyZero())
+	{
+		SetActorRotation(FRotator(0.f, ToLocation.Rotation().Yaw, 0.f));
+	}
 }
 
 void ARRShooter::FaceTarget(const AActor* Target)

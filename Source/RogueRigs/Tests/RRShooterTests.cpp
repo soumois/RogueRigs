@@ -16,7 +16,9 @@
 #include "FlowField/RRFlowFieldSubsystem.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GAS/RRHealthAttributeSet.h"
+#include "Projectiles/RREliteShell.h"
 #include "Projectiles/RREnemyProjectile.h"
+#include "Telegraph/RRGroundTelegraphComponent.h"
 #include "Tests/RRTestAccess.h"
 #include "Tests/RRTestHarness.h"
 #include "Tests/RRTestPickupXP.h"
@@ -556,6 +558,172 @@ bool FRRShooterSpawnerShareTest::RunTest(const FString& Parameters)
 	TArray<TSubclassOf<ARREnemy>> Classes;
 	Spawner->GetSpawnableClasses(Classes);
 	TestTrue(TEXT("shooter listed as spawnable"), Classes.Contains(ARRShooter::StaticClass()));
+	return true;
+}
+
+namespace RRShooterTests
+{
+	/** Result of following one elite ground shot from its spawn to its impact. */
+	struct FGroundShotTrace
+	{
+		bool bFound = false;
+		bool bLobbed = false;
+		bool bTelegraphShown = false;
+		bool bProgressMonotonic = true;
+		float Radius = 0.f;
+		float LaunchDelay = 0.f;
+		float MaxHeight = 0.f;
+		FVector Center = FVector::ZeroVector;
+		double ShotTime = -1.0;
+		double ImpactTime = -1.0;
+		float HealthBefore = 0.f;
+		float HealthAfter = 0.f;
+	};
+
+	/** Ticks until the shooter's next ground shot (at most MaxFrames), runs OnShot once it exists, then ticks until its impact. */
+	FGroundShotTrace FollowGroundShot(FTestWorld& TestWorld, ARRShooter* Shooter, ARRMiner* Miner, int32 MaxFrames, TFunctionRef<void()> OnShot)
+	{
+		FGroundShotTrace Trace;
+		const int32 ShotsBefore = Shooter->GetShotCount();
+		for (int32 Frame = 0; Frame < MaxFrames && Shooter->GetShotCount() == ShotsBefore; ++Frame)
+		{
+			TestWorld.Tick();
+		}
+		TWeakObjectPtr<ARREliteShell> Shell = Shooter->GetLastGroundShot();
+		if (!Shell.IsValid() || Shooter->GetShotCount() == ShotsBefore)
+		{
+			return Trace;
+		}
+		Trace.bFound = true;
+		Trace.bLobbed = Shell->IsLobbed();
+		Trace.Radius = Shell->GetZoneRadius();
+		Trace.LaunchDelay = Shell->GetLaunchDelay();
+		Trace.Center = Shell->GetZoneCenter();
+		Trace.ShotTime = Shell->GetShotTime();
+		Trace.bTelegraphShown = Shell->GetGroundTelegraph()->IsShown();
+		OnShot();
+		Trace.HealthBefore = Health(Miner);
+		float LastProgress = -1.f;
+		for (int32 Frame = 0; Frame < 60 * 3 && Shell.IsValid() && !Shell->IsActorBeingDestroyed(); ++Frame)
+		{
+			const float Progress = Shell->GetGroundTelegraph()->GetProgress();
+			Trace.bProgressMonotonic &= Progress >= LastProgress;
+			LastProgress = Progress;
+			Trace.MaxHeight = Shell->GetMaxShellHeight();
+			TestWorld.Tick();
+			Trace.ImpactTime = TestWorld.Get()->GetTimeSeconds();
+		}
+		Trace.HealthAfter = Health(Miner);
+		return Trace;
+	}
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRRShooterEliteGroundShotTest, "RogueRigs.Shooter.EliteGroundShot",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+
+bool FRRShooterEliteGroundShotTest::RunTest(const FString& Parameters)
+{
+	using namespace RRShooterTests;
+
+	// task-556: the elite shooter's ground shots (zone 250 uu, impact 1.5 s, every 2.5 s, straight with sight, lobbed without).
+	const FRREnemyStatsRow Row = RRTestStats::EnemyRow(*this, RRTestStats::ShooterRow);
+	{
+		FTestWorld TestWorld(TEXT("RRShooterEliteStraight"));
+		ARRArenaGrid* Grid = nullptr;
+		ARRMiner* Miner = nullptr;
+		if (!MakeArena(*this, TestWorld, OpenMinerCell, Grid, Miner))
+		{
+			return false;
+		}
+		const FVector MinerFloor = Grid->GetCellCenter(OpenMinerCell.X, OpenMinerCell.Y);
+		ARRShooter* Shooter = SpawnRobot<ARRShooter>(*this, TestWorld, MinerFloor + FVector(800.f, 0.f, 0.f));
+		// A regular shooter kept off screen (never fires) standing inside the zone: the impact must spare it.
+		ARRShooter* Bystander = SpawnRobot<ARRShooter>(*this, TestWorld, MinerFloor + FVector(-150.f, 0.f, 0.f));
+		if (!Shooter || !Bystander)
+		{
+			return false;
+		}
+		Bystander->SetViewRectangleOverride(FBox2D(FVector2D(-2.f, -2.f), FVector2D(-1.f, -1.f)));
+		Shooter->MakeElite(6000.f, 1.5f, 1.f, 1.f);
+		Shooter->SetViewRectangleOverride(ViewAround(MinerFloor, 4000.f));
+		const float BystanderHealth = Health(Bystander);
+
+		// Terrain around the zone, to compare after the impacts.
+		TArray<TPair<FIntPoint, float>> Cells;
+		for (int32 X = OpenMinerCell.X - 3; X <= OpenMinerCell.X + 5; ++X)
+		{
+			for (int32 Y = OpenMinerCell.Y - 3; Y <= OpenMinerCell.Y + 3; ++Y)
+			{
+				Cells.Emplace(FIntPoint(X, Y), static_cast<float>(static_cast<int32>(Grid->GetCellType(FIntPoint(X, Y)))) * 100000.f + Grid->GetCellHealth(FIntPoint(X, Y)));
+			}
+		}
+
+		const FVector MinerAtShot = Miner->GetActorLocation();
+		const FGroundShotTrace First = FollowGroundShot(TestWorld, Shooter, Miner, 30, [] {});
+		AddInfo(FString::Printf(TEXT("straight shot: t=%.3f, impact %.3f, launch delay %.3f, radius %.0f, miner %.0f -> %.0f"), First.ShotTime, First.ImpactTime,
+			First.LaunchDelay, First.Radius, First.HealthBefore, First.HealthAfter));
+		if (!TestTrue(TEXT("first ground shot at once"), First.bFound))
+		{
+			return false;
+		}
+		TestFalse(TEXT("straight with sight"), First.bLobbed);
+		TestTrue(TEXT("straight shell leaves late (fast flight)"), First.LaunchDelay > 0.5f);
+		TestEqual(TEXT("zone radius 250"), First.Radius, 250.f);
+		TestTrue(TEXT("zone at the miner's position at the shot"), FVector::Dist2D(First.Center, MinerAtShot) < 1.f);
+		TestTrue(TEXT("danger zone shown at the shot"), First.bTelegraphShown);
+		TestTrue(TEXT("progress circle grows"), First.bProgressMonotonic);
+		TestTrue(TEXT("impact 1.5 s after the shot (one frame)"), FMath::Abs(First.ImpactTime - First.ShotTime - 1.5) <= FrameSeconds + 1e-3);
+		TestEqual(TEXT("miner inside: hurt for the CSV Damage"), First.HealthAfter, First.HealthBefore - Row.Damage);
+		TestEqual(TEXT("no laser shot from the elite"), CountEnemyShots(TestWorld.Get()), 0);
+
+		// Second shot 2.5 s after the first; the miner leaves the zone right away: no damage.
+		const FGroundShotTrace Second = FollowGroundShot(TestWorld, Shooter, Miner, 60 * 3, [Miner]
+		{
+			Miner->SetActorLocation(Miner->GetActorLocation() + FVector(400.f, 0.f, 0.f), false, nullptr, ETeleportType::TeleportPhysics);
+		});
+		AddInfo(FString::Printf(TEXT("second shot: t=%.3f, impact %.3f, miner %.0f -> %.0f"), Second.ShotTime, Second.ImpactTime, Second.HealthBefore, Second.HealthAfter));
+		TestTrue(TEXT("second shot 2.5 s after the first (one frame)"), Second.bFound && FMath::Abs(Second.ShotTime - First.ShotTime - 2.5) <= FrameSeconds + 1e-3);
+		TestEqual(TEXT("miner out of the zone: unhurt"), Second.HealthAfter, Second.HealthBefore);
+		TestEqual(TEXT("robot in the zone unhurt"), Health(Bystander), BystanderHealth);
+		bool bTerrainSame = true;
+		for (const TPair<FIntPoint, float>& Cell : Cells)
+		{
+			bTerrainSame &= FMath::IsNearlyEqual(static_cast<float>(static_cast<int32>(Grid->GetCellType(Cell.Key))) * 100000.f + Grid->GetCellHealth(Cell.Key), Cell.Value);
+		}
+		TestTrue(TEXT("terrain around the zones unchanged"), bTerrainSame);
+	}
+	{
+		// Behind the rock mass: no sight, the shell is lobbed over it to the same zone with the same timing.
+		FTestWorld TestWorld(TEXT("RRShooterEliteLob"));
+		ARRArenaGrid* Grid = nullptr;
+		ARRMiner* Miner = nullptr;
+		if (!MakeArena(*this, TestWorld, CoverMinerCell, Grid, Miner))
+		{
+			return false;
+		}
+		ARRShooter* Shooter = SpawnRobot<ARRShooter>(*this, TestWorld, Grid->GetCellCenter(CoverShooterCell.X, CoverShooterCell.Y));
+		if (!Shooter)
+		{
+			return false;
+		}
+		Shooter->MakeElite(6000.f, 1.5f, 1.f, 1.f);
+		// The cover cells are 1000 uu apart: the range is widened so the first step is a shot from behind the rock.
+		FEnemyAccess::StatsOf(Shooter).AttackRange = 1200.f;
+		Shooter->SetViewRectangleOverride(ViewAround(Miner->GetActorLocation(), 4000.f));
+		TestFalse(TEXT("no sight through the rock"), Grid->HasLineOfSight(Shooter->GetActorLocation(), Miner->GetActorLocation()));
+		const FGroundShotTrace Lob = FollowGroundShot(TestWorld, Shooter, Miner, 30, [] {});
+		AddInfo(FString::Printf(TEXT("lobbed shot: t=%.3f, impact %.3f, apex %.0f uu, miner %.0f -> %.0f"), Lob.ShotTime, Lob.ImpactTime, Lob.MaxHeight,
+			Lob.HealthBefore, Lob.HealthAfter));
+		if (!TestTrue(TEXT("lobbed shot fired without sight"), Lob.bFound))
+		{
+			return false;
+		}
+		TestTrue(TEXT("lobbed"), Lob.bLobbed);
+		TestEqual(TEXT("lobbed shell leaves at once"), Lob.LaunchDelay, 0.f);
+		TestTrue(TEXT("arc above the rock (over 500 uu)"), Lob.MaxHeight > 500.f);
+		TestTrue(TEXT("impact 1.5 s after the shot (one frame)"), FMath::Abs(Lob.ImpactTime - Lob.ShotTime - 1.5) <= FrameSeconds + 1e-3);
+		TestEqual(TEXT("miner inside: hurt"), Lob.HealthAfter, Lob.HealthBefore - Row.Damage);
+	}
 	return true;
 }
 

@@ -12,6 +12,7 @@
 #include "Components/CapsuleComponent.h"
 #include "Enemies/RRChaser.h"
 #include "Enemies/RRHeavy.h"
+#include "Enemies/RRShooter.h"
 #include "HAL/IConsoleManager.h"
 #include "Misc/ScopeExit.h"
 #include "Upgrades/RRUpgradeComponent.h"
@@ -581,6 +582,15 @@ bool FRRRunFlowEliteTest::RunTest(const FString& Parameters)
 	const int32 PreviousForce = Force->GetInt();
 	Force->Set(1, ECVF_SetByConsole);
 	ON_SCOPE_EXIT { Force->Set(PreviousForce, ECVF_SetByConsole); };
+	// task-556: the draw picks the heavy or the shooter; this test checks the heavy.
+	IConsoleVariable* Kind = IConsoleManager::Get().FindConsoleVariable(TEXT("rr.Elite.Kind"));
+	if (!TestNotNull(TEXT("rr.Elite.Kind"), Kind))
+	{
+		return false;
+	}
+	const int32 PreviousKind = Kind->GetInt();
+	Kind->Set(0, ECVF_SetByConsole);
+	ON_SCOPE_EXIT { Kind->Set(PreviousKind, ECVF_SetByConsole); };
 
 	FTestWorld TestWorld(TEXT("RRRunFlowEliteWorld"));
 	FRunSetup Setup;
@@ -592,7 +602,7 @@ bool FRRRunFlowEliteTest::RunTest(const FString& Parameters)
 	const FRRRunFlowConfig& Config = RunFlow->GetConfig();
 	TestTrue(TEXT("elite levels 2 and 4"), Config.EliteLevels == TArray<int32>({ 2, 4 }));
 	TestEqual(TEXT("elite at 0.8"), Config.EliteAlertThreshold, 0.8f);
-	if (!TestEqual(TEXT("one elite kind"), Config.EliteKinds.Num(), 1))
+	if (!TestEqual(TEXT("two elite kinds (heavy, shooter)"), Config.EliteKinds.Num(), 2))
 	{
 		return false;
 	}
@@ -675,6 +685,82 @@ bool FRRRunFlowEliteTest::RunTest(const FString& Parameters)
 		TestTrue(TEXT("elite weights 0, 0, 0, 0.75, 0.25"), Weights.Num() == 5 && Weights[0] == 0.f && Weights[1] == 0.f && Weights[2] == 0.f
 			&& FMath::IsNearlyEqual(Weights[3], 0.75f) && FMath::IsNearlyEqual(Weights[4], 0.25f));
 	}
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRRRunFlowEliteShooterTest, "RogueRigs.RunFlow.EliteShooterKind",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+
+bool FRRRunFlowEliteShooterTest::RunTest(const FString& Parameters)
+{
+	using namespace RRTestHarness;
+	using namespace RRRunFlowTests;
+
+	// task-556: the second elite kind is the shooter, same health and scale rule, named ELITE SHOOTER; the draw reaches both kinds.
+	IConsoleVariable* Force = IConsoleManager::Get().FindConsoleVariable(TEXT("rr.Elite.Force"));
+	IConsoleVariable* Kind = IConsoleManager::Get().FindConsoleVariable(TEXT("rr.Elite.Kind"));
+	if (!TestNotNull(TEXT("rr.Elite.Force"), Force) || !TestNotNull(TEXT("rr.Elite.Kind"), Kind))
+	{
+		return false;
+	}
+	const int32 PreviousForce = Force->GetInt();
+	const int32 PreviousKind = Kind->GetInt();
+	Force->Set(1, ECVF_SetByConsole);
+	Kind->Set(1, ECVF_SetByConsole);
+	ON_SCOPE_EXIT
+	{
+		Force->Set(PreviousForce, ECVF_SetByConsole);
+		Kind->Set(PreviousKind, ECVF_SetByConsole);
+	};
+
+	FTestWorld TestWorld(TEXT("RRRunFlowEliteShooterWorld"));
+	FRunSetup Setup;
+	if (!SetUpRun(*this, TestWorld, Setup))
+	{
+		return false;
+	}
+	URRRunFlowSubsystem* RunFlow = Setup.RunFlow;
+	const FRRRunFlowConfig& Config = RunFlow->GetConfig();
+	if (!TestEqual(TEXT("two elite kinds"), Config.EliteKinds.Num(), 2))
+	{
+		return false;
+	}
+	TestTrue(TEXT("kind 0 is the heavy"), Config.EliteKinds[0].EnemyClass == ARRHeavy::StaticClass());
+	TestTrue(TEXT("kind 1 is the shooter"), Config.EliteKinds[1].EnemyClass == ARRShooter::StaticClass());
+	TestEqual(TEXT("same health as the heavy"), Config.EliteKinds[1].MaxHealth, Config.EliteKinds[0].MaxHealth);
+
+	RunFlow->SetAlert(0.799f);
+	ARREnemy* Elite = nullptr;
+	for (int32 Frame = 0; Frame < 60 && !Elite; ++Frame)
+	{
+		TestWorld.Tick();
+		Elite = RunFlow->GetElite();
+	}
+	if (!TestNotNull(TEXT("elite arrived"), Elite))
+	{
+		return false;
+	}
+	TestTrue(TEXT("a shooter"), Elite->IsA<ARRShooter>());
+	TestTrue(TEXT("elite flag"), Elite->IsElite());
+	TestEqual(TEXT("health 6000"), Elite->GetMaxHealth(), 6000.f);
+	TestEqual(TEXT("immune to knockback"), Elite->GetKnockbackResistance(), 1.f);
+	TestEqual(TEXT("visual scale 1.5"), Elite->GetEliteVisualScale(), 1.5f);
+	TestEqual(TEXT("root capsule unchanged (terrain radius 24 uu, like the heavy)"), Elite->GetCapsuleComponent()->GetUnscaledCapsuleRadius(), 24.f);
+	FRREnemyStatsRow ShooterRow;
+	ARREnemy::LoadStatsRow(TEXT("Shooter"), ShooterRow);
+	TestEqual(TEXT("firing range unchanged"), Elite->GetStats().AttackRange, ShooterRow.AttackRange);
+	TestEqual(TEXT("damage unchanged"), Elite->GetStats().Damage, ShooterRow.Damage);
+	TestEqual(TEXT("name ELITE SHOOTER"), RunFlow->GetEliteDisplayName().ToString(), FString(TEXT("ELITE SHOOTER")));
+	TestNearlyEqual(TEXT("alert paused at 0.8"), RunFlow->GetAlert(), 0.8f, 1e-6f);
+
+	// The random draw (rr.Elite.Kind -1) reaches both kinds: the same RandRange over the two entries.
+	FRandomStream Stream(556);
+	bool bDrawn[2] = { false, false };
+	for (int32 Draw = 0; Draw < 64; ++Draw)
+	{
+		bDrawn[Stream.RandRange(0, Config.EliteKinds.Num() - 1)] = true;
+	}
+	TestTrue(TEXT("random draw reaches the heavy and the shooter"), bDrawn[0] && bDrawn[1]);
 	return true;
 }
 
