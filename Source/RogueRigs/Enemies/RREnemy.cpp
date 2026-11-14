@@ -270,6 +270,46 @@ bool ARREnemy::IsDead() const
 	return AbilitySystemComponent && AbilitySystemComponent->HasMatchingGameplayTag(RRGameplayTags::State_Dead);
 }
 
+void ARREnemy::MakeElite(float InMaxHealth, float VisualScale, float AttackRangeScale, float InKnockbackResistance)
+{
+	if (bElite || IsDead())
+	{
+		return;
+	}
+	bElite = true;
+	EliteVisualScale = FMath::Max(VisualScale, 0.01f);
+
+	Stats.MaxHealth = FMath::Max(InMaxHealth, 1.f);
+	Stats.AttackRange *= FMath::Max(AttackRangeScale, 0.f);
+	Stats.KnockbackResistance = FMath::Clamp(InKnockbackResistance, 0.f, 1.f);
+	AbilitySystemComponent->SetNumericAttributeBase(URRHealthAttributeSet::GetMaxHealthAttribute(), Stats.MaxHealth);
+	AbilitySystemComponent->SetNumericAttributeBase(URRHealthAttributeSet::GetHealthAttribute(), Stats.MaxHealth);
+
+	// On-screen size only: the root capsule (terrain, corridors) and the crowd separation radius (bounded by the separation bucket
+	// size) keep their values; the body that takes shots and the blob shadow grow with the look.
+	const float HalfHeight = HitCapsule->GetUnscaledCapsuleHalfHeight();
+	const float EliteBodyRadius = BodyRadius * EliteVisualScale;
+	HitCapsule->SetCapsuleSize(EliteBodyRadius, HalfHeight * EliteVisualScale);
+	HitCapsule->SetRelativeLocation(HitCapsule->GetRelativeLocation() + FVector(0.f, 0.f, HalfHeight * (EliteVisualScale - 1.f)));
+	BlobShadow->SetFootprintDiameter(EliteBodyRadius * 2.f);
+	DamageNumberHeight += 2.f * HalfHeight * (EliteVisualScale - 1.f);
+
+	UE_LOG(LogRogueRigs, Log, TEXT("%s: elite, health %.0f, attack range %.0f, knockback resistance %.2f, visual scale %.2f."), *GetName(), Stats.MaxHealth,
+		Stats.AttackRange, Stats.KnockbackResistance, EliteVisualScale);
+	OnEliteApplied();
+	OnBecameElite(EliteVisualScale);
+}
+
+float ARREnemy::GetHealth() const
+{
+	return HealthSet ? HealthSet->GetHealth() : 0.f;
+}
+
+float ARREnemy::GetMaxHealth() const
+{
+	return HealthSet ? HealthSet->GetMaxHealth() : 0.f;
+}
+
 float ARREnemy::GetKnockbackResistance() const
 {
 	return FMath::Clamp(Stats.KnockbackResistance, 0.f, 1.f);

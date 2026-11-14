@@ -503,6 +503,17 @@ void ARRBonusChest::CompleteHack()
 	UpdateOpening(0.f);
 }
 
+void ARRBonusChest::OpenAsReward(ERRUpgradeSource Source)
+{
+	if (IsComplete())
+	{
+		return;
+	}
+	RewardSource = Source;
+	UE_LOG(LogRogueRigs, Log, TEXT("%s: opened as a reward (upgrade source %s)."), *GetName(), *StaticEnum<ERRUpgradeSource>()->GetNameStringByValue(static_cast<int64>(Source)));
+	CompleteHack();
+}
+
 void ARRBonusChest::GrantReward()
 {
 	if (bRewardGranted)
@@ -523,11 +534,11 @@ void ARRBonusChest::GrantReward()
 	XPBurstChipsSpawned = SpawnXPBurst(ChipScalePop);
 	const int32 OreChunks = PopOreChunks();
 	URRLevelUpComponent* LevelUp = bMinerAlive ? Miner->GetLevelUp() : nullptr;
-	const bool bChoiceQueued = LevelUp && LevelUp->QueueBonusChoice();
+	const bool bChoiceQueued = LevelUp && LevelUp->QueueBonusChoice(RewardSource);
 
-	UE_LOG(LogRogueRigs, Log, TEXT("%s: reward %.1f XP, %d XP chip(s) of %.1f, %d ore chunk(s), upgrade choice %s (chest rarity weights)."), *GetName(), RewardXP,
+	UE_LOG(LogRogueRigs, Log, TEXT("%s: reward %.1f XP, %d XP chip(s) of %.1f, %d ore chunk(s), upgrade choice %s (%s rarity weights)."), *GetName(), RewardXP,
 		XPBurstChipsSpawned, XPBurstChipXP, OreChunks,
-		bChoiceQueued ? TEXT("queued") : TEXT("not queued"));
+		bChoiceQueued ? TEXT("queued") : TEXT("not queued"), *StaticEnum<ERRUpgradeSource>()->GetNameStringByValue(static_cast<int64>(RewardSource)));
 	OnRewardGranted(RewardXP, OreChunks, bChoiceQueued);
 }
 

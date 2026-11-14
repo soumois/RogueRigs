@@ -16,7 +16,9 @@ enum class ERRLocatorTarget : uint8
 	/** The command console, until it is hacked. */
 	Console,
 	/** The extraction shuttle, once landed. */
-	Shuttle
+	Shuttle,
+	/** The elite robot of an elite level (objective-variants, task-555), while it lives. */
+	Elite
 };
 
 /** Objective locator state for an edge arrow (objective-console: console until hacked, then the shuttle). */
@@ -65,7 +67,9 @@ enum class ERRAlertBarEventType : uint8
 	/** The extraction shuttle (end of the bar). */
 	Extraction,
 	/** The optional bonus chest drop (gold icon; done once hacked; the bar never pauses there). */
-	BonusChest
+	BonusChest,
+	/** The elite robot of an elite level (letter E; the bar pauses there until it dies; task-555). Replaces Console on those levels. */
+	Elite
 };
 
 /** One icon of the alert bar: what, where on the bar, and whether it already happened. */

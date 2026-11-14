@@ -76,13 +76,13 @@ struct ROGUERIGS_API FRRRunLevelStats
 /** One alert event met during a level (events_met): what it was, which one (hordes), and how it ended. */
 struct ROGUERIGS_API FRRRunLogEvent
 {
-	/** Event name: console, bonus_chest, horde. */
+	/** Event name: console, elite, bonus_chest, horde. */
 	FString Event;
 
 	/** Horde index in the spawner director data; INDEX_NONE for the other events (not written). */
 	int32 Index = INDEX_NONE;
 
-	/** Outcome at level end: console hacked / not_hacked, bonus_chest opened / not_opened, horde lull / announced / spawning / done. */
+	/** Outcome at level end: console hacked / not_hacked, elite killed / not_killed, bonus_chest opened / not_opened, horde lull / announced / spawning / done. */
 	FString Outcome;
 };
 

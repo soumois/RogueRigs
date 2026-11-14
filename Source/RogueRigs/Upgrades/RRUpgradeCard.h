@@ -75,7 +75,9 @@ enum class ERRUpgradeSource : uint8
 	/** Intermission run shop (column ShopWeight): blue and higher. */
 	Shop,
 	/** Bonus chest reward (column ChestWeight): blue and higher, mostly purple. */
-	Chest
+	Chest,
+	/** Open chest dropped by an elite robot (column EliteWeight, task-555): purple or yellow only. */
+	Elite
 };
 
 /** Who receives an upgrade. */

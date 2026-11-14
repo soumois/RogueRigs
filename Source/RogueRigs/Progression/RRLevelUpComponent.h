@@ -101,11 +101,12 @@ public:
 
 	/**
 	 * Queues one extra choice that is not a level-up (bonus chest, objective-bonus-chest): offer level 0 (no weapon card), drawn with
-	 * the owner luck and the bonus chest rarity weights (source Chest; its reroll keeps them). No heal, no OnLevelUpEffect; same
-	 * delay, pause and chaining as a level-up choice. Returns false when choices are blocked (run over) or the owner is dead.
+	 * the owner luck and the rarity weights of Source (Chest for the bonus chest, Elite for the open chest of an elite robot, task-555;
+	 * its reroll keeps them). No heal, no OnLevelUpEffect; same delay, pause and chaining as a level-up choice. Returns false when
+	 * choices are blocked (run over) or the owner is dead.
 	 */
 	UFUNCTION(BlueprintCallable, Category = "LevelUp")
-	bool QueueBonusChoice();
+	bool QueueBonusChoice(ERRUpgradeSource Source = ERRUpgradeSource::Chest);
 
 	/** True once CancelChoices ran: no more choice screens. */
 	UFUNCTION(BlueprintPure, Category = "LevelUp")

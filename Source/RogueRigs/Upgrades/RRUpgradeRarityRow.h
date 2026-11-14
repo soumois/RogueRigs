@@ -30,6 +30,10 @@ struct ROGUERIGS_API FRRUpgradeRarityRow : public FTableRowBase
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Upgrade Rarity")
 	float ChestWeight = 0.f;
 
+	/** Weight of the tier at luck 0 on the open chest dropped by an elite robot (>= 0; task-555: purple 75, yellow 25). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Upgrade Rarity")
+	float EliteWeight = 0.f;
+
 	/** k of the draw formula: how much each luck point raises the tier, compounded by its rank. Same for every source. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Upgrade Rarity")
 	float LuckFactor = 0.f;
@@ -41,6 +45,7 @@ struct ROGUERIGS_API FRRUpgradeRarityRow : public FTableRowBase
 		{
 		case ERRUpgradeSource::Shop:  return ShopWeight;
 		case ERRUpgradeSource::Chest: return ChestWeight;
+		case ERRUpgradeSource::Elite: return EliteWeight;
 		default:                      return LevelUpWeight;
 		}
 	}

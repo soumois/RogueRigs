@@ -445,6 +445,11 @@ void URRRunLogSubsystem::CollectEventsMet(const URRRunFlowSubsystem* RunFlow, TA
 	{
 		OutEvents.Add({ TEXT("console"), INDEX_NONE, Console->IsComplete() ? TEXT("hacked") : TEXT("not_hacked") });
 	}
+	if (RunFlow->GetEliteState() != ERREliteState::None)
+	{
+		// Elite level (task-555): the mandatory objective in place of the console.
+		OutEvents.Add({ TEXT("elite"), INDEX_NONE, RunFlow->GetEliteState() == ERREliteState::Killed ? TEXT("killed") : TEXT("not_killed") });
+	}
 	if (const ARRBonusChest* Chest = RunFlow->GetBonusChest())
 	{
 		OutEvents.Add({ TEXT("bonus_chest"), INDEX_NONE, Chest->IsComplete() ? TEXT("opened") : TEXT("not_opened") });

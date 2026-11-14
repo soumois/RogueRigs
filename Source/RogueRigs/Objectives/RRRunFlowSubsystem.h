@@ -13,6 +13,7 @@
 
 class ARRArenaGrid;
 class ARRBonusChest;
+class ARREnemy;
 class ARRMiner;
 class ARRShuttle;
 class URRFlowFieldSubsystem;
@@ -32,6 +33,26 @@ enum class ERRRunPhase : uint8
 	/** The run ended: the miner boarded the shuttle (win) or the countdown ran out (loss). Final. */
 	Ended
 };
+
+/** State of the elite of an elite level (task-555). */
+UENUM(BlueprintType)
+enum class ERREliteState : uint8
+{
+	/** No elite yet (console level, or the bar has not reached the elite threshold). */
+	None,
+	/** The bar reached the elite threshold; the spawn is retried every tick until a cell qualifies. */
+	Arriving,
+	/** The elite lives: the bar is paused, the locator and the top health bar follow it. */
+	Alive,
+	/** The elite died (or was skipped by a cheat): the bar resumes; its open chest dropped where it died. */
+	Killed
+};
+
+/** Fired when the elite arrived (Elite set) or left (Elite null: died or skipped), with the name of its kind (ELITE HEAVY). */
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FRROnEliteChangedSignature, ARREnemy*, Elite, FText, DisplayName);
+
+/** Fired when the living elite's health or maximum health changed (and once at its arrival). */
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FRROnEliteHealthChangedSignature, float, Health, float, MaxHealth);
 
 /** Fired when the alert value (0..1) or its paused flag changes. */
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FRROnAlertChangedSignature, float, Alert, bool, bPaused);
@@ -95,6 +116,13 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FRROnSpawnerRegisteredSignature, ARR
  * retried each tick (warning once). The alert stays paused until
  * the console is Complete. Console and shuttle land only where every cell of their FootprintCells is reachable floor
  * (RRLandingFootprint); when no such spot exists the fallback is logged as a warning.
+ * Elite (objective-variants, task-555): on an elite level (IsEliteLevel: run level in EliteLevels, or the rr.Elite.Force cheat) the
+ * mandatory objective is an elite robot instead of the console: when Alert reaches EliteAlertThreshold the alert is clamped there,
+ * one of EliteKinds is drawn and its class (resolved to the spawner's Blueprint) spawns off screen on a spawner candidate cell
+ * (ARREnemySpawner::GetSpawnCandidates; no spawner = the console ring), outside the spawner (no pool, no class cap, no recycling),
+ * and ARREnemy::MakeElite reinforces it. The bar stays paused until it dies; the locator points at it; OnEliteChanged and
+ * OnEliteHealthChanged feed the top health bar. At its death the bonus chest (EliteChestClass, else BonusChestClass) drops on the
+ * nearest reachable floor spot of its footprint and opens at once (ARRBonusChest::OpenAsReward, source Elite).
  * Bonus chest (objective-bonus-chest): once per level, when Alert reaches BonusChestAlertThreshold (> 0) before extraction is
  * ready, the chest (BonusChestClass) drops on a random reachable Floor cell within [BonusChestMinDistanceCells,
  * BonusChestMaxDistanceCells] of the miner's cell whose footprint is reachable floor (same picker as the console, no marked-block
@@ -175,6 +203,41 @@ public:
 	UFUNCTION(BlueprintPure, Category = "RunFlow")
 	float GetAlertSeconds() const { return AlertSeconds; }
 
+	/** True when this level's mandatory objective is an elite (latched once the objective triggered, else IsEliteLevel). */
+	UFUNCTION(BlueprintPure, Category = "RunFlow|Elite")
+	bool IsEliteObjective() const { return bConsoleTriggered ? bObjectiveIsElite : IsEliteLevel(); }
+
+	/**
+	 * True when the current run level is an elite level: the rr.Elite.Force cheat when >= 0 (1 = always, 0 = never), else a non-empty
+	 * EliteKinds and the run level (URRRunSubsystem::GetLevelIndex, 0 outside a run) in EliteLevels.
+	 */
+	UFUNCTION(BlueprintPure, Category = "RunFlow|Elite")
+	bool IsEliteLevel() const;
+
+	/** Alert value of the mandatory objective of this level: EliteAlertThreshold on an elite objective, else ConsoleAlertThreshold. */
+	UFUNCTION(BlueprintPure, Category = "RunFlow")
+	float GetMandatoryAlertThreshold() const;
+
+	/** The living elite (null before its arrival and once it is gone). */
+	UFUNCTION(BlueprintPure, Category = "RunFlow|Elite")
+	ARREnemy* GetElite() const;
+
+	/** State of this level's elite. */
+	UFUNCTION(BlueprintPure, Category = "RunFlow|Elite")
+	ERREliteState GetEliteState() const { return EliteState; }
+
+	/** Name of the elite kind drawn for this level (empty before the draw). */
+	UFUNCTION(BlueprintPure, Category = "RunFlow|Elite")
+	FText GetEliteDisplayName() const { return EliteDisplayName; }
+
+	/** Health and maximum health of the living elite; false (0, 0) when none lives. */
+	UFUNCTION(BlueprintPure, Category = "RunFlow|Elite")
+	bool GetEliteHealth(float& OutHealth, float& OutMaxHealth) const;
+
+	/** The open chest the elite dropped (null before its death). */
+	UFUNCTION(BlueprintPure, Category = "RunFlow|Elite")
+	ARRBonusChest* GetEliteChest() const { return EliteChest; }
+
 	/** True while a mandatory objective is pending (the alert does not grow). */
 	UFUNCTION(BlueprintPure, Category = "RunFlow")
 	bool HasPendingObjective() const { return bConsoleTriggered && !bConsoleDone; }
@@ -233,6 +296,14 @@ public:
 	/** Completes or skips the console and fills the alert: OnExtractionReady fires now. False when the flow has no grid or miner. */
 	UFUNCTION(BlueprintCallable, Category = "Cheats")
 	bool SkipToExtraction();
+
+	/** Elite objective only: the alert jumps to the elite threshold and the elite spawns now. Returns it (null on a console level or failure). */
+	UFUNCTION(BlueprintCallable, Category = "Cheats")
+	ARREnemy* SkipToElite();
+
+	/** Sets the living elite's health to Fraction (0..1] of its maximum (the weapons finish it). False when none lives. */
+	UFUNCTION(BlueprintCallable, Category = "Cheats")
+	bool SetEliteHealthFraction(float Fraction);
 	//~ End cheats
 
 	/** The landed shuttle (null before landing). */
@@ -326,6 +397,14 @@ public:
 	/** Broadcast once when the console drops. */
 	UPROPERTY(BlueprintAssignable, Category = "RunFlow")
 	FRROnConsoleDroppedSignature OnConsoleDropped;
+
+	/** Broadcast when the elite arrives (Elite set) and when it dies or is skipped (Elite null). */
+	UPROPERTY(BlueprintAssignable, Category = "RunFlow|Elite")
+	FRROnEliteChangedSignature OnEliteChanged;
+
+	/** Broadcast when the living elite's health changed, and once at its arrival. Read GetEliteHealth when binding. */
+	UPROPERTY(BlueprintAssignable, Category = "RunFlow|Elite")
+	FRROnEliteHealthChangedSignature OnEliteHealthChanged;
 
 	/** Broadcast once when the bonus chest drops. */
 	UPROPERTY(BlueprintAssignable, Category = "RunFlow")
@@ -447,8 +526,8 @@ public:
 	const TArray<FRRAlertBarEvent>& GetAlertBarEvents();
 
 	/**
-	 * Objective locator target: the console while it exists and is not hacked, else the landed shuttle; None before the drop,
-	 * between the hack and the landing, and after the run end. False for None.
+	 * Objective locator target: the living elite, else the console while it exists and is not hacked, else the landed shuttle; None
+	 * before the drop, between the hack (or the elite's death) and the landing, and after the run end. False for None.
 	 */
 	UFUNCTION(BlueprintPure, Category = "RunFlow")
 	bool GetLocatorTarget(ERRLocatorTarget& OutTarget, FVector& OutWorldLocation) const;
@@ -555,6 +634,21 @@ protected:
 	 */
 	bool FindObjectiveCell(const ARRConsole* Defaults, float MinCells, float MaxCells, bool bApplyMarkedRange, const TCHAR* What, FIntPoint& OutCell);
 
+	/** Spawns the drawn elite kind and reinforces it (see class comment). Null when no cell qualifies or the spawn failed. */
+	ARREnemy* DropElite();
+
+	/** Picks the elite cell: a random spawner candidate (off screen), else the console ring. False when none qualifies. */
+	bool FindEliteCell(FIntPoint& OutCell);
+
+	/** Elite step of a tick: death check (HandleEliteGone), health broadcast on change, locator follow. */
+	void TickElite();
+
+	/** The elite died or vanished: objective done, open chest dropped at its last place, OnEliteChanged(null), bar resumes. */
+	void HandleEliteGone(bool bDropChest);
+
+	/** Drops the elite chest on the reachable floor spot (its footprint) nearest Location and opens it (source Elite). Null on failure. */
+	ARRBonusChest* DropEliteChest(const FVector& Location);
+
 	/** Spawns and initializes the bonus chest on a picked cell. Null when no cell qualifies or the spawn failed. */
 	ARRBonusChest* DropBonusChest();
 
@@ -654,6 +748,36 @@ protected:
 	UPROPERTY(Transient)
 	TObjectPtr<ARRShuttle> Shuttle;
 
+	/** The elite of this level (set at its spawn; cleared when it is gone). */
+	UPROPERTY(Transient)
+	TObjectPtr<ARREnemy> Elite;
+
+	/** The open chest dropped by the elite. */
+	UPROPERTY(Transient)
+	TObjectPtr<ARRBonusChest> EliteChest;
+
+	/** State of this level's elite. */
+	ERREliteState EliteState = ERREliteState::None;
+
+	/** Index in Config.EliteKinds drawn when the objective triggered (INDEX_NONE before). */
+	int32 EliteKindIndex = INDEX_NONE;
+
+	/** Name of the drawn elite kind. */
+	FText EliteDisplayName;
+
+	/** Last place of the living elite (its chest drops there if it vanished). */
+	FVector LastEliteLocation = FVector::ZeroVector;
+
+	/** Elite health and maximum last broadcast (-1 = never). */
+	float LastEliteHealth = -1.f;
+	float LastEliteMaxHealth = -1.f;
+
+	/** True when the triggered mandatory objective is an elite (latched at the trigger). */
+	bool bObjectiveIsElite = false;
+
+	/** True once the "no elite cell" warning was logged. */
+	bool bEliteDropFailureLogged = false;
+
 	/** The arrival extractor of this level (PlaceArrivalShuttle); destroyed by its own takeoff or by ResetForNextLevel. */
 	UPROPERTY(Transient)
 	TObjectPtr<ARRShuttle> ArrivalShuttle;
@@ -686,10 +810,10 @@ protected:
 	float LastBroadcastAlert = -1.f;
 	bool bLastBroadcastPaused = false;
 
-	/** True once the alert reached the console threshold (the objective is pending until bConsoleDone). */
+	/** True once the alert reached the mandatory objective threshold, console or elite (the objective is pending until bConsoleDone). */
 	bool bConsoleTriggered = false;
 
-	/** True once the console is complete (or skipped by SkipToExtraction). */
+	/** True once the mandatory objective is done: console complete or elite gone (or skipped by SkipToExtraction). */
 	bool bConsoleDone = false;
 
 	/** True once OnExtractionReady fired. */

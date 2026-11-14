@@ -101,6 +101,9 @@ protected:
 	/** Enters Dead (resets the telegraph visuals through OnRecover) then runs the base death. */
 	virtual void HandleDeath(AActor* DeathInstigator) override;
 
+	/** Elite (task-555): the arrival distance follows the larger slam radius. */
+	virtual void OnEliteApplied() override;
+
 	/** Recycling relocation: back to Chase (leaving the current state as EnterState does), OnRecover when it left Telegraph, Slam or Recover; nothing while Dead. */
 	virtual void ResetStateMachine() override;
 

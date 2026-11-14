@@ -241,7 +241,7 @@ protected:
 	TMap<ERRUpgradeStat, TArray<TOptional<FRRUpgradeValueRow>>> ValueRows;
 
 	/** Number of card sources (ERRUpgradeSource). */
-	static constexpr int32 SourceCount = 3;
+	static constexpr int32 SourceCount = 4;
 
 	/** Base weight per source and tier rank (0 when the tier is missing). */
 	float BaseWeights[SourceCount][TierCount] = {};

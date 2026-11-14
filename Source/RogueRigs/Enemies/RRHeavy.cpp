@@ -52,6 +52,11 @@ void ARRHeavy::BeginPlay()
 	EnterState(ERRHeavyState::Chase);
 }
 
+void ARRHeavy::OnEliteApplied()
+{
+	EnemyMovement->SetArrivalDistance(Stats.AttackRange * ArrivalRangeRatio);
+}
+
 float ARRHeavy::GetTelegraphProgress() const
 {
 	if (State != ERRHeavyState::Telegraph)

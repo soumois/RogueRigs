@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "Objectives/RRConsole.h"
 #include "Templates/SubclassOf.h"
+#include "Upgrades/RRUpgradeCard.h"
 #include "RRBonusChest.generated.h"
 
 class ARRPickup;
@@ -25,7 +26,8 @@ class URRBlobShadowComponent;
  * XPGain stat applies like any XP; skipped when the amount is 0, the default since owner 2026-10-23), the ARRConsole XP burst
  * (XPBurstChipCount 3 big chips of XPBurstChipXP 8, XPBurstSpawnRadius out, each with ChipScalePop; bXPBurstOnComplete false),
  * OreChunkCount ore pickups popped around it (OrePickupClass, none = the grid's ore pickup),
- * and one upgrade choice drawn with the miner's luck and the bonus chest rarity weights (URRLevelUpComponent::QueueBonusChoice).
+ * and one upgrade choice drawn with the miner's luck and the rarity weights of RewardSource (URRLevelUpComponent::QueueBonusChoice;
+ * Chest by default, Elite for the open chest an elite robot drops, task-555: OpenAsReward right after InitializeConsole).
  * Blueprint events: the console ones (OnHackProgress, OnHackStateChanged) plus OnLidSlam, OnLidOpened and OnRewardGranted.
  * Not abstract: works headless (without Lid, Latch or Interior slot the timeline, events and reward still run).
  * Opening sequence (task-309-01, owner 2026-10-23 provisional), timed by the chest tick from the completion, chest only (no time
@@ -61,6 +63,16 @@ public:
 	/** Fraction of the current level XP need given as XP. */
 	UFUNCTION(BlueprintPure, Category = "Bonus Chest")
 	float GetXPNeedFraction() const { return XPNeedFraction; }
+
+	/**
+	 * Elite reward (task-555): sets the rarity source of the upgrade choice (SetRewardSource) and completes the chest at once, without
+	 * a hack: the opening sequence plays and the reward comes at the lid opening. Call right after InitializeConsole. Ignored once complete.
+	 */
+	void OpenAsReward(ERRUpgradeSource Source);
+
+	/** Rarity source of the reward's upgrade choice (Chest by default; Elite for the chest an elite robot drops). */
+	UFUNCTION(BlueprintPure, Category = "Bonus Chest")
+	ERRUpgradeSource GetRewardSource() const { return RewardSource; }
 
 	/** Ore pickups popped by the reward. */
 	UFUNCTION(BlueprintPure, Category = "Bonus Chest")
@@ -224,6 +236,10 @@ protected:
 	/** Ore pickups popped when the hack completes (objective-bonus-chest: 5, provisional). */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Bonus Chest", meta = (ClampMin = 0))
 	int32 OreChunkCount = 5;
+
+	/** Rarity source of the upgrade choice of the reward (UpgradeRarities.csv column): Chest; set to Elite by OpenAsReward. */
+	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Bonus Chest")
+	ERRUpgradeSource RewardSource = ERRUpgradeSource::Chest;
 
 	/** Ore pickup class of the reward. None = the grid's ore pickup (ARRArenaGrid::GetDropPickupClass(Ore)). */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Bonus Chest")

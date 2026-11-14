@@ -28,6 +28,37 @@
 #include "Text/RRTextContentSubsystem.h"
 #include "Weapons/RRWeapon.h"
 #include "World/RRWorld.h"
+#include "AbilitySystemComponent.h"
+#include "Components/CapsuleComponent.h"
+#include "Enemies/RREnemy.h"
+#include "Enemies/RRHeavy.h"
+#include "GAS/RRHealthAttributeSet.h"
+#include "HAL/IConsoleManager.h"
+
+#define LOCTEXT_NAMESPACE "RRRunFlow"
+
+namespace RRRunFlowElite
+{
+	/** rr.Elite.Force (cheat): -1 = the config decides (EliteLevels), 1 = every level is an elite level, 0 = none. */
+	static TAutoConsoleVariable<int32> CVarEliteForce(TEXT("rr.Elite.Force"), -1,
+		TEXT("Elite levels (task-555): -1 = config EliteLevels (2 and 4), 1 = every level has an elite instead of the console, 0 = never. Read when the objective triggers."),
+		ECVF_Cheat);
+
+	/** A living elite moving less than this (uu) since the last locator broadcast does not re-send it (the elite moves every frame). */
+	static constexpr float LocatorMoveTolerance = 10.f;
+
+	/** Cells searched around the elite's death cell for a free chest footprint. */
+	static constexpr int32 ChestSearchRadiusCells = 12;
+}
+
+FRRRunFlowConfig::FRRRunFlowConfig()
+{
+	// Elite levels and the elite heavy (objective-variants, owner 2026-11-14, provisional; task-555).
+	EliteLevels = { 2, 4 };
+	FRREliteKind& Heavy = EliteKinds.AddDefaulted_GetRef();
+	Heavy.EnemyClass = ARRHeavy::StaticClass();
+	Heavy.DisplayName = LOCTEXT("EliteHeavyName", "ELITE HEAVY");
+}
 
 void URRRunFlowSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 {
@@ -115,19 +146,30 @@ void URRRunFlowSubsystem::TickRunFlow(float DeltaTime)
 		AlertSeconds = FMath::Min(AlertSeconds + DeltaTime * GetAlertGainMultiplier(), FillSeconds);
 	}
 
-	// Console threshold: clamp the bar there and drop (retried every tick until a cell qualifies).
-	if (!bConsoleDone && GetAlert() >= Config.ConsoleAlertThreshold)
+	// Mandatory objective threshold (console, or elite on an elite level): clamp the bar there and drop (retried every tick until a
+	// cell qualifies).
+	const float ObjectiveThreshold = GetMandatoryAlertThreshold();
+	if (!bConsoleDone && GetAlert() >= ObjectiveThreshold)
 	{
 		if (!bConsoleTriggered)
 		{
+			bObjectiveIsElite = IsEliteLevel();
 			bConsoleTriggered = true;
-			AlertSeconds = Config.ConsoleAlertThreshold * FillSeconds;
+			AlertSeconds = ObjectiveThreshold * FillSeconds;
 		}
-		if (!Console)
+		if (bObjectiveIsElite)
+		{
+			if (EliteState == ERREliteState::None || EliteState == ERREliteState::Arriving)
+			{
+				DropElite();
+			}
+		}
+		else if (!Console)
 		{
 			DropConsole();
 		}
 	}
+	TickElite();
 
 	CheckExtraction();
 
@@ -163,10 +205,10 @@ void URRRunFlowSubsystem::NotifyEnemyKilled(AActor* Enemy, AActor* DeathInstigat
 	}
 	const float FillSeconds = FMath::Max(Config.AlertFillSeconds, 1.f);
 	AlertSeconds = FMath::Min(AlertSeconds + Config.KillAlertSeconds * GetAlertGainMultiplier(), FillSeconds);
-	// A kill never jumps over the console threshold: the drop happens on the next tick.
+	// A kill never jumps over the mandatory objective threshold: the drop happens on the next tick.
 	if (!bConsoleTriggered && !bConsoleDone)
 	{
-		AlertSeconds = FMath::Min(AlertSeconds, Config.ConsoleAlertThreshold * FillSeconds);
+		AlertSeconds = FMath::Min(AlertSeconds, GetMandatoryAlertThreshold() * FillSeconds);
 	}
 	BroadcastAlertIfChanged();
 }
@@ -206,12 +248,14 @@ ARRConsole* URRRunFlowSubsystem::SkipToConsole()
 		return Console;
 	}
 	ResolveConfig();
-	if (!ResolveRunActors())
+	if (IsEliteObjective() || !ResolveRunActors())
 	{
+		// An elite level has no console (SkipToElite).
 		return nullptr;
 	}
 	AlertSeconds = Config.ConsoleAlertThreshold * FMath::Max(Config.AlertFillSeconds, 1.f);
 	bConsoleTriggered = true;
+	bObjectiveIsElite = false;
 	ARRConsole* Dropped = DropConsole();
 	BroadcastAlertIfChanged();
 	return Dropped;
@@ -246,6 +290,15 @@ bool URRRunFlowSubsystem::SkipToExtraction()
 	{
 		Console->ForceComplete();
 	}
+	// A living elite is removed without its reward.
+	if (EliteState == ERREliteState::Alive || EliteState == ERREliteState::Arriving)
+	{
+		if (IsValid(Elite))
+		{
+			Elite->Destroy();
+		}
+		HandleEliteGone(/*bDropChest*/ false);
+	}
 	bConsoleTriggered = true;
 	bConsoleDone = true;
 	AlertSeconds = FMath::Max(Config.AlertFillSeconds, 1.f);
@@ -253,6 +306,263 @@ bool URRRunFlowSubsystem::SkipToExtraction()
 	BroadcastAlertIfChanged();
 	return bExtractionReady;
 #endif
+}
+
+ARREnemy* URRRunFlowSubsystem::SkipToElite()
+{
+#if UE_BUILD_SHIPPING
+	return nullptr;
+#else
+	if (EliteState == ERREliteState::Alive || bConsoleDone)
+	{
+		return GetElite();
+	}
+	ResolveConfig();
+	if (!IsEliteObjective() || !ResolveRunActors())
+	{
+		return nullptr;
+	}
+	if (!bConsoleTriggered)
+	{
+		bConsoleTriggered = true;
+		bObjectiveIsElite = true;
+	}
+	AlertSeconds = Config.EliteAlertThreshold * FMath::Max(Config.AlertFillSeconds, 1.f);
+	ARREnemy* Dropped = DropElite();
+	BroadcastAlertIfChanged();
+	RefreshAlertBarEvents();
+	return Dropped;
+#endif
+}
+
+bool URRRunFlowSubsystem::SetEliteHealthFraction(float Fraction)
+{
+#if UE_BUILD_SHIPPING
+	return false;
+#else
+	ARREnemy* LivingElite = GetElite();
+	UAbilitySystemComponent* ASC = LivingElite && !LivingElite->IsDead() ? LivingElite->GetAbilitySystemComponent() : nullptr;
+	if (!ASC)
+	{
+		return false;
+	}
+	const float Health = FMath::Max(FMath::Clamp(Fraction, 0.f, 1.f) * LivingElite->GetMaxHealth(), 1.f);
+	ASC->SetNumericAttributeBase(URRHealthAttributeSet::GetHealthAttribute(), Health);
+	UE_LOG(LogRogueRigs, Log, TEXT("URRRunFlowSubsystem: elite %s health set to %.0f / %.0f (cheat)."), *LivingElite->GetName(), Health, LivingElite->GetMaxHealth());
+	return true;
+#endif
+}
+
+bool URRRunFlowSubsystem::IsEliteLevel() const
+{
+	const int32 Forced = RRRunFlowElite::CVarEliteForce.GetValueOnGameThread();
+	if (Forced >= 0)
+	{
+		return Forced > 0 && !Config.EliteKinds.IsEmpty();
+	}
+	const URRRunSubsystem* Run = URRRunSubsystem::Get(this);
+	return Run && !Config.EliteKinds.IsEmpty() && Config.EliteLevels.Contains(Run->GetLevelIndex());
+}
+
+float URRRunFlowSubsystem::GetMandatoryAlertThreshold() const
+{
+	return IsEliteObjective() ? Config.EliteAlertThreshold : Config.ConsoleAlertThreshold;
+}
+
+ARREnemy* URRRunFlowSubsystem::GetElite() const
+{
+	return EliteState == ERREliteState::Alive && IsValid(Elite) ? Elite.Get() : nullptr;
+}
+
+bool URRRunFlowSubsystem::GetEliteHealth(float& OutHealth, float& OutMaxHealth) const
+{
+	const ARREnemy* LivingElite = GetElite();
+	OutHealth = LivingElite ? LivingElite->GetHealth() : 0.f;
+	OutMaxHealth = LivingElite ? LivingElite->GetMaxHealth() : 0.f;
+	return LivingElite != nullptr;
+}
+
+bool URRRunFlowSubsystem::FindEliteCell(FIntPoint& OutCell)
+{
+	// Off screen like a robot wave: the spawner's band around the view (reachable, free of pawns).
+	if (ARREnemySpawner* RunSpawner = Spawner.Get())
+	{
+		TArray<FIntPoint> Candidates;
+		RunSpawner->GetSpawnCandidates(Candidates);
+		if (!Candidates.IsEmpty())
+		{
+			OutCell = Candidates[RandomStream.RandRange(0, Candidates.Num() - 1)];
+			return true;
+		}
+	}
+	// No spawner (test maps) or no candidate: the console ring (36 to 60 cells from the miner), open 3 x 3 floor preferred.
+	return FindObjectiveCell(GetDefault<ARRConsole>(), Config.ConsoleMinDistanceCells, Config.ConsoleMaxDistanceCells, /*bApplyMarkedRange*/ false, TEXT("elite"), OutCell);
+}
+
+ARREnemy* URRRunFlowSubsystem::DropElite()
+{
+	if (Config.EliteKinds.IsEmpty())
+	{
+		return nullptr;
+	}
+	if (EliteKindIndex == INDEX_NONE)
+	{
+		EliteKindIndex = RandomStream.RandRange(0, Config.EliteKinds.Num() - 1);
+		EliteState = ERREliteState::Arriving;
+	}
+	const FRREliteKind& Kind = Config.EliteKinds[FMath::Clamp(EliteKindIndex, 0, Config.EliteKinds.Num() - 1)];
+	const ARREnemySpawner* RunSpawner = Spawner.Get();
+	UClass* EliteClass = RunSpawner ? RunSpawner->ResolveRobotClass(Kind.EnemyClass).Get() : Kind.EnemyClass.Get();
+	if (!EliteClass || EliteClass->HasAnyClassFlags(CLASS_Abstract))
+	{
+		if (!bEliteDropFailureLogged)
+		{
+			bEliteDropFailureLogged = true;
+			UE_LOG(LogRogueRigs, Error, TEXT("URRRunFlowSubsystem: elite kind %d has no spawnable class (%s)."), EliteKindIndex, *GetNameSafe(EliteClass));
+		}
+		return nullptr;
+	}
+	FIntPoint Cell;
+	if (!FindEliteCell(Cell))
+	{
+		if (!bEliteDropFailureLogged)
+		{
+			bEliteDropFailureLogged = true;
+			UE_LOG(LogRogueRigs, Warning, TEXT("URRRunFlowSubsystem: no cell for the elite; its spawn is retried every tick."));
+		}
+		return nullptr;
+	}
+
+	const float HalfHeight = EliteClass->GetDefaultObject<ARREnemy>()->GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
+	const FVector Location = Grid->GetCellCenter(Cell.X, Cell.Y) + FVector(0.f, 0.f, HalfHeight + 5.f);
+	FActorSpawnParameters Params;
+	Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
+	ARREnemy* NewElite = GetWorld()->SpawnActor<ARREnemy>(EliteClass, Location, FRotator::ZeroRotator, Params);
+	if (!NewElite)
+	{
+		UE_LOG(LogRogueRigs, Error, TEXT("URRRunFlowSubsystem: could not spawn the elite %s."), *GetNameSafe(EliteClass));
+		return nullptr;
+	}
+	NewElite->MakeElite(Kind.MaxHealth, Kind.VisualScale, Kind.AttackRangeScale, Kind.KnockbackResistance);
+	Elite = NewElite;
+	EliteState = ERREliteState::Alive;
+	EliteDisplayName = Kind.DisplayName;
+	LastEliteLocation = NewElite->GetActorLocation();
+	LastEliteHealth = NewElite->GetHealth();
+	LastEliteMaxHealth = NewElite->GetMaxHealth();
+
+	const float MinerDistance = Miner ? FVector::Dist2D(Miner->GetActorLocation(), LastEliteLocation) : -1.f;
+	UE_LOG(LogRogueRigs, Log, TEXT("URRRunFlowSubsystem: alert %.2f, elite %s (%s) arrived on (%d, %d), %.0f uu from the miner, health %.0f."), GetAlert(),
+		*NewElite->GetName(), *EliteDisplayName.ToString(), Cell.X, Cell.Y, MinerDistance, LastEliteMaxHealth);
+	OnEliteChanged.Broadcast(NewElite, EliteDisplayName);
+	OnEliteHealthChanged.Broadcast(LastEliteHealth, LastEliteMaxHealth);
+	UpdateLocatorTarget();
+	RefreshAlertBarEvents();
+	return NewElite;
+}
+
+void URRRunFlowSubsystem::TickElite()
+{
+	if (EliteState != ERREliteState::Alive)
+	{
+		return;
+	}
+	ARREnemy* LivingElite = Elite.Get();
+	if (!IsValid(LivingElite) || LivingElite->IsDead())
+	{
+		if (IsValid(LivingElite))
+		{
+			LastEliteLocation = LivingElite->GetActorLocation();
+		}
+		HandleEliteGone(/*bDropChest*/ true);
+		return;
+	}
+	LastEliteLocation = LivingElite->GetActorLocation();
+	const float Health = LivingElite->GetHealth();
+	const float MaxHealth = LivingElite->GetMaxHealth();
+	if (Health != LastEliteHealth || MaxHealth != LastEliteMaxHealth)
+	{
+		LastEliteHealth = Health;
+		LastEliteMaxHealth = MaxHealth;
+		OnEliteHealthChanged.Broadcast(Health, MaxHealth);
+	}
+	UpdateLocatorTarget();
+}
+
+void URRRunFlowSubsystem::HandleEliteGone(bool bDropChest)
+{
+	if (EliteState == ERREliteState::Killed)
+	{
+		return;
+	}
+	EliteState = ERREliteState::Killed;
+	bConsoleDone = true;
+	Elite = nullptr;
+	UE_LOG(LogRogueRigs, Log, TEXT("URRRunFlowSubsystem: elite %s gone at %s%s, alert resumes at %.2f."), *EliteDisplayName.ToString(), *LastEliteLocation.ToCompactString(),
+		bDropChest ? TEXT(", open chest dropped") : TEXT(" (skipped, no reward)"), GetAlert());
+	if (bDropChest)
+	{
+		DropEliteChest(LastEliteLocation);
+	}
+	OnEliteHealthChanged.Broadcast(0.f, LastEliteMaxHealth > 0.f ? LastEliteMaxHealth : 0.f);
+	OnEliteChanged.Broadcast(nullptr, EliteDisplayName);
+	BroadcastAlertIfChanged();
+	UpdateLocatorTarget();
+	RefreshAlertBarEvents();
+}
+
+ARRBonusChest* URRRunFlowSubsystem::DropEliteChest(const FVector& Location)
+{
+	UClass* ChestClass = Config.EliteChestClass ? Config.EliteChestClass.Get()
+		: (Config.BonusChestClass ? Config.BonusChestClass.Get() : ARRBonusChest::StaticClass());
+	if (!Grid || !ChestClass)
+	{
+		return nullptr;
+	}
+	const FIntPoint Footprint = ChestClass->GetDefaultObject<ARRBonusChest>()->GetFootprintCells();
+	const FIntPoint DeathCell = Grid->GetCellAtWorld(Location);
+	FIntPoint Cell = DeathCell;
+	if (URRFlowFieldSubsystem* FlowField = GetWorld()->GetSubsystem<URRFlowFieldSubsystem>())
+	{
+		// Nearest cell (straight line) to the death cell whose whole footprint is reachable floor; none = the death cell itself.
+		TSet<FIntPoint> ReachableFloor;
+		GatherReachableFloor(*FlowField, ReachableFloor);
+		int32 BestSquared = MAX_int32;
+		const int32 Radius = RRRunFlowElite::ChestSearchRadiusCells;
+		for (int32 DX = -Radius; DX <= Radius; ++DX)
+		{
+			for (int32 DY = -Radius; DY <= Radius; ++DY)
+			{
+				const int32 Squared = DX * DX + DY * DY;
+				const FIntPoint Candidate(DeathCell.X + DX, DeathCell.Y + DY);
+				if (Squared < BestSquared && FootprintFits(ReachableFloor, Candidate, Footprint))
+				{
+					BestSquared = Squared;
+					Cell = Candidate;
+				}
+			}
+		}
+		if (BestSquared == MAX_int32)
+		{
+			UE_LOG(LogRogueRigs, Warning, TEXT("URRRunFlowSubsystem: no free %d x %d floor spot within %d cells of the elite's death; its chest lands on (%d, %d)."),
+				Footprint.X, Footprint.Y, Radius, DeathCell.X, DeathCell.Y);
+		}
+	}
+
+	FActorSpawnParameters Params;
+	Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+	ARRBonusChest* NewChest = GetWorld()->SpawnActor<ARRBonusChest>(ChestClass, Grid->GetCellCenter(Cell.X, Cell.Y), FRotator::ZeroRotator, Params);
+	if (!NewChest)
+	{
+		UE_LOG(LogRogueRigs, Error, TEXT("URRRunFlowSubsystem: could not spawn the elite chest %s."), *GetNameSafe(ChestClass));
+		return nullptr;
+	}
+	EliteChest = NewChest;
+	NewChest->InitializeConsole(Grid, Miner, Cell);
+	NewChest->OpenAsReward(ERRUpgradeSource::Elite);
+	UE_LOG(LogRogueRigs, Log, TEXT("URRRunFlowSubsystem: elite chest %s dropped open on (%d, %d) (death cell (%d, %d))."), *NewChest->GetName(), Cell.X, Cell.Y,
+		DeathCell.X, DeathCell.Y);
+	return NewChest;
 }
 
 //~ End cheats
@@ -935,7 +1245,11 @@ void URRRunFlowSubsystem::ResetForNextLevel()
 	const int32 ChestEffectsCleared = IsValid(BonusChest) ? BonusChest->ClearOpeningEffects() : 0;
 	UE_LOG(LogRogueRigs, Log, TEXT("URRRunFlowSubsystem: chest effects cleared for the next level: %d (chest %s)."), ChestEffectsCleared,
 		IsValid(BonusChest) ? (BonusChest->IsComplete() ? TEXT("opened") : TEXT("not opened")) : TEXT("none"));
-	for (AActor* Objective : TArray<AActor*>{ Console.Get(), BonusChest.Get(), Shuttle.Get(), ArrivalShuttle.Get() })
+	if (IsValid(EliteChest))
+	{
+		EliteChest->ClearOpeningEffects();
+	}
+	for (AActor* Objective : TArray<AActor*>{ Console.Get(), BonusChest.Get(), Shuttle.Get(), ArrivalShuttle.Get(), Elite.Get(), EliteChest.Get() })
 	{
 		if (IsValid(Objective))
 		{
@@ -944,6 +1258,15 @@ void URRRunFlowSubsystem::ResetForNextLevel()
 	}
 	Console = nullptr;
 	BonusChest = nullptr;
+	Elite = nullptr;
+	EliteChest = nullptr;
+	EliteState = ERREliteState::None;
+	EliteKindIndex = INDEX_NONE;
+	EliteDisplayName = FText::GetEmpty();
+	LastEliteHealth = -1.f;
+	LastEliteMaxHealth = -1.f;
+	bObjectiveIsElite = false;
+	bEliteDropFailureLogged = false;
 	Shuttle = nullptr;
 	// The next level places its own arrival (URRRunTransitionSubsystem::PlaceMinerAtStart).
 	StopWaitingForArrivalFade();
@@ -1245,10 +1568,20 @@ void URRRunFlowSubsystem::ComputeAlertBarEvents(const URRRunFlowSubsystem* RunFl
 	const float Alert = RunFlow ? RunFlow->GetAlert() : 0.f;
 
 	FRRAlertBarEvent& ConsoleIcon = OutEvents.AddDefaulted_GetRef();
-	ConsoleIcon.Type = ERRAlertBarEventType::Console;
-	ConsoleIcon.Position = FMath::Clamp(RunConfig.ConsoleAlertThreshold, 0.f, 1.f);
-	const ARRConsole* RunConsole = RunFlow ? RunFlow->GetConsole() : nullptr;
-	ConsoleIcon.bDone = (RunConsole && RunConsole->GetConsoleState() == ERRConsoleState::Complete) || (RunFlow && RunFlow->IsExtractionReady());
+	if (RunFlow && RunFlow->IsEliteObjective())
+	{
+		// Elite level (task-555): the letter E at the elite threshold replaces the console C; done once the elite is gone.
+		ConsoleIcon.Type = ERRAlertBarEventType::Elite;
+		ConsoleIcon.Position = FMath::Clamp(RunConfig.EliteAlertThreshold, 0.f, 1.f);
+		ConsoleIcon.bDone = RunFlow->GetEliteState() == ERREliteState::Killed || RunFlow->IsExtractionReady();
+	}
+	else
+	{
+		ConsoleIcon.Type = ERRAlertBarEventType::Console;
+		ConsoleIcon.Position = FMath::Clamp(RunConfig.ConsoleAlertThreshold, 0.f, 1.f);
+		const ARRConsole* RunConsole = RunFlow ? RunFlow->GetConsole() : nullptr;
+		ConsoleIcon.bDone = (RunConsole && RunConsole->GetConsoleState() == ERRConsoleState::Complete) || (RunFlow && RunFlow->IsExtractionReady());
+	}
 
 	// Bonus chest (optional): at its threshold, done once hacked; no icon when the chest is disabled (threshold 0).
 	if (RunConfig.BonusChestAlertThreshold > 0.f)
@@ -1332,6 +1665,12 @@ bool URRRunFlowSubsystem::GetLocatorTarget(ERRLocatorTarget& OutTarget, FVector&
 	{
 		return false;
 	}
+	if (const ARREnemy* LivingElite = GetElite(); LivingElite && !LivingElite->IsDead())
+	{
+		OutTarget = ERRLocatorTarget::Elite;
+		OutWorldLocation = LivingElite->GetActorLocation();
+		return true;
+	}
 	if (IsValid(Console) && Console->GetConsoleState() != ERRConsoleState::Complete)
 	{
 		OutTarget = ERRLocatorTarget::Console;
@@ -1352,7 +1691,9 @@ void URRRunFlowSubsystem::UpdateLocatorTarget()
 	ERRLocatorTarget Target;
 	FVector Location;
 	GetLocatorTarget(Target, Location);
-	if (Target == LastLocatorTarget && Location.Equals(LastLocatorLocation))
+	// The elite moves every frame: small moves wait (the HUD also re-projects on every camera move).
+	const float Tolerance = Target == ERRLocatorTarget::Elite ? RRRunFlowElite::LocatorMoveTolerance : UE_KINDA_SMALL_NUMBER;
+	if (Target == LastLocatorTarget && Location.Equals(LastLocatorLocation, Tolerance))
 	{
 		return;
 	}
@@ -1400,3 +1741,5 @@ float URRRunFlowSubsystem::GetHordeGaugeFill() const
 	const ARREnemySpawner* RunSpawner = Spawner.Get();
 	return RunSpawner && RunSpawner->UsesHordeGauge() ? RunSpawner->GetHordeGaugeFill() : 0.f;
 }
+
+#undef LOCTEXT_NAMESPACE

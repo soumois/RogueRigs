@@ -132,6 +132,32 @@ public:
 	 */
 	void ApplySpawnHealthMultiplier(float Multiplier);
 
+	/**
+	 * Turns this living robot into an elite (objective-variants, task-555; the run flow calls it once, right after spawning it):
+	 * MaxHealth and Health = InMaxHealth, Stats.AttackRange x AttackRangeScale, Stats.KnockbackResistance = InKnockbackResistance
+	 * (1 = immune). Damage, speed and the root capsule (corridors) are unchanged. VisualScale is the on-screen size: the body radius
+	 * (hit capsule, blob shadow; not the crowd separation) grows by it, the hit capsule centre rises so its bottom stays on the floor, the damage
+	 * numbers rise above the bigger body; the Blueprint scales its meshes in OnBecameElite. Then OnEliteApplied (subclasses) and
+	 * OnBecameElite. Ignored when dead or already elite. Elite robots are never pooled (spawned outside the spawner).
+	 */
+	void MakeElite(float InMaxHealth, float VisualScale, float AttackRangeScale, float InKnockbackResistance);
+
+	/** True once MakeElite ran. */
+	UFUNCTION(BlueprintPure, Category = "Enemy|Elite")
+	bool IsElite() const { return bElite; }
+
+	/** On-screen size multiplier given by MakeElite (1 for a regular robot). */
+	UFUNCTION(BlueprintPure, Category = "Enemy|Elite")
+	float GetEliteVisualScale() const { return EliteVisualScale; }
+
+	/** Current health (Health attribute; 0 without the health set). */
+	UFUNCTION(BlueprintPure, Category = "Enemy")
+	float GetHealth() const;
+
+	/** Current maximum health (MaxHealth attribute; 0 without the health set). */
+	UFUNCTION(BlueprintPure, Category = "Enemy")
+	float GetMaxHealth() const;
+
 	/** Knockback resistance from the CSV stats, clamped to [0, 1] (0 = full knockback). */
 	UFUNCTION(BlueprintPure, Category = "Enemy")
 	float GetKnockbackResistance() const;
@@ -232,6 +258,16 @@ protected:
 
 	/** Restores the state captured by CaptureVisualParts (Blueprint events such as a broken shield shell or a slam pose undone). */
 	void RestoreVisualParts();
+
+	/** Native step of MakeElite after the stats changed (heavy: arrival distance from the new slam radius). Base: nothing. */
+	virtual void OnEliteApplied() {}
+
+	/**
+	 * Display event of MakeElite (task-555): VisualScale is the on-screen size multiplier. The Blueprint scales its visible meshes
+	 * (feet kept on the floor) and sets its elite look (heavy: eyes and stripes glowing steadily).
+	 */
+	UFUNCTION(BlueprintImplementableEvent, Category = "Enemy|Elite")
+	void OnBecameElite(float VisualScale);
 
 	/** Returns the subclass state machine to its first state (Chase, Approach) after a relocation. Base: nothing. */
 	virtual void ResetStateMachine() {}
@@ -626,6 +662,14 @@ protected:
 
 	/** Lives started from the actor pool (see GetPoolLifeCount). */
 	int32 PoolLifeCount = 0;
+
+	/** True once MakeElite ran (task-555). */
+	UPROPERTY(VisibleInstanceOnly, Transient, Category = "Enemy|Elite")
+	bool bElite = false;
+
+	/** On-screen size multiplier of an elite (1 otherwise). */
+	UPROPERTY(VisibleInstanceOnly, Transient, Category = "Enemy|Elite")
+	float EliteVisualScale = 1.f;
 
 	/** Visual state of one attached scene component, captured at the first pooled life. */
 	struct FVisualPartState

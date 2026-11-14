@@ -1,4 +1,4 @@
-// Rogue Rigs - tunables of the level run flow (alert bar, console drop, bonus chest drop, extraction shuttle), edited on the game mode Blueprint.
+// Rogue Rigs - tunables of the level run flow (alert bar, console drop, elite, bonus chest drop, extraction shuttle), edited on the game mode Blueprint.
 
 #pragma once
 
@@ -8,7 +8,45 @@
 
 class ARRBonusChest;
 class ARRConsole;
+class ARREnemy;
 class ARRShuttle;
+
+/**
+ * One elite kind (objective-variants, task-555): an existing robot class reinforced (ARREnemy::MakeElite). Values provisional, owner
+ * 2026-11-14 ("Tout par défaut").
+ */
+USTRUCT(BlueprintType)
+struct ROGUERIGS_API FRREliteKind
+{
+	GENERATED_BODY()
+
+	/** Robot class; a native class is resolved to the spawner's Blueprint of that class (ARREnemySpawner::ResolveRobotClass). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Elite")
+	TSubclassOf<ARREnemy> EnemyClass;
+
+	/** Name on the top health bar (ELITE HEAVY, ELITE SHOOTER). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Elite")
+	FText DisplayName;
+
+	/**
+	 * Health of the elite (heavy: about 40 s of focused fire at the owner's level-2 damage per second of the 2026-11-13 run, 35280
+	 * weapon damage in 234.6 s = 150 per second, Saved/RunLogs/20261113-112823.json: 6000).
+	 */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Elite", meta = (ClampMin = 1))
+	float MaxHealth = 6000.f;
+
+	/** On-screen size multiplier (collision unchanged, so it still passes every 3-cell corridor): 1.5. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Elite", meta = (ClampMin = 0.1))
+	float VisualScale = 1.5f;
+
+	/** Attack area multiplier (heavy: slam radius, AttackRange): 1.5. Damage unchanged. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Elite", meta = (ClampMin = 0))
+	float AttackRangeScale = 1.5f;
+
+	/** Knockback resistance (1 = immune to knockback). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Elite", meta = (ClampMin = 0, ClampMax = 1))
+	float KnockbackResistance = 1.f;
+};
 
 /**
  * Tunables of URRRunFlowSubsystem. Defaults are the provisional M1 values (level-flow, objective-console, owner 2026-10-03).
@@ -19,6 +57,9 @@ USTRUCT(BlueprintType)
 struct ROGUERIGS_API FRRRunFlowConfig
 {
 	GENERATED_BODY()
+
+	/** Defaults below; EliteKinds holds the elite heavy (needs the heavy class, so the constructor lives in RRRunFlowSubsystem.cpp). */
+	FRRRunFlowConfig();
 
 	/** Seconds of time alone to fill the alert bar from 0 to 1 (M1: 240 s). */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Run Flow", meta = (ClampMin = 1, Units = "s"))
@@ -59,6 +100,25 @@ struct ROGUERIGS_API FRRRunFlowConfig
 	/** Console actor spawned at the threshold (the console Blueprint). None = the native ARRConsole (no mesh). */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Run Flow")
 	TSubclassOf<ARRConsole> ConsoleClass;
+
+	/**
+	 * Run levels (1-based, URRRunSubsystem::GetLevelIndex) whose mandatory objective is an elite robot instead of the console
+	 * (objective-variants, owner 2026-11-14: levels 2 and 4; console on levels 1 and 3). Outside a run (level 0) the console stays.
+	 */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Run Flow|Elite")
+	TArray<int32> EliteLevels;
+
+	/** Alert value (0..1) at which the elite arrives on an elite level; the bar pauses there until it dies (0.8, provisional). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Run Flow|Elite", meta = (ClampMin = 0, ClampMax = 1))
+	float EliteAlertThreshold = 0.8f;
+
+	/** Elite kinds; one is drawn at random on each elite level (only the heavy until task-556 adds the shooter). Empty = console. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Run Flow|Elite")
+	TArray<FRREliteKind> EliteKinds;
+
+	/** Bonus chest class dropped already open where the elite dies (the chest Blueprint). None = BonusChestClass, else the native chest. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Run Flow|Elite")
+	TSubclassOf<ARRBonusChest> EliteChestClass;
 
 	/** Alert value (0..1) at which the bonus chest drops, once per level; optional, the bar keeps filling (objective-bonus-chest: 0.6, provisional). 0 = no chest. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Run Flow|Bonus Chest", meta = (ClampMin = 0, ClampMax = 1))

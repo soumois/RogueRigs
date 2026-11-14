@@ -9,7 +9,12 @@
 #include "Components/HierarchicalInstancedStaticMeshComponent.h"
 #include "Damage/RRGE_DamageFlat.h"
 #include "Drone/RRDrone.h"
+#include "Components/CapsuleComponent.h"
 #include "Enemies/RRChaser.h"
+#include "Enemies/RRHeavy.h"
+#include "HAL/IConsoleManager.h"
+#include "Misc/ScopeExit.h"
+#include "Upgrades/RRUpgradeComponent.h"
 #include "FlowField/RREnemyMovementComponent.h"
 #include "FlowField/RRFlowFieldSubsystem.h"
 #include "GAS/RRGameplayTags.h"
@@ -555,6 +560,120 @@ bool FRRConsoleDroneAtDataSocketTest::RunTest(const FString& Parameters)
 		AddInfo(FString::Printf(TEXT("chest hover %.1f uu from the chest, dot toward the miner %.3f"), Distance, ToDrone | ToMiner));
 		TestTrue(TEXT("chest hover 100 uu from the chest (5 uu)"), FMath::Abs(Distance - 100.0) < 5.0);
 		TestTrue(TEXT("chest hover toward the miner"), (ToDrone | ToMiner) > 0.99);
+	}
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRRRunFlowEliteTest, "RogueRigs.RunFlow.EliteObjective",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+
+bool FRRRunFlowEliteTest::RunTest(const FString& Parameters)
+{
+	using namespace RRTestHarness;
+	using namespace RRRunFlowTests;
+
+	// task-555: an elite level (forced here, the test world has no run) has the elite at 0.8 instead of the console at 0.4.
+	IConsoleVariable* Force = IConsoleManager::Get().FindConsoleVariable(TEXT("rr.Elite.Force"));
+	if (!TestNotNull(TEXT("rr.Elite.Force"), Force))
+	{
+		return false;
+	}
+	const int32 PreviousForce = Force->GetInt();
+	Force->Set(1, ECVF_SetByConsole);
+	ON_SCOPE_EXIT { Force->Set(PreviousForce, ECVF_SetByConsole); };
+
+	FTestWorld TestWorld(TEXT("RRRunFlowEliteWorld"));
+	FRunSetup Setup;
+	if (!SetUpRun(*this, TestWorld, Setup))
+	{
+		return false;
+	}
+	URRRunFlowSubsystem* RunFlow = Setup.RunFlow;
+	const FRRRunFlowConfig& Config = RunFlow->GetConfig();
+	TestTrue(TEXT("elite levels 2 and 4"), Config.EliteLevels == TArray<int32>({ 2, 4 }));
+	TestEqual(TEXT("elite at 0.8"), Config.EliteAlertThreshold, 0.8f);
+	if (!TestEqual(TEXT("one elite kind"), Config.EliteKinds.Num(), 1))
+	{
+		return false;
+	}
+	TestTrue(TEXT("elite objective"), RunFlow->IsEliteObjective());
+	const TArray<FRRAlertBarEvent>& Icons = RunFlow->GetAlertBarEvents();
+	TestTrue(TEXT("first icon is the elite at 0.8"), Icons.Num() > 0 && Icons[0].Type == ERRAlertBarEventType::Elite && FMath::IsNearlyEqual(Icons[0].Position, 0.8f));
+
+	// The bar passes 0.4 (no console) and stops at 0.8 with the elite.
+	RunFlow->SetAlert(0.799f);
+	ARREnemy* Elite = nullptr;
+	for (int32 Frame = 0; Frame < 60 && !Elite; ++Frame)
+	{
+		TestWorld.Tick();
+		Elite = RunFlow->GetElite();
+	}
+	if (!TestNotNull(TEXT("elite arrived"), Elite))
+	{
+		return false;
+	}
+	TestNull(TEXT("no console"), RunFlow->GetConsole());
+	TestNearlyEqual(TEXT("alert clamped at 0.8"), RunFlow->GetAlert(), 0.8f, 1e-6f);
+	TestTrue(TEXT("objective pending"), RunFlow->HasPendingObjective());
+	TestTrue(TEXT("a heavy"), Elite->IsA<ARRHeavy>());
+	TestTrue(TEXT("elite flag"), Elite->IsElite());
+	TestEqual(TEXT("health 6000"), Elite->GetMaxHealth(), 6000.f);
+	TestEqual(TEXT("immune to knockback"), Elite->GetKnockbackResistance(), 1.f);
+	FRREnemyStatsRow HeavyRow;
+	ARREnemy::LoadStatsRow(TEXT("Heavy"), HeavyRow);
+	TestNearlyEqual(TEXT("slam radius x1.5"), Cast<ARRHeavy>(Elite)->GetSlamRadius(), HeavyRow.AttackRange * 1.5f, 0.01f);
+	TestEqual(TEXT("damage unchanged"), Elite->GetStats().Damage, HeavyRow.Damage);
+	TestEqual(TEXT("root capsule unchanged (24 uu)"), Elite->GetCapsuleComponent()->GetUnscaledCapsuleRadius(), 24.f);
+	TestEqual(TEXT("visual scale 1.5"), Elite->GetEliteVisualScale(), 1.5f);
+	ERRLocatorTarget Target;
+	FVector TargetLocation;
+	TestTrue(TEXT("locator on the elite"), RunFlow->GetLocatorTarget(Target, TargetLocation) && Target == ERRLocatorTarget::Elite);
+	float Health = 0.f;
+	float MaxHealth = 0.f;
+	TestTrue(TEXT("elite health readable"), RunFlow->GetEliteHealth(Health, MaxHealth) && Health == 6000.f && MaxHealth == 6000.f);
+	TestEqual(TEXT("name ELITE HEAVY"), RunFlow->GetEliteDisplayName().ToString(), FString(TEXT("ELITE HEAVY")));
+
+	// Paused while it lives.
+	for (int32 Frame = 0; Frame < 60; ++Frame)
+	{
+		TestWorld.Tick();
+	}
+	TestNearlyEqual(TEXT("paused 1 s: still 0.8"), RunFlow->GetAlert(), 0.8f, 1e-6f);
+
+	// Killed: the bar resumes and the open chest drops with the elite rarity source.
+	UAbilitySystemComponent* MinerASC = Setup.Miner->GetAbilitySystemComponent();
+	FGameplayEffectSpecHandle Spec = MinerASC->MakeOutgoingSpec(URRGE_DamageFlat::StaticClass(), 1.f, MinerASC->MakeEffectContext());
+	Spec.Data->SetSetByCallerMagnitude(RRGameplayTags::Data_Damage, 100000.f);
+	MinerASC->ApplyGameplayEffectSpecToTarget(*Spec.Data, Elite->GetAbilitySystemComponent());
+	TestTrue(TEXT("elite dead"), Elite->IsDead());
+	TestWorld.Tick();
+	TestEqual(TEXT("elite killed"), RunFlow->GetEliteState(), ERREliteState::Killed);
+	TestFalse(TEXT("nothing pending"), RunFlow->HasPendingObjective());
+	TestNull(TEXT("no living elite"), RunFlow->GetElite());
+	ARRBonusChest* Chest = RunFlow->GetEliteChest();
+	if (!TestNotNull(TEXT("elite chest"), Chest))
+	{
+		return false;
+	}
+	TestTrue(TEXT("chest open"), Chest->IsComplete());
+	TestEqual(TEXT("elite rarity source"), Chest->GetRewardSource(), ERRUpgradeSource::Elite);
+	TestTrue(TEXT("chest away from the miner's chest icon"), RunFlow->GetBonusChest() != Chest);
+	for (int32 Frame = 0; Frame < 60; ++Frame)
+	{
+		TestWorld.Tick();
+	}
+	TestTrue(TEXT("reward granted at the lid opening"), Chest->WasRewardGranted());
+	TestEqual(TEXT("5 ore chunks"), Chest->GetOreChunkCount(), 5);
+	TestTrue(TEXT("alert resumed"), RunFlow->GetAlert() > 0.8f);
+	const TArray<FRRAlertBarEvent>& DoneIcons = RunFlow->GetAlertBarEvents();
+	TestTrue(TEXT("elite icon done"), DoneIcons.Num() > 0 && DoneIcons[0].Type == ERRAlertBarEventType::Elite && DoneIcons[0].bDone);
+
+	// Elite rarity weights: purple 75, yellow 25 at luck 0.
+	if (const URRUpgradeComponent* Upgrades = Setup.Miner->FindComponentByClass<URRUpgradeComponent>())
+	{
+		const TArray<float> Weights = Upgrades->GetTierWeights(0.f, ERRUpgradeSource::Elite);
+		TestTrue(TEXT("elite weights 0, 0, 0, 0.75, 0.25"), Weights.Num() == 5 && Weights[0] == 0.f && Weights[1] == 0.f && Weights[2] == 0.f
+			&& FMath::IsNearlyEqual(Weights[3], 0.75f) && FMath::IsNearlyEqual(Weights[4], 0.25f));
 	}
 	return true;
 }

@@ -212,13 +212,13 @@ void URRLevelUpComponent::PushNearbyRobots()
 	}
 }
 
-bool URRLevelUpComponent::QueueBonusChoice()
+bool URRLevelUpComponent::QueueBonusChoice(ERRUpgradeSource Source)
 {
 	if (bChoicesBlocked || IsOwnerDead())
 	{
 		return false;
 	}
-	QueueChoice(0, ERRUpgradeSource::Chest);
+	QueueChoice(0, Source);
 	return true;
 }
 
