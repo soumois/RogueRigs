@@ -561,3 +561,4 @@ Archive: it exceeds the index size limits of [[_authoring]] on purpose (owner, 2
 - [[task-550-layout-generator-back-pre-537]] — the C++ layout generator gives again the maps it gave before task-537 (stale pocket guard kept), task-536 speed-up kept; old hashes back, docs say what is true. Status done.
 - [[task-551-options-graphics-divider-bolts]] — Options Graphics tab divider end bolts float inside the panel; make it the shared bolted bar with bolts on the frame borders, as the pause screen. Status done.
 - [[task-552-duskite-veins]] — Duskite as a few long veins crossing rock, placed at random, about 300 per level instead of 1400 scattered. Status done.
+- [[task-553-card-values-drgs]] — Upgrade values per tier set from DRGS: global about a third of targeted, lower move speed, wider purple to yellow gap. Status done.

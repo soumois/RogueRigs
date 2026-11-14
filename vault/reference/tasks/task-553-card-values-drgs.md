@@ -1,9 +1,9 @@
 ---
 id: task-553-card-values-drgs
 description: "Global task: Upgrade values per tier set from DRGS: global about a third of targeted, lower move speed, wider purple to yellow gap."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Upgrade card values based on DRGS at luck 0
 
@@ -27,14 +27,14 @@ Q3 - Non, dans la vidéo il arrivait que l'extractor détruise des gisements ( e
 
 ok pour tout le reste")
 - milestone: M2
-- next_step: task-553-02-doc
+- next_step: none
 - started: 2026-11-14T14:46:29Z
 - waiting_for: none
-- executor_tokens: input 66, cache write 69940, cache read 1851589, output 14460
-- executor_usage: runs 1, turns 33, context start 16k peak 83k, resumes 0, 5 min, units 0.34 M, USD 1.01
+- executor_tokens: input 76, cache write 80762, cache read 2286944, output 16502
+- executor_usage: runs 1, turns 38, context start 16k peak 93k, resumes 0, 5 min, units 0.41 M, USD 1.19
 - planning_tokens: input 7, cache write 16919, cache read 242598, output 7458
 - planning_usage: a6d4903c "Plan Duskite veins and card balance" 1/8 (tasks 552, 553, 554, 555, 556, 557, 558, 559), units 0.08 M, USD 0.28
-- result: open
+- result: Done. sys-upgrades data line: TargetedValue per row replaces TargetedMultiplier 1.5, values cited from UpgradeValues.csv only (no copied numbers), GetUpgradeValue rule, pierce TargetedValue = GlobalValue; Relations note ValueLookup checks targeted > global. Lint clean. Commit ca0ca9c7.
 
 ## Questions
 Decided 2026-11-14 (owner "task-552
@@ -49,6 +49,6 @@ ok pour tout le reste"): every default below is accepted; values provisional, ow
 2. task-553-02-doc (vault/reference/tasks/task-553-card-values-drgs/task-553-02-doc.md) — doc: Update the upgrade system doc if it quotes values or the targeted rule
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-553-01-values]] — step 1, cpp.
 - [[task-553-02-doc]] — step 2, doc.
