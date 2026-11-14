@@ -467,6 +467,7 @@ validation-checklist-2026-10-12  reference/production/validation-checklist-2026-
 verification-levels  reference/agents/verification-levels.md
 visual-style  reference/gdd/art-audio/visual-style.md
 wbp-alert-objectives  reference/tech/blueprints/ui/wbp-alert-objectives.md
+wbp-elite-health-bar  reference/tech/blueprints/ui/wbp-elite-health-bar.md
 wbp-health-status  reference/tech/blueprints/ui/wbp-health-status.md
 wbp-hud  reference/tech/blueprints/ui/wbp-hud.md
 wbp-intermission  reference/tech/blueprints/ui/wbp-intermission.md
