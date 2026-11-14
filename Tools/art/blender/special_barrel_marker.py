@@ -9,7 +9,7 @@ Material slots (flat colours here; the Unreal materials come with the Blueprint)
   band_blue   cobalt blue stripes of the band
   band_white  white stripe of the band
   housing     dark gunmetal beacon housing
-  beacon      white light (MI_ObjectiveBeacon in Unreal, blinking)
+  beacon      white light (MI_ObjectiveBeacon in Unreal, blinking), on a short mast
 """
 import math
 import os
@@ -32,10 +32,14 @@ R_BODY = 42.5          # barrel body circumradius (barrel.py)
 OFFSET = 0.6           # band stands off the body facets (cm along the facet normal); the warning decal sits at 0.25
 # Band on the upper body (barrel.py: upper ring chamfer ends at z 100, lid chamfer starts at z 126): seen best from the steep game camera.
 BAND = [(102.0, 106.5, "band_blue"), (106.5, 117.5, "band_white"), (117.5, 122.0, "band_blue")]
-# Beacon on the lid top (z 132), opposite the cap (14, 12) and clear of the lid sticker.
+# Beacon on a short mast on the lid top (z 132), opposite the cap (14, 12) and clear of the lid sticker (owner 2026-11-14, "B : mât":
+# the light rises above the 153 uu rock top so it shows from the game camera for barrels in wall notches and inside rock masses).
+# The grid scales SM_Barrel by about 0.742 (one 67 uu cell): light top 222 cm -> about 165 uu.
 BEACON_XY = (-2.0, -21.0)
-HOUSING_R, HOUSING_Z0, HOUSING_Z1 = 7.5, 131.5, 135.5
-LIGHT_R, LIGHT_Z1 = 6.0, 142.0
+FOOT_R, FOOT_Z0, FOOT_Z1 = 7.5, 131.5, 135.5      # mast foot on the lid
+MAST_R, MAST_Z1 = 3.0, 208.0                     # mast
+HEAD_R, HEAD_Z1 = 10.0, 212.0                    # beacon housing on the mast
+LIGHT_R, LIGHT_Z1 = 8.5, 222.0                   # white light
 
 SLOTS = ["band_blue", "band_white", "housing", "beacon"]
 COLOURS = {"band_blue": "#1F4FD8", "band_white": "#F2F2F0", "housing": "#2E3036", "beacon": "#FFFFFF"}
@@ -72,16 +76,22 @@ def build():
     wall(bm, lo_in, lo_out, "band_blue")
     hi_out, hi_in = octagon(bm, BAND[-1][1], R_BODY, OFFSET), octagon(bm, BAND[-1][1], R_BODY, 0.0)
     wall(bm, hi_out, hi_in, "band_blue")
-    # Beacon: 12-sided housing, then a domed white light (two rings and a top).
+    # Beacon: 12-sided foot on the lid, 8-sided mast, housing at its top, then a domed white light.
     cx, cy = BEACON_XY
-    h0, h1 = ring(bm, cx, cy, HOUSING_Z0, HOUSING_R, 12), ring(bm, cx, cy, HOUSING_Z1, HOUSING_R, 12)
-    wall(bm, h0, h1, "housing")
-    cap(bm, h0, "housing", up=False)
-    h_in = ring(bm, cx, cy, HOUSING_Z1, LIGHT_R, 12)
+    f0, f1 = ring(bm, cx, cy, FOOT_Z0, FOOT_R, 12), ring(bm, cx, cy, FOOT_Z1, FOOT_R, 12)
+    wall(bm, f0, f1, "housing")
+    cap(bm, f0, "housing", up=False)
+    cap(bm, f1, "housing")
+    m0, m1 = ring(bm, cx, cy, FOOT_Z1, MAST_R, 8), ring(bm, cx, cy, MAST_Z1, MAST_R, 8)
+    wall(bm, m0, m1, "housing")
+    hd0, hd1 = ring(bm, cx, cy, MAST_Z1, HEAD_R, 12), ring(bm, cx, cy, HEAD_Z1, HEAD_R, 12)
+    wall(bm, hd0, hd1, "housing")
+    cap(bm, hd0, "housing", up=False)
+    h_in = ring(bm, cx, cy, HEAD_Z1, LIGHT_R, 12)
     for k in range(12):
-        q = bm.faces.new((h1[k], h1[(k + 1) % 12], h_in[(k + 1) % 12], h_in[k]))
+        q = bm.faces.new((hd1[k], hd1[(k + 1) % 12], h_in[(k + 1) % 12], h_in[k]))
         q.material_index = SLOTS.index("housing")
-    l1 = ring(bm, cx, cy, LIGHT_Z1 - 2.0, LIGHT_R, 12)
+    l1 = ring(bm, cx, cy, LIGHT_Z1 - 4.0, LIGHT_R, 12)
     l2 = ring(bm, cx, cy, LIGHT_Z1, LIGHT_R * 0.55, 12)
     wall(bm, h_in, l1, "beacon")
     wall(bm, l1, l2, "beacon")
@@ -127,7 +137,7 @@ def main():
     rr.export_fbx(FBX, obj)
     report = rr.write_report(REPORT, obj, warnings=warnings, slots=SLOTS, pivot="bottom centre, SM_Barrel space",
                              source="Art/Source/special-barrel/20261114-215319-special-barrel-1.png", band_z=[BAND[0][0], BAND[-1][1]],
-                             beacon_xy=list(BEACON_XY), beacon_top_z=LIGHT_Z1)
+                             beacon_xy=list(BEACON_XY), beacon_top_z=LIGHT_Z1, mast_top_z=MAST_Z1)
     print("SPECIAL_BARREL_MARKER_REPORT", report)
     if preview or top:
         bpy.ops.import_scene.fbx(filepath=BARREL_FBX)
@@ -137,7 +147,7 @@ def main():
                 if h > 0 and abs(h - 134.0) > 1.0:
                     o.scale = o.scale * (134.0 / h)
         if preview:
-            rr.render_preview(preview, ortho_scale=170.0, target=(0, 0, 70))
+            rr.render_preview(preview, ortho_scale=250.0, target=(0, 0, 110))
         if top:
             rr.render_preview(top, ortho_scale=150.0, target=(0, 0, 70), elevation=75.0)
 
