@@ -3,7 +3,7 @@ id: task-552-03-doc
 description: "Doc: Update the deposit placement doc"
 parent: task-552-duskite-veins
 kind: task
-status: in-progress
+status: done
 ---
 # Duskite in long veins, richer far from the spawn: doc
 
@@ -15,14 +15,14 @@ status: in-progress
 - done_when: sys-grid-deposits describes the vein placement and its table columns as built; lint clean.
 - editor_state: decided by the Executor
 - token_ceiling: open
-- model: open
-- tokens: open
-- usage: open
-- runs: open
+- model: opus
+- tokens: included in the executor run of task-552
+- usage: included in the executor run of task-552
+- runs: 1
 - milestone: M2
 - started: 2026-11-14T14:44:38Z
 - waiting_for: none
-- result: open
+- result: Done (22f4c89c). sys-grid-deposits: deposits bullet rewritten for the new OreTypes.csv columns (VeinBlockTarget, VeinCountMax, VeinLengthMin, VeinLengthMax), VeinId, GetPlacedVeinCount, and a new veins bullet (PlaceOreVeins rule, per-layout figures, capture). sys-tests-dig-ore: Ore.TableRow and Ore.Placement as rewritten. Lint clean.
 
 ## Relations
 - [[task-552-duskite-veins]] — parent global task.
