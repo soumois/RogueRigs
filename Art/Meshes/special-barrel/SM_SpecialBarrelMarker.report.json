@@ -1,0 +1,36 @@
+{
+  "tris": 196,
+  "dimensions_cm": [
+    86.299,
+    86.299,
+    40.0
+  ],
+  "materials": [
+    "band_blue",
+    "band_white",
+    "beacon",
+    "housing"
+  ],
+  "uv_layers": [
+    "LightMap",
+    "UVMap"
+  ],
+  "warnings": [],
+  "slots": [
+    "band_blue",
+    "band_white",
+    "housing",
+    "beacon"
+  ],
+  "pivot": "bottom centre, SM_Barrel space",
+  "source": "Art/Source/special-barrel/20261114-215319-special-barrel-1.png",
+  "band_z": [
+    102.0,
+    122.0
+  ],
+  "beacon_xy": [
+    -2.0,
+    -21.0
+  ],
+  "beacon_top_z": 142.0
+}
