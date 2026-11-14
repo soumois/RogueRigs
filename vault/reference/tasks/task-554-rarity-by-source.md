@@ -1,9 +1,9 @@
 ---
 id: task-554-rarity-by-source
 description: "Global task: Own rarity weights per source: level-ups mostly grey and green, chest and shop blue and higher."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Card rarity weights by source: level-up low, chest and shop high
 
@@ -27,14 +27,14 @@ Q3 - Non, dans la vidéo il arrivait que l'extractor détruise des gisements ( e
 
 ok pour tout le reste")
 - milestone: M2
-- next_step: task-554-02-doc
+- next_step: none
 - started: 2026-11-14T14:52:37Z
 - waiting_for: none
-- executor_tokens: input 74, cache write 125813, cache read 3518662, output 32768
-- executor_usage: runs 1, turns 37, context start 16k peak 138k, resumes 0, 6 min, units 0.67 M, USD 1.99
+- executor_tokens: input 86, cache write 134906, cache read 4370821, output 37635
+- executor_usage: runs 1, turns 43, context start 16k peak 148k, resumes 0, 7 min, units 0.79 M, USD 2.30
 - planning_tokens: input 7, cache write 16919, cache read 242598, output 7458
 - planning_usage: a6d4903c "Plan Duskite veins and card balance" 1/8 (tasks 552, 553, 554, 555, 556, 557, 558, 559), units 0.08 M, USD 0.28
-- result: open
+- result: Done. Commit 10ddfb2e. sys-upgrades: ERRUpgradeSource, tier draw per source (GetTierWeights/DrawTier Source, OfferSource kept by Reroll), measured shares, chest QueueBonusChoice() with PendingSources and +3 luck removed, DrawStatCardsWithOwnerLuck Source (shop), entry points and UpgradeRarities.csv columns. Lint clean.
 
 ## Questions
 Decided 2026-11-14 (owner "task-552
@@ -50,6 +50,6 @@ ok pour tout le reste"): every default below is accepted; values provisional, ow
 2. task-554-02-doc (vault/reference/tasks/task-554-rarity-by-source/task-554-02-doc.md) — doc: Update the upgrade system doc for the per-source draw
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-554-01-weights]] — step 1, cpp.
 - [[task-554-02-doc]] — step 2, doc.
