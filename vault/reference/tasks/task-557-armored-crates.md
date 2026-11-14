@@ -3,7 +3,7 @@ id: task-557-armored-crates
 description: "Global task: Optional counted objective drawn per level with a +3 luck reward; first type: armored crates only an explosion opens, dropping Duskite."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Secondary objective per level, first type: armored crates opened only by explosions
 
@@ -26,7 +26,7 @@ Owner, 2026-11-14 (verbatim): "Tu peux déjà poser les questions pour les piste
 - confirmed_by_owner: yes (2026-11-14, "Tout par défaut")
 - milestone: M2
 - next_step: task-557-01-preview
-- started: open
+- started: 2026-11-14T16:15:20Z
 - waiting_for: none
 - result: open
 
