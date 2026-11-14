@@ -24,3 +24,4 @@ kind: doc
 - [[sys-enemies]] — parent index.
 - [[sys-enemy-ai]] — the pathfinding decision its detour reuses.
 - [[sys-projectiles]] — the robot shot class.
+- [[sys-enemies-shooter-elite]] — the elite branch (task-556): ground shots instead of laser shots once `MakeElite` ran.

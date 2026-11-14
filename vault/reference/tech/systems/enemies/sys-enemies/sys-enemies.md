@@ -22,6 +22,7 @@ kind: doc
 - [[sys-enemies-chaser]] — chaser state machine and tunables.
 - [[sys-enemies-kamikaze]] — kamikaze state machine, hover and core visuals, fuse and explosion.
 - [[sys-enemies-shooter]] — shooter state machine, ring keeping, sight and screen gates, laser, Blueprint events, reposition search.
+- [[sys-enemies-shooter-elite]] — elite shooter ground shot: danger zone, straight or lobbed shell, impact.
 - [[sys-enemies-heavy]] — heavy state machine, telegraphed slam, corridor capsule, Blueprint events and getters.
 - [[sys-enemies-shield-chaser]] — shield chaser: shield before health, break event and getters, director mix after 1:00.
 - [[sys-enemy-ai]] — the framework decision the state machines follow.

@@ -352,6 +352,7 @@ sys-enemies-kamikaze  reference/tech/systems/enemies/sys-enemies/sys-enemies-kam
 sys-enemies-movement  reference/tech/systems/enemies/sys-enemies/sys-enemies-movement.md
 sys-enemies-shield-chaser  reference/tech/systems/enemies/sys-enemies/sys-enemies-shield-chaser.md
 sys-enemies-shooter  reference/tech/systems/enemies/sys-enemies/sys-enemies-shooter.md
+sys-enemies-shooter-elite  reference/tech/systems/enemies/sys-enemies/sys-enemies-shooter-elite.md
 sys-enemy-ai  reference/tech/systems/enemies/sys-enemy-ai.md
 sys-explosions  reference/tech/systems/combat/sys-explosions.md
 sys-flow-field  reference/tech/systems/world/sys-flow-field.md
