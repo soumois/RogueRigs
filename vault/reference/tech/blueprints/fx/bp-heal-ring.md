@@ -16,6 +16,7 @@ kind: doc
 - assets: /Game/RogueRigs/FX/M_GroundRing (translucent unlit, two-sided, params Color and Opacity, ring = saturate(1 - abs(2 x distance(UV, 0.5) - 0.88) x 10) x Opacity); MI_GroundRingGreen (Color 0.1/1/0.2), MI_GroundRingTeal (Color 0/0.85/1, for the console).
 - owner_agent: agent-bp
 - verified: compiled with warnings as errors (task-027-02); PIE result in the task result.
+- removed (task-560): MI_GroundRingTeal deleted as unused (no referencer in a map, Blueprint, C++, config, data file or tool script); the mentions above are history.
 
 ## Relations
 - [[blueprints-index]] — parent index.

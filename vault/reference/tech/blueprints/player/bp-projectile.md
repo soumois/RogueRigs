@@ -16,6 +16,7 @@ kind: doc
 - assets: engine sphere mesh, M_PlayerLaserShot (green), NS_ShotImpactBurstGreen
 - owner_agent: agent-bp
 - verified: compiled and saved; PIE behaviour check left to task-007-05. task-412-02: recompiled, components exactly CollisionCapsule, ShotMesh, ProjectileMovement (editor read-back, no asset change, no commit); the stored ShotMesh parent name on disk may still say CollisionSphere, resolved to the root at load.
+- removed (task-560): NS_ShotImpactSparkGreen deleted as unused (no referencer in a map, Blueprint, C++, config, data file or tool script); the mentions above are history.
 
 ## Relations
 - [[blueprints-index]] — parent index.

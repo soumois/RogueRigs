@@ -8,6 +8,8 @@ kind: note
 
 Scope: all of `Source/RogueRigs/` after task-019-01: 16 system folders, about 15,500 lines of gameplay C++, 101 automation tests in 9,400 lines, plus 1,875 lines of template code in `Variant_TwinStick/`. No code was changed.
 
+Later cleanup: task-560 (2026-11-15) deleted the template code and the dead code of D1 to D3 (`GuaranteedWeaponClasses` below no longer exists) and merged further duplicates; status per item in [[code-review-m1-hooks]] and [[code-review-m1-deferred]].
+
 ## Verdict
 Readable, consistent and well commented; under-generalized at the robot and query level. A new human reader finds the header comments complete (every class, function and member, per [[cpp-standard]]), functions short (7 over 60 lines: `ARRArenaGrid::BuildInstances` 111, `LoadLayout` 96, `GetClearDistance` 65, `URRFlowFieldSubsystem::ComputeField` 84, `URRStressSubsystem::SpawnStressEnemies` 79, `ARREnemySpawner::TrySpawnPack` 63, `URRExplosionSubsystem::DamageCharacters` 61), tunables in `UPROPERTY` or CSV, almost no magic numbers, logging on `LogRogueRigs`, cheats isolated. What would hurt next: robot behavior helpers live in each subclass, world lookups and cell searches are copy-pasted, `ARRProjectile` cannot tell friend from foe, and the CSV loader is duplicated and uncached. The shooter, turrets and heavy robot would each copy these again.
 

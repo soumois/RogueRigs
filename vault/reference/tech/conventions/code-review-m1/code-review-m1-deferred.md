@@ -16,8 +16,8 @@ Continues the ranking of [[code-review-m1-plan]] (R1 to R7 are the 020-02 scope)
 | R11 | F10: split grid layout parsing into `FRRGridLayout` + `ApplyLayout` | high for generator | low | 2 | No BP; do in the grid-generator task. |
 | R12 | F10: per-block-type table instead of 25 members | medium | high | 4 | BP_ArenaGrid overrides `RockMesh` and the others: values must be re-entered; only if block types grow. |
 | R13 | F11: `ARRObjective` base (zone, drone link, progress) | medium | medium | 3 | Delegate types change (`ARRConsole*`): HUD widget rebinds. When the second objective is scheduled. |
-| R14 | D1: delete `Variant_TwinStick` C++ and content, drop its include paths | medium | medium | 2 | bp agent deletes `Content/Variant_TwinStick` first; own task. |
-| R15 | D2, D3: remove `URRGameplayAbility`, `GuaranteedWeaponClasses` | low | low | 0.5 | Tests need a shotgun loadout helper first. |
+| R14 | D1: delete `Variant_TwinStick` C++ and content, drop its include paths | medium | medium | 2 | **Done in task-560** (C++, content, include paths, StateTree modules). |
+| R15 | D2, D3: remove `URRGameplayAbility`, `GuaranteedWeaponClasses` | low | low | 0.5 | **Done in task-560.** |
 | R16 | F3: rename the two movement components | low | medium | 1 | Reflected class and subobject `EnemyMovement`: CoreRedirects needed. Better: clarify comments only. |
 
 ## Relations

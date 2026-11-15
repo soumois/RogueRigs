@@ -23,6 +23,7 @@ kind: doc
 - depends_on: [[sys-progression]], [[sys-level-up]], [[sys-gas-core]], [[sys-player]], [[sys-objectives]].
 - implements: none (debug tooling).
 - gotchas: a CVar reset uses the priority of its last setter (`SetBy`); a lower-priority set is refused with a warning. One-shot properties are consumed by whichever game world ticks first. Proven by `RogueRigs.Cheats.ConsoleVariables` and `RogueRigs.Cheats.PropertyRoute` ([[sys-automation-tests]]).
+- grid lookup (task-560): `RRCheats::FindCheatGrid(World)` (null World replaced by `FindCheatWorld`, then `RRWorld::FindArenaGrid`) replaces the three copies of the armored crate, black box and special barrel debug commands.
 
 ## Relations
 - [[systems-index]] — parent index.

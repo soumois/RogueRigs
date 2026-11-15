@@ -45,6 +45,9 @@ Proposal: in WBP_Weapons a HorizontalBox of four slot columns (each a 160 wide S
 - Z-order: AlertObjectives lowered from 20 to 8 so the cards (10) are above the alert bar; the end screen lives inside AlertObjectives, so it is above everything except the cards, which never coexist with it (the run end closes the cards first).
 - Weapons (bottom 54) and subtitles (bottom 140) do not overlap, which closes the open point of the proposal above.
 
+
+Since task-560 the URRHUDWidget pull getters `GetWeaponSlot`, `GetWeaponSlots` and `GetTurretRechargeProgress` named in this audit no longer exist: the slots are pushed by `ARRMiner::OnWeaponSlotChanged` ([[sys-hud]]).
+
 ## Relations
 - [[blueprints-index]] — parent index.
 - [[hud-refactor-audit-core]] — table: health, game over, vignette, XP, weapons, turret.

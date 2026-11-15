@@ -1,6 +1,6 @@
 ---
 id: bp-shot-impact-spark
-description: "NS_ShotImpactSpark (white-gold, shotgun) and NS_ShotImpactSparkGreen (rifle, turrets): one-shot sparks where a player shot hits; open for values and spawn rule."
+description: "NS_ShotImpactSpark (white-gold) one-shot sparks where a player shot hits, and the deleted green copy; open for values and spawn rule."
 parent: blueprints-fx-index
 kind: doc
 ---
@@ -19,6 +19,7 @@ kind: doc
 - verified: compile UpToDate, 0 errors, 0 warnings, values read back; `RogueRigs.Weapons.ImpactSparkAsset` under `-RenderOffScreen`: a rifle hit plays it and it returns to the pool after 12 frames of 1/60 s (0.2 s).
 - unverified: the look in game (nobody has seen it; the owner judges it, no capture in this task); cost in a horde (bounded by construction, no stress run).
 - owner_agent: agent-bp
+- removed (task-560): NS_ShotImpactSparkGreen deleted as unused (no referencer in a map, Blueprint, C++, config, data file or tool script); the mentions above are history.
 
 ## Relations
 - [[blueprints-fx-index]] — parent index.

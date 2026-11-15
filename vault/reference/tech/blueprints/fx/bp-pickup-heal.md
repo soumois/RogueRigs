@@ -20,6 +20,8 @@ kind: doc
 - heal_deposit_crystal (task-262-01): the crystal slot of SM_HealDeposit_01..03 now uses MI_HealDepositCrystal (/Game/RogueRigs/Art/OreDeposit/, parent M_DepositCrystalGlow, Color (0.5, 0, 0.025), GlowColor (1, 0, 0.05), GlowAmount 1.5, PulseAmount 0.5) instead of MI_HealCrystal_Bright, which stays as it was for the grid rock crystals; see [[bp-deposit-crystal-material]].
 - owner_agent: agent-bp
 - verified (task-339-04): BP_PickupHeal compile result read as null (no error text); BP_ArenaGrid `HealPickupClass` still BP_PickupHeal_C. Tests RogueRigs.Pickups.HealFullHealthWaits and HealPartialClamp pass (task-339-05). -game capture Saved/Captures/HealChunk/contact_sheet.png (8 chunks via rr.Debug.SpawnNear near a full-health miner, not a real vein break): chunks read pink-red with glow rather than pure red (cause unknown, material or bloom, not chased), pointed-prism clusters about a quarter of miner height, random orientations. Not verified (open): size against the ore chunk, rest on a face, that all three variants appear. Earlier: defaults read back through ObjectTools on the class default object; referenced by BP_ArenaGrid ([[bp-arena-grid]]) as `HealPickupClass`. PIE collection not driven through MCP (see [[task-006-04-bp-dig]]).
+- removed (task-560): MI_GB_PickupHeal deleted as unused (no referencer in a map, Blueprint, C++, config, data file or tool script); the mentions above are history.
+- merged (task-560): MI_HealChunk_Bright was merged into MI_HealCrystal_Bright (identical parameters); its users now point at the kept instance.
 
 ## Relations
 - [[blueprints-index]] — parent index.

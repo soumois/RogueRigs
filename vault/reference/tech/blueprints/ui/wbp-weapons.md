@@ -32,6 +32,7 @@ kind: doc
 - verified (106-01): widths, heights, flags and paddings read back from the asset; compiled; saved. Layout in 1920 x 1080: row x 642..1278, y 936..1026, turret line y about 900..936. Not seen on screen.
 - verified (106-02): textures imported with TextureTools.import_file; texture settings, brush sizes, zone sizes, alignments and paddings read back; compiled (CompileWidgetBlueprint true); saved. Not seen on screen: whether the name (Roboto Bold 16, no wrap, widest "Turret launcher") fits 134 px, the icon rendering and the run-time calls are unverified.
 - verified (earlier): compiled with warnings as errors, saved, graphs read back, anchors and offsets read back in WBP_HUD (see [[wbp-hud]]). Not seen on screen or in PIE; binding, timer start and stop and the turret line at run time are unverified. No C++ source looks up these widgets by name. Behaviour changes: the turret line is now centred above the row (was left), and shows when a launcher is owned (was after its first charge event).
+- removed (task-560): T_HUD_SlotCell, T_HUD_SlotWell deleted as unused (no referencer in a map, Blueprint, C++, config, data file or tool script); the mentions above are history.
 
 ## Relations
 - [[blueprints-index]] — parent index.

@@ -18,6 +18,7 @@ kind: doc
 - revert: delete the six assets above (and the folder if empty); nothing references them until the slot assignment subtasks.
 - verified: all four instances read back (switches, scalars, vector, textures); M_RobotEye compile without error, saved. The MF alone logs a preview-material compile warning on save (no preview texture on its AnimTex input); the materials using it compile. Not verified: any render, PIE.
 - owner_agent: agent-bp
+- removed (task-560): MI_RobotEye_GreyBox deleted as unused (no referencer in a map, Blueprint, C++, config, data file or tool script); the mentions above are history.
 
 ## Relations
 - [[blueprints-enemies-index]] — parent index.

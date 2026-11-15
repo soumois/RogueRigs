@@ -18,6 +18,9 @@ Fields: widgets | updated by | Tick reads | event that can drive it | per-frame 
 - Turret charges: TurretText, TurretBar (200x10) | OnTurretChargesChanged(Charges, MaxCharges, RechargeDuration); the bar percent in EventTick | yes: GetTurretRechargeProgress | exists: ARRTurretLauncher::OnTurretChargesChanged | yes while recharging | anchor 0,1: text 20,-124 auto; bar 20,-100, 200x10; both hidden | WBP_Weapons.
 - Launcher blocks (charges, recharge in the leftmost empty block): the same Blk widgets | UpdateSlotAmmo | yes: RechargeProgress | as turret charges | yes while recharging | as ammo | WBP_Weapons.
 
+
+Since task-560 the URRHUDWidget pull getters `GetWeaponSlot`, `GetWeaponSlots` and `GetTurretRechargeProgress` named in this audit no longer exist: the slots are pushed by `ARRMiner::OnWeaponSlotChanged` ([[sys-hud]]).
+
 ## Relations
 - [[hud-refactor-audit]] — parent, summary and sub-widget list.
 - [[hud-refactor-audit-run]] — part 2.

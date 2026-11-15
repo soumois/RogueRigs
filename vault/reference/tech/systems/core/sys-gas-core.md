@@ -17,7 +17,7 @@ kind: doc
     - `URRWeaponAttributeSet`: `Damage`, `FireRate`, `ReloadSpeed`, `CritChance`, `CritDamage` (base 1.5), `MagazineSize`, `Ammo`, `PierceCount` (M2) — not yet;
     - `URREnemyAttributeSet`: `AttackPower` (starts at 1, clamped >= 0; scales `URRGE_DamageFlat`) — implemented.
   - The drone has no ASC; it reads `MiningSpeed` on the player's ASC.
-  - `URRGameplayAbility` (abstract): `InstancedPerActor` in its constructor ([[gas-engine-facts]]).
+  - No ability base class: `URRGameplayAbility` had no subclass and was removed in task-560 ([[gas-engine-facts]]).
   - `FRRPlayerBaseStatsRow` (`FTableRowBase`) and `FRRBaseStatsLoader` (static helpers).
 - entry_points: `InitAbilityActorInfo` at spawn or acquisition, then `FRRBaseStatsLoader::LoadAndApplyPlayerBaseStats(ASC, RowName)` once the three sets are on the ASC; GEs for every later stat change; `IncomingDamage` for damage.
 - data: CSV read at runtime into a transient DataTable (`UDataTable::CreateTableFromCSVString`, approved); `Content/RogueRigs/Data/Tables/PlayerBaseStats.csv`, row `Miner`, values from [[player-stats]]. Generic helpers: `LoadTableFromCSV` (fresh parse), `GetCachedTable(Path, RowStruct)` (one rooted table per path, re-parsed when the file timestamp or row struct changes; game thread only) and `FindRow<T>(Path, RowName, OutRow, Context)` (logs `row '<Name>' not found in <path> (<Context>)` once). Player, enemy, weapon and explosion stats use `FindRow`; XP curve and upgrade tables use `GetCachedTable`. Curve Tables and hot reload in M2 (provisional).
@@ -26,7 +26,7 @@ kind: doc
 - gotchas:
   - Clamps: base in `PreAttributeBaseChange`, current in `PreAttributeChange`. `Health` in [0, `MaxHealth`]; `MaxHealth`, `IncomingDamage`, `Shield`, `MoveSpeed`, `PickupRadius`, `XPGain`, `MiningSpeed` >= 0; `Luck` unclamped. `Health` is lowered in `PostAttributeChange` when `MaxHealth` drops; it is not raised when `MaxHealth` grows.
   - Set `MaxHealth` before `Health` (the loader does).
-  - `IncomingDamage` is consumed in `PostGameplayEffectExecute`: reset to 0, taken from `Shield` first and the rest from `Health`, then `OnDamageReceived` is broadcast (then `OnShieldBroken` when `Shield` went from above 0 to 0) ([[sys-damage]]). Single death is detected here: `State.Dead` loose tag + `OnDeath`, unless `SetDeathEnabled(false)`.
+  - `IncomingDamage` is consumed in `PostGameplayEffectExecute`: reset to 0, taken from `Shield` first and the rest from `Health`, then `OnDamageReceived` is broadcast (then `OnShieldBroken` when `Shield` went from above 0 to 0) ([[sys-damage]]). Single death is detected here: `State.Dead` loose tag + `OnDeath`.
   - Packaging: `Data/Tables` must be staged as a non-asset directory; `Config/DefaultGame.ini` stages `RogueRigs/Data` as non-UFS ([[task-004-03-miner-classes]]).
   - A missing SetByCaller returns 0 and logs an error.
   - Debug with native tools: `showdebug abilitysystem`, `AbilitySystem.Debug.NextCategory`, `AbilitySystem.DebugAttribute <attrs>`, `AbilityListGranted`, `EffectListActive`.

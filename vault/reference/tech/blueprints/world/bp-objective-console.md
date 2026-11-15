@@ -21,6 +21,8 @@ kind: doc
 - verified_task_311_02: Mesh scale set to 1.361 on all axes, compiled (no error returned), saved (IsPIERunning false before and after, asset not dirty after); read back after the save: Mesh RelativeScale3D (1.361, 1.361, 1.361), location (0, 0, 0); AntennaHead location (-4.904, 16.69, 108.0), rotation 0, scale (1, 1, 1) unchanged. Not verified: the look in the editor or in game (no capture allowed); the scaled bounds and head world offset are computed, not read.
 - verified_task_301_04: compile with no error raised, saved; components, meshes, slots, scale and collision read back after the save; not verified: the look in the editor or in game (no capture allowed), the lamp blink (no PIE).
 - verified_task_303_02: EventGraph read back after the write: `(event Console|EventOnHackCompleteBurst (Location ChipCount) (Niagara|SpawnSystemAtLocation "/Game/RogueRigs/FX/NS_ConsoleHackComplete.NS_ConsoleHackComplete" Location))` next to the existing events; compiled with no error, saved (IsPIERunning false). Not verified: the effect in PIE or on screen (no capture allowed).
+- removed (task-560): MI_GB_Console deleted as unused (no referencer in a map, Blueprint, C++, config, data file or tool script); the mentions above are history.
+- merged (task-560): MI_ConsoleLampOther was merged into MI_ConsoleLampAntenna (identical parameters; ARRConsole drives each lamp slot through its own dynamic instance); its users now point at the kept instance.
 
 ## Relations
 - [[blueprints-index]] — parent index.

@@ -25,7 +25,7 @@ kind: doc
 - First shot as soon as firing starts. `BurstCount` 1 = one shot per period.
 - Magazine: each shot applies `ConsumeAmmoEffect`. When `Ammo` < 1 the burst stops, the counter resets and a reload of `ReloadTime` / `ReloadSpeed` starts at once, replacing the pause; at its end `RefillAmmoEffect` fills the magazine and the next burst starts immediately. Unset effect class = direct base write. `ReloadSpeed` <= 0: reload never ends; `FireRate` <= 0: holds.
 - Editable: `ConsumeAmmoEffect` (`URRGE_ConsumeAmmo`), `RefillAmmoEffect` (`URRGE_RefillAmmo`), `bUseMagazine` (false = infinite ammo, enemy shooters), `MaxEventsPerAdvance` (64, safety cap, overflow logged).
-- Events: `OnShotFired(ShotIndexInBurst)`, `OnReloadStarted(Duration)`, `OnReloadFinished`. Getters: `IsFiring`, `IsReloading`, `GetShotsFiredInBurst`, `GetTotalShotsFired`, `GetTimeToNextShot`, `GetReloadTimeRemaining`, `GetReloadDuration`.
+- Events: `OnShotFired(ShotIndexInBurst)`, `OnReloadStarted(Duration)`, `OnReloadFinished`. Getters: `IsFiring`, `IsReloading`, `GetTotalShotsFired`, `GetTimeToNextShot`, `GetReloadTimeRemaining`, `GetReloadDuration`.
 
 - data: `BurstCount`, `BurstDuty`, `ReloadTime` in the weapon's CSV row ([[sys-weapons]]).
 - depends_on: [[sys-weapons]].

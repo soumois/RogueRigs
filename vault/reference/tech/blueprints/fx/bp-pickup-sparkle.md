@@ -1,6 +1,6 @@
 ---
 id: bp-pickup-sparkle
-description: "Legacy BP_PickupSparkle, unused since task-054-01 (Niagara NS_PickupSparkle replaced it); kept for the Juice automation test."
+description: "Deleted BP_PickupSparkle (task-560), the legacy XP collect sparkle replaced by NS_PickupSparkle in task-054-01; history only."
 parent: blueprints-fx-index
 kind: doc
 ---
@@ -16,6 +16,7 @@ kind: doc
 - assets: /Game/RogueRigs/FX/MI_PickupSparkle (M_GreyBoxTranslucent, Color 0.3/1/1).
 - owner_agent: agent-bp
 - verified: compiled with warnings as errors (task-027-02); PIE result in the task result.
+- removed (task-560): BP_PickupSparkle, MI_PickupSparkle deleted as unused (no referencer in a map, Blueprint, C++, config, data file or tool script); the mentions above are history.
 
 ## Relations
 - [[blueprints-index]] — parent index.

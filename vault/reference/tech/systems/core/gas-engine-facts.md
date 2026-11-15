@@ -18,7 +18,7 @@ Paths relative to `Engine/Plugins/Runtime/GameplayAbilities/Source/GameplayAbili
 | Clamps | `PreAttributeBaseChange` clamps base (also via `SetNumericAttributeBase`); `PreAttributeChange` clamps current; `PostAttributeChange` follows every change | Base clamp in `PreAttributeBaseChange`; `Health` fixed in `PostAttributeChange` | `AttributeSet.h:200-234` |
 | Snapshot | Source captures freeze at spec creation, target captures at application; each shot makes a new spec | Turret stats frozen by attribute copy | `GameplayEffect.cpp:1838-1848` |
 | Tag requirements | `ApplicationTagRequirements` lives on `UTargetTagRequirementsGameplayEffectComponent`; the `UGameplayEffect` field is deprecated | Invulnerability and `State.Dead` use this component | `GameplayEffect.h:2365-2366` |
-| Ability instancing | Default `InstancedPerExecution`; `NonInstanced` deprecated since 5.5 | `URRGameplayAbility` uses `InstancedPerActor` | `GameplayAbility.cpp:102` |
+| Ability instancing | Default `InstancedPerExecution`; `NonInstanced` deprecated since 5.5 | no project ability class (`URRGameplayAbility` removed in task-560, unused); a new one would use `InstancedPerActor` | `GameplayAbility.cpp:102` |
 | Modifier scope | Each modifier has `SourceTags` / `TargetTags` requirements, evaluable per query | One ASC per weapon kept, for readable debug | `AbilitySystemBlueprintLibrary.h:194` |
 
 ## Relations

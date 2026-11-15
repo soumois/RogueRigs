@@ -28,6 +28,7 @@ kind: doc
 - elite_556_02 (task-556-02, 2026-11-14): class default GroundShotShellClass = BP_EliteShell_C ([[bp-elite-shell]]; was the native ARREliteShell). New event OnBecameElite(VisualScale): BodyMesh SetRelativeScale3D (VisualScale x3, 1.5; mesh origin at the floor, capsule not scaled), MuzzlePoint SetRelativeLocation (113.36, 66, 75.55) = aimed cannon tip (75.57, 44, 109.03 from the floor) x 1.5 minus 88, SetScalarParameterValueOnMaterials GlowAmount 60 on BodyMesh (eyes glow steadily, like the elite heavy glow instance; StripeGlow not used: it would light the acid green body). Other events unchanged. Read back by read_graph_dsl, compiled, saved. Seen in -game: elite shooter at the top edge with ELITE SHOOTER bar, red shell, zone and impact (Saved/Captures/t556_02_look/el_08.png). Revert: delete the OnBecameElite nodes, reset GroundShotShellClass.
 - run_rate: baked walk RunRate 1.25 kept on the body and eye instances (provisional, owner 2026-10-23).
 - owner_agent: agent-bp
+- removed (task-560): MI_GB_Chaser, MI_GB_Shooter, MI_RobotEye_GreyBox deleted as unused (no referencer in a map, Blueprint, C++, config, data file or tool script); the mentions above are history.
 
 ## Relations
 - [[bp-robot-eye-material]] — the eye material of the old grey-box eyes.

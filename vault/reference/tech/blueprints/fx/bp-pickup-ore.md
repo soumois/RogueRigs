@@ -23,6 +23,7 @@ kind: doc
 - owner_agent: agent-bp
 - usage_flags (task-230-18): M_XPNutGlow now has bUsedWithInstancedStaticMeshes true, saved. Before, only the heal instance had the flag saved; in the editor the engine sets the flag on demand (log: MI_OreChunk_Bright needed to set usage flag InstancedStaticMeshes), but in -game it does not, so the Duskite crystals (OreInstances HISM) drew the default grey material. Any new instance child of M_XPNutGlow drawn on an ISM is covered.
 - verified: after compile (warnings as errors, no error) and save, read back through ObjectTools on the class default object and the TrailFX template: mesh, scale, CastShadow false, empty overrides, RestOrientation Full, three MeshVariants, TrailFX Asset NS_OreTrail, bAutoActivate false, scale 0.3; event graph shows OnMagnetStart -> Activate(TrailFX); BP_ArenaGrid (/Game/RogueRigs/Blueprints/Terrain/BP_ArenaGrid) still has `OrePickupClass` = BP_PickupOre_C ([[bp-arena-grid]]). Not checked: on-screen look, trail in PIE, the random variant and orientation at runtime (owner judges by eye).
+- removed (task-560): MI_GB_PickupOre, MI_HealCrystal_Dark deleted as unused (no referencer in a map, Blueprint, C++, config, data file or tool script); the mentions above are history.
 
 ## Relations
 - [[blueprints-index]] — parent index.

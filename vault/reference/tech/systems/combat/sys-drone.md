@@ -22,7 +22,7 @@ kind: doc
   - `ERRDroneState` (`uint8`, BlueprintType): `Orbit`, `Dig`, `Hack`.
 - entry_points:
   - Spawned by `ARRMiner::BeginPlay` from the miner's `DroneClass`, destroyed in `ARRMiner::EndPlay` ([[sys-player]]). `SetOwnerMiner(ARRMiner*)`: stops any dig or hack, sets the followed miner (tick prerequisite), phases and velocity 0, look yaw = the miner's yaw, seeds `PatrolRandom` and `GestureRandom` from the unique id, picks a patrol point and snaps onto it (`RestartPatrol`).
-  - Getters: `GetOwnerMiner()`, `GetState()`, `GetMiningSpeed()` (miner ASC `MiningSpeed`; 1 if missing), `GetDigCells()` (dug cells, nearest first), `GetDigGrid()`, `GetDigArcDirection()`, `GetDigTargetPoint(Cell)` (center of the cell's face toward the miner, dominant axis, half block height), `GetDigImpactPoint()` (end of the single dig beam: mean of the target points on the nearest wall face; zero outside Dig), `GetHackTarget()`.
+  - Getters: `GetOwnerMiner()`, `GetState()`, `GetMiningSpeed()` (miner ASC `MiningSpeed`; 1 if missing), `GetDigCells()` (dug cells, nearest first), `GetDigArcDirection()`, `GetDigTargetPoint(Cell)` (center of the cell's face toward the miner, dominant axis, half block height), `GetDigImpactPoint()` (end of the single dig beam: mean of the target points on the nearest wall face; zero outside Dig), `GetHackTarget()`.
   - `SetState`: `Orbit` always accepted (stops dig or hack); `Dig` only with a miner and a block in the arc; `Hack` refused (use `StartHack`).
   - `ReleaseDig()`: leaves Dig (no effect otherwise).
   - `StartHack(Target)` / `StopHack(Target)`: driven by the objective every tick ([[sys-objectives]]); one target at a time; a dig in progress is stopped.

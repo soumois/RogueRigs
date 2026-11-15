@@ -33,6 +33,7 @@ Built by [[task-549-ui-shared-patterns]] (commit 685bc5ea). Rule (Q15, owner 202
 - `rr.Debug.HordeGauge`: one system, stays in `Debug/`.
 - Sprite cut scripts (`Art/Source/*/scripts/*.py`): one asset each (2 tasks).
 - Open defect, out of scope: the level 4 subtitle crosses its thin lines (task-381).
+- removed (task-560): T_LevelEnd_DividerH, T_LevelEnd_DividerV deleted as unused (no referencer in a map, Blueprint, C++, config, data file or tool script); the mentions above are history.
 
 ## Relations
 - [[tech-index]] — parent index.

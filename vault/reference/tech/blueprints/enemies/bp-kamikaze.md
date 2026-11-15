@@ -22,6 +22,7 @@ kind: doc
 - assets: /Game/RogueRigs/Materials/GreyBox/MI_GB_Kamikaze (dark gunmetal, Color 0.12, 0.13, 0.15), MI_GB_Core (bright orange, Color 1, 0.5, 0), MI_GB_Eye; instances of M_GreyBox.
 - run_rate: baked walk RunRate 0.35 kept on the body and eye instances (provisional, owner 2026-10-23).
 - owner_agent: agent-bp
+- removed (task-560): MI_GB_Core, MI_GB_Kamikaze deleted as unused (no referencer in a map, Blueprint, C++, config, data file or tool script); the mentions above are history.
 
 ## Relations
 - [[blueprints-index]] — parent index.

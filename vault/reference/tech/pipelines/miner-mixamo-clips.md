@@ -31,7 +31,7 @@ Walk With Rifle covers 322 cm in 1.43 s, likely two strides: the speed is the wh
 ## In place and export
 - In place (Q2): the Hips location keys are converted to the armature frame, their horizontal part is set to the first-frame value, the vertical part and every rotation are untouched. Result: Hips horizontal displacement 0.0 cm over every frame of every clip (re-read from the exports).
 - Export: Blender `export_scene.fbx`, `apply_scale_options=FBX_SCALE_UNITS` (centimetres), no leaf bones, forward -Z, up Y, smoothing FACE, clips baked with no simplify, one action `A_Miner_<Name>`, armature only: `Art/Meshes/Miner/Anims/A_Miner_<Name>.fbx`. Exported frame range is shifted by one (starts at 2): the frame count is unchanged.
-- `Art/Meshes/Miner/SK_Miner.fbx`: mesh plus armature, no animation, no mesh edit: 25,744 triangles, 185.5 x 46.5 x 170 cm. Textures are referenced (copied to `SK_Miner.fbm/`), not embedded.
+- `Art/Meshes/Miner/SK_Miner.fbx`: mesh plus armature, no animation, no mesh edit: 25,744 triangles, 185.5 x 46.5 x 170 cm. Textures are referenced, not embedded (the import copies in `SK_Miner.fbm/` were removed in task-560: same files as `Art/Source/miner-meshy/`, which the textures import from).
 
 ## Upper rifle variants (task-408-02)
 Owner 2026-10-31: new animations based on the idle with the right elbow raised, three proposals, the idle untouched ([[task-408-miner-right-arm-in-animation]]). The owner chose V2 (2026-10-31); V1 and V3 are kept until he asks. Elbow only, right hand unchanged (Q7 default).

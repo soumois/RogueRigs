@@ -27,6 +27,7 @@ kind: doc
 - verified: task-306-03 (editor, no PIE): compiles without error with warnings_as_errors; components, parents, relative transforms, meshes and slot materials read back as above; look and lock-face direction not viewed on screen. task-056-02 PIE (alert speed cheat x40, console hack cheat): spawned as BP_BonusChest_C_0 at 60 % alert, no error in LogBlueprint, LogScript or LogRogueRigs. The chest hack completion and the OnRewardGranted glow were not exercised (no cheat completes the chest hack); look not viewed on screen.
 
 - actor_shadow (task-472, commits 890894ef, 0028c7a2): BP_BonusChest gets the inherited C++ `BlobShadow` (light-independent purple-grey disc, [[sys-blob-shadow]]); per-type `Opacity` 0.6 and `SizeScale` 1.2 (owner 2026-11-06 Q3, provisional) are its Blueprint defaults, no value overridden in this Blueprint. Fitted at BeginPlay to the closed chest meshes (Mesh, Lid, Latch); every chest mesh casts no light shadow (`ARRBonusChest::PostInitializeComponents`). Seen as a thin rim only around the body at 1.2 (task-472-03, owner to judge).
+- removed (task-560): MI_GB_BonusChest, MI_GroundRingGold deleted as unused (no referencer in a map, Blueprint, C++, config, data file or tool script); the mentions above are history.
 
 ## Relations
 - [[sys-blob-shadow]] — the shadow under the chest.

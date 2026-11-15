@@ -12,7 +12,7 @@ Pickups, explosion and heal visuals, damage numbers: effects and collectibles.
 - [[bp-pickup-heal]] — BP_PickupHeal, the red heal pickup.
 - [[bp-pickup-ore]] — BP_PickupOre, the cyan ore pickup.
 - [[bp-pickup-xp]] — BP_PickupXP, the cyan XP pickup.
-- [[bp-pickup-sparkle]] — BP_PickupSparkle, the XP collect sparkle.
+- [[bp-pickup-sparkle]] — BP_PickupSparkle, the legacy XP collect sparkle, deleted in task-560 (history).
 - [[bp-deposit-crystal-material]] — M_DepositCrystalGlow, the lit and rim-lit crystal material of the Duskite and heal deposits.
 - [[bp-blob-shadow-material]] — M_BlobShadow and MI_BlobShadow, the unlit radial fake shadow disc under robots, miner and drone.
 - [[bp-aim-laser-material]] — M_AimLaser, the translucent unlit aim laser material of the miner (core, glow, tip fade).
@@ -40,7 +40,7 @@ Pickups, explosion and heal visuals, damage numbers: effects and collectibles.
 - [[extractor-blast-references]] — the five cartoon ground wind references of the extractor ground blast and the one it follows.
 - [[bp-muzzle-flash]] — NS_MuzzleFlash (green, rifle and turrets), NS_MuzzleFlashShotgun (white-gold) and their materials, the stylised flash per shot.
 - [[bp-level-up-burst]] — NS_LevelUpText and NS_LevelUpWave, the gold level-up text and floor wave.
-- [[bp-shot-impact-spark]] — NS_ShotImpactSpark and NS_ShotImpactSparkGreen, the former impact sparks, no longer played by any shot Blueprint.
+- [[bp-shot-impact-spark]] — NS_ShotImpactSpark, the former impact spark, no longer played by any shot Blueprint (NS_ShotImpactSparkGreen deleted in task-560).
 - [[bp-shot-impact-burst]] — NS_ShotImpactBurstGreen, GreenSmall and White, the flat cartoon burst where a player shot hits a robot or a block.
 - [[bp-player-laser-shot-material]] — M_PlayerLaserShot, the unlit green material of the rifle and turret shots.
 

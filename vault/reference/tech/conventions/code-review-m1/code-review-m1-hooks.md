@@ -18,12 +18,12 @@ kind: doc
 
 ## Test code readability
 - H3 18 `F…Access` structs in 10 test files read protected members with the derived-struct member-pointer idiom (`Miner->*(&FMinerLoadoutAccess::StartingWeapons)`). Legal and consistent with the no-hook rule, but unexplained to a newcomer. Gather them in one `Tests/RRTestAccess.h` with a comment on the idiom.
-- H4 repeated test lambdas (find pickups or projectiles by `TActorIterator`, in 6 files) belong in `RRTestHarness.h`.
+- H4 repeated test lambdas (find pickups or projectiles by `TActorIterator`, in 6 files) belong in `RRTestHarness.h`. Partly done in task-560: robot spawn, health read, weapon stop-fire (44 copies) and player-controller possess moved to `RRTestHarness`.
 
 ## Dead or transitional code
-- D1 `Variant_TwinStick/` (1,875 lines, 24 files): no Rogue Rigs class or asset references it; only `Content/Variant_TwinStick` Blueprints do. `RogueRigs.Build.cs` adds 5 `PublicIncludePaths` for it (against [[cpp-standard]]) and the StateTree modules. Deletion needs the bp agent to delete the content first: a separate task, not 020-02.
-- D2 `URRGameplayAbility` (GAS/, 32 lines): no subclass, no user. Keep only if GAS abilities are planned for M2; else delete (no asset references it).
-- D3 `ARRMiner::GuaranteedWeaponClasses` (native shotgun fallback): BP_Miner now lists BP_Shotgun in `StartingWeapons`, so in game it never adds anything; headless tests still rely on it.
+- D1 **done (task-560)**: `Variant_TwinStick/` C++ (24 files), `Content/Variant_TwinStick` with its external actors, the 4 TwinStick include paths and the StateTree modules of `RogueRigs.Build.cs` deleted; the Mannequin and LevelPrototyping template content it used went with them.
+- D2 **done (task-560)**: `URRGameplayAbility` deleted (no subclass, no user, no asset).
+- D3 **done (task-560)**: `ARRMiner::GuaranteedWeaponClasses` deleted (always empty, set by no asset; its test accessor and three checks of the dead rule went with it).
 - D4 `EnemyStats.csv` columns Damage, AttackRate, AttackRange, WindUp are 0 and unused for the kamikaze (see F2 in [[code-review-m1-gameplay]]).
 
 ## Files over ~800 lines

@@ -27,6 +27,7 @@ kind: doc
 - unverified: look of the swirls and the new blast on screen (owner validates in game, task-462 A5), per-particle variety of the puffs, whether the last thin puff ring reads apart from the white rock outline and ground circles, whether the blast reads around the hull, the arrival blast (same event, particles not dumped), performance (no capture and no stress run by owner decision, he checks it in game); swirl size at the x4 scale.
 - components: none (Niagara asset). logic_in_bp: none.
 - owner_agent: agent-bp
+- removed (task-560): M_ExtractorBlastWind, M_ExtractorRotorWash deleted as unused (no referencer in a map, Blueprint, C++, config, data file or tool script); the mentions above are history.
 
 ## Relations
 - [[blueprints-fx-index]] — parent index.

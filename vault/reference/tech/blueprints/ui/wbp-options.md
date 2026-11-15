@@ -36,6 +36,7 @@ kind: doc
 - verified (task-510-10): -game captures at 1920x1080, 1280x720, 1920x1200, 2560x1080 (`Saved/Captures/t500_c_*`, sheets `Saved/Captures/t500_sheets/`). Re-checked on master after the import ([[task-509-options-old-workflow-on-master]], 2026-11-12): same four resolutions from the main menu and the pause menu, frames identical to the old ones (`Saved/Captures/t509_c_*`, sheets `Saved/Captures/t509_sheets/`); the t500 captures are in the worktree C:/Workspace/RogueRigs-old.
 - divider (task-551): verified -game at the four resolutions, before/after against t549_after (Saved/Captures/t551_sheet.png, t551_1920x1080/crop_top.png, crop_bot.png).
 - owner_agent: agent-bp
+- removed (task-560): T_LevelEnd_DividerV deleted as unused (no referencer in a map, Blueprint, C++, config, data file or tool script); the mentions above are history.
 
 ## Relations
 - [[blueprints-ui-index]] — parent index.
