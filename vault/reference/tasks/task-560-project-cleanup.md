@@ -15,11 +15,11 @@ status: in-progress
 - family: gros
 - confirmed_by_owner: yes (2026-11-15, "et c'est ok pour les questions")
 - milestone: M2
-- next_step: task-560-06-resources-cleanup
+- next_step: task-560-07-capture-after
 - started: 2026-11-15T05:25:08Z
 - waiting_for: none
-- executor_tokens: input 508, cache write 495116, cache read 70436779, output 159418
-- executor_usage: runs 1, turns 254, context start 16k peak 495k, resumes 0, 65 min, units 8.46 M, USD 19.75
+- executor_tokens: input 550, cache write 531514, cache read 81234028, output 176197
+- executor_usage: runs 1, turns 275, context start 16k peak 532k, resumes 0, 73 min, units 9.67 M, USD 22.43
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
 - result: open
