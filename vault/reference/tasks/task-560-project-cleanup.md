@@ -15,11 +15,11 @@ status: in-progress
 - family: gros
 - confirmed_by_owner: yes (2026-11-15, "et c'est ok pour les questions")
 - milestone: M2
-- next_step: task-560-02-cpp-dead-code
+- next_step: task-560-03-cpp-dedup-gameplay
 - started: 2026-11-15T05:25:08Z
 - waiting_for: none
-- executor_tokens: input 32, cache write 60497, cache read 641807, output 5301
-- executor_usage: runs 1, turns 16, context start 16k peak 60k, resumes 0, 3 min, units 0.17 M, USD 0.54
+- executor_tokens: input 306, cache write 319851, cache read 29741269, output 82781
+- executor_usage: runs 1, turns 153, context start 16k peak 320k, resumes 0, 35 min, units 3.79 M, USD 9.20
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
 - result: open
