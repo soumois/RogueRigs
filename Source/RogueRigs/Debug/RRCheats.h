@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 
+class ARRArenaGrid;
 class ARRMiner;
 class UWorld;
 
@@ -19,6 +20,9 @@ namespace RRCheats
 
 	/** The miner of player 0 in World, else the first live miner found. */
 	ROGUERIGS_API ARRMiner* FindPlayerMiner(UWorld* World);
+
+	/** Arena grid of World (RRWorld::FindArenaGrid); a null World is first replaced by FindCheatWorld (debug commands). */
+	ROGUERIGS_API ARRArenaGrid* FindCheatGrid(UWorld*& World);
 
 	/** Adds Amount raw XP (XPGain applies) to the player miner of World. False without a miner with a progression. */
 	ROGUERIGS_API bool GrantXP(UWorld* World, float Amount, const TCHAR* Source);

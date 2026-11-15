@@ -3,7 +3,6 @@
 
 #include "UI/RRIntermissionWidget.h"
 
-#include "Run/RRIntermissionShopSubsystem.h"
 #include "UI/RRButtonHover.h"
 
 URRIntermissionWidget::URRIntermissionWidget(const FObjectInitializer& ObjectInitializer)
@@ -13,11 +12,6 @@ URRIntermissionWidget::URRIntermissionWidget(const FObjectInitializer& ObjectIni
 	EntranceParts.FrameGroup = {TEXT("Frame"), TEXT("OreRow"), TEXT("DividerH"), TEXT("DividerV"), TEXT("KillsLine"), TEXT("DamageLine"),
 		TEXT("KillsRows"), TEXT("DamageRows"), TEXT("KillsLabel"), TEXT("DamageLabel")};
 	EntranceParts.Buttons = {TEXT("ContinueButton")};
-}
-
-URRIntermissionShopSubsystem* URRIntermissionWidget::GetShop() const
-{
-	return URRIntermissionShopSubsystem::Get(this);
 }
 
 void URRIntermissionWidget::NativeOnInitialized()
@@ -37,31 +31,13 @@ void URRIntermissionWidget::NativeTick(const FGeometry& MyGeometry, float InDelt
 	}
 }
 
-void URRIntermissionWidget::NativeConstruct()
-{
-	if (URRIntermissionShopSubsystem* Shop = GetShop())
-	{
-		Shop->OnShopChanged.AddUniqueDynamic(this, &URRIntermissionWidget::HandleShopChanged);
-	}
-	Super::NativeConstruct();
-}
-
 void URRIntermissionWidget::NativeDestruct()
 {
-	if (URRIntermissionShopSubsystem* Shop = GetShop())
-	{
-		Shop->OnShopChanged.RemoveDynamic(this, &URRIntermissionWidget::HandleShopChanged);
-	}
 	if (Entrance)
 	{
 		Entrance->Restore();
 	}
 	Super::NativeDestruct();
-}
-
-void URRIntermissionWidget::HandleShopChanged()
-{
-	OnShopRefreshed();
 }
 
 void URRIntermissionWidget::ShowRecap(const FRRIntermissionRecap& InRecap)

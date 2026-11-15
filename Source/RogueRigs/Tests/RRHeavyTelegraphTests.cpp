@@ -37,13 +37,7 @@ namespace RRHeavyTelegraphTests
 			return false;
 		}
 		OutMiner->GetAbilitySystemComponent()->AddLooseGameplayTag(RRGameplayTags::State_Invulnerable);
-		for (ARRWeapon* Weapon : OutMiner->GetWeapons())
-		{
-			if (IsValid(Weapon) && Weapon->GetAutoFireComponent())
-			{
-				Weapon->GetAutoFireComponent()->StopFiring();
-			}
-		}
+		RRTestHarness::StopMinerWeapons(OutMiner);
 		return true;
 	}
 

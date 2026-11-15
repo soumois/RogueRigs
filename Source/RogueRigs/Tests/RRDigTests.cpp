@@ -578,13 +578,7 @@ namespace RRDigTests
 		{
 			return nullptr;
 		}
-		for (ARRWeapon* Weapon : OutMiner->GetWeapons())
-		{
-			if (IsValid(Weapon) && Weapon->GetAutoFireComponent())
-			{
-				Weapon->GetAutoFireComponent()->StopFiring();
-			}
-		}
+		RRTestHarness::StopMinerWeapons(OutMiner);
 		return Drone;
 	}
 
@@ -1482,12 +1476,10 @@ bool FRRDigPickupCollectTest::RunTest(const FString& Parameters)
 	}
 
 	// Pickups find the miner as the player 0 pawn: a player controller (no local player) possesses it.
-	APlayerController* Controller = TestWorld.Spawn<APlayerController>(APlayerController::StaticClass(), Miner->GetActorLocation());
-	if (!TestNotNull(TEXT("player controller spawned"), Controller))
+	if (!RRTestHarness::PossessWithPlayerController(*this, TestWorld, Miner))
 	{
 		return false;
 	}
-	Controller->Possess(Miner);
 	TestEqual(TEXT("miner is the player 0 pawn"), UGameplayStatics::GetPlayerPawn(TestWorld.Get(), 0), static_cast<APawn*>(Miner));
 	// heal-ore (task-089-01): a heal pickup is refused at full health; the miner is damaged so the near one is collected.
 	Miner->GetRRAbilitySystemComponent()->SetNumericAttributeBase(URRHealthAttributeSet::GetMaxHealthAttribute(), 100.f);
@@ -1586,13 +1578,7 @@ bool FRRDigShakeKeepsCollisionTest::RunTest(const FString& Parameters)
 	{
 		Miner->GetDrone()->Destroy();
 	}
-	for (ARRWeapon* Weapon : Miner->GetWeapons())
-	{
-		if (IsValid(Weapon) && Weapon->GetAutoFireComponent())
-		{
-			Weapon->GetAutoFireComponent()->StopFiring();
-		}
-	}
+	RRTestHarness::StopMinerWeapons(Miner);
 
 	// Task-230-07: rock is drawn by the dual-grid corner pieces (no per-cell rendering instance, shake moves to the material in
 	// task-230-08); the per-cell collision cube must still never move while the cell shakes.
@@ -2438,13 +2424,7 @@ bool FRRDigDebrisBurstTest::RunTest(const FString& Parameters)
 		{
 			return false;
 		}
-		for (ARRWeapon* Weapon : Miner->GetWeapons())
-		{
-			if (IsValid(Weapon) && Weapon->GetAutoFireComponent())
-			{
-				Weapon->GetAutoFireComponent()->StopFiring();
-			}
-		}
+		RRTestHarness::StopMinerWeapons(Miner);
 		PrepareDrone(Drone);
 		TArray<FIntPoint> Vein;
 		Grid->GetDepositCells(Target, Vein);

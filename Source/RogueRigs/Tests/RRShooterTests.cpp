@@ -42,13 +42,7 @@ namespace RRShooterTests
 	/** Stops every weapon of Miner (robots must not die). */
 	void StopWeapons(const ARRMiner* Miner)
 	{
-		for (ARRWeapon* Weapon : Miner->GetWeapons())
-		{
-			if (IsValid(Weapon) && Weapon->GetAutoFireComponent())
-			{
-				Weapon->GetAutoFireComponent()->StopFiring();
-			}
-		}
+		RRTestHarness::StopMinerWeapons(Miner);
 	}
 
 	/** Grid, unarmed miner on StartCell; false when something failed. */

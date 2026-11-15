@@ -63,13 +63,7 @@ namespace RRLevelUpTests
 		{
 			return false;
 		}
-		for (ARRWeapon* Weapon : Out.Miner->GetWeapons())
-		{
-			if (IsValid(Weapon) && Weapon->GetAutoFireComponent())
-			{
-				Weapon->GetAutoFireComponent()->StopFiring();
-			}
-		}
+		RRTestHarness::StopMinerWeapons(Out.Miner);
 		Out.Progression = Out.Miner->GetProgression();
 		Out.LevelUp = Out.Miner->GetLevelUp();
 		Out.Upgrades = Out.Miner->GetUpgrades();

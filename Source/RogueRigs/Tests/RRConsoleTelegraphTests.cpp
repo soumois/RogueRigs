@@ -33,13 +33,7 @@ namespace RRConsoleTelegraphTests
 		{
 			return false;
 		}
-		for (ARRWeapon* Weapon : OutMiner->GetWeapons())
-		{
-			if (IsValid(Weapon) && Weapon->GetAutoFireComponent())
-			{
-				Weapon->GetAutoFireComponent()->StopFiring();
-			}
-		}
+		RRTestHarness::StopMinerWeapons(OutMiner);
 		if (URRRunFlowSubsystem* RunFlow = TestWorld.Get()->GetSubsystem<URRRunFlowSubsystem>())
 		{
 			RunFlow->SetRunFlowEnabled(false);

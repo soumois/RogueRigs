@@ -45,13 +45,7 @@ namespace RRUpgradeTests
 		{
 			return false;
 		}
-		for (ARRWeapon* Weapon : Out.Miner->GetWeapons())
-		{
-			if (IsValid(Weapon) && Weapon->GetAutoFireComponent())
-			{
-				Weapon->GetAutoFireComponent()->StopFiring();
-			}
-		}
+		RRTestHarness::StopMinerWeapons(Out.Miner);
 		Out.Upgrades = Out.Miner->GetUpgrades();
 		if (!Test.TestNotNull(TEXT("miner has an upgrade component"), Out.Upgrades)
 			|| !Test.TestEqual(TEXT("miner owns one weapon"), Out.Miner->GetWeapons().Num(), 1))

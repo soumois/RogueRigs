@@ -11,6 +11,7 @@
 #include "Materials/MaterialInstanceDynamic.h"
 #include "NiagaraComponent.h"
 #include "Particles/ParticleSystemComponent.h"
+#include "Pool/RRNiagaraPoolSubsystem.h"
 #include "UObject/UObjectHash.h"
 #include "Pickups/RRPickup.h"
 #include "Player/RRMiner.h"
@@ -325,16 +326,7 @@ int32 ARRBonusChest::ClearOpeningEffects()
 		Effect->Deactivate();
 		Effect->DeactivateImmediate();
 		// Pooled Niagara components go back to their pool (auto release on completion, manual release here); the others are destroyed.
-		const UNiagaraComponent* Niagara = Cast<UNiagaraComponent>(Effect);
-		const ENCPoolMethod PoolMethod = Niagara ? Niagara->PoolingMethod : ENCPoolMethod::None;
-		if (PoolMethod == ENCPoolMethod::ManualRelease)
-		{
-			Effect->ReleaseToPool();
-		}
-		else if (PoolMethod == ENCPoolMethod::None)
-		{
-			Effect->DestroyComponent();
-		}
+		URRNiagaraPoolSubsystem::ReleaseOrDestroyEffect(*Effect);
 	}
 	OpeningEffects.Reset();
 

@@ -10,24 +10,17 @@
 #include "Objectives/RRSecondaryObjectiveSubsystem.h"
 #include "Player/RRMiner.h"
 #include "RogueRigs.h"
-#include "World/RRWorld.h"
 
 #if !UE_BUILD_SHIPPING
 
 namespace RRArmoredCrateCommands
 {
-	ARRArenaGrid* FindGrid(UWorld*& World)
-	{
-		World = World ? World : RRCheats::FindCheatWorld();
-		return World ? RRWorld::FindArenaGrid(World) : nullptr;
-	}
-
 	FAutoConsoleCommandWithWorldAndArgs ListCommand(
 		TEXT("rr.Crate.List"),
 		TEXT("rr.Crate.List: logs every armored crate of the level (id, cells, centre, nearest barrel, opened) and the secondary objective counter."),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 		{
-			const ARRArenaGrid* Grid = FindGrid(World);
+			const ARRArenaGrid* Grid = RRCheats::FindCheatGrid(World);
 			if (!Grid)
 			{
 				UE_LOG(LogRogueRigs, Warning, TEXT("rr.Crate.List: no grid."));
@@ -52,7 +45,7 @@ namespace RRArmoredCrateCommands
 		TEXT("rr.Crate.Goto <id> [Distance]: moves the player miner Distance uu (default 250) from armored crate <id>, on the first free spot."),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 		{
-			ARRArenaGrid* Grid = FindGrid(World);
+			ARRArenaGrid* Grid = RRCheats::FindCheatGrid(World);
 			ARRMiner* Miner = RRCheats::FindPlayerMiner(World);
 			const int32 Id = Args.Num() > 0 ? FCString::Atoi(*Args[0]) : 0;
 			if (!Grid || !Miner || !Grid->GetArmoredCrate(Id))
@@ -81,7 +74,7 @@ namespace RRArmoredCrateCommands
 		TEXT("rr.Crate.Blast <id>: lights the fuse of the barrel nearest to armored crate <id> as a shot would."),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 		{
-			ARRArenaGrid* Grid = FindGrid(World);
+			ARRArenaGrid* Grid = RRCheats::FindCheatGrid(World);
 			const int32 Id = Args.Num() > 0 ? FCString::Atoi(*Args[0]) : 0;
 			if (!Grid || !Grid->GetArmoredCrate(Id))
 			{

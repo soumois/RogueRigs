@@ -100,13 +100,7 @@ namespace RRShooterIntegrationTests
 		{
 			return false;
 		}
-		for (ARRWeapon* Weapon : OutMiner->GetWeapons())
-		{
-			if (IsValid(Weapon) && Weapon->GetAutoFireComponent())
-			{
-				Weapon->GetAutoFireComponent()->StopFiring();
-			}
-		}
+		RRTestHarness::StopMinerWeapons(OutMiner);
 		return true;
 	}
 

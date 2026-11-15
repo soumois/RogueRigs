@@ -6,6 +6,7 @@
 #include "Engine/World.h"
 #include "Menu/RRMainMenuGameMode.h"
 #include "Menu/RRMainMenuWidget.h"
+#include "Player/RRInputModes.h"
 #include "RogueRigs.h"
 #include "Run/RRRunTransitionSubsystem.h"
 #include "UI/RRLoadingScreenWidget.h"
@@ -36,13 +37,7 @@ void ARRMainMenuPlayerController::BeginPlay()
 		MainMenuWidget = GameMode->CreateMainMenuWidget(this);
 	}
 
-	FInputModeUIOnly InputMode;
-	InputMode.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
-	if (MainMenuWidget)
-	{
-		InputMode.SetWidgetToFocus(MainMenuWidget->TakeWidget());
-	}
-	SetInputMode(InputMode);
+	RRInputModes::SetUIOnly(*this, MainMenuWidget);
 	SetShowMouseCursor(true);
 }
 
@@ -78,10 +73,7 @@ void ARRMainMenuPlayerController::HandleLoadingStarted(int32 LevelIndex, const F
 	}
 	LoadingScreenWidget->ShowLoading(LevelIndex, LayoutName);
 
-	FInputModeUIOnly InputMode;
-	InputMode.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
-	InputMode.SetWidgetToFocus(LoadingScreenWidget->TakeWidget());
-	SetInputMode(InputMode);
+	RRInputModes::SetUIOnly(*this, LoadingScreenWidget);
 	UE_LOG(LogRogueRigs, Log, TEXT("%s: loading screen shown over the main menu for level %d (layout %s, progress %s)."), *GetName(), LevelIndex, *LayoutName,
 		LoadingScreenWidget->IsLoadingProgressMeasured() ? TEXT("measured") : TEXT("not measured"));
 }

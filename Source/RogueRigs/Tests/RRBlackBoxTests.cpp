@@ -232,12 +232,10 @@ bool FRRBlackBoxDigTest::RunTest(const FString& Parameters)
 		return false;
 	}
 	// Pickups find the miner as the player 0 pawn: a player controller (no local player) possesses it.
-	APlayerController* Controller = TestWorld.Spawn<APlayerController>(APlayerController::StaticClass(), Miner->GetActorLocation());
-	if (!TestNotNull(TEXT("player controller"), Controller))
+	if (!RRTestHarness::PossessWithPlayerController(*this, TestWorld, Miner))
 	{
 		return false;
 	}
-	Controller->Possess(Miner);
 	for (int32 Frame = 0; Frame < 360 && Objective->GetCount() == 0; ++Frame)
 	{
 		TestWorld.Tick();

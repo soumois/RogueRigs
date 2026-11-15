@@ -246,16 +246,6 @@ namespace RRScreenshotCommands
 		return Miner.GetActorLocation() - FVector(0.f, 0.f, Miner.GetCapsuleComponent()->GetScaledCapsuleHalfHeight());
 	}
 
-	/** First arena grid of World, or null. */
-	ARRArenaGrid* FindGrid(UWorld* World)
-	{
-		for (TActorIterator<ARRArenaGrid> It(World); It; ++It)
-		{
-			return *It;
-		}
-		return nullptr;
-	}
-
 	/**
 	 * rr.Debug.SpawnNear <Class> <Distance> [YawDegrees] [Count] [HealAmount]: spawns Count actors (default 1) of Class Distance uu from
 	 * the player miner, the first at YawDegrees (default 0 = +X), the others spread evenly around it. Class: a /Game class
@@ -330,7 +320,7 @@ namespace RRScreenshotCommands
 			World = World ? World : RRCheats::FindCheatWorld();
 			ARRMiner* Miner = RRCheats::FindPlayerMiner(World);
 			const URRRunFlowSubsystem* RunFlow = World ? World->GetSubsystem<URRRunFlowSubsystem>() : nullptr;
-			ARRArenaGrid* Grid = World ? FindGrid(World) : nullptr;
+			ARRArenaGrid* Grid = World ? RRWorld::FindArenaGrid(World) : nullptr;
 			if (!Miner || !RunFlow || !Grid || Args.Num() < 1)
 			{
 				UE_LOG(LogRogueRigs, Warning, TEXT("rr.Debug.Objective <Console|Shuttle|Chest> [Distance]: needs a run flow, a grid and a player miner."));
@@ -477,7 +467,7 @@ namespace RRScreenshotCommands
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 		{
 			World = World ? World : RRCheats::FindCheatWorld();
-			ARRArenaGrid* Grid = World ? FindGrid(World) : nullptr;
+			ARRArenaGrid* Grid = World ? RRWorld::FindArenaGrid(World) : nullptr;
 			if (!Grid || Args.Num() < 3)
 			{
 				UE_LOG(LogRogueRigs, Warning, TEXT("rr.Debug.DamageCell <X> <Y> <Fraction>: needs a grid and 3 arguments."));
@@ -544,7 +534,7 @@ namespace RRScreenshotCommands
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 		{
 			World = World ? World : RRCheats::FindCheatWorld();
-			ARRArenaGrid* Grid = World ? FindGrid(World) : nullptr;
+			ARRArenaGrid* Grid = World ? RRWorld::FindArenaGrid(World) : nullptr;
 			if (!Grid || Args.Num() < 2)
 			{
 				UE_LOG(LogRogueRigs, Warning, TEXT("rr.Debug.ShakeCell <X0> <Y0> [X1 Y1] [0|1]: needs a grid and 2 arguments."));

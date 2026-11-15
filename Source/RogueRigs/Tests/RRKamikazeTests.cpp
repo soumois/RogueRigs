@@ -139,13 +139,7 @@ bool FRRKamikazeFuseTest::RunTest(const FString& Parameters)
 	{
 		return false;
 	}
-	for (ARRWeapon* Weapon : Miner->GetWeapons())
-	{
-		if (IsValid(Weapon) && Weapon->GetAutoFireComponent())
-		{
-			Weapon->GetAutoFireComponent()->StopFiring();
-		}
-	}
+	RRTestHarness::StopMinerWeapons(Miner);
 	const float MinerHealthBefore = Health(Miner);
 
 	const FVector MinerFloor = Grid->GetCellCenter(FuseMinerCell.X, FuseMinerCell.Y);

@@ -93,19 +93,11 @@ namespace RRPickupMotionTests
 		{
 			return nullptr;
 		}
-		for (ARRWeapon* Weapon : Miner->GetWeapons())
-		{
-			if (IsValid(Weapon) && Weapon->GetAutoFireComponent())
-			{
-				Weapon->GetAutoFireComponent()->StopFiring();
-			}
-		}
-		APlayerController* Controller = TestWorld.Spawn<APlayerController>(APlayerController::StaticClass(), Miner->GetActorLocation());
-		if (!Test.TestNotNull(TEXT("player controller spawned"), Controller))
+		RRTestHarness::StopMinerWeapons(Miner);
+		if (!RRTestHarness::PossessWithPlayerController(Test, TestWorld, Miner))
 		{
 			return nullptr;
 		}
-		Controller->Possess(Miner);
 		return Miner;
 	}
 

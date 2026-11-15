@@ -145,13 +145,7 @@ namespace RREnemyTests
 		ARRMiner* Miner = SpawnMiner(Test, TestWorld, Grid, MinerCell);
 		if (Miner)
 		{
-			for (ARRWeapon* Weapon : Miner->GetWeapons())
-			{
-				if (IsValid(Weapon) && Weapon->GetAutoFireComponent())
-				{
-					Weapon->GetAutoFireComponent()->StopFiring();
-				}
-			}
+			RRTestHarness::StopMinerWeapons(Miner);
 		}
 		return Miner;
 	}

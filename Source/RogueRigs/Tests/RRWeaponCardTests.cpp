@@ -42,13 +42,7 @@ namespace RRWeaponCardTests
 	/** Stops the auto-fire of every weapon of Miner (weapons added later included). */
 	void StopAllWeapons(const ARRMiner* Miner)
 	{
-		for (ARRWeapon* Weapon : Miner->GetWeapons())
-		{
-			if (IsValid(Weapon) && Weapon->GetAutoFireComponent())
-			{
-				Weapon->GetAutoFireComponent()->StopFiring();
-			}
-		}
+		RRTestHarness::StopMinerWeapons(Miner);
 	}
 
 	/**

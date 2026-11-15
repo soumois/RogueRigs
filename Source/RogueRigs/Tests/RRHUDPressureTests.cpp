@@ -46,13 +46,7 @@ namespace RRHUDPressureTests
 		{
 			return false;
 		}
-		for (ARRWeapon* Weapon : Out.Miner->GetWeapons())
-		{
-			if (IsValid(Weapon) && Weapon->GetAutoFireComponent())
-			{
-				Weapon->GetAutoFireComponent()->StopFiring();
-			}
-		}
+		RRTestHarness::StopMinerWeapons(Out.Miner);
 		Out.RunFlow->SetConfig(Config);
 		Out.HUD = CreateWidget<URRTestHUDWidget>(TestWorld.Get(), URRTestHUDWidget::StaticClass());
 		return Test.TestNotNull(TEXT("test HUD created"), Out.HUD);

@@ -7,6 +7,7 @@
 #include "GameFramework/WorldSettings.h"
 #include "Kismet/GameplayStatics.h"
 #include "Objectives/RRRunFlowSubsystem.h"
+#include "Player/RRInputModes.h"
 #include "Player/RRMiner.h"
 #include "Progression/RRLevelUpComponent.h"
 #include "RogueRigs.h"
@@ -223,15 +224,7 @@ void URRRunLostSubsystem::PauseForScreen()
 	{
 		return;
 	}
-	if (!Controller->IsPaused())
-	{
-		Controller->SetPause(true);
-	}
-	FInputModeGameAndUI InputMode;
-	InputMode.SetHideCursorDuringCapture(false);
-	InputMode.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
-	Controller->SetInputMode(InputMode);
-	Controller->SetShowMouseCursor(true);
+	RRInputModes::PauseWithUICursor(*Controller);
 }
 
 void URRRunLostSubsystem::RestoreTimeDilation()

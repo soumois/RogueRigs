@@ -53,13 +53,7 @@ namespace RRSpawnerTests
 		{
 			return false;
 		}
-		for (ARRWeapon* Weapon : Out.Miner->GetWeapons())
-		{
-			if (IsValid(Weapon) && Weapon->GetAutoFireComponent())
-			{
-				Weapon->GetAutoFireComponent()->StopFiring();
-			}
-		}
+		RRTestHarness::StopMinerWeapons(Out.Miner);
 		Out.Spawner = TestWorld.Spawn<ARREnemySpawner>(ARREnemySpawner::StaticClass(), FVector::ZeroVector);
 		if (!Test.TestNotNull(TEXT("spawner spawned"), Out.Spawner))
 		{

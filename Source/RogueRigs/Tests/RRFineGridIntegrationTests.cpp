@@ -156,13 +156,7 @@ namespace RRFineGridIntegrationTests
 	/** Stops every weapon of the miner. */
 	void StopWeapons(const ARRMiner* Miner)
 	{
-		for (ARRWeapon* Weapon : Miner->GetWeapons())
-		{
-			if (IsValid(Weapon) && Weapon->GetAutoFireComponent())
-			{
-				Weapon->GetAutoFireComponent()->StopFiring();
-			}
-		}
+		RRTestHarness::StopMinerWeapons(Miner);
 	}
 
 	/** Cells whose square meets the 2D box Box (inclusive range). */

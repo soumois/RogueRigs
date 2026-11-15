@@ -62,13 +62,7 @@ namespace RRExplosionTests
 		{
 			return nullptr;
 		}
-		for (ARRWeapon* Weapon : Miner->GetWeapons())
-		{
-			if (IsValid(Weapon) && Weapon->GetAutoFireComponent())
-			{
-				Weapon->GetAutoFireComponent()->StopFiring();
-			}
-		}
+		RRTestHarness::StopMinerWeapons(Miner);
 		UAbilitySystemComponent* ASC = Miner->GetAbilitySystemComponent();
 		ASC->SetNumericAttributeBase(URRHealthAttributeSet::GetMaxHealthAttribute(), TestMaxHealth);
 		ASC->SetNumericAttributeBase(URRHealthAttributeSet::GetHealthAttribute(), TestMaxHealth);

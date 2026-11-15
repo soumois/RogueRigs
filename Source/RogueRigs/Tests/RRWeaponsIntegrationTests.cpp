@@ -111,18 +111,6 @@ namespace RRWeaponsIntegrationTests
 		return Controller;
 	}
 
-	/** Stops the auto-fire of every weapon of Miner. */
-	void StopMinerWeapons(const ARRMiner* Miner)
-	{
-		for (ARRWeapon* Weapon : Miner->GetWeapons())
-		{
-			if (IsValid(Weapon) && Weapon->GetAutoFireComponent())
-			{
-				Weapon->GetAutoFireComponent()->StopFiring();
-			}
-		}
-	}
-
 	/** Points the miner's stick aim along Direction (camera yaw 0: screen up = world +X, screen right = world +Y). */
 	void AimAlong(ARRMiner* Miner, const FVector& Direction)
 	{

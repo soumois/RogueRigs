@@ -246,17 +246,8 @@ int32 URRNiagaraPoolSubsystem::ClearForNextLevel()
 			Effect->Deactivate();
 			Effect->SetComponentTickEnabled(false);
 		}
-		// Same end as the bonus chest effects (task-388-01): manual-release components go back to the engine pool, unpooled ones are destroyed.
-		const UNiagaraComponent* Niagara = Cast<UNiagaraComponent>(Effect);
-		const ENCPoolMethod PoolMethod = Niagara ? Niagara->PoolingMethod : ENCPoolMethod::None;
-		if (PoolMethod == ENCPoolMethod::ManualRelease)
-		{
-			Effect->ReleaseToPool();
-		}
-		else if (PoolMethod == ENCPoolMethod::None)
-		{
-			Effect->DestroyComponent();
-		}
+		// Same end as the bonus chest effects (task-388-01).
+		ReleaseOrDestroyEffect(*Effect);
 	}
 	TrackedWorldEffects.Reset();
 	if (WorldCleared > 0)
@@ -394,6 +385,20 @@ bool URRNiagaraPoolSubsystem::IsWaitingToStart(const UNiagaraComponent& Componen
 	// inactive with its tick enabled, and the tick activates it once ready; every other path out of Activate that leaves it
 	// inactive (cannot render, not allowed, completed) disables the tick. Read in engine 5.8 source (task-194-01).
 	return !Component.IsActive() && Component.IsComponentTickEnabled();
+}
+
+void URRNiagaraPoolSubsystem::ReleaseOrDestroyEffect(UFXSystemComponent& Effect)
+{
+	const UNiagaraComponent* Niagara = Cast<UNiagaraComponent>(&Effect);
+	const ENCPoolMethod PoolMethod = Niagara ? Niagara->PoolingMethod : ENCPoolMethod::None;
+	if (PoolMethod == ENCPoolMethod::ManualRelease)
+	{
+		Effect.ReleaseToPool();
+	}
+	else if (PoolMethod == ENCPoolMethod::None)
+	{
+		Effect.DestroyComponent();
+	}
 }
 
 bool URRNiagaraPoolSubsystem::IsEffectAlive(const UFXSystemComponent& Effect)

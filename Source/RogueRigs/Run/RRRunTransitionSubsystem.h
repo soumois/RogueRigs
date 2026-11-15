@@ -438,6 +438,15 @@ protected:
 	/** Ends the hold of the loaded world: run flow and spawner released, phase None, OnLevelReady. Reason is logged. */
 	void FinishLoading(const TCHAR* Reason);
 
+	/** Releases the gameplay hold of a level load: spawner unheld (prewarm callback unbound), run flow back to its state before the hold, hold timeout ticker removed. */
+	void ReleaseGameplayHold();
+
+	/** Logs the bonus chest opening effects and robot death effects still alive in World at the start of Level (StartKind: how the level started). */
+	void LogLiveEffectsAtLevelStart(const UWorld* World, int32 Level, const TCHAR* StartKind) const;
+
+	/** Common end of a level start (map travel or same world): phase None, OnLevelReady(Level, Layout), black fades away. */
+	void CompleteLevelStart(int32 Level, const FString& Layout);
+
 	/** Clears the phase, the hold and the listeners without any broadcast (run reset, deinitialize). */
 	void ClearTransition();
 

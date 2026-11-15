@@ -46,6 +46,12 @@ namespace RRCheats
 		return GameWorld;
 	}
 
+	ARRArenaGrid* FindCheatGrid(UWorld*& World)
+	{
+		World = World ? World : FindCheatWorld();
+		return World ? RRWorld::FindArenaGrid(World) : nullptr;
+	}
+
 	ARRMiner* FindPlayerMiner(UWorld* World)
 	{
 		if (!World)

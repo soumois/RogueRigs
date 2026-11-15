@@ -46,13 +46,7 @@ bool FRRHUDObjectiveLocatorTest::RunTest(const FString& Parameters)
 	{
 		return false;
 	}
-	for (ARRWeapon* Weapon : Miner->GetWeapons())
-	{
-		if (IsValid(Weapon) && Weapon->GetAutoFireComponent())
-		{
-			Weapon->GetAutoFireComponent()->StopFiring();
-		}
-	}
+	RRTestHarness::StopMinerWeapons(Miner);
 	RunFlow->SetRandomSeed(20261006);
 	TStrongObjectPtr<URRTestHUDWidget> HUD(CreateWidget<URRTestHUDWidget>(TestWorld.Get(), URRTestHUDWidget::StaticClass()));
 	if (!TestNotNull(TEXT("test HUD"), HUD.Get()))

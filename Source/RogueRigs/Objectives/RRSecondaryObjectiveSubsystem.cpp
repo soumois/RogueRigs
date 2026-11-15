@@ -4,12 +4,12 @@
 
 #include "RogueRigs.h"
 #include "Engine/World.h"
-#include "EngineUtils.h"
 #include "GAS/RRBaseStatsLoader.h"
 #include "Kismet/GameplayStatics.h"
 #include "Player/RRMiner.h"
 #include "Upgrades/RRUpgradeCard.h"
 #include "Upgrades/RRUpgradeComponent.h"
+#include "World/RRWorld.h"
 
 #include UE_INLINE_GENERATED_CPP_BY_NAME(RRSecondaryObjectiveSubsystem)
 
@@ -126,9 +126,9 @@ bool URRSecondaryObjectiveSubsystem::GrantLuckReward()
 	}
 	ARRMiner* Miner = Cast<ARRMiner>(UGameplayStatics::GetPlayerPawn(GetWorld(), 0));
 	// Single player: without a possessed pawn (test worlds), the miner of the world.
-	for (TActorIterator<ARRMiner> It(GetWorld()); !Miner && It; ++It)
+	if (!Miner)
 	{
-		Miner = *It;
+		Miner = RRWorld::FindMiner(GetWorld(), /*bLivingOnly*/ false);
 	}
 	URRUpgradeComponent* Upgrades = Miner ? Miner->GetUpgrades() : nullptr;
 	if (!Upgrades)

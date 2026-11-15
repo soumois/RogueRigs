@@ -6,7 +6,6 @@
 #include "Blueprint/WidgetLayoutLibrary.h"
 #include "Blueprint/WidgetTree.h"
 #include "Components/Widget.h"
-#include "EngineUtils.h"
 #include "Camera/CameraComponent.h"
 #include "Camera/PlayerCameraManager.h"
 #include "TimerManager.h"
@@ -29,6 +28,7 @@
 #include "UI/RRHUDPanelWidget.h"
 #include "Weapons/RRAutoFireComponent.h"
 #include "Weapons/RRTurretLauncher.h"
+#include "World/RRWorld.h"
 
 TArray<URRHUDPanelWidget*> URRHUDWidget::GetPanels() const
 {
@@ -493,15 +493,7 @@ void URRHUDWidget::TryCreateMinimap()
 		// Created once per HUD (a destroyed grid is not replaced).
 		return;
 	}
-	ARRArenaGrid* Grid = nullptr;
-	if (UWorld* World = GetWorld())
-	{
-		for (TActorIterator<ARRArenaGrid> It(World); It; ++It)
-		{
-			Grid = *It;
-			break;
-		}
-	}
+	ARRArenaGrid* Grid = RRWorld::FindArenaGrid(GetWorld());
 	if (!Grid || Grid->GetGridSize().X <= 0 || Grid->GetGridSize().Y <= 0)
 	{
 		// The grid builds in its BeginPlay: retry on the next ticks at startup only (miner moves retry too).

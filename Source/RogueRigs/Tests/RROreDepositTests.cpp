@@ -488,13 +488,7 @@ bool FRROreMineDepositTest::RunTest(const FString& Parameters)
 	{
 		return false;
 	}
-	for (ARRWeapon* Weapon : Miner->GetWeapons())
-	{
-		if (IsValid(Weapon) && Weapon->GetAutoFireComponent())
-		{
-			Weapon->GetAutoFireComponent()->StopFiring();
-		}
-	}
+	RRTestHarness::StopMinerWeapons(Miner);
 
 	// Every deposit dug by the arc, recorded each frame; frames at which each target cell broke; frames at which the target
 	// deposit popped each of its pickups (task-235-01: pickup k at dig progress k / 4).
@@ -736,13 +730,7 @@ bool FRROreHealVeinTest::RunTest(const FString& Parameters)
 		return false;
 	}
 	Controller->Possess(Miner);
-	for (ARRWeapon* Weapon : Miner->GetWeapons())
-	{
-		if (IsValid(Weapon) && Weapon->GetAutoFireComponent())
-		{
-			Weapon->GetAutoFireComponent()->StopFiring();
-		}
-	}
+	RRTestHarness::StopMinerWeapons(Miner);
 	// Max 200: the 4 pickups of the vein (4 x 30 = 120 since task-490) all heal without reaching the cap.
 	ASC->SetNumericAttributeBase(URRHealthAttributeSet::GetMaxHealthAttribute(), 200.f);
 	ASC->SetNumericAttributeBase(URRHealthAttributeSet::GetHealthAttribute(), 10.f);

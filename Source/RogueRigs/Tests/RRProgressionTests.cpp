@@ -33,13 +33,7 @@ namespace RRProgressionTests
 		{
 			return nullptr;
 		}
-		for (ARRWeapon* Weapon : Miner->GetWeapons())
-		{
-			if (IsValid(Weapon) && Weapon->GetAutoFireComponent())
-			{
-				Weapon->GetAutoFireComponent()->StopFiring();
-			}
-		}
+		RRTestHarness::StopMinerWeapons(Miner);
 		URRProgressionComponent* Progression = Miner->GetProgression();
 		if (!Test.TestNotNull(TEXT("miner has a progression component"), Progression))
 		{
@@ -188,12 +182,10 @@ bool FRRProgressionXPPickupTest::RunTest(const FString& Parameters)
 	}
 
 	// Pickups find the miner as the player 0 pawn: a player controller (no local player) possesses it.
-	APlayerController* Controller = TestWorld.Spawn<APlayerController>(APlayerController::StaticClass(), Miner->GetActorLocation());
-	if (!TestNotNull(TEXT("player controller spawned"), Controller))
+	if (!RRTestHarness::PossessWithPlayerController(*this, TestWorld, Miner))
 	{
 		return false;
 	}
-	Controller->Possess(Miner);
 	Miner->OnPickupCollected.AddDynamic(Recorder.Get(), &URRTestEventRecorder::HandlePickupCollected);
 
 	// The pop has a random yaw and distance (80-220 uu, global RNG): from 100 uu out, a draw away from the miner could land

@@ -1879,6 +1879,9 @@ protected:
 	 */
 	uint8 ChooseSecondaryObjective() const;
 
+	/** Run level the secondary objective rules use (draw, crate count): the run's level index while a run is in progress, else 1. */
+	int32 GetObjectiveRunLevel() const;
+
 	/** Tests: forces the secondary objective type of the next builds (ERRSecondaryObjectiveType value); 0 = drawn. */
 	uint8 ForcedSecondaryObjective = 0;
 

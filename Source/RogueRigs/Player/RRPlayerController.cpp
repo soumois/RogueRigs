@@ -12,6 +12,7 @@
 #include "InputMappingContext.h"
 #include "Objectives/RRRunFlowSubsystem.h"
 #include "Player/RRGameMode.h"
+#include "Player/RRInputModes.h"
 #include "Player/RRMiner.h"
 #include "RogueRigs.h"
 #include "UI/RRHUDWidget.h"
@@ -155,10 +156,7 @@ void ARRPlayerController::RestoreGameInputMode()
 	{
 		return;
 	}
-	FInputModeGameOnly InputMode;
-	InputMode.SetConsumeCaptureMouseDown(false);
-	SetInputMode(InputMode);
-	SetShowMouseCursor(GetClass()->GetDefaultObject<APlayerController>()->bShowMouseCursor);
+	RRInputModes::RestoreGameInput(*this, RRInputModes::IsCursorShownByDefault(*this));
 }
 
 bool ARRPlayerController::IsGameplayInputHeld() const
@@ -214,12 +212,7 @@ void ARRPlayerController::HandleRunLost(const FRRRunLostRecap& Recap)
 		return;
 	}
 	RunLostWidget->AddToViewport(RunLostWidgetZOrder);
-	FInputModeGameAndUI InputMode;
-	InputMode.SetHideCursorDuringCapture(false);
-	InputMode.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
-	InputMode.SetWidgetToFocus(RunLostWidget->TakeWidget());
-	SetInputMode(InputMode);
-	SetShowMouseCursor(true);
+	RRInputModes::ShowUICursor(*this, RunLostWidget);
 	RunLostWidget->ShowRunLost(Recap);
 	UE_LOG(LogRogueRigs, Log, TEXT("%s: run-lost screen shown (%s)."), *GetName(), Recap.bMinerDied ? TEXT("miner died") : TEXT("shuttle missed"));
 }
@@ -703,15 +696,7 @@ bool ARRPlayerController::OpenPauseMenu(const TCHAR* Source)
 	}
 
 	// Same input setup as the level-up cards: UI clicks and keys, cursor shown, focus on Resume (pause-menu gdd, Opening).
-	FInputModeGameAndUI InputMode;
-	InputMode.SetHideCursorDuringCapture(false);
-	InputMode.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
-	if (PauseMenuWidget)
-	{
-		InputMode.SetWidgetToFocus(PauseMenuWidget->GetResumeFocusWidget()->TakeWidget());
-	}
-	SetInputMode(InputMode);
-	SetShowMouseCursor(true);
+	RRInputModes::ShowUICursor(*this, PauseMenuWidget ? PauseMenuWidget->GetResumeFocusWidget() : nullptr);
 	if (PauseMenuWidget)
 	{
 		PauseMenuWidget->FocusResume();

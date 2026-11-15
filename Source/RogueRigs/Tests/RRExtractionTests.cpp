@@ -47,13 +47,7 @@ namespace RRExtractionTests
 		{
 			return false;
 		}
-		for (ARRWeapon* Weapon : Out.Miner->GetWeapons())
-		{
-			if (IsValid(Weapon) && Weapon->GetAutoFireComponent())
-			{
-				Weapon->GetAutoFireComponent()->StopFiring();
-			}
-		}
+		RRTestHarness::StopMinerWeapons(Out.Miner);
 		Out.RunFlow->SetConfig(Config);
 		Out.RunFlow->SetRandomSeed(Seed);
 		Out.RunFlow->OnExtractionReady.AddDynamic(Recorder, &URRTestEventRecorder::HandleExtractionReady);

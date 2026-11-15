@@ -19,6 +19,7 @@
 #include "Progression/RRLevelUpComponent.h"
 #include "Progression/RRProgressionComponent.h"
 #include "RogueRigs.h"
+#include "World/RRWorld.h"
 
 namespace RRPacingBot
 {
@@ -102,8 +103,7 @@ bool URRPacingBotSubsystem::StartRun(float DurationSeconds, int32 Seed, bool bQu
 	bQuitWhenDone = bQuit;
 	Profile = InProfile;
 	RunSeed = Seed;
-	TActorIterator<ARRArenaGrid> GridIt(World);
-	Grid = GridIt ? *GridIt : nullptr;
+	Grid = RRWorld::FindArenaGrid(World);
 	// Run profile starts toward screen north (camera forward).
 	const USpringArmComponent* Arm = Miner->FindComponentByClass<USpringArmComponent>();
 	RunHeading = Arm ? FRotator(0.f, Arm->GetComponentRotation().Yaw, 0.f).Vector() : FVector::ForwardVector;

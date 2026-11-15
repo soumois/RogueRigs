@@ -3,6 +3,7 @@
 
 #include "Grid/RRArenaGrid.h"
 
+#include "Grid/RRGridItemPlacement.h"
 #include "RogueRigs.h"
 #include "Engine/GameInstance.h"
 #include "Engine/World.h"
@@ -29,6 +30,14 @@ namespace RRArenaGridBlackBoxesPrivate
 	}
 }
 
+int32 ARRArenaGrid::GetObjectiveRunLevel() const
+{
+	const UWorld* World = GetWorld();
+	const UGameInstance* GameInstance = World ? World->GetGameInstance() : nullptr;
+	const URRRunSubsystem* Run = GameInstance ? GameInstance->GetSubsystem<URRRunSubsystem>() : nullptr;
+	return Run && Run->IsRunInProgress() ? FMath::Max(1, Run->GetLevelIndex()) : 1;
+}
+
 uint8 ARRArenaGrid::ChooseSecondaryObjective() const
 {
 	if (ForcedSecondaryObjective != 0)
@@ -53,18 +62,7 @@ uint8 ARRArenaGrid::ChooseSecondaryObjective() const
 		return static_cast<uint8>(Value);
 	}
 #endif
-	int32 Level = 1;
-	if (const UWorld* World = GetWorld())
-	{
-		if (const UGameInstance* GameInstance = World->GetGameInstance())
-		{
-			if (const URRRunSubsystem* Run = GameInstance->GetSubsystem<URRRunSubsystem>(); Run && Run->IsRunInProgress())
-			{
-				Level = FMath::Max(1, Run->GetLevelIndex());
-			}
-		}
-	}
-	return static_cast<uint8>(URRSecondaryObjectiveSubsystem::DrawType(Level, OreSeed));
+	return static_cast<uint8>(URRSecondaryObjectiveSubsystem::DrawType(GetObjectiveRunLevel(), OreSeed));
 }
 
 int32 ARRArenaGrid::GetBlackBoxId(FIntPoint Cell) const
@@ -177,30 +175,15 @@ void ARRArenaGrid::PlaceBlackBoxes()
 	});
 
 	// Spread first (MinItemSpacing), then relaxed spacing when the layout has too few far-apart spots.
-	for (const float SpacingScale : { 1.f, 0.5f, 0.f })
-	{
-		const double Spacing = Row.MinItemSpacing * SpacingScale;
-		for (const FCandidate& Candidate : Candidates)
+	TArray<FVector2D> PlacedCenters;
+	RRGridItemPlacement::PlaceSpread(Candidates, Row.MinItemSpacing, Row.ItemCount, PlacedCenters,
+		[&](const FCandidate& Candidate)
 		{
-			if (BlackBoxes.Num() >= Row.ItemCount)
-			{
-				break;
-			}
 			// A black box placed meanwhile turned rock into BlackBox cells: overlapping and touching squares drop out here.
-			if (!IsRockSquare(Candidate.MinCell.X, Candidate.MinCell.Y) || RingDepth(Candidate.MinCell.X, Candidate.MinCell.Y, MinDepth) < MinDepth)
-			{
-				continue;
-			}
-			bool bTooClose = false;
-			for (const FRRGridBlackBox& Placed : BlackBoxes)
-			{
-				const FVector2D PlacedCenter((Placed.MinCell.X + 1) * CellSize, (Placed.MinCell.Y + 1) * CellSize);
-				bTooClose |= FVector2D::Distance(PlacedCenter, Candidate.Center) < Spacing;
-			}
-			if (bTooClose)
-			{
-				continue;
-			}
+			return IsRockSquare(Candidate.MinCell.X, Candidate.MinCell.Y) && RingDepth(Candidate.MinCell.X, Candidate.MinCell.Y, MinDepth) >= MinDepth;
+		},
+		[&](const FCandidate& Candidate)
+		{
 			const int32 BlackBoxId = BlackBoxes.Num();
 			FRRGridBlackBox& BlackBox = BlackBoxes.AddDefaulted_GetRef();
 			BlackBox.MinCell = Candidate.MinCell;
@@ -214,8 +197,7 @@ void ARRArenaGrid::PlaceBlackBoxes()
 					CellBlackBoxId[Index] = BlackBoxId;
 				}
 			}
-		}
-	}
+		});
 
 	FString Spots;
 	for (const FRRGridBlackBox& BlackBox : BlackBoxes)

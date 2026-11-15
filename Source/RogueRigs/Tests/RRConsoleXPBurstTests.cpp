@@ -66,13 +66,7 @@ bool FRRConsoleHackXPBurstTest::RunTest(const FString& Parameters)
 	{
 		return false;
 	}
-	for (ARRWeapon* Weapon : Miner->GetWeapons())
-	{
-		if (IsValid(Weapon) && Weapon->GetAutoFireComponent())
-		{
-			Weapon->GetAutoFireComponent()->StopFiring();
-		}
-	}
+	RRTestHarness::StopMinerWeapons(Miner);
 	if (URRRunFlowSubsystem* RunFlow = TestWorld.Get()->GetSubsystem<URRRunFlowSubsystem>())
 	{
 		RunFlow->SetRunFlowEnabled(false);

@@ -54,19 +54,11 @@ bool FRRPickupOreNumberTest::RunTest(const FString& Parameters)
 	{
 		return false;
 	}
-	for (ARRWeapon* Weapon : Miner->GetWeapons())
-	{
-		if (IsValid(Weapon) && Weapon->GetAutoFireComponent())
-		{
-			Weapon->GetAutoFireComponent()->StopFiring();
-		}
-	}
-	APlayerController* Controller = TestWorld.Spawn<APlayerController>(APlayerController::StaticClass(), Miner->GetActorLocation());
-	if (!TestNotNull(TEXT("player controller spawned"), Controller))
+	RRTestHarness::StopMinerWeapons(Miner);
+	if (!RRTestHarness::PossessWithPlayerController(*this, TestWorld, Miner))
 	{
 		return false;
 	}
-	Controller->Possess(Miner);
 
 	// Every pushed number and the digits of the batch holding an ore number (laid out before the broadcast).
 	TArray<FRRDamageNumber> Pushed;

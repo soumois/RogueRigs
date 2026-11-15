@@ -128,6 +128,12 @@ public:
 	 */
 	static void CollectWorldOwnedEffects(const UWorld& World, TSet<const UFXSystemComponent*>& Out);
 
+	/**
+	 * End of a stopped effect (bonus chest opening effects, tracked robot effects; task-388-01): a manual-release Niagara component
+	 * goes back to the engine pool, an unpooled one is destroyed, an auto-release one returns by itself on completion.
+	 */
+	static void ReleaseOrDestroyEffect(UFXSystemComponent& Effect);
+
 	/** Tracks (TrackWorldEffect) every active world-owned effect of this world not in Before; returns how many. */
 	int32 TrackWorldEffectsSpawnedSince(const TSet<const UFXSystemComponent*>& Before);
 

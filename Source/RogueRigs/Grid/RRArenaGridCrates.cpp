@@ -2,6 +2,7 @@
 
 #include "Grid/RRArenaGrid.h"
 
+#include "Grid/RRGridItemPlacement.h"
 #include "RogueRigs.h"
 #include "Engine/World.h"
 #include "Misc/Crc.h"
@@ -78,17 +79,7 @@ void ARRArenaGrid::PlaceArmoredCrates()
 	// The level's secondary objective (objective-variants): drawn from the run level and the grid seed (ChooseSecondaryObjective).
 	const ERRSecondaryObjectiveType Type = static_cast<ERRSecondaryObjectiveType>(ChooseSecondaryObjective());
 	DrawnSecondaryObjective = static_cast<uint8>(Type);
-	int32 Level = 1;
-	if (const UWorld* World = GetWorld())
-	{
-		if (const UGameInstance* GameInstance = World->GetGameInstance())
-		{
-			if (const URRRunSubsystem* Run = GameInstance->GetSubsystem<URRRunSubsystem>(); Run && Run->IsRunInProgress())
-			{
-				Level = FMath::Max(1, Run->GetLevelIndex());
-			}
-		}
-	}
+	const int32 Level = GetObjectiveRunLevel();
 	FRRSecondaryObjectiveRow Row;
 	if (Type != ERRSecondaryObjectiveType::ArmoredCrates || !URRSecondaryObjectiveSubsystem::GetRow(Type, Row) || Row.ItemCount <= 0)
 	{
@@ -163,29 +154,11 @@ void ARRArenaGrid::PlaceArmoredCrates()
 	});
 
 	// Spread first (MinItemSpacing), then relaxed spacing when the layout has too few far-apart spots.
-	for (const float SpacingScale : { 1.f, 0.5f, 0.f })
-	{
-		const double Spacing = Row.MinItemSpacing * SpacingScale;
-		for (const FCandidate& Candidate : Candidates)
+	TArray<FVector2D> PlacedCenters;
+	RRGridItemPlacement::PlaceSpread(Candidates, Row.MinItemSpacing, Row.ItemCount, PlacedCenters,
+		[&](const FCandidate& Candidate) { return IsFreeSquare(Candidate.MinCell.X, Candidate.MinCell.Y); },
+		[&](const FCandidate& Candidate)
 		{
-			if (ArmoredCrates.Num() >= Row.ItemCount)
-			{
-				break;
-			}
-			if (!IsFreeSquare(Candidate.MinCell.X, Candidate.MinCell.Y))
-			{
-				continue;
-			}
-			bool bTooClose = false;
-			for (const FRRGridArmoredCrate& Placed : ArmoredCrates)
-			{
-				const FVector2D PlacedCenter((Placed.MinCell.X + 1) * CellSize, (Placed.MinCell.Y + 1) * CellSize);
-				bTooClose |= FVector2D::Distance(PlacedCenter, Candidate.Center) < Spacing;
-			}
-			if (bTooClose)
-			{
-				continue;
-			}
 			const int32 CrateId = ArmoredCrates.Num();
 			FRRGridArmoredCrate& Crate = ArmoredCrates.AddDefaulted_GetRef();
 			Crate.MinCell = Candidate.MinCell;
@@ -199,8 +172,7 @@ void ARRArenaGrid::PlaceArmoredCrates()
 					CellCrateId[Index] = CrateId;
 				}
 			}
-		}
-	}
+		});
 
 	FString Distances;
 	for (const FRRGridArmoredCrate& Crate : ArmoredCrates)

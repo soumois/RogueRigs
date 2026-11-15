@@ -142,13 +142,7 @@ namespace RRIntegrationTests
 	/** Stops every weapon of the miner (they would shoot the chasers). */
 	void StopWeapons(ARRMiner* Miner)
 	{
-		for (ARRWeapon* Weapon : Miner->GetWeapons())
-		{
-			if (IsValid(Weapon) && Weapon->GetAutoFireComponent())
-			{
-				Weapon->GetAutoFireComponent()->StopFiring();
-			}
-		}
+		RRTestHarness::StopMinerWeapons(Miner);
 	}
 
 	/** Records every hit of the miner (time, damage) on its health set. Remove the returned handle when done. */
@@ -467,12 +461,10 @@ bool FRRIntegrationXPLevelUpTest::RunTest(const FString& Parameters)
 	TestEqual(TEXT("still level 1, 5 raw XP short"), (Progression->GetXPToNextLevel() - Progression->GetXP()) / RRIntegrationTests::GetMinerXPGain(Miner), 5.f, 1e-3f);
 
 	// Pickups find the miner as the player 0 pawn: a player controller (no local player) possesses it.
-	APlayerController* Controller = TestWorld.Spawn<APlayerController>(APlayerController::StaticClass(), Miner->GetActorLocation());
-	if (!TestNotNull(TEXT("player controller spawned"), Controller))
+	if (!RRTestHarness::PossessWithPlayerController(*this, TestWorld, Miner))
 	{
 		return false;
 	}
-	Controller->Possess(Miner);
 	Progression->OnXPChanged.AddDynamic(Recorder.Get(), &URRTestEventRecorder::HandleXPChanged);
 	Progression->OnLevelUp.AddDynamic(Recorder.Get(), &URRTestEventRecorder::HandleLevelUp);
 	Miner->OnPickupCollected.AddDynamic(Recorder.Get(), &URRTestEventRecorder::HandlePickupCollected);

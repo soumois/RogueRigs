@@ -12,7 +12,6 @@
 #include "Objectives/RRSecondaryObjectiveSubsystem.h"
 #include "Player/RRMiner.h"
 #include "RogueRigs.h"
-#include "World/RRWorld.h"
 
 #if !UE_BUILD_SHIPPING
 
@@ -23,12 +22,6 @@ namespace RRBlackBoxCommands
 		TEXT("Secondary objective of the next grid builds (read by ARRArenaGrid::ChooseSecondaryObjective): 0 drawn (default), 1 armored crates, 2 black boxes, 3 special barrels. ")
 		TEXT("Applies to the next builds (a run level); for the first level of a -game run use the command line switch -RRSecondaryObjective=2."),
 		ECVF_Cheat);
-
-	ARRArenaGrid* FindGrid(UWorld*& World)
-	{
-		World = World ? World : RRCheats::FindCheatWorld();
-		return World ? RRWorld::FindArenaGrid(World) : nullptr;
-	}
 
 	/** Straight corridor 2 cells wide from black box Id to the first open floor: direction and the rock cells to clear (empty when none). */
 	bool FindCorridor(const ARRArenaGrid* Grid, int32 Id, FIntPoint& OutDirection, TArray<FIntPoint>& OutCells)
@@ -85,7 +78,7 @@ namespace RRBlackBoxCommands
 		TEXT("rr.BlackBox.List: logs every black box of the level (id, cells, centre, burial depth, opened) and the secondary objective counter."),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 		{
-			const ARRArenaGrid* Grid = FindGrid(World);
+			const ARRArenaGrid* Grid = RRCheats::FindCheatGrid(World);
 			if (!Grid)
 			{
 				UE_LOG(LogRogueRigs, Warning, TEXT("rr.BlackBox.List: no grid."));
@@ -110,7 +103,7 @@ namespace RRBlackBoxCommands
 		TEXT("rr.BlackBox.Goto <id>: moves the player miner onto the open floor at the end of the shortest straight way out of black box <id> (the wall it is buried in)."),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 		{
-			ARRArenaGrid* Grid = FindGrid(World);
+			ARRArenaGrid* Grid = RRCheats::FindCheatGrid(World);
 			ARRMiner* Miner = RRCheats::FindPlayerMiner(World);
 			const int32 Id = Args.Num() > 0 ? FCString::Atoi(*Args[0]) : 0;
 			FIntPoint Direction;
@@ -134,7 +127,7 @@ namespace RRBlackBoxCommands
 		TEXT("rr.BlackBox.Reach <id>: destroys the rock of the shortest straight corridor (2 cells wide) from black box <id> to open floor and puts the player miner against it, so the drone digs it out."),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 		{
-			ARRArenaGrid* Grid = FindGrid(World);
+			ARRArenaGrid* Grid = RRCheats::FindCheatGrid(World);
 			ARRMiner* Miner = RRCheats::FindPlayerMiner(World);
 			const int32 Id = Args.Num() > 0 ? FCString::Atoi(*Args[0]) : 0;
 			FIntPoint Direction;

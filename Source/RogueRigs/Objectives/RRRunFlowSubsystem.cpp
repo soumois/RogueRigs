@@ -2,6 +2,7 @@
 
 #include "Objectives/RRRunFlowSubsystem.h"
 
+#include "Player/RRInputModes.h"
 #include "Run/RRRunLostSubsystem.h"
 #include "Run/RRRunSettings.h"
 #include "Run/RRRunSubsystem.h"
@@ -1314,15 +1315,7 @@ void URRRunFlowSubsystem::EnterEndPause()
 		return;
 	}
 	// Standard pause: actors, timers and this subsystem stop (robots, auto-fire); the controller and UMG keep running.
-	if (!Controller->IsPaused())
-	{
-		Controller->SetPause(true);
-	}
-	FInputModeGameAndUI InputMode;
-	InputMode.SetHideCursorDuringCapture(false);
-	InputMode.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
-	Controller->SetInputMode(InputMode);
-	Controller->SetShowMouseCursor(true);
+	RRInputModes::PauseWithUICursor(*Controller);
 }
 
 void URRRunFlowSubsystem::HandleShuttleCountdownChanged(ARRShuttle* InShuttle, float RemainingSeconds)

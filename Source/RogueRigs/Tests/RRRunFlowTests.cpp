@@ -58,13 +58,7 @@ namespace RRRunFlowTests
 		{
 			return false;
 		}
-		for (ARRWeapon* Weapon : Out.Miner->GetWeapons())
-		{
-			if (IsValid(Weapon) && Weapon->GetAutoFireComponent())
-			{
-				Weapon->GetAutoFireComponent()->StopFiring();
-			}
-		}
+		RRTestHarness::StopMinerWeapons(Out.Miner);
 		Out.RunFlow->SetConfig(FRRRunFlowConfig());
 		Out.RunFlow->SetRandomSeed(Seed);
 		return true;

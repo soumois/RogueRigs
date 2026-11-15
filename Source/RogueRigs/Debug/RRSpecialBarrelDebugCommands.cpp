@@ -10,18 +10,11 @@
 #include "Objectives/RRSecondaryObjectiveSubsystem.h"
 #include "Player/RRMiner.h"
 #include "RogueRigs.h"
-#include "World/RRWorld.h"
 
 #if !UE_BUILD_SHIPPING
 
 namespace RRSpecialBarrelCommands
 {
-	ARRArenaGrid* FindGrid(UWorld*& World)
-	{
-		World = World ? World : RRCheats::FindCheatWorld();
-		return World ? RRWorld::FindArenaGrid(World) : nullptr;
-	}
-
 	/** Nearest Floor cell to Cell (square rings outward, up to 40 cells), or (-1, -1). */
 	FIntPoint FindNearestFloor(const ARRArenaGrid* Grid, FIntPoint Cell)
 	{
@@ -58,7 +51,7 @@ namespace RRSpecialBarrelCommands
 		TEXT("rr.SpecialBarrel.List: logs every special barrel of the level (id, cell, wall or rock depth, destroyed) and the secondary objective counter."),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 		{
-			const ARRArenaGrid* Grid = FindGrid(World);
+			const ARRArenaGrid* Grid = RRCheats::FindCheatGrid(World);
 			if (!Grid)
 			{
 				UE_LOG(LogRogueRigs, Warning, TEXT("rr.SpecialBarrel.List: no grid."));
@@ -83,7 +76,7 @@ namespace RRSpecialBarrelCommands
 		TEXT("rr.SpecialBarrel.Goto <id> [cells]: moves the player miner onto the open floor nearest to special barrel <id>, then [cells] (default 2) further away from it."),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 		{
-			ARRArenaGrid* Grid = FindGrid(World);
+			ARRArenaGrid* Grid = RRCheats::FindCheatGrid(World);
 			ARRMiner* Miner = RRCheats::FindPlayerMiner(World);
 			const int32 Id = Args.Num() > 0 ? FCString::Atoi(*Args[0]) : 0;
 			const int32 Away = Args.Num() > 1 ? FCString::Atoi(*Args[1]) : 2;
@@ -118,7 +111,7 @@ namespace RRSpecialBarrelCommands
 		TEXT("rr.SpecialBarrel.Blast <id>: destroys special barrel <id> as a shot would: its fuse lights and it explodes 1.5 s later."),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 		{
-			ARRArenaGrid* Grid = FindGrid(World);
+			ARRArenaGrid* Grid = RRCheats::FindCheatGrid(World);
 			const int32 Id = Args.Num() > 0 ? FCString::Atoi(*Args[0]) : 0;
 			const FRRGridSpecialBarrel* SpecialBarrel = Grid ? Grid->GetSpecialBarrel(Id) : nullptr;
 			const bool bLit = SpecialBarrel && !SpecialBarrel->bDestroyed && Grid->DestroyCell(SpecialBarrel->Cell, ERRTerrainDamageSource::Shot);

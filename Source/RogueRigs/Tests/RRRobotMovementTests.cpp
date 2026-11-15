@@ -38,13 +38,7 @@ namespace RRRobotMovementTests
 		ARRMiner* Miner = OutGrid ? SpawnMiner(Test, TestWorld, OutGrid, Cell) : nullptr;
 		if (Miner)
 		{
-			for (ARRWeapon* Weapon : Miner->GetWeapons())
-			{
-				if (IsValid(Weapon) && Weapon->GetAutoFireComponent())
-				{
-					Weapon->GetAutoFireComponent()->StopFiring();
-				}
-			}
+			RRTestHarness::StopMinerWeapons(Miner);
 		}
 		return Miner;
 	}

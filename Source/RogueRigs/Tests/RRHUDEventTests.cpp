@@ -34,13 +34,7 @@ namespace RRHUDEventTests
 		ARRMiner* Miner = Grid ? RRTestHarness::SpawnMiner(Test, TestWorld, Grid, EventMinerCell) : nullptr;
 		if (Miner)
 		{
-			for (ARRWeapon* Weapon : Miner->GetWeapons())
-			{
-				if (IsValid(Weapon) && Weapon->GetAutoFireComponent())
-				{
-					Weapon->GetAutoFireComponent()->StopFiring();
-				}
-			}
+			RRTestHarness::StopMinerWeapons(Miner);
 		}
 		return Miner;
 	}

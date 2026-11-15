@@ -17,6 +17,7 @@
 #include "GAS/RRGameplayTags.h"
 #include "GAS/RRGE_Heal.h"
 #include "GAS/RRHealthAttributeSet.h"
+#include "Player/RRInputModes.h"
 #include "Player/RRMiner.h"
 #include "Pool/RRNiagaraPoolSubsystem.h"
 #include "Progression/RRProgressionComponent.h"
@@ -388,12 +389,7 @@ void URRLevelUpComponent::EnterChoicePause()
 	// Standard pause: actors and timers stop (auto-fire, enemies); the controller and UMG keep running.
 	bPausedByFlow = !Controller->IsPaused() && Controller->SetPause(true);
 	bCursorShownBeforePause = Controller->ShouldShowMouseCursor();
-
-	FInputModeGameAndUI InputMode;
-	InputMode.SetHideCursorDuringCapture(false);
-	InputMode.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
-	Controller->SetInputMode(InputMode);
-	Controller->SetShowMouseCursor(true);
+	RRInputModes::ShowUICursor(*Controller);
 }
 
 void URRLevelUpComponent::ExitChoicePause()
@@ -412,10 +408,7 @@ void URRLevelUpComponent::ExitChoicePause()
 	bPausedByFlow = false;
 
 	// Back to the project's capture mode (DefaultInput.ini: CapturePermanently_IncludingInitialMouseDown).
-	FInputModeGameOnly InputMode;
-	InputMode.SetConsumeCaptureMouseDown(false);
-	Controller->SetInputMode(InputMode);
-	Controller->SetShowMouseCursor(bCursorShownBeforePause);
+	RRInputModes::RestoreGameInput(*Controller, bCursorShownBeforePause);
 }
 
 bool URRLevelUpComponent::IsOwnerDead() const

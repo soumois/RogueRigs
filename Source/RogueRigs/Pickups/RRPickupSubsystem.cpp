@@ -10,6 +10,23 @@
 
 #include UE_INLINE_GENERATED_CPP_BY_NAME(RRPickupSubsystem)
 
+namespace RRPickupInit
+{
+	/** Init of a pooled XP cube: its XP, pop direction and optional spawn scale pop (direct spawn and end-of-frame flush). */
+	TFunction<void(ARRPickup*)> XPCube(float XPAmount, float PopYawDegrees, const FRRPickupScalePop& ScalePop)
+	{
+		return [XPAmount, PopYawDegrees, ScalePop](ARRPickup* Pickup)
+		{
+			Pickup->SetXPAmount(XPAmount);
+			Pickup->SetPopYaw(PopYawDegrees);
+			if (ScalePop.IsEnabled())
+			{
+				Pickup->SetSpawnScalePop(ScalePop);
+			}
+		};
+	}
+}
+
 DECLARE_CYCLE_STAT(TEXT("RR Pickups Tick"), STAT_RRPickupsTick, STATGROUP_Game);
 
 bool URRPickupSubsystem::DoesSupportWorldType(const EWorldType::Type WorldType) const
@@ -63,15 +80,7 @@ ARRPickup* URRPickupSubsystem::RequestXPCube(TSubclassOf<ARRPickup> PickupClass,
 		Pending.ScalePop = ScalePop;
 		return nullptr;
 	}
-	return AcquirePickup(PickupClass, Location, nullptr, [XPAmount, PopYawDegrees, ScalePop](ARRPickup* Pickup)
-	{
-		Pickup->SetXPAmount(XPAmount);
-		Pickup->SetPopYaw(PopYawDegrees);
-		if (ScalePop.IsEnabled())
-		{
-			Pickup->SetSpawnScalePop(ScalePop);
-		}
-	});
+	return AcquirePickup(PickupClass, Location, nullptr, RRPickupInit::XPCube(XPAmount, PopYawDegrees, ScalePop));
 }
 
 void URRPickupSubsystem::FlushXPCubes()
@@ -100,18 +109,7 @@ void URRPickupSubsystem::FlushXPCubes()
 
 	auto RequestSmall = [this](const FRRPendingXPCube& Request)
 	{
-		const float XPAmount = Request.XPAmount;
-		const float PopYawDegrees = Request.PopYawDegrees;
-		const FRRPickupScalePop ScalePop = Request.ScalePop;
-		AcquirePickup(Request.PickupClass, Request.Location, nullptr, [XPAmount, PopYawDegrees, ScalePop](ARRPickup* Pickup)
-		{
-			Pickup->SetXPAmount(XPAmount);
-			Pickup->SetPopYaw(PopYawDegrees);
-			if (ScalePop.IsEnabled())
-			{
-				Pickup->SetSpawnScalePop(ScalePop);
-			}
-		});
+		AcquirePickup(Request.PickupClass, Request.Location, nullptr, RRPickupInit::XPCube(Request.XPAmount, Request.PopYawDegrees, Request.ScalePop));
 	};
 
 	for (const TArray<int32>& Bucket : Buckets)

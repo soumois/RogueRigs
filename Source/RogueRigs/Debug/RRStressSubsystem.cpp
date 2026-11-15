@@ -46,6 +46,21 @@
 
 namespace RRStress
 {
+	/**
+	 * Offset of item Index when more items than NumCells are spread over the cells: none on the first pass, then toward one cell
+	 * corner per pass (Quarter uu on X and Y, the corners in turn).
+	 */
+	FVector WrapPassOffset(int32 Index, int32 NumCells, float Quarter)
+	{
+		const int32 Pass = Index / NumCells;
+		if (Pass == 0)
+		{
+			return FVector::ZeroVector;
+		}
+		const int32 Corner = (Pass - 1) % 4;
+		return FVector((Corner & 1) ? Quarter : -Quarter, (Corner & 2) ? Quarter : -Quarter, 0.f);
+	}
+
 	TAutoConsoleVariable<int32> CVarMinCells(TEXT("rr.Stress.MinCells"), 3,
 		TEXT("Minimum flow-field steps between the miner and a cell used by rr.Stress.Spawn."), ECVF_Cheat);
 
@@ -397,14 +412,8 @@ int32 URRStressSubsystem::SpawnStressEnemies(int32 Count, TSubclassOf<ARREnemy> 
 	for (int32 Index = 0; Index < Count; ++Index)
 	{
 		// More robots than cells: wrap around with an offset toward a cell corner on each pass.
-		const int32 Pass = Index / Cells.Num();
 		const FIntPoint Cell = Cells[Index % Cells.Num()].Value;
-		FVector Offset = FVector::ZeroVector;
-		if (Pass > 0)
-		{
-			const int32 Corner = (Pass - 1) % 4;
-			Offset = FVector((Corner & 1) ? Quarter : -Quarter, (Corner & 2) ? Quarter : -Quarter, 0.f);
-		}
+		const FVector Offset = RRStress::WrapPassOffset(Index, Cells.Num(), Quarter);
 		const FVector Location = Grid->GetCellCenter(Cell.X, Cell.Y) + Offset + FVector(0.f, 0.f, HalfHeight + RRStress::CVarFloorClearance.GetValueOnGameThread());
 		if (ARREnemy* Enemy = World->SpawnActor<ARREnemy>(EnemyClass, Location, FRotator::ZeroRotator, Params))
 		{
@@ -515,14 +524,8 @@ int32 URRStressSubsystem::SpawnStressPickups(int32 Nuts, int32 Chips)
 		// Chips spread evenly among the nuts (index i is a chip when floor((i + 1) * Chips / Total) steps up).
 		const bool bChip = (Index + 1) * Chips / Total > Index * Chips / Total;
 		const TSubclassOf<ARRPickup> Class = bChip ? ChipClass : NutClass;
-		const int32 Pass = Index / Cells.Num();
 		const FIntPoint Cell = Cells[Index % Cells.Num()].Value;
-		FVector Offset = FVector::ZeroVector;
-		if (Pass > 0)
-		{
-			const int32 Corner = (Pass - 1) % 4;
-			Offset = FVector((Corner & 1) ? Quarter : -Quarter, (Corner & 2) ? Quarter : -Quarter, 0.f);
-		}
+		const FVector Offset = RRStress::WrapPassOffset(Index, Cells.Num(), Quarter);
 		// Same request as a grid drop at a cell center (pooled acquire, reset hooks, root template scale); no XP merge.
 		const FVector Location = Grid->GetCellCenter(Cell.X, Cell.Y) + Offset;
 		if (ARRPickup* Pickup = PickupSubsystem->RequestSpawn(Class, Location, nullptr, GetDefault<ARRPickup>(Class)->GetOreValue()))

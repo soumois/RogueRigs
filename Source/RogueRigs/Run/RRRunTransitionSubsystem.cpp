@@ -22,6 +22,7 @@
 #include "Objectives/RRBonusChest.h"
 #include "Objectives/RRRunFlowSubsystem.h"
 #include "Pickups/RRPickup.h"
+#include "Player/RRInputModes.h"
 #include "Player/RRMiner.h"
 #include "Pool/RRActorPoolSubsystem.h"
 #include "Pool/RRNiagaraPoolSubsystem.h"
@@ -506,7 +507,7 @@ void URRRunTransitionSubsystem::HandlePoolPrewarmFinished(ARREnemySpawner* Spawn
 	FinishLoading(TEXT("pool prewarm done"));
 }
 
-void URRRunTransitionSubsystem::FinishLoading(const TCHAR* Reason)
+void URRRunTransitionSubsystem::ReleaseGameplayHold()
 {
 	if (ARREnemySpawner* Spawner = HeldSpawner.Get())
 	{
@@ -522,26 +523,41 @@ void URRRunTransitionSubsystem::FinishLoading(const TCHAR* Reason)
 		FTSTicker::GetCoreTicker().RemoveTicker(HoldTimeoutHandle);
 		HoldTimeoutHandle.Reset();
 	}
+}
+
+void URRRunTransitionSubsystem::FinishLoading(const TCHAR* Reason)
+{
+	ReleaseGameplayHold();
 	const int32 Level = LoadingLevelIndex;
 	const FString Layout = LoadingLayoutName;
 	const double Now = FPlatformTime::Seconds();
 	UE_LOG(LogRogueRigs, Log, TEXT("URRRunTransitionSubsystem: level %d ready on layout %s (%s; %.1f ms after the map load, %.1f ms after %s): run flow starts."),
 		Level, *Layout, Reason, (Now - MapLoadedSeconds) * 1000.0, (Now - LoadingStartSeconds) * 1000.0, GetLoadingStartLabel());
-	UE_LOG(LogRogueRigs, Log, TEXT("URRRunTransitionSubsystem: level %d start (new world, map travel): bonus chest opening effects alive %d."), Level,
-		ARRBonusChest::CountLiveOpeningEffects(HeldWorld.Get()));
-	const URRNiagaraPoolSubsystem* FXPool = HeldWorld.IsValid() ? HeldWorld->GetSubsystem<URRNiagaraPoolSubsystem>() : nullptr;
-	UE_LOG(LogRogueRigs, Log, TEXT("URRRunTransitionSubsystem: level %d start (new world, map travel): robot death effects alive %d."), Level,
-		FXPool ? FXPool->CountLiveEffects() : 0);
+	LogLiveEffectsAtLevelStart(HeldWorld.Get(), Level, TEXT("new world, map travel"));
 	bNewRunLoading = false;
 	HeldRunFlow.Reset();
 	HeldSpawner.Reset();
 	HeldWorld.Reset();
+	// The loading screen is gone: black fades away over the new level (task-318-02).
+	CompleteLevelStart(Level, Layout);
+}
+
+void URRRunTransitionSubsystem::LogLiveEffectsAtLevelStart(const UWorld* World, int32 Level, const TCHAR* StartKind) const
+{
+	UE_LOG(LogRogueRigs, Log, TEXT("URRRunTransitionSubsystem: level %d start (%s): bonus chest opening effects alive %d."), Level, StartKind,
+		ARRBonusChest::CountLiveOpeningEffects(World));
+	const URRNiagaraPoolSubsystem* FXPool = World ? World->GetSubsystem<URRNiagaraPoolSubsystem>() : nullptr;
+	UE_LOG(LogRogueRigs, Log, TEXT("URRRunTransitionSubsystem: level %d start (%s): robot death effects alive %d."), Level, StartKind,
+		FXPool ? FXPool->CountLiveEffects() : 0);
+}
+
+void URRRunTransitionSubsystem::CompleteLevelStart(int32 Level, const FString& Layout)
+{
 	IntermissionWorld.Reset();
 	Phase = ERRRunTransitionPhase::None;
 	SetLoadingStage(ERRRunLoadingStage::None);
 	LoadingLevelIndex = 0;
 	OnLevelReady.Broadcast(Level, Layout);
-	// The loading screen is gone: black fades away over the new level (task-318-02).
 	StartScreenFade(ERRTransitionFade::FadingIn, GetDefault<URRRunSettings>()->TransitionFadeInSeconds);
 }
 
@@ -575,20 +591,7 @@ void URRRunTransitionSubsystem::ClearTransition()
 	{
 		Run->OnLayoutReady.RemoveDynamic(this, &URRRunTransitionSubsystem::HandleLayoutReady);
 	}
-	if (ARREnemySpawner* Spawner = HeldSpawner.Get())
-	{
-		Spawner->OnPoolPrewarmFinished.RemoveDynamic(this, &URRRunTransitionSubsystem::HandlePoolPrewarmFinished);
-		Spawner->SetSpawningHeld(false);
-	}
-	if (URRRunFlowSubsystem* RunFlow = HeldRunFlow.Get())
-	{
-		RunFlow->SetRunFlowEnabled(bHeldRunFlowWasEnabled);
-	}
-	if (HoldTimeoutHandle.IsValid())
-	{
-		FTSTicker::GetCoreTicker().RemoveTicker(HoldTimeoutHandle);
-		HoldTimeoutHandle.Reset();
-	}
+	ReleaseGameplayHold();
 	if (TravelWaitHandle.IsValid())
 	{
 		FTSTicker::GetCoreTicker().RemoveTicker(TravelWaitHandle);
@@ -959,10 +962,7 @@ void URRRunTransitionSubsystem::StartPreparedLevel()
 	{
 		Controller->SetPause(false);
 		// Back to the project's capture mode, as the level-up screen does when it closes.
-		FInputModeGameOnly InputMode;
-		InputMode.SetConsumeCaptureMouseDown(false);
-		Controller->SetInputMode(InputMode);
-		Controller->SetShowMouseCursor(Controller->GetClass()->GetDefaultObject<APlayerController>()->bShowMouseCursor);
+		RRInputModes::RestoreGameInput(*Controller, RRInputModes::IsCursorShownByDefault(*Controller));
 	}
 	StopNextLevelPreparation();
 
@@ -970,21 +970,12 @@ void URRRunTransitionSubsystem::StartPreparedLevel()
 	const FString Layout = LoadingLayoutName;
 	UE_LOG(LogRogueRigs, Log, TEXT("URRRunTransitionSubsystem: level %d ready on layout %s (prepared in this world, no map load; %.1f ms after Continue): run flow starts."),
 		Level, *Layout, (FPlatformTime::Seconds() - LoadingStartSeconds) * 1000.0);
-	UE_LOG(LogRogueRigs, Log, TEXT("URRRunTransitionSubsystem: level %d start (same world): bonus chest opening effects alive %d."), Level,
-		ARRBonusChest::CountLiveOpeningEffects(World));
-	const URRNiagaraPoolSubsystem* FXPool = World ? World->GetSubsystem<URRNiagaraPoolSubsystem>() : nullptr;
-	UE_LOG(LogRogueRigs, Log, TEXT("URRRunTransitionSubsystem: level %d start (same world): robot death effects alive %d."), Level,
-		FXPool ? FXPool->CountLiveEffects() : 0);
+	LogLiveEffectsAtLevelStart(World, Level, TEXT("same world"));
 	// task-397-01: the arrival hidden since PlaceMinerAtStart shows again under black (fade out finished or loading screen), before the fade in.
 	if (URRRunFlowSubsystem* RunFlow = World ? World->GetSubsystem<URRRunFlowSubsystem>() : nullptr)
 	{
 		RunFlow->SetArrivalShuttleHidden(false, TEXT("level start, under black before the fade in"));
 	}
-	IntermissionWorld.Reset();
-	Phase = ERRRunTransitionPhase::None;
-	SetLoadingStage(ERRRunLoadingStage::None);
-	LoadingLevelIndex = 0;
-	OnLevelReady.Broadcast(Level, Layout);
 	// Fade path: black since the fade out; loading path: the loading screen just left. Either way black fades away (task-318-02).
-	StartScreenFade(ERRTransitionFade::FadingIn, GetDefault<URRRunSettings>()->TransitionFadeInSeconds);
+	CompleteLevelStart(Level, Layout);
 }

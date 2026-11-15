@@ -72,13 +72,7 @@ namespace RRTextContentTests
 		{
 			return false;
 		}
-		for (ARRWeapon* Weapon : Out.Miner->GetWeapons())
-		{
-			if (IsValid(Weapon) && Weapon->GetAutoFireComponent())
-			{
-				Weapon->GetAutoFireComponent()->StopFiring();
-			}
-		}
+		RRTestHarness::StopMinerWeapons(Out.Miner);
 		Out.Upgrades = Out.Miner->GetUpgrades();
 		return Test.TestNotNull(TEXT("upgrade component"), Out.Upgrades);
 	}
@@ -367,13 +361,7 @@ bool FRRTextAlertEventsTest::RunTest(const FString& Parameters)
 	}
 	TStrongObjectPtr<URRTestEventRecorder> Recorder(NewObject<URRTestEventRecorder>());
 	Subtitles->OnSubtitleShown.AddDynamic(Recorder.Get(), &URRTestEventRecorder::HandleSubtitleShown);
-	for (ARRWeapon* Weapon : Miner->GetWeapons())
-	{
-		if (IsValid(Weapon) && Weapon->GetAutoFireComponent())
-		{
-			Weapon->GetAutoFireComponent()->StopFiring();
-		}
-	}
+	RRTestHarness::StopMinerWeapons(Miner);
 	RunFlow->SetConfig(FRRRunFlowConfig());
 	RunFlow->SetRandomSeed(20261003);
 	TextContent->SetRandomSeed(20261010);

@@ -15,6 +15,7 @@
 #include "FlowField/RREnemyMovementComponent.h"
 #include "GAS/RRHealthAttributeSet.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "GameFramework/PlayerController.h"
 #include "GameFramework/WorldSettings.h"
 #include "HAL/IConsoleManager.h"
 #include "Grid/RRArenaGrid.h"
@@ -260,6 +261,30 @@ namespace RRTestHarness
 			Robot->FinishSpawning(SpawnTransform);
 		}
 		return Robot;
+	}
+
+	/** Stops the auto-fire of every weapon of Miner (tests that must not shoot the robots or the terrain they set up). */
+	inline void StopMinerWeapons(const ARRMiner* Miner)
+	{
+		for (ARRWeapon* Weapon : Miner->GetWeapons())
+		{
+			if (IsValid(Weapon) && Weapon->GetAutoFireComponent())
+			{
+				Weapon->GetAutoFireComponent()->StopFiring();
+			}
+		}
+	}
+
+	/** Spawns a player controller at Miner and possesses Miner with it (pickups and screens look for the player 0 pawn); null when the spawn failed. */
+	inline APlayerController* PossessWithPlayerController(FAutomationTestBase& Test, const FTestWorld& TestWorld, ARRMiner* Miner)
+	{
+		APlayerController* Controller = TestWorld.Spawn<APlayerController>(APlayerController::StaticClass(), Miner->GetActorLocation());
+		if (!Test.TestNotNull(TEXT("player controller spawned"), Controller))
+		{
+			return nullptr;
+		}
+		Controller->Possess(Miner);
+		return Controller;
 	}
 
 	/** Health of Actor (health set on its ASC). */

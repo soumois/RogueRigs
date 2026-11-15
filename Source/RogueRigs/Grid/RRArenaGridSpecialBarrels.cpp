@@ -3,6 +3,7 @@
 
 #include "Grid/RRArenaGrid.h"
 
+#include "Grid/RRGridItemPlacement.h"
 #include "RogueRigs.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/World.h"
@@ -153,32 +154,18 @@ void ARRArenaGrid::PlaceSpecialBarrels()
 
 	// Half in walls along paths, half inside rock masses (the wall half rounded up); a short kind is filled from the other.
 	const int32 WallWanted = (Row.ItemCount + 1) / 2;
+	TArray<FVector2D> PlacedCenters;
 	auto Take = [&](const TArray<FCandidate>& Candidates, bool bWall, int32 Limit)
 	{
-		for (const float SpacingScale : { 1.f, 0.5f, 0.f })
-		{
-			const double Spacing = Row.MinItemSpacing * SpacingScale;
-			for (const FCandidate& Candidate : Candidates)
+		RRGridItemPlacement::PlaceSpread(Candidates, Row.MinItemSpacing, Limit, PlacedCenters,
+			[&](const FCandidate& Candidate)
 			{
-				if (SpecialBarrels.Num() >= Limit)
-				{
-					return;
-				}
 				// A barrel placed meanwhile changed the cells: re-check the spot.
-				if (bWall ? !IsWallSpot(Candidate.Cell.X, Candidate.Cell.Y)
-					: (TypeAt(Candidate.Cell.X, Candidate.Cell.Y) != ERRCellType::Rock || RingDepth(Candidate.Cell.X, Candidate.Cell.Y, MinDepth) < MinDepth))
-				{
-					continue;
-				}
-				bool bTooClose = false;
-				for (const FRRGridSpecialBarrel& Placed : SpecialBarrels)
-				{
-					bTooClose |= FVector2D::Distance(FVector2D((Placed.Cell.X + 0.5) * CellSize, (Placed.Cell.Y + 0.5) * CellSize), Candidate.Center) < Spacing;
-				}
-				if (bTooClose)
-				{
-					continue;
-				}
+				return bWall ? IsWallSpot(Candidate.Cell.X, Candidate.Cell.Y)
+					: (TypeAt(Candidate.Cell.X, Candidate.Cell.Y) == ERRCellType::Rock && RingDepth(Candidate.Cell.X, Candidate.Cell.Y, MinDepth) >= MinDepth);
+			},
+			[&](const FCandidate& Candidate)
+			{
 				const int32 Index = GetCellIndex(Candidate.Cell);
 				CellSpecialBarrelId[Index] = SpecialBarrels.Num();
 				Cells[Index] = ERRCellType::Barrel;
@@ -186,8 +173,7 @@ void ARRArenaGrid::PlaceSpecialBarrels()
 				SpecialBarrel.Cell = Candidate.Cell;
 				SpecialBarrel.bInWall = bWall;
 				SpecialBarrel.BurialDepth = Candidate.Depth;
-			}
-		}
+			});
 	};
 	Take(WallCandidates, /*bWall*/ true, WallWanted);
 	Take(MassCandidates, /*bWall*/ false, Row.ItemCount);

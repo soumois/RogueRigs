@@ -30,13 +30,7 @@ namespace RRHUDMinimapEventTests
 		ARRMiner* Miner = OutGrid ? RRTestHarness::SpawnMiner(Test, TestWorld, OutGrid, HUDMinimapMinerCell) : nullptr;
 		if (Miner)
 		{
-			for (ARRWeapon* Weapon : Miner->GetWeapons())
-			{
-				if (IsValid(Weapon) && Weapon->GetAutoFireComponent())
-				{
-					Weapon->GetAutoFireComponent()->StopFiring();
-				}
-			}
+			RRTestHarness::StopMinerWeapons(Miner);
 		}
 		return Miner;
 	}

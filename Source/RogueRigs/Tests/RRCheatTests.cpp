@@ -57,13 +57,7 @@ bool FRRCheatConsoleVariablesTest::RunTest(const FString& Parameters)
 	{
 		return false;
 	}
-	for (ARRWeapon* Weapon : Miner->GetWeapons())
-	{
-		if (IsValid(Weapon) && Weapon->GetAutoFireComponent())
-		{
-			Weapon->GetAutoFireComponent()->StopFiring();
-		}
-	}
+	RRTestHarness::StopMinerWeapons(Miner);
 	URRProgressionComponent* Progression = Miner->GetProgression();
 	URRLevelUpComponent* LevelUp = Miner->GetLevelUp();
 	Miner->GetUpgrades()->SetRandomSeed(20261003);
@@ -161,13 +155,7 @@ bool FRRCheatPropertyRouteTest::RunTest(const FString& Parameters)
 	{
 		return false;
 	}
-	for (ARRWeapon* Weapon : Miner->GetWeapons())
-	{
-		if (IsValid(Weapon) && Weapon->GetAutoFireComponent())
-		{
-			Weapon->GetAutoFireComponent()->StopFiring();
-		}
-	}
+	RRTestHarness::StopMinerWeapons(Miner);
 	RunFlow->SetConfig(FRRRunFlowConfig());
 	RunFlow->SetRandomSeed(20261003);
 	URRProgressionComponent* Progression = Miner->GetProgression();
@@ -297,13 +285,7 @@ bool FRRCheatLightHaloTest::RunTest(const FString& Parameters)
 	{
 		return false;
 	}
-	for (ARRWeapon* Weapon : Miner->GetWeapons())
-	{
-		if (IsValid(Weapon) && Weapon->GetAutoFireComponent())
-		{
-			Weapon->GetAutoFireComponent()->StopFiring();
-		}
-	}
+	RRTestHarness::StopMinerWeapons(Miner);
 	const float SunIntensity = Sun->Intensity;
 	const float SkyIntensity = Sky->Intensity;
 	const bool bBiasOverride = Camera->PostProcessSettings.bOverride_AutoExposureBias != 0;
