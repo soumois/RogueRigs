@@ -3,7 +3,7 @@ id: task-560-06-resources-cleanup
 description: "Bp: delete the unused resources and merge the duplicate groups of the inventory"
 parent: task-560-project-cleanup
 kind: task
-status: todo
+status: in-progress
 ---
 # Project review: unused and duplicated resources, dead and duplicated C++: bp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-15T06:29:43Z
 - waiting_for: none
 - result: open
 
