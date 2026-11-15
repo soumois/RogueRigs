@@ -8,6 +8,12 @@
 //
 // CLI:
 //   node Tools/unreal/mcp-client.js list                               tools of the server (name and schema head)
+//   node Tools/unreal/mcp-client.js toolsets                           every toolset of the editor, one line each (name: first sentence)
+//   node Tools/unreal/mcp-client.js describe <toolset> [filter]        the tools of one toolset, one line each, in the format of
+//                                                                      mcp-tool-sheet.md: tool(required: type, ...) [optional] - gloss
+//                                                                      (the raw describe_toolset answer is 10 to 60 KB of JSON);
+//                                                                      filter = part of a tool name; add --schema for the full
+//                                                                      input schema of the matching tools
 //   node Tools/unreal/mcp-client.js call <toolset> <tool> ['<json>']   one call_tool; toolset = alias below or full name
 //   node Tools/unreal/mcp-client.js batch <calls.json>                 [{ "toolset", "tool", "args", "label"?, "max"? }, ...]
 //   node Tools/unreal/mcp-client.js brushes [WBP_Name ...]             audit: every textured brush of the widgets (default
@@ -32,6 +38,7 @@ const TOOLSETS = {
   tex: 'editor_toolset.toolsets.texture.TextureTools',
   app: 'EditorToolset.EditorAppToolset',
   logs: 'EditorToolset.LogsToolset',
+  niagara: 'NiagaraToolsets.NiagaraToolset_System',
 };
 const UI_DIR = '/Game/RogueRigs/UI';
 
@@ -49,7 +56,7 @@ async function rpc(method, params, notify) {
   if (s) sid = s;
   const t = await r.text();
   if (notify || !t) return null;
-  const events = t.match(/data: (.*)/g); // streamable HTTP answers as server-sent events
+  const events = t.match(/^data: (.*)$/gm); // streamable HTTP answers as server-sent events; anchored: an answer text can hold "data: " itself (Niagara describe_toolset)
   return events ? JSON.parse(events[events.length - 1].slice(6)) : JSON.parse(t);
 }
 
@@ -207,9 +214,54 @@ async function tree(name, depth) {
   console.log(JSON.stringify(d, null, 1).slice(0, 20000));
 }
 
+// A top-level tool of the server (list_toolsets, describe_toolset): text of the answer.
+async function top(name, args = {}) {
+  await init();
+  const res = await rpc('tools/call', { name, arguments: args });
+  if (!res || res.error) throw new Error(`${name}: ${JSON.stringify(res && res.error)}`);
+  const text = (res.result.content || []).map((x) => x.text).join('\n');
+  if (res.result.isError) throw new Error(`${name}: ${text.slice(0, 2000)}`);
+  return text;
+}
+
+const firstSentence = (d) => String(d || '').trim().split(/\n\s*\n|\.\s/)[0].replace(/\s+/g, ' ').slice(0, 140);
+function typeOf(p) {
+  if (!p) return 'any';
+  if (p.type === 'array') return `${typeOf(p.items)}[]`;
+  if (p.type === 'object' && p.properties) return p.properties.refPath ? 'ref' : `{${Object.keys(p.properties).join(',')}}`;
+  return p.type || (p.$ref ? p.$ref.split('/').pop() : 'any');
+}
+
+async function toolsets() {
+  // "- <name>: <description, possibly several lines>" per toolset
+  for (const block of (await top('list_toolsets')).split(/\n(?=- \w+\.[\w.]+: )/)) {
+    const m = block.match(/^- ([\w.]+): ([\s\S]*)$/);
+    if (m) console.log(`${m[1]}: ${firstSentence(m[2])}`);
+  }
+}
+
+async function describe(name, filter, schema) {
+  const d = JSON.parse(await top('describe_toolset', { toolset_name: TOOLSETS[name] || name }));
+  const tools = d.tools.filter((t) => !filter || t.name.toLowerCase().includes(filter.toLowerCase()));
+  console.log(`${d.name}: ${tools.length} of ${d.tools.length} tools`);
+  for (const t of tools) {
+    const props = (t.inputSchema && t.inputSchema.properties) || {};
+    const req = new Set((t.inputSchema && t.inputSchema.required) || []);
+    const need = Object.keys(props).filter((k) => req.has(k)).map((k) => `${k}: ${typeOf(props[k])}`);
+    const opt = Object.keys(props).filter((k) => !req.has(k));
+    console.log(`- ${t.name.split('.').pop()}(${need.join(', ')})${opt.length ? ` [${opt.join(', ')}]` : ''} - ${firstSentence(t.description)}`);
+    if (schema) console.log(`  ${JSON.stringify(t.inputSchema)}`);
+  }
+}
+
 async function cli() {
-  const [mode, ...rest] = process.argv.slice(2);
-  if (mode === 'list') {
+  const [mode, ...rest] = process.argv.slice(2).filter((a) => a !== '--schema');
+  const schema = process.argv.includes('--schema');
+  if (mode === 'toolsets') {
+    await toolsets();
+  } else if (mode === 'describe' && rest[0]) {
+    await describe(rest[0], rest[1], schema);
+  } else if (mode === 'list') {
     await init();
     const r = await rpc('tools/list', {});
     for (const t of r.result.tools) console.log(`${t.name}: ${JSON.stringify(t.inputSchema).slice(0, 300)}`);
@@ -229,7 +281,7 @@ async function cli() {
   } else if (mode === 'tree' && rest[0]) {
     await tree(rest[0], rest[1] ? Number(rest[1]) : 3);
   } else {
-    console.error('Usage: node Tools/unreal/mcp-client.js list | call <toolset> <tool> [json] | batch <calls.json> | brushes [WBP ...] | tree <WBP> [depth]');
+    console.error('Usage: node Tools/unreal/mcp-client.js toolsets | describe <toolset> [filter] [--schema] | list | call <toolset> <tool> [json] | batch <calls.json> | brushes [WBP ...] | tree <WBP> [depth]');
     console.error(`Toolset aliases: ${Object.entries(TOOLSETS).map(([k, v]) => `${k}=${v}`).join(', ')}`);
     process.exit(2);
   }
@@ -238,6 +290,6 @@ async function cli() {
 if (require.main === module) {
   cli().catch((e) => {
     console.error(/ECONNREFUSED|fetch failed/.test(String(e && (e.cause || e.message))) ? 'mcp-client: editor closed (ECONNREFUSED): launch it and retry' : `mcp-client: ${e.message}`);
-    process.exit(1);
+    process.exitCode = 1; // not process.exit: a pending fetch handle makes it assert on Windows
   });
 }

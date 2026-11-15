@@ -28,7 +28,7 @@ Learned on tasks 014 to 182. MCP tool facts (DSL, widgets, Niagara, import): [[u
 
 ## PIE probes
 - PIE can stop ticking after long idle gaps between MCP calls: restart PIE.
-- Batch probes in one Node JSON-RPC script (4 connections at most); short events are missed by slow polls. If the MCP tools are not exposed to the agent, JSON-RPC over HTTP to `http://127.0.0.1:8000/mcp` works.
+- Batch probes in one Node JSON-RPC script (4 connections at most); short events are missed by slow polls. If the MCP tools are not exposed to the agent (the usual case: the editor was closed when the session started), use `node Tools/unreal/mcp-client.js` (`call`, `batch`, `describe <toolset> [filter]`, `toolsets`, or `require` it), never a client rewritten in a scratchpad.
 
 ## Tool sheet
 - `Tools/unreal/mcp-tool-sheet.md` lists 43 tools (UMGToolSet, BlueprintTools, ObjectTools, AssetTools, TextureTools, EditorAppToolset, LogsToolset) with argument shapes, about 1.1k tokens, built from bp transcripts of tasks 342-357. Read it instead of discovering tools.
