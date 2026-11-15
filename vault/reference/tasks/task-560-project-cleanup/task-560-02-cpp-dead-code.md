@@ -3,7 +3,7 @@ id: task-560-02-cpp-dead-code
 description: "Cpp: remove dead C++ across Source/RogueRigs (unused classes, functions, members, includes, files; Variant_TwinStick per Q3)"
 parent: task-560-project-cleanup
 kind: task
-status: todo
+status: in-progress
 ---
 # Project review: unused and duplicated resources, dead and duplicated C++: cpp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-15T05:27:36Z
 - waiting_for: none
 - result: open
 

@@ -1397,6 +1397,7 @@ kind: note
 | [[task-559-03-barrels-core]] | opus | 1 | 0k | 0k | 0k | 0k | 0.00 | 0 | 0 |
 | [[task-559-04-capture]] | opus | 1 | 0k | 0k | 0k | 0k | 0.00 | 0 | 0 |
 | [[task-559-05-doc]] | opus | 1 | 0k | 0k | 0k | 0k | 0.00 | 0 | 0 |
+| [[task-560-01-capture-before]] | opus | 1 | 0k | 0k | 0k | 0k | 0.00 | 0 | 0 |
 
 ## Totals
 Rebuilt by `record-cost.js` at each closing; do not edit. USD is the API list price of each model (`prices` in `vault/scripts/cost-rates.json`, the API equivalent on a subscription); units are the legacy input-token equivalents that `token_ceiling` and the executor budgets are written in. Subtask rows are rounded to k; the lines below them come from the usage snapshot (exact).
@@ -1408,10 +1409,10 @@ Rebuilt by `record-cost.js` at each closing; do not edit. USD is the API list pr
 | model none | — | 0.00 | 0k | 0.00 M | 0.00 M | 0k |
 | model opus | — | 211.10 | 0k | 47.38 M | 1050.31 M | 9373k |
 | model sonnet | — | 168.42 | 0k | 41.39 M | 817.20 M | 7004k |
-| Executors and legacy orchestrators that ran a task (pilot) | 506.65 | 195.85 | 21k | 34.37 M | 1191.32 M | 6747k |
-| Planning runs (planners and legacy planning passes) | 168.56 | 51.04 | 5k | 15.34 M | 177.95 M | 2813k |
+| Executors and legacy orchestrators that ran a task (pilot) | 507.44 | 196.13 | 21k | 34.43 M | 1192.94 M | 6755k |
+| Planning runs (planners and legacy planning passes) | 169.04 | 51.17 | 5k | 15.38 M | 178.18 M | 2824k |
 | Agents without a subtask id (other) | 42.67 | 17.15 | 2k | 3.09 M | 104.59 M | 565k |
-| Main sessions (all of them, also chat outside tasks) | 1052.88 | 314.03 | 85k | 64.74 M | 1919.07 M | 8224k |
+| Main sessions (all of them, also chat outside tasks) | 1055.62 | 314.55 | 85k | 64.87 M | 1921.38 M | 8248k |
 
 ## Lessons for estimates
 - Per C++ subtask: output 20k to 115k, cache write 50k to 250k, cache read 0.5 M to 11 M.
