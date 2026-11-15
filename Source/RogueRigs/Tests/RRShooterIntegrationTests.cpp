@@ -80,26 +80,6 @@ namespace RRShooterIntegrationTests
 		float Damage = 0.f;
 	};
 
-	/** Spawns a robot of Blueprint class Class with its feet on the floor at FloorLocation. */
-	template <typename T>
-	T* SpawnRobot(FAutomationTestBase& Test, const FTestWorld& TestWorld, UClass* Class, const FVector& FloorLocation)
-	{
-		const float HalfHeight = Class->GetDefaultObject<T>()->GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
-		const FTransform SpawnTransform(FloorLocation + FVector(0.f, 0.f, HalfHeight + 2.f));
-		T* Robot = TestWorld.Get()->SpawnActorDeferred<T>(Class, SpawnTransform, nullptr, nullptr, ESpawnActorCollisionHandlingMethod::AlwaysSpawn);
-		if (Test.TestNotNull(FString::Printf(TEXT("%s spawned"), *Class->GetName()), Robot))
-		{
-			Robot->FinishSpawning(SpawnTransform);
-		}
-		return Robot;
-	}
-
-	/** Health of Actor (health set on its ASC). */
-	float Health(const IAbilitySystemInterface* Actor)
-	{
-		return Actor->GetAbilitySystemComponent()->GetNumericAttribute(URRHealthAttributeSet::GetHealthAttribute());
-	}
-
 	/** Records every hit of the miner (time, damage). Remove the returned handle when done. */
 	FDelegateHandle RecordHits(ARRMiner* Miner, TArray<FHit>& Hits)
 	{

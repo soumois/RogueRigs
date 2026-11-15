@@ -3,7 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "GameplayEffect.h"
+#include "Damage/RRGE_InstantDamage.h"
 #include "RRGE_DamageFlat.generated.h"
 
 /**
@@ -13,11 +13,11 @@
  * refuses the application when the target has State.Dead or State.Invulnerable (i-frames).
  */
 UCLASS()
-class ROGUERIGS_API URRGE_DamageFlat : public UGameplayEffect
+class ROGUERIGS_API URRGE_DamageFlat : public URRGE_InstantDamage
 {
 	GENERATED_BODY()
 
 public:
-	/** Sets the instant policy, the execution, and the target tag requirements. */
+	/** Sets the execution (instant policy and target tag requirements: URRGE_InstantDamage). */
 	URRGE_DamageFlat(const FObjectInitializer& ObjectInitializer = FObjectInitializer::Get());
 };

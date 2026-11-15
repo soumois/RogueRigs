@@ -31,22 +31,6 @@ namespace RRRobotMovementTests
 	const FIntPoint LightOpenMinerCell(30, 43);
 	const FIntPoint LightOpenRobotCell(48, 43);
 
-	/** Spawns a native robot of class T with its feet on the floor at FloorLocation (XP drop: ARRTestPickupXP). */
-	template <typename T>
-	T* SpawnLightRobot(FAutomationTestBase& Test, const FTestWorld& TestWorld, const FVector& FloorLocation)
-	{
-		const float HalfHeight = GetDefault<T>()->GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
-		const FTransform SpawnTransform(FloorLocation + FVector(0.f, 0.f, HalfHeight + 2.f));
-		T* Robot = TestWorld.Get()->SpawnActorDeferred<T>(T::StaticClass(), SpawnTransform, nullptr, nullptr,
-			ESpawnActorCollisionHandlingMethod::AlwaysSpawn);
-		if (Test.TestNotNull(TEXT("robot spawned"), Robot))
-		{
-			FEnemyAccess::XPPickupClassOf(Robot) = ARRTestPickupXP::StaticClass();
-			Robot->FinishSpawning(SpawnTransform);
-		}
-		return Robot;
-	}
-
 	/** Grid and an unarmed miner on Cell (its weapons would shoot the robots); null when something failed. */
 	ARRMiner* MakeLightArena(FAutomationTestBase& Test, const FTestWorld& TestWorld, FIntPoint Cell, ARRArenaGrid*& OutGrid)
 	{
@@ -80,7 +64,7 @@ namespace RRRobotMovementTests
 		FTestWorld TestWorld(TEXT("RRRobotWalkSpeed"));
 		ARRArenaGrid* Grid = nullptr;
 		ARRMiner* Miner = MakeLightArena(Test, TestWorld, LightOpenMinerCell, Grid);
-		T* Robot = Miner ? SpawnLightRobot<T>(Test, TestWorld, Grid->GetCellCenter(LightOpenRobotCell.X, LightOpenRobotCell.Y)) : nullptr;
+		T* Robot = Miner ? SpawnRobot<T>(Test, TestWorld, Grid->GetCellCenter(LightOpenRobotCell.X, LightOpenRobotCell.Y)) : nullptr;
 		const URRRobotMovementComponent* Movement = GetRobotMovement(Test, Robot);
 		if (!Movement)
 		{
@@ -112,7 +96,7 @@ bool FRRLightMovementAroundRockTest::RunTest(const FString& Parameters)
 	FTestWorld TestWorld(TEXT("RRLightMovementAroundRock"));
 	ARRArenaGrid* Grid = nullptr;
 	ARRMiner* Miner = MakeLightArena(*this, TestWorld, LightPathMinerCell, Grid);
-	ARRChaser* Chaser = Miner ? SpawnLightRobot<ARRChaser>(*this, TestWorld, Grid->GetCellCenter(LightPathRobotCell.X, LightPathRobotCell.Y)) : nullptr;
+	ARRChaser* Chaser = Miner ? SpawnRobot<ARRChaser>(*this, TestWorld, Grid->GetCellCenter(LightPathRobotCell.X, LightPathRobotCell.Y)) : nullptr;
 	URRRobotMovementComponent* Movement = GetRobotMovement(*this, Chaser);
 	URRFlowFieldSubsystem* FlowField = TestWorld.Get()->GetSubsystem<URRFlowFieldSubsystem>();
 	if (!Movement || !TestNotNull(TEXT("flow field subsystem"), FlowField))
@@ -159,7 +143,7 @@ bool FRRLightMovementKnockbackTest::RunTest(const FString& Parameters)
 	FTestWorld TestWorld(TEXT("RRLightMovementKnockback"));
 	ARRArenaGrid* Grid = nullptr;
 	ARRMiner* Miner = MakeLightArena(*this, TestWorld, LightOpenMinerCell, Grid);
-	ARRChaser* Chaser = Miner ? SpawnLightRobot<ARRChaser>(*this, TestWorld, Grid->GetCellCenter(LightOpenRobotCell.X, LightOpenRobotCell.Y)) : nullptr;
+	ARRChaser* Chaser = Miner ? SpawnRobot<ARRChaser>(*this, TestWorld, Grid->GetCellCenter(LightOpenRobotCell.X, LightOpenRobotCell.Y)) : nullptr;
 	URRRobotMovementComponent* Movement = GetRobotMovement(*this, Chaser);
 	if (!Movement)
 	{

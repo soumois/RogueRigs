@@ -2,7 +2,6 @@
 
 #include "Damage/RRGE_DamageExplosion.h"
 
-#include "GameplayEffectComponents/TargetTagRequirementsGameplayEffectComponent.h"
 #include "GAS/RRGameplayTags.h"
 #include "GAS/RRHealthAttributeSet.h"
 
@@ -11,8 +10,6 @@
 URRGE_DamageExplosion::URRGE_DamageExplosion(const FObjectInitializer& ObjectInitializer)
 	: Super(ObjectInitializer)
 {
-	DurationPolicy = EGameplayEffectDurationType::Instant;
-
 	FSetByCallerFloat SetByCaller;
 	SetByCaller.DataTag = RRGameplayTags::Data_Damage;
 
@@ -21,10 +18,4 @@ URRGE_DamageExplosion::URRGE_DamageExplosion(const FObjectInitializer& ObjectIni
 	Modifier.ModifierOp = EGameplayModOp::Additive;
 	Modifier.ModifierMagnitude = FGameplayEffectModifierMagnitude(SetByCaller);
 	Modifiers.Add(Modifier);
-
-	// GE components in a C++ constructor: CreateDefaultSubobject then GEComponents.Add (gas-api-notes).
-	UTargetTagRequirementsGameplayEffectComponent* TargetRequirements = CreateDefaultSubobject<UTargetTagRequirementsGameplayEffectComponent>(TEXT("TargetTagRequirements"));
-	TargetRequirements->ApplicationTagRequirements.IgnoreTags.AddTag(RRGameplayTags::State_Dead);
-	TargetRequirements->ApplicationTagRequirements.IgnoreTags.AddTag(RRGameplayTags::State_Invulnerable);
-	GEComponents.Add(TargetRequirements);
 }

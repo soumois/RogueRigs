@@ -3,7 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "GameplayEffect.h"
+#include "Damage/RRGE_InstantDamage.h"
 #include "RRGE_Damage.generated.h"
 
 /**
@@ -14,11 +14,11 @@
  * carried by the projectile to the impact.
  */
 UCLASS()
-class ROGUERIGS_API URRGE_Damage : public UGameplayEffect
+class ROGUERIGS_API URRGE_Damage : public URRGE_InstantDamage
 {
 	GENERATED_BODY()
 
 public:
-	/** Sets the instant policy, the execution, and the target tag requirements. */
+	/** Sets the execution (instant policy and target tag requirements: URRGE_InstantDamage). */
 	URRGE_Damage(const FObjectInitializer& ObjectInitializer = FObjectInitializer::Get());
 };

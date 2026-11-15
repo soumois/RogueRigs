@@ -3,7 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "GameplayEffect.h"
+#include "Damage/RRGE_InstantDamage.h"
 #include "RRGE_DamageExplosion.generated.h"
 
 /**
@@ -13,11 +13,11 @@
  * refuses the application when the target has State.Dead or State.Invulnerable, so explosions respect the miner i-frames.
  */
 UCLASS()
-class ROGUERIGS_API URRGE_DamageExplosion : public UGameplayEffect
+class ROGUERIGS_API URRGE_DamageExplosion : public URRGE_InstantDamage
 {
 	GENERATED_BODY()
 
 public:
-	/** Sets the instant policy, the SetByCaller modifier and the target tag requirements. */
+	/** Sets the SetByCaller modifier (instant policy and target tag requirements: URRGE_InstantDamage). */
 	URRGE_DamageExplosion(const FObjectInitializer& ObjectInitializer = FObjectInitializer::Get());
 };

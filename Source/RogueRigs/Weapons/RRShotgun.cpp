@@ -38,28 +38,13 @@ float ARRShotgun::GetPelletYawOffset(int32 PelletIndex) const
 
 void ARRShotgun::FireOnce()
 {
-	UWorld* World = GetWorld();
-	if (World == nullptr)
+	if (!CanFireShot())
 	{
-		return;
-	}
-	if (!ProjectileClass)
-	{
-		UE_LOG(LogRogueRigs, Warning, TEXT("%s: ProjectileClass is not set; shot skipped."), *GetName());
-		return;
-	}
-	if (ProjectileSpeed <= 0.f || Range <= 0.f)
-	{
-		UE_LOG(LogRogueRigs, Warning, TEXT("%s: ProjectileSpeed %.1f or Range %.1f is not positive; shot skipped."), *GetName(), ProjectileSpeed, Range);
 		return;
 	}
 
 	// One spec per shot (source attributes snapshot now); each pellet hit is executed on its own copy, so each rolls its own critical.
-	const FGameplayEffectSpecHandle Spec = MakeDamageSpec();
-	if (!Spec.IsValid())
-	{
-		UE_LOG(LogRogueRigs, Warning, TEXT("%s: no damage spec (DamageEffectClass unset); the pellets will deal no damage."), *GetName());
-	}
+	const FGameplayEffectSpecHandle Spec = MakeShotDamageSpec(TEXT("the pellets"));
 
 	// task-412 Q4: the shotgun has no hand socket, so its pellets leave from the shown weapon's Muzzle (burst rifle) with the same
 	// capsule and miner-to-Muzzle sweep as the rifle bullets (ARRWeapon::GetShotPlacement); one placement for the 7 pellets.

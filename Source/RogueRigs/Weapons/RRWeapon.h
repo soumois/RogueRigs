@@ -292,6 +292,12 @@ protected:
 	/** Makes the outgoing DamageEffectClass spec on the weapon's ASC (context instigator and causer: this weapon). */
 	FGameplayEffectSpecHandle MakeDamageSpec() const;
 
+	/** Shared shot preconditions of FireOnce overrides: a world, ProjectileClass set, positive ProjectileSpeed and Range (else logged). */
+	bool CanFireShot() const;
+
+	/** MakeDamageSpec for one shot; logs a warning naming ShotLabel ("the projectile", "the pellets") when the spec is invalid. */
+	FGameplayEffectSpecHandle MakeShotDamageSpec(const TCHAR* ShotLabel) const;
+
 	/** Loads row StatsRowName of WeaponStats.csv into OutRow. Returns false (logged) if the file or row is missing. */
 	bool LoadStatsRow(FRRWeaponStatsRow& OutRow) const;
 

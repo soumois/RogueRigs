@@ -79,26 +79,6 @@ namespace RRHeavyIntegrationTests
 	/** ARRHeavy TelegraphClipId: clip written on entering Telegraph (task-285-02; replaced the BP body tilt removed in task-285-03). */
 	constexpr float TelegraphClipId = 1.f;
 
-	/** Spawns a robot of Blueprint class Class with its feet on the floor at FloorLocation. */
-	template <typename T>
-	T* SpawnRobot(FAutomationTestBase& Test, const FTestWorld& TestWorld, UClass* Class, const FVector& FloorLocation)
-	{
-		const float HalfHeight = Class->GetDefaultObject<T>()->GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
-		const FTransform SpawnTransform(FloorLocation + FVector(0.f, 0.f, HalfHeight + 2.f));
-		T* Robot = TestWorld.Get()->SpawnActorDeferred<T>(Class, SpawnTransform, nullptr, nullptr, ESpawnActorCollisionHandlingMethod::AlwaysSpawn);
-		if (Test.TestNotNull(FString::Printf(TEXT("%s spawned"), *Class->GetName()), Robot))
-		{
-			Robot->FinishSpawning(SpawnTransform);
-		}
-		return Robot;
-	}
-
-	/** Health of Actor (health set on its ASC). */
-	float Health(const IAbilitySystemInterface* Actor)
-	{
-		return Actor->GetAbilitySystemComponent()->GetNumericAttribute(URRHealthAttributeSet::GetHealthAttribute());
-	}
-
 	/** Grid, BP_Heavy class and BP_Miner (vulnerable, full health) on Cell with every weapon stopped; false when something failed. */
 	bool SetUp(FAutomationTestBase& Test, const FTestWorld& TestWorld, FIntPoint Cell, ARRArenaGrid*& OutGrid, ARRMiner*& OutMiner, UClass*& OutHeavyClass)
 	{

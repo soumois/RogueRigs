@@ -358,29 +358,43 @@ FGameplayEffectSpecHandle ARRWeapon::MakeDamageSpec() const
 	return AbilitySystemComponent->MakeOutgoingSpec(DamageEffectClass, 1.f, AbilitySystemComponent->MakeEffectContext());
 }
 
-void ARRWeapon::FireOnce()
+bool ARRWeapon::CanFireShot() const
 {
-	UWorld* World = GetWorld();
-	if (World == nullptr)
+	if (GetWorld() == nullptr)
 	{
-		return;
+		return false;
 	}
 	if (!ProjectileClass)
 	{
 		UE_LOG(LogRogueRigs, Warning, TEXT("%s: ProjectileClass is not set; shot skipped."), *GetName());
-		return;
+		return false;
 	}
 	if (ProjectileSpeed <= 0.f || Range <= 0.f)
 	{
 		UE_LOG(LogRogueRigs, Warning, TEXT("%s: ProjectileSpeed %.1f or Range %.1f is not positive; shot skipped."), *GetName(), ProjectileSpeed, Range);
-		return;
+		return false;
 	}
+	return true;
+}
 
+FGameplayEffectSpecHandle ARRWeapon::MakeShotDamageSpec(const TCHAR* ShotLabel) const
+{
 	const FGameplayEffectSpecHandle Spec = MakeDamageSpec();
 	if (!Spec.IsValid())
 	{
-		UE_LOG(LogRogueRigs, Warning, TEXT("%s: no damage spec (DamageEffectClass unset); the projectile will deal no damage."), *GetName());
+		UE_LOG(LogRogueRigs, Warning, TEXT("%s: no damage spec (DamageEffectClass unset); %s will deal no damage."), *GetName(), ShotLabel);
 	}
+	return Spec;
+}
+
+void ARRWeapon::FireOnce()
+{
+	if (!CanFireShot())
+	{
+		return;
+	}
+
+	const FGameplayEffectSpecHandle Spec = MakeShotDamageSpec(TEXT("the projectile"));
 
 	// Flat shot: aim yaw plus a uniform spread in [-SpreadDeg, SpreadDeg].
 	const float SpreadYaw = SpreadDeg > 0.f ? FMath::FRandRange(-SpreadDeg, SpreadDeg) : 0.f;

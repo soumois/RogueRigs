@@ -34,28 +34,6 @@ namespace RRHeavyTests
 	constexpr int32 CorridorMinY = 66;
 	constexpr int32 CorridorMaxY = 68;
 
-	/** Spawns a native robot of class T with its feet on the floor at FloorLocation (XP drop: ARRTestPickupXP). */
-	template <typename T>
-	T* SpawnRobot(FAutomationTestBase& Test, const FTestWorld& TestWorld, const FVector& FloorLocation)
-	{
-		const float HalfHeight = GetDefault<T>()->GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
-		const FTransform SpawnTransform(FloorLocation + FVector(0.f, 0.f, HalfHeight + 2.f));
-		T* Robot = TestWorld.Get()->SpawnActorDeferred<T>(T::StaticClass(), SpawnTransform, nullptr, nullptr,
-			ESpawnActorCollisionHandlingMethod::AlwaysSpawn);
-		if (Test.TestNotNull(TEXT("robot spawned"), Robot))
-		{
-			FEnemyAccess::XPPickupClassOf(Robot) = ARRTestPickupXP::StaticClass();
-			Robot->FinishSpawning(SpawnTransform);
-		}
-		return Robot;
-	}
-
-	/** Health of Actor (health set on its ASC). */
-	float Health(const IAbilitySystemInterface* Actor)
-	{
-		return Actor->GetAbilitySystemComponent()->GetNumericAttribute(URRHealthAttributeSet::GetHealthAttribute());
-	}
-
 	/** Grid and an unarmed miner on StartCell; false when something failed. */
 	bool MakeArena(FAutomationTestBase& Test, const FTestWorld& TestWorld, FIntPoint StartCell, ARRArenaGrid*& OutGrid, ARRMiner*& OutMiner)
 	{
