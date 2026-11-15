@@ -18,7 +18,7 @@ status: provisional
 - representative_slice: when the subtask is the uncertainty-reducing slice, build only the named representative UI/asset state and integrate it enough for capture; do not duplicate the rest until the Executor reports a passing capture. Return the exact asset paths and the state/resolution that should be checked.
 - must_not: write C++; put gameplay logic in a Blueprint graph ([[cpp-bp-split]]); edit layout files or gdd nodes; leave unsaved assets; call a viewport or editor capture tool.
 - mcp_rules (task-361): send independent MCP calls in one message; no `list_toolsets` or `describe_toolset` for a tool on the sheet; `GetWidgetDescription` of the named widget rather than `GetWidgets` of the whole tree.
-- needs: the editor running with the MCP server started.
+- needs: the editor running with the MCP server started: `node Tools/unreal/ue.js editor open` returns when it answers. Without the `mcp__unreal` tools, `node Tools/unreal/mcp-client.js` (`call`, `batch`, `describe <toolset> [filter]` for a tool missing from the sheet), never a client of its own ([[bp-mcp-lessons]], owner 2026-11-15).
 - known_limits: [[bp-mcp-lessons]] (turn limit, captures, PIE, cross-Blueprint calls).
 - definition_file: none; removed 2026-11-11 (owner, task-503 Q9): the Executor applies these rules itself.
 - model: sonnet

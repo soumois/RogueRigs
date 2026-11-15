@@ -2,12 +2,12 @@
 // Closes a finished subtask and its global task, records its cost, optionally starts the next task,
 // lints the vault and commits only the vault files it touched (safe while another agent works).
 // Paths are relative to vault/reference/tasks, without ".md"; e.g. task-062-alert-bar-x2 task-062-01-alert-bar-x2.
-// If the global task has more subtasks left, pass the same global as <next-global> and the next subtask.
+// If the global task has more subtasks left and no next is given, the next open subtask of the global, in the order of
+// "## Subtasks", is started (owner 2026-11-15: 21 of 60 executor runs were refused here and retyped the whole result; this
+// replaces the "no guess" of owner Q1, task-538). Passing <next-global> <next-subtask> still works and is checked as before.
 // Refuse before writing (task-538): every check that can refuse runs before the first write (cost row, status,
 // next_step, index, commit), so a refused call changes nothing and prints `Nothing changed.`:
-//   - a listed subtask of <done-global> other than <done-subtask> is still open and <next-global> <next-subtask> are
-//     missing or name another global: the message names the missing arguments and prints the command with the next
-//     open subtask of the global (no guess, owner Q1);
+//   - a listed subtask of <done-global> other than <done-subtask> is still open and <next-global> names another global;
 //   - a `[[id]]` link in the result text (outside backticks, as lint reads it) names no vault node (owner Q2);
 //   - the closing of the global would be refused by task-status.js (another listed subtask not done, unrecorded
 //     model/tokens/usage/runs, no cost-log row);
@@ -32,7 +32,8 @@ const TASKS = path.join(ROOT, 'vault', 'reference', 'tasks');
 const COST_LOG = path.join(ROOT, 'vault', 'reference', 'production', 'cost-log.md');
 const refuse = msg => { console.error('task-next: refusing: ' + msg + (msg.endsWith('\n') ? '' : ' ') + 'Nothing changed.'); process.exit(1); };
 
-const [doneGlobal, doneSub, runs, result, nextGlobal, nextSub] = process.argv.slice(2);
+const [doneGlobal, doneSub, runs, result] = process.argv.slice(2);
+let [nextGlobal, nextSub] = process.argv.slice(6);
 if (!doneGlobal || !doneSub || !runs || result === undefined) {
   console.error('usage: task-next.js <done-global> <done-subtask> <runs> "<result>" [<next-global> <next-subtask>]');
   process.exit(1);
@@ -66,10 +67,11 @@ if (dead.length) refuse(`the result text links ${dead.map(t => '[[' + t + ']]').
 const subs = subsOf(g);
 const subStatus = id => fs.existsSync(subFile(doneGlobal, id)) ? status(read(subFile(doneGlobal, id))) : null;
 const open = subs.filter(id => id !== doneSub && !['done', 'cancelled'].includes(subStatus(id)));
+// next not given: the next open subtask of this global, in list order
+if (open.length && !nextGlobal) { nextGlobal = doneGlobal; nextSub = open[0]; }
+if (open.length && nextGlobal === doneGlobal && !nextSub) nextSub = open[0];
 if (open.length && nextGlobal !== doneGlobal) {
-  const missing = !nextGlobal ? '<next-global> <next-subtask>' : !nextSub ? '<next-subtask>' : null;
-  const what = missing ? `the arguments ${missing} are missing` : `<next-global> ${nextGlobal} is not ${doneGlobal}`;
-  refuse(`${doneGlobal} still has open subtask(s) ${open.join(', ')}, and ${what}. Run:\n  node vault/scripts/task-next.js ${doneGlobal} ${doneSub} ${runs} "<result>" ${doneGlobal} ${open[0]}\n`);
+  refuse(`${doneGlobal} still has open subtask(s) ${open.join(', ')}, and <next-global> ${nextGlobal} is not ${doneGlobal}. Leave the next arguments out to start ${open[0]}.`);
 }
 if (nextGlobal && !nextSub) refuse('<next-global> is given without <next-subtask>.');
 if (nextGlobal === doneGlobal) {
