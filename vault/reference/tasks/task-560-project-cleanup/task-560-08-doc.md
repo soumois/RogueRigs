@@ -3,7 +3,7 @@ id: task-560-08-doc
 description: "Doc: update the vault for every removed or merged item"
 parent: task-560-project-cleanup
 kind: task
-status: todo
+status: in-progress
 ---
 # Project review: unused and duplicated resources, dead and duplicated C++: doc
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-15T06:40:13Z
 - waiting_for: none
 - result: open
 
