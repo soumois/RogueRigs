@@ -10,7 +10,4 @@ A global task moves to [[tasks-done-index]] when it is done or cancelled (`vault
 
 ## Relations
 - [[tasks-index]] — parent index.
-
-
-
-
+- [[task-560-project-cleanup]] — Project-wide cleanup: remove unused resources, merge duplicated resources, remove dead C++ and replace duplicated C++ with shared code, gameplay and look unchanged. Status wait-answers.
