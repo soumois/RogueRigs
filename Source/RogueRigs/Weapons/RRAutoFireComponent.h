@@ -82,10 +82,6 @@ public:
 	UFUNCTION(BlueprintPure, Category = "AutoFire")
 	bool IsReloading() const { return bReloading; }
 
-	/** Bullets already fired in the current burst (0 between bursts). */
-	UFUNCTION(BlueprintPure, Category = "AutoFire")
-	int32 GetShotsFiredInBurst() const { return ShotsFiredInBurst; }
-
 	/** Shots fired since Configure. */
 	UFUNCTION(BlueprintPure, Category = "AutoFire")
 	int32 GetTotalShotsFired() const { return TotalShotsFired; }

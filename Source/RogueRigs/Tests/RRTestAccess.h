@@ -47,7 +47,6 @@ namespace RRTestAccess
 		static int32 Height(const ARRArenaGrid* Grid) { return Grid->*(&FGridAccess::GridHeight); }
 		static int32 ChunkSide(const ARRArenaGrid* Grid) { return Grid->*(&FGridAccess::ChunkCells); }
 		static int32 DropsOnDestroy(const ARRArenaGrid* Grid) { return Grid->*(&FGridAccess::DestroyDropCount); }
-		static float DropIntervalOf(const ARRArenaGrid* Grid) { return Grid->*(&FGridAccess::DropInterval); }
 		static FString& LayoutNameOf(ARRArenaGrid* Grid) { return Grid->*(&FGridAccess::LayoutName); }
 		static float& CellSizeOf(ARRArenaGrid* Grid) { return Grid->*(&FGridAccess::CellSize); }
 		static TSubclassOf<ARRPickup>& HealClass(ARRArenaGrid* Grid) { return Grid->*(&FGridAccess::HealPickupClass); }
@@ -266,7 +265,6 @@ namespace RRTestAccess
 		static int32& MaxAliveOf(ARREnemySpawner* Spawner) { return Spawner->*(&FSpawnerAccess::MaxAlive); }
 		static float& BandMinOf(ARREnemySpawner* Spawner) { return Spawner->*(&FSpawnerAccess::SpawnBandMinDistance); }
 		static float& BandMaxOf(ARREnemySpawner* Spawner) { return Spawner->*(&FSpawnerAccess::SpawnBandMaxDistance); }
-		static float& BandFallbackMaxOf(ARREnemySpawner* Spawner) { return Spawner->*(&FSpawnerAccess::SpawnBandFallbackMaxDistance); }
 		static float& HeadingMinSpeedOf(ARREnemySpawner* Spawner) { return Spawner->*(&FSpawnerAccess::HeadingMinSpeed); }
 		static float& HeadingWindowOf(ARREnemySpawner* Spawner) { return Spawner->*(&FSpawnerAccess::HeadingWindowSeconds); }
 		static float& FrontWeightOf(ARREnemySpawner* Spawner) { return Spawner->*(&FSpawnerAccess::FrontSectorWeight); }
@@ -318,12 +316,10 @@ namespace RRTestAccess
 	struct FMinerAccess : public ARRMiner
 	{
 		static TArray<TSubclassOf<ARRWeapon>>& StartingWeaponsOf(ARRMiner* Miner) { return Miner->*(&FMinerAccess::StartingWeapons); }
-		static TArray<TSubclassOf<ARRWeapon>>& GuaranteedWeaponClassesOf(ARRMiner* Miner) { return Miner->*(&FMinerAccess::GuaranteedWeaponClasses); }
 		static FName& WeaponAttachSocketNameOf(ARRMiner* Miner) { return Miner->*(&FMinerAccess::WeaponAttachSocketName); }
 		static FVector WeaponAttachOffsetOf(const ARRMiner* Miner) { return Miner->*(&FMinerAccess::WeaponAttachOffset); }
 		static TArray<FRRWeaponCatalogueEntry>& WeaponCatalogueOf(ARRMiner* Miner) { return Miner->*(&FMinerAccess::WeaponCatalogue); }
 		static int32& MaxWeaponsOf(ARRMiner* Miner) { return Miner->*(&FMinerAccess::MaxWeapons); }
-		static TSubclassOf<ARRDrone>& DroneClassOf(ARRMiner* Miner) { return Miner->*(&FMinerAccess::DroneClass); }
 		static FVector& PendingMoveInputOf(ARRMiner* Miner) { return Miner->*(&FMinerAccess::PendingMoveInput); }
 	};
 

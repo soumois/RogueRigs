@@ -109,21 +109,6 @@ bool URRRunLostWidget::SetLevelDesaturation(float Amount)
 	return Entrance && Entrance->SetLevelDesaturation(Amount);
 }
 
-bool URRRunLostWidget::RequestSkipAppearance()
-{
-	if (bAppearanceFinished)
-	{
-		return false;
-	}
-	if (Entrance)
-	{
-		Entrance->Skip();
-	}
-	FinishAppearance();
-	OnSkipAppearanceRequested();
-	return true;
-}
-
 void URRRunLostWidget::HandleRetryClicked()
 {
 	Retry();

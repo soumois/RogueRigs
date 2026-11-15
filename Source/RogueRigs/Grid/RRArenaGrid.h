@@ -475,9 +475,6 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Grid")
 	float GetBlockHeight() const { return BlockHeight; }
 
-	/** Height of a barrel cell above the floor top in uu (BarrelHeight). */
-	float GetBarrelHeight() const { return BarrelHeight; }
-
 	/** Top height above the floor top of the block in Cell: BarrelHeight for a barrel cell, BlockHeight otherwise. */
 	float GetCellBlockTopHeight(FIntPoint Cell) const;
 
@@ -504,10 +501,6 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Grid|Deposits")
 	int32 GetDepositId(FIntPoint Cell) const;
 
-	/** Ore type row of the deposit holding Cell (e.g. Duskite); None when Cell is in no deposit or its deposit has no row. */
-	UFUNCTION(BlueprintPure, Category = "Grid|Deposits")
-	FName GetDepositOreId(FIntPoint Cell) const;
-
 	/** True when Cell is a standing block of a deposit placed from the ore table (consoles never mark those). */
 	UFUNCTION(BlueprintPure, Category = "Grid|Deposits")
 	bool IsTableDepositCell(FIntPoint Cell) const;
@@ -528,10 +521,6 @@ public:
 	/** Number of veins placed from the ore table row OreId at the last build (task-552). */
 	UFUNCTION(BlueprintPure, Category = "Grid|Deposits")
 	int32 GetPlacedVeinCount(FName OreId) const;
-
-	/** Index of the first of the 3 per-instance custom data floats (R, G, B) holding the ore colour on deposit block HISMs. */
-	UFUNCTION(BlueprintPure, Category = "Grid|Deposits")
-	int32 GetOreColorCustomDataIndex() const { return OreColorCustomDataIndex; }
 
 	// --- Armored crates (task-557, objective-variants; implementation in RRArenaGridCrates.cpp) ---
 
@@ -556,9 +545,6 @@ public:
 
 	/** Display actor of crate CrateId (game worlds), or null. */
 	ARRArmoredCrate* GetArmoredCrateActor(int32 CrateId) const;
-
-	/** Secondary objective type drawn for the level at the last build (task-557). */
-	uint8 GetDrawnSecondaryObjective() const { return DrawnSecondaryObjective; }
 
 	/** True for a block the drone may dig: every block but an armored crate cell (task-557). */
 	UFUNCTION(BlueprintPure, Category = "Grid")
@@ -745,13 +731,6 @@ public:
 
 	/** Number of barrels currently fusing. */
 	int32 GetFusingBarrelCount() const { return BarrelFuses.Num(); }
-
-	/**
-	 * Index of the per-instance custom data float of the barrel HISMs that holds the fuse progress (0..1, 0 when not fusing),
-	 * written each grid tick so the barrel body material can blink (task-197-01). After the marked flag and the ore colour floats.
-	 */
-	UFUNCTION(BlueprintPure, Category = "Grid|Destruction")
-	int32 GetBarrelFuseCustomDataIndex() const { return BarrelFuseCustomDataIndex; }
 
 	/** Ground telegraph drawn for the fusing barrel in Cell; nullptr when it is not fusing. Pooled: do not keep it. */
 	URRGroundTelegraphComponent* GetBarrelTelegraph(FIntPoint Cell) const;
@@ -1466,17 +1445,9 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grid|Visuals")
 	TObjectPtr<UStaticMesh> OreMesh;
 
-	/** Unused since task-230-08: the OreInstances template draws the crystal clusters with OreCrystalMaterial. */
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grid|Visuals")
-	TObjectPtr<UMaterialInterface> OreMaterial;
-
 	/** Collision shape of healing ore blocks. Since task-230-07 heal ore cells are drawn as rock pieces. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grid|Visuals")
 	TObjectPtr<UStaticMesh> HealOreMesh;
-
-	/** Unused since task-230-08: the HealOreInstances template draws the crystal clusters with HealOreCrystalMaterial. */
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grid|Visuals")
-	TObjectPtr<UMaterialInterface> HealOreMaterial;
 
 	/** Collision shape of special ore blocks. Since task-230-07 special ore cells are drawn as rock pieces. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grid|Visuals")

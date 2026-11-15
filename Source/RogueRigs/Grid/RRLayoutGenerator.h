@@ -104,12 +104,6 @@ public:
 	/** The grid, row-major (index = Y * Width + X). */
 	const TArray<ERRCellType>& GetCells() const { return Grid; }
 
-	/** Grid width in cells. */
-	int32 GetWidth() const { return W; }
-
-	/** Grid height in cells. */
-	int32 GetHeight() const { return H; }
-
 	/** Open cells (floor, spawn, barrel) that lie in no all-open Passage x Passage window; 0 when the passage rule holds. */
 	int32 CountNarrowCells() const;
 

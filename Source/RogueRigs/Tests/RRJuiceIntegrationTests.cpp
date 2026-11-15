@@ -12,7 +12,6 @@
 #include "Components/StaticMeshComponent.h"
 #include "Damage/RRDamageNumberSubsystem.h"
 #include "Debug/RRStressSubsystem.h"
-#include "Enemies/RRChaser.h"
 #include "Enemies/RRKamikaze.h"
 #include "Engine/World.h"
 #include "NiagaraComponent.h"

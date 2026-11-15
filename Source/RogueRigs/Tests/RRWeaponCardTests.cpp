@@ -64,7 +64,6 @@ namespace RRWeaponCardTests
 			{
 				return !Entry || Entry->IsChildOf(ARRShotgun::StaticClass()) || Entry->IsChildOf(ARRTurretLauncher::StaticClass());
 			});
-			FMinerAccess::GuaranteedWeaponClassesOf(Miner).Reset();
 		}) : nullptr;
 		if (!Out.Miner)
 		{
@@ -146,9 +145,8 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRRWeaponCardsDefaultsTest, "RogueRigs.Upgrades
 
 bool FRRWeaponCardsDefaultsTest::RunTest(const FString& Parameters)
 {
-	// Native miner: no guaranteed weapon (the rifle comes from StartingWeapons), catalogue shotgun + turret launcher, limit 4.
+	// Native miner: no starting weapon (the rifle comes from the BP_Miner StartingWeapons), catalogue shotgun + turret launcher, limit 4.
 	ARRMiner* NativeMiner = GetMutableDefault<ARRMiner>();
-	TestEqual(TEXT("native GuaranteedWeaponClasses empty"), FMinerAccess::GuaranteedWeaponClassesOf(NativeMiner).Num(), 0);
 	TestEqual(TEXT("native StartingWeapons empty"), FMinerAccess::StartingWeaponsOf(NativeMiner).Num(), 0);
 	TestEqual(TEXT("MaxWeapons 4"), NativeMiner->GetMaxWeapons(), 4);
 	const TArray<FRRWeaponCatalogueEntry>& Catalogue = NativeMiner->GetWeaponCatalogue();

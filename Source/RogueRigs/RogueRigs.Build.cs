@@ -16,8 +16,6 @@ public class RogueRigs : ModuleRules
 			"EnhancedInput",
 			"AIModule",
 			"NavigationSystem",
-			"StateTreeModule",
-			"GameplayStateTreeModule",
 			"UMG",
 			"Slate",
 			"GameplayAbilities",
@@ -36,11 +34,7 @@ public class RogueRigs : ModuleRules
 		});
 
 		PublicIncludePaths.AddRange(new string[] {
-			"RogueRigs",
-			"RogueRigs/Variant_TwinStick",
-			"RogueRigs/Variant_TwinStick/AI",
-			"RogueRigs/Variant_TwinStick/Gameplay",
-			"RogueRigs/Variant_TwinStick/UI"
+			"RogueRigs"
 		});
 
 		// Uncomment if you are using Slate UI

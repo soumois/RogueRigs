@@ -28,10 +28,6 @@ public:
 	UFUNCTION(BlueprintPure, Category = "HUD|Elite")
 	float GetShownFraction() const { return ShownFraction; }
 
-	/** True while the panel shows a living elite. */
-	UFUNCTION(BlueprintPure, Category = "HUD|Elite")
-	bool IsShowingElite() const { return bShowingElite; }
-
 protected:
 	/** Collapses the panel until an elite arrives (unless the run flow already has one). */
 	virtual void NativeConstruct() override;

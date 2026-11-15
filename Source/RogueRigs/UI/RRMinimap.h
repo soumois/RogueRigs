@@ -138,9 +138,6 @@ public:
 	/** Sends the dirty rectangle of Pixels to the texture, then clears it. True when pixels had changed since the last flush. */
 	bool FlushDirtyPixels();
 
-	/** True while pixels changed since the last FlushDirtyPixels (a destroyed seen cell waits for the HUD's coalesced flush). */
-	bool HasDirtyPixels() const { return bPixelsChanged; }
-
 	/** Fired when a destroyed seen cell dirties the texture while it was clean (once per batch): the HUD flushes on the next tick. */
 	FSimpleMulticastDelegate OnPixelsDirtied;
 

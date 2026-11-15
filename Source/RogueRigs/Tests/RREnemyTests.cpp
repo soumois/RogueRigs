@@ -14,7 +14,6 @@
 #include "Enemies/RRHitCapsuleComponent.h"
 #include "Enemies/RRRobotMovementComponent.h"
 #include "EngineUtils.h"
-#include "FlowField/RREnemyMovementComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GAS/RRBaseStatsLoader.h"
 #include "GAS/RREnemyAttributeSet.h"

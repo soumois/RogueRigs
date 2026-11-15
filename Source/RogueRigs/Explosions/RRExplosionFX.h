@@ -75,14 +75,8 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Explosion")
 	float GetLifetime() const;
 
-	/** The playing burst component (null when BurstSystem is unset). */
-	UNiagaraComponent* GetBurstComponent() const { return BurstComponent; }
-
 	/** The shockwave ring material of this class (null = no ring); read on the class default to warm it up at level start. */
 	UMaterialInterface* GetShockwaveMaterial() const { return ShockwaveMaterial; }
-
-	/** The shockwave decal (null when ShockwaveMaterial is unset). */
-	UDecalComponent* GetShockwaveDecal() const { return ShockwaveDecal; }
 
 	/** Creates the dynamic material on slot 0, the optional burst and shockwave, and shows the start state (scale 0, opacity 1). */
 	virtual void BeginPlay() override;

@@ -9,13 +9,11 @@
 #include "Enemies/RRChaser.h"
 #include "Enemies/RRHeavy.h"
 #include "Enemies/RRRobotMovementComponent.h"
-#include "FlowField/RREnemyMovementComponent.h"
 #include "FlowField/RRFlowFieldSubsystem.h"
 #include "Tests/RRTestAccess.h"
 #include "Tests/RRTestHarness.h"
 #include "Tests/RRTestPickupXP.h"
 #include "Tests/RRTestStatsRows.h"
-#include "Weapons/RRAutoFireComponent.h"
 #include "Weapons/RRWeapon.h"
 
 namespace RRRobotMovementTests

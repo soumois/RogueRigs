@@ -15,7 +15,6 @@
 #include "Tests/RRTestHarness.h"
 #include "Tests/RRTestStatsRows.h"
 #include "UObject/StrongObjectPtr.h"
-#include "Weapons/RRAutoFireComponent.h"
 #include "Weapons/RRWeapon.h"
 
 namespace RRProgressionTests

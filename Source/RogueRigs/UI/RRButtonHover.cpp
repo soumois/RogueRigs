@@ -84,18 +84,6 @@ void URRButtonHoverSubsystem::AttachNamed(UUserWidget* Owner, const TArray<FName
 	}
 }
 
-float URRButtonHoverSubsystem::GetHoverAmount(const UButton* Button) const
-{
-	for (const FRRButtonHoverEntry& Entry : Entries)
-	{
-		if (Entry.Button.Get() == Button)
-		{
-			return Entry.Amount;
-		}
-	}
-	return -1.0f;
-}
-
 void URRButtonHoverSubsystem::LogEntries() const
 {
 	for (const FRRButtonHoverEntry& Entry : Entries)

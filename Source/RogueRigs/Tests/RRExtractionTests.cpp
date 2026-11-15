@@ -21,7 +21,6 @@
 #include "Tests/RRTestEventRecorder.h"
 #include "Tests/RRTestHarness.h"
 #include "UObject/StrongObjectPtr.h"
-#include "Weapons/RRAutoFireComponent.h"
 #include "Weapons/RRWeapon.h"
 
 namespace RRExtractionTests

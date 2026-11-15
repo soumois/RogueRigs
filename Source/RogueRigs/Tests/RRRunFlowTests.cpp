@@ -16,7 +16,6 @@
 #include "HAL/IConsoleManager.h"
 #include "Misc/ScopeExit.h"
 #include "Upgrades/RRUpgradeComponent.h"
-#include "FlowField/RREnemyMovementComponent.h"
 #include "FlowField/RRFlowFieldSubsystem.h"
 #include "GAS/RRGameplayTags.h"
 #include "Objectives/RRBonusChest.h"

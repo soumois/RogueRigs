@@ -37,16 +37,6 @@ void URRIntermissionWidget::NativeTick(const FGeometry& MyGeometry, float InDelt
 	}
 }
 
-bool URRIntermissionWidget::SkipEntrance()
-{
-	return Entrance && Entrance->Skip();
-}
-
-bool URRIntermissionWidget::IsEntrancePlaying() const
-{
-	return Entrance && Entrance->IsPlaying();
-}
-
 void URRIntermissionWidget::NativeConstruct()
 {
 	if (URRIntermissionShopSubsystem* Shop = GetShop())

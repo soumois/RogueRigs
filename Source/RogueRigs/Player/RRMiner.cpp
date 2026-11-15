@@ -268,21 +268,7 @@ void ARRMiner::SpawnDrone()
 
 void ARRMiner::SpawnStartingWeapons()
 {
-	// StartingWeapons in order, then each guaranteed class that no StartingWeapons entry already provides (itself or a subclass).
-	TArray<TSubclassOf<ARRWeapon>> Loadout = StartingWeapons;
-	for (const TSubclassOf<ARRWeapon>& Guaranteed : GuaranteedWeaponClasses)
-	{
-		const bool bProvided = !Guaranteed || StartingWeapons.ContainsByPredicate([&Guaranteed](const TSubclassOf<ARRWeapon>& Entry)
-		{
-			return Entry && Entry->IsChildOf(Guaranteed);
-		});
-		if (!bProvided)
-		{
-			Loadout.Add(Guaranteed);
-		}
-	}
-
-	for (const TSubclassOf<ARRWeapon>& WeaponClass : Loadout)
+	for (const TSubclassOf<ARRWeapon>& WeaponClass : StartingWeapons)
 	{
 		if (!WeaponClass)
 		{

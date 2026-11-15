@@ -22,7 +22,6 @@
 #include "Text/RRTextContentSubsystem.h"
 #include "UObject/StrongObjectPtr.h"
 #include "Upgrades/RRUpgradeComponent.h"
-#include "Weapons/RRAutoFireComponent.h"
 #include "Weapons/RRWeapon.h"
 
 namespace RRTextContentTests

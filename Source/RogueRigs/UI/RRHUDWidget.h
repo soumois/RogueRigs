@@ -50,10 +50,10 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FRROnLocatorViewChangedSignature, b
  * OnHealthChanged is never called with Max <= 0 and OnXPChanged never with Needed <= 0, so the Blueprint can divide by
  * them. Run flow (BindToRunFlow, URRRunFlowSubsystem): OnAlertChanged, OnObjectiveChanged, OnObjectiveProgressChanged and
  * OnExtractionReady, OnShuttleCountdown and OnRunEnded (end screen; its restart button calls RestartLevel). Turret charges
- * (BindToMiner: the miner's turret launcher, now or when acquired later through OnWeaponAdded): OnTurretChargesChanged, plus
- * GetTurretRechargeProgress for a per-frame bar (reload and recharge progress are the only per-frame HUD values). Minimap and
+ * (BindToMiner: the miner's turret launcher, now or when acquired later through OnWeaponAdded): OnTurretChargesChanged
+ * (reload and recharge progress are the only per-frame HUD values). Minimap and
  * locator: OnMinimapTextureReady, OnMinimapViewChanged and OnLocatorViewChanged, driven by the miner's and its camera's transform
- * updates (no tick: an idle miner costs nothing). Weapon slots (ammo, reload, turret charges, locked slots): GetWeaponSlots / GetWeaponSlot. Pressure feedback: OnPlayerDamaged (red vignette, BindToMiner),
+ * updates (no tick: an idle miner costs nothing). Weapon slots (ammo, reload, turret charges, locked slots): ARRMiner::OnWeaponSlotChanged. Pressure feedback: OnPlayerDamaged (red vignette, BindToMiner),
  * OnHordeIncoming (banner) and OnAlertEventsChanged (alert-bar icons: console, bonus chest, hordes, shuttle) from BindToSpawner and
  * BindToRunFlow. No gameplay logic.
  */
@@ -202,35 +202,13 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "HUD|Upgrades")
 	bool RequestReroll();
 
-	/** True while a choice screen is open and the miner can pay the reroll in ore (reroll button enabled, greyed otherwise). */
-	UFUNCTION(BlueprintPure, Category = "HUD|Upgrades")
-	bool CanRerollUpgrade() const;
-
 	/** Ore cost of the next reroll (URRLevelUpComponent::GetRerollCost; 0 without a bound miner). Shown on the reroll button. */
 	UFUNCTION(BlueprintPure, Category = "HUD|Upgrades")
 	int32 GetUpgradeRerollCost() const;
 
-	/** Progress 0..1 of the bound turret launcher's running recharge (0 when none or without a launcher), for a per-frame bar. */
-	UFUNCTION(BlueprintPure, Category = "HUD|Turret")
-	float GetTurretRechargeProgress() const;
-
 	/** Number of weapon slots to draw: the bound miner's MaxWeapons (0 without a bound miner). */
 	UFUNCTION(BlueprintPure, Category = "HUD|Weapons")
 	int32 GetWeaponSlotCount() const;
-
-	/**
-	 * HUD state of weapon slot SlotIndex (0-based, the miner's weapons in acquisition order: slot 0 = starting burst rifle). A slot
-	 * past the owned weapons, an index out of range or no bound miner gives a locked slot (bOwned false). Cheap; call each frame.
-	 */
-	UFUNCTION(BlueprintPure, Category = "HUD|Weapons")
-	FRRWeaponSlotHUD GetWeaponSlot(int32 SlotIndex) const;
-
-	/** Every slot, GetWeaponSlotCount entries in slot order (owned weapons first, then locked slots). Call each frame. */
-	UFUNCTION(BlueprintPure, Category = "HUD|Weapons")
-	TArray<FRRWeaponSlotHUD> GetWeaponSlots() const;
-
-	/** HUD state of Weapon (locked slot when null): magazine and reload, or charges and recharge for a turret launcher. */
-	static FRRWeaponSlotHUD MakeWeaponSlot(const ARRWeapon* Weapon);
 
 	// --- Objective locator (objective-console: edge arrow to the console, then to the shuttle) ---
 
@@ -299,7 +277,7 @@ protected:
 	virtual void NativeDestruct() override;
 
 	// No NativeTick override (task-103-01): nothing in this root changes every frame. The reload and turret recharge progress
-	// are read per frame by their panels (GetTurretRechargeProgress, FRRWeaponSlotHUD::ReloadProgress) only while they run.
+	// are read per frame by their panels (FRRWeaponSlotHUD::ReloadProgress) only while they run.
 
 	/**
 	 * One-shot warm-up: raises the damage vignette's render opacity to VignetteWarmOpacity when lower. Slate culls a draw whose

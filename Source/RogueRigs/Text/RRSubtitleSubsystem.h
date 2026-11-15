@@ -127,10 +127,6 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Subtitles")
 	bool HasSubtitle() const { return bActive; }
 
-	/** True while a run transition (intermission or loading) or the run end (end screen, game over) silences the subtitles: Show refuses every line. */
-	UFUNCTION(BlueprintPure, Category = "Subtitles")
-	bool IsSilenced() const { return bSilenced; }
-
 	/** Speaker id of the current subtitle; None when none. */
 	UFUNCTION(BlueprintPure, Category = "Subtitles")
 	FName GetCurrentSpeakerId() const { return bActive ? CurrentSpeakerId : NAME_None; }

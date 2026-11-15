@@ -164,12 +164,6 @@ public:
 	/** Marks a window mode or resolution change as waiting for Keep (URROptionsSubsystem); SaveSettings then keeps the confirmed values. */
 	void SetDisplayChangePending(bool bPending) { bDisplayChangePending = bPending; }
 
-	/** True while a display change waits for Keep or Revert. */
-	bool IsDisplayChangePending() const { return bDisplayChangePending; }
-
-	/** Confirmed (saved) resolution. */
-	FIntPoint GetConfirmedResolution() const { return FIntPoint(LastUserConfirmedResolutionSizeX, LastUserConfirmedResolutionSizeY); }
-
 	/** Default window mode and resolution of the engine (Graphics reset). */
 	static EWindowMode::Type GetEngineDefaultWindowMode() { return GetDefaultWindowMode(); }
 	static FIntPoint GetEngineDefaultResolution() { return GetDefaultResolution(); }

@@ -23,7 +23,6 @@
 #include "Tests/RRTestStatsRows.h"
 #include "UObject/Package.h"
 #include "UObject/UObjectHash.h"
-#include "Weapons/RRAutoFireComponent.h"
 #include "Weapons/RRWeapon.h"
 
 namespace RRShooterIntegrationTests

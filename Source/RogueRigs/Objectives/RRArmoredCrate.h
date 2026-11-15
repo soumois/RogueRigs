@@ -23,10 +23,6 @@ class ROGUERIGS_API ARRArmoredCrate : public AActor
 public:
 	ARRArmoredCrate();
 
-	/** Grid crate id (index of ARRArenaGrid crates). */
-	UFUNCTION(BlueprintPure, Category = "Armored Crate")
-	int32 GetCrateId() const { return CrateId; }
-
 	void SetCrateId(int32 InCrateId) { CrateId = InCrateId; }
 
 	/** True once Open ran. */

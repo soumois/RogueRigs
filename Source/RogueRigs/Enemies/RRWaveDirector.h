@@ -475,9 +475,6 @@ struct ROGUERIGS_API FRRWaveDirector
 	 */
 	void SetConsoleExpected(bool bExpected) { bConsoleExpected = bExpected; }
 
-	/** See SetConsoleExpected. */
-	bool IsConsoleExpected() const { return bConsoleExpected; }
-
 	/** The console landed now: records the run time once (later calls are ignored until Reset). */
 	void NotifyConsoleLanded();
 

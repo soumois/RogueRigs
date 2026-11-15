@@ -67,32 +67,13 @@ public:
 	UFUNCTION(BlueprintPure, Category = "HUD|Health")
 	float GetTargetFraction() const { return TargetFraction; }
 
-	/** Fraction (0..1) the damage chunk currently shows; never below GetShownFraction. */
-	UFUNCTION(BlueprintPure, Category = "HUD|Health")
-	float GetChunkFraction() const { return ChunkFraction; }
-
-	/** Hit flash strength (0..1): 0 = base fill colour, 1 = FlashColor. */
-	UFUNCTION(BlueprintPure, Category = "HUD|Health")
-	float GetFlashAlpha() const { return FlashAlpha; }
-
 	/** Fill colour of HealthBar now: lerp(GetBaseFillColor, FlashColor, flash strength). */
 	UFUNCTION(BlueprintPure, Category = "HUD|Health")
 	FLinearColor GetCurrentFillColor() const;
 
-	/** Current shake translation of HealthBarRoot, in slate units (zero when no shake runs). */
-	UFUNCTION(BlueprintPure, Category = "HUD|Health")
-	FVector2D GetShakeOffset() const { return ShakeOffset; }
-
-	/** Current punch render scale Y of HealthBarRoot (1 when no punch runs). */
-	UFUNCTION(BlueprintPure, Category = "HUD|Health")
-	float GetPunchScaleY() const { return PunchScaleY; }
-
 	/** Render transform written on HealthBarRoot: translation = shake offset, scale = (1, punch scale Y); identity once every effect settled. */
 	UFUNCTION(BlueprintPure, Category = "HUD|Health")
 	FWidgetTransform GetBarRootTransform() const;
-
-	/** True while the per-frame bar update is armed (tests: no per-frame work once settled). */
-	bool IsBarUpdateRunning() const { return bBarUpdateRunning; }
 
 protected:
 	/** Bar fill (optional: the class works on a Blueprint without it). Percent = shown fraction, fill colour = GetCurrentFillColor (base colour, flashed on hit). */

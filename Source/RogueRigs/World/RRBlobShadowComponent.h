@@ -72,9 +72,6 @@ public:
 	/** Footprint diameter in uu (X of the footprint; 0 before any SetFootprint call). */
 	float GetFootprintDiameter() const { return FootprintSize.X; }
 
-	/** Footprint in uu (X, Y). */
-	FVector2D GetFootprintSize() const { return FootprintSize; }
-
 	/** Per actor type opacity (before the global multiplier); re-applies the custom primitive data. */
 	void SetShadowOpacity(float InOpacity);
 

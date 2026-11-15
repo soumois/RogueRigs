@@ -43,12 +43,6 @@ public:
 	/** The HUD widget created at BeginPlay; null without a local player or without HUDWidgetClass. */
 	URRHUDWidget* GetHUDWidget() const { return HUDWidget; }
 
-	/** The intermission widget on screen; null outside the intermission or without IntermissionWidgetClass. */
-	URRIntermissionWidget* GetIntermissionWidget() const { return IntermissionWidget; }
-
-	/** The cards shop screen widget on screen; null outside the shop phase or without ShopScreenWidgetClass. */
-	URRShopScreenWidget* GetShopScreenWidget() const { return ShopScreenWidget; }
-
 	/** The loading screen widget on screen; null outside the loading or without LoadingScreenWidgetClass. */
 	URRLoadingScreenWidget* GetLoadingScreenWidget() const { return LoadingScreenWidget; }
 
@@ -57,9 +51,6 @@ public:
 
 	/** Game-only input mode: the main menu leaves the viewport in UI-only mode, which would swallow the move keys in a packaged build. */
 	void RestoreGameInputMode();
-
-	/** True while the HUD widget is hidden by a run transition (intermission or loading, task-207-01). */
-	bool IsHUDHiddenForTransition() const { return bHUDHiddenForTransition; }
 
 	/**
 	 * Pause menu (pause-menu gdd, task-424-03): pauses the game, creates PauseMenuWidgetClass when set (stats snapshot, focus on
@@ -93,9 +84,6 @@ public:
 
 	/** The pause menu widget on screen; null when closed or without PauseMenuWidgetClass. */
 	URRPauseMenuWidget* GetPauseMenuWidget() const { return PauseMenuWidget; }
-
-	/** The run-lost screen on screen (task-484); null before the run is lost or without RunLostWidgetClass. */
-	URRRunLostWidget* GetRunLostWidget() const { return RunLostWidget; }
 
 protected:
 	/**

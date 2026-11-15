@@ -11,7 +11,6 @@
 #include "Player/RRMiner.h"
 #include "Telegraph/RRGroundTelegraphComponent.h"
 #include "Tests/RRTestHarness.h"
-#include "Weapons/RRAutoFireComponent.h"
 #include "Weapons/RRWeapon.h"
 
 namespace RRConsoleTelegraphTests

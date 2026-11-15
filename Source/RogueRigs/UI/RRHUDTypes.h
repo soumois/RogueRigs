@@ -101,7 +101,7 @@ struct FRRAlertBarEvent
 	static bool ListsDiffer(const TArray<FRRAlertBarEvent>& A, const TArray<FRRAlertBarEvent>& B, float PositionTolerance);
 };
 
-/** HUD state of one weapon slot (index 0..MaxWeapons-1): read by GetWeaponSlot, sent by ARRMiner::OnWeaponSlotChanged. */
+/** HUD state of one weapon slot (index 0..MaxWeapons-1): sent by ARRMiner::OnWeaponSlotChanged. */
 USTRUCT(BlueprintType)
 struct ROGUERIGS_API FRRWeaponSlotHUD
 {

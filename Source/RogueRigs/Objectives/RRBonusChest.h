@@ -78,14 +78,6 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Bonus Chest")
 	int32 GetOreChunkCount() const { return OreChunkCount; }
 
-	/** Lock light colour last computed for the current state (written on the LockLight instance when it exists). */
-	UFUNCTION(BlueprintPure, Category = "Bonus Chest|Lock Light")
-	FLinearColor GetLockLightColor() const { return LockLightColor; }
-
-	/** Lock light blink rate (Hz) last computed for the current state and progress; 0 = steady. */
-	UFUNCTION(BlueprintPure, Category = "Bonus Chest|Lock Light")
-	float GetLockLightBlinkRate() const { return LockLightBlinkRate; }
-
 	/** Advances the opening sequence after the completion (ARRConsole::Tick first). */
 	virtual void Tick(float DeltaSeconds) override;
 
@@ -121,10 +113,6 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Bonus Chest|Opening")
 	float GetLidOpenDelay() const { return LidOpenDelay; }
 
-	/** Seconds from the lid opening to the start of the hold at LidPeakAngle (OnLidSlam). */
-	UFUNCTION(BlueprintPure, Category = "Bonus Chest|Opening")
-	float GetLidRiseDuration() const { return LidRiseDuration; }
-
 	/** Point light inside the chest, hidden until the lid opening. */
 	UFUNCTION(BlueprintPure, Category = "Bonus Chest|Opening")
 	UPointLightComponent* GetInnerLight() const { return InnerLight; }
@@ -144,9 +132,6 @@ public:
 	 * Returns how many were still alive: active effects plus the light when it was visible.
 	 */
 	int32 ClearOpeningEffects();
-
-	/** Number of effects spawned by the opening events that are still tracked (alive or not). */
-	int32 GetTrackedOpeningEffectCount() const { return OpeningEffects.Num(); }
 
 	/** Component tag put on every effect the opening events spawned, so a later check can find them without the chest. */
 	static const FName OpeningEffectTag;

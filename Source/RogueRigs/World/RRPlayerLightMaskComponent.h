@@ -33,9 +33,6 @@ public:
 	/** Writes the owner position (and the tunables when bDriveTunables) into the collection instance of the world. */
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 
-	/** The collection this component writes (MPC_PlayerLight by default). */
-	UMaterialParameterCollection* GetParameterCollection() const { return ParameterCollection; }
-
 protected:
 	/** Disables the tick on a dedicated server or without a collection (one warning); otherwise writes once immediately. */
 	virtual void BeginPlay() override;

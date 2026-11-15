@@ -12,7 +12,6 @@
 #include "Enemies/RRHeavy.h"
 #include "Enemies/RRKamikaze.h"
 #include "Enemies/RRShooter.h"
-#include "FlowField/RREnemyMovementComponent.h"
 #include "FlowField/RRFlowFieldSubsystem.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GAS/RRHealthAttributeSet.h"
@@ -20,7 +19,6 @@
 #include "Tests/RRTestHarness.h"
 #include "Tests/RRTestPickupXP.h"
 #include "Tests/RRTestStatsRows.h"
-#include "Weapons/RRAutoFireComponent.h"
 #include "Weapons/RRWeapon.h"
 
 namespace RRHeavyTests

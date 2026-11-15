@@ -5,7 +5,6 @@
 #include "Engine/Texture2D.h"
 #include "Misc/PackageName.h"
 #include "UI/RRIconSettings.h"
-#include "Weapons/RRWeapon.h"
 
 UTexture2D* URRIconLibrary::GetStatIcon(ERRUpgradeStat Stat)
 {
@@ -17,21 +16,6 @@ UTexture2D* URRIconLibrary::GetWeaponIconByName(const FText& WeaponName)
 {
 	const TSoftObjectPtr<UTexture2D>* Icon = GetDefault<URRIconSettings>()->WeaponIcons.Find(WeaponName.ToString().TrimStartAndEnd());
 	return Icon ? LoadIcon(*Icon) : nullptr;
-}
-
-UTexture2D* URRIconLibrary::GetWeaponIconByClass(TSubclassOf<ARRWeapon> WeaponClass)
-{
-	return WeaponClass ? GetWeaponIconByName(ARRWeapon::GetClassDisplayName(WeaponClass)) : nullptr;
-}
-
-UTexture2D* URRIconLibrary::GetUpgradeCardIcon(const FRRUpgradeCard& Card)
-{
-	return Card.IsNewWeapon() ? GetWeaponIconByClass(Card.WeaponClass) : GetStatIcon(Card.Stat);
-}
-
-UTexture2D* URRIconLibrary::GetLockedSlotIcon()
-{
-	return LoadIcon(GetDefault<URRIconSettings>()->LockedSlotIcon);
 }
 
 UTexture2D* URRIconLibrary::LoadIcon(const TSoftObjectPtr<UTexture2D>& Icon)

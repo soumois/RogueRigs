@@ -103,9 +103,6 @@ public:
 	/** Attach for each named button of Owner's widget tree (a missing name is skipped with a log line). */
 	static void AttachNamed(UUserWidget* Owner, const TArray<FName>& ButtonNames, bool bBrightenPlate = true);
 
-	/** Eased hover amount of Button (0 at rest, 1 hovered), or -1 when it is not attached. For tests and probes. */
-	float GetHoverAmount(const UButton* Button) const;
-
 	/** Logs every attached button: owner widget, name, hovered, enabled, eased amount (rr.Debug.ButtonHover). */
 	void LogEntries() const;
 

@@ -44,10 +44,6 @@ public:
 	UFUNCTION(BlueprintPure, Category = "GenTest")
 	bool IsBusy() const { return State != EState::Idle; }
 
-	/** Seed of the layout on screen (accepted seed), 0 before the first load. */
-	UFUNCTION(BlueprintPure, Category = "GenTest")
-	int32 GetCurrentSeed() const { return CurrentSeed; }
-
 	/** The generator test mode of World, or null (another game mode). */
 	static ARRGenTestGameMode* Get(const UWorld* World);
 

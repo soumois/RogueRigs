@@ -306,10 +306,6 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Run|Transition")
 	FString GetLoadingLayoutName() const { return IsLevelLoading() ? LoadingLayoutName : FString(); }
 
-	/** True while the loading started from the main menu New Run (StartNewRun), until OnLevelReady. */
-	UFUNCTION(BlueprintPure, Category = "Run|Transition")
-	bool IsNewRunLoading() const { return IsLevelLoading() && bNewRunLoading; }
-
 	/**
 	 * True when the loading progress is measured (task-379-01): only while loading on the in-world next level preparation path
 	 * (GetLoadingProgress follows the preparation steps). False on New Run and on the map-travel fallback (a map load, progress

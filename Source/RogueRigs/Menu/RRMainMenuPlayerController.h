@@ -27,10 +27,6 @@ public:
 	/** Shows the mouse cursor and enables click events. */
 	ARRMainMenuPlayerController();
 
-	/** Menu widget created at BeginPlay (null without a widget class or for a non-local controller). */
-	UFUNCTION(BlueprintPure, Category = "Menu")
-	URRMainMenuWidget* GetMainMenuWidget() const { return MainMenuWidget; }
-
 	/** Loading screen shown after New Run (null before, or without ARRMainMenuGameMode::LoadingScreenWidgetClass). */
 	UFUNCTION(BlueprintPure, Category = "Menu")
 	URRLoadingScreenWidget* GetLoadingScreenWidget() const { return LoadingScreenWidget; }

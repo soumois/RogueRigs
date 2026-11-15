@@ -2436,12 +2436,6 @@ int32 ARRArenaGrid::GetDepositId(FIntPoint Cell) const
 	return Deposits.IsValidIndex(DepositId) && Deposits[DepositId].CellType == Cells[GetCellIndex(Cell)] ? DepositId : INDEX_NONE;
 }
 
-FName ARRArenaGrid::GetDepositOreId(FIntPoint Cell) const
-{
-	const int32 DepositId = GetDepositId(Cell);
-	return DepositId != INDEX_NONE ? Deposits[DepositId].OreId : NAME_None;
-}
-
 bool ARRArenaGrid::IsTableDepositCell(FIntPoint Cell) const
 {
 	const int32 DepositId = GetDepositId(Cell);

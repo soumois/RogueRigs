@@ -102,13 +102,6 @@ void URRFlowFieldSubsystem::RebuildForNewTerrain()
 	FlushPendingWork();
 }
 
-void URRFlowFieldSubsystem::SetGoalActor(AActor* Goal)
-{
-	GoalActor = Goal;
-	bExplicitGoal = Goal != nullptr;
-	bDirty = true;
-}
-
 bool URRFlowFieldSubsystem::ResolveGridAndGoal()
 {
 	UWorld* World = GetWorld();
@@ -136,7 +129,7 @@ bool URRFlowFieldSubsystem::ResolveGridAndGoal()
 			NewGrid->OnCellDestroyed.AddUniqueDynamic(this, &URRFlowFieldSubsystem::HandleCellDestroyed);
 		}
 	}
-	if (!GoalActor.IsValid() && !bExplicitGoal)
+	if (!GoalActor.IsValid())
 	{
 		if (ARRMiner* FoundMiner = RRWorld::FindLivingMiner(World))
 		{

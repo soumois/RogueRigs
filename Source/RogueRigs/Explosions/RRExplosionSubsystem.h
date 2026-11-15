@@ -137,10 +137,6 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Explosions")
 	float GetVisualHoldSeconds() const { return VisualHoldSeconds; }
 
-	/** Camera shake class played at each resolved explosion (default URRExplosionCameraShake). */
-	UFUNCTION(BlueprintPure, Category = "Explosions")
-	TSubclassOf<UCameraShakeBase> GetExplosionShakeClass() const { return ExplosionShakeClass; }
-
 	/** Uses System as the wall debris effect of this world instead of WallDebrisSystem (null = back to it); for tests. */
 	void SetWallDebrisSystem(UNiagaraSystem* System) { ResolvedWallDebrisSystem = System; }
 

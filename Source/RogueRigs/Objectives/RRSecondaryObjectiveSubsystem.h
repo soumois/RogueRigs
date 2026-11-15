@@ -78,10 +78,6 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Secondary Objective")
 	int32 GetTarget() const { return Target; }
 
-	/** Items placed this level (armored crates: 4). */
-	UFUNCTION(BlueprintPure, Category = "Secondary Objective")
-	int32 GetItemsPlaced() const { return ItemsPlaced; }
-
 	UFUNCTION(BlueprintPure, Category = "Secondary Objective")
 	bool IsCompleted() const { return bCompleted; }
 
@@ -92,10 +88,6 @@ public:
 	/** Counter text: "ARMORED CRATES 0/3"; empty when none. */
 	UFUNCTION(BlueprintPure, Category = "Secondary Objective")
 	FText GetCounterText() const;
-
-	/** Luck the objective gives when finished (row LuckReward). */
-	UFUNCTION(BlueprintPure, Category = "Secondary Objective")
-	float GetLuckReward() const { return LuckReward; }
 
 	/** True once the luck card reached the miner (false when completed without a miner: logged). */
 	bool WasRewardGranted() const { return bRewardGranted; }

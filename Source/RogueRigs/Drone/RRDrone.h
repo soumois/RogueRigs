@@ -119,10 +119,6 @@ public:
 	/** Turns shadow casting off on every primitive component: body, laser arm, antenna, beam, thrusters and Blueprint parts (task-263-01: only rocks cast). */
 	virtual void PostInitializeComponents() override;
 
-	/** Smoothed world speed of the drone written to the thrusters' User.Speed, in uu/s (0 at rest). */
-	UFUNCTION(BlueprintPure, Category = "Drone|Thrusters")
-	float GetThrusterSpeed() const { return ThrusterSpeed; }
-
 	/**
 	 * Sets the miner the drone follows, makes the drone tick after it, seeds the patrol stream from the drone's unique id, picks
 	 * a patrol point and snaps the drone to it (velocity zero). Called by ARRMiner right after spawning the drone. Null stops all
@@ -206,10 +202,6 @@ public:
 	/** Cells being cut, nearest to the miner's front first; empty outside Dig. */
 	UFUNCTION(BlueprintPure, Category = "Drone|Dig")
 	const TArray<FIntPoint>& GetDigCells() const { return DigCells; }
-
-	/** Grid holding the dug cells; null outside Dig. */
-	UFUNCTION(BlueprintPure, Category = "Drone|Dig")
-	ARRArenaGrid* GetDigGrid() const { return DigGrid; }
 
 	/** Direction of the dug arc (unit, Z = 0) given by the last accepted RequestArcDig. */
 	UFUNCTION(BlueprintPure, Category = "Drone|Dig")

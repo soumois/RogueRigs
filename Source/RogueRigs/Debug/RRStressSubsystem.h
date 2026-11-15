@@ -255,9 +255,6 @@ public:
 	/** True while a run is active. */
 	bool IsRunning() const { return bRunning; }
 
-	/** Results of the last (or current) run, one entry per finished step. */
-	const TArray<FRRStressStepResult>& GetResults() const { return Results; }
-
 	/**
 	 * Robot class named by Name: a spawnable class of an ARREnemySpawner whose name contains Name (case insensitive), else a
 	 * class path loaded with LoadClass. Empty Name = default chaser class. Null when none matches.

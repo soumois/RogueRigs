@@ -182,18 +182,12 @@ public:
 	 */
 	void SetArrivalEnabled(bool bEnabled) { bArrivalEnabled = bEnabled; }
 
-	/** True when the arrival extractor is placed at level start (SetArrivalEnabled). */
-	bool IsArrivalEnabled() const { return bArrivalEnabled; }
-
 	/**
 	 * Turns the arrival footprint clear (task-372-01) on or off; on by default. Off: the arrival extractor is still placed but the
 	 * blocks under it stay (task-371 behaviour). The automation test worlds turn it off (RRTestHarness::FTestWorld) so the
 	 * scenes they build next to the miner are not cleared; the extraction landing clear is not affected.
 	 */
 	void SetArrivalClearsFootprint(bool bClears) { bArrivalClearsFootprint = bClears; }
-
-	/** True when the arrival placement clears the blocks of its footprint (SetArrivalClearsFootprint). */
-	bool DoesArrivalClearFootprint() const { return bArrivalClearsFootprint; }
 
 	/** Alert value in [0, 1]. */
 	UFUNCTION(BlueprintPure, Category = "RunFlow")
@@ -257,10 +251,6 @@ public:
 	/** The bonus chest of this level (null before its drop or when disabled). */
 	UFUNCTION(BlueprintPure, Category = "RunFlow")
 	ARRBonusChest* GetBonusChest() const { return BonusChest; }
-
-	/** True once the alert reached the bonus chest threshold (the chest drops, or its drop is being retried). */
-	UFUNCTION(BlueprintPure, Category = "RunFlow")
-	bool IsBonusChestTriggered() const { return bBonusChestTriggered; }
 
 	/** Kills counted so far (those that added alert time or arrived while paused). */
 	UFUNCTION(BlueprintPure, Category = "RunFlow")
@@ -818,9 +808,6 @@ protected:
 
 	/** True once OnExtractionReady fired. */
 	bool bExtractionReady = false;
-
-	/** True once the alert reached the bonus chest threshold. */
-	bool bBonusChestTriggered = false;
 
 	/** True once the "no chest cell" warning was logged. */
 	bool bBonusChestFailureLogged = false;

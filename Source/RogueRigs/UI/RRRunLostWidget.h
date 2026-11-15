@@ -47,14 +47,6 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Run Lost")
 	void FinishAppearance();
 
-	/** Skip request: during the appearance jumps to its end state, calls OnSkipAppearanceRequested and returns true; false once it finished. */
-	UFUNCTION(BlueprintCallable, Category = "Run Lost")
-	bool RequestSkipAppearance();
-
-	/** True once FinishAppearance ran for the shown recap. */
-	UFUNCTION(BlueprintPure, Category = "Run Lost")
-	bool IsAppearanceFinished() const { return bAppearanceFinished; }
-
 	/**
 	 * Desaturation of the level behind the screen, 0 (full colour) to 1 (grey): sets the colour saturation of the owning player's
 	 * view target camera post process (the paused level keeps rendering). False without a camera.

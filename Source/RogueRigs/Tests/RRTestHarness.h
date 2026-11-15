@@ -232,8 +232,7 @@ namespace RRTestHarness
 	using namespace RRTestAccess;
 
 	/**
-	 * SpawnMiner hook: the miner starts with the burst rifle only (shotgun entries removed from StartingWeapons, no guaranteed
-	 * class). For tests whose seeded draws or counts were measured with a single weapon (upgrade rules).
+	 * SpawnMiner hook: the miner starts with the burst rifle only (shotgun entries removed from StartingWeapons). For tests whose seeded draws or counts were measured with a single weapon (upgrade rules).
 	 */
 	inline void KeepRifleOnly(ARRMiner* Miner)
 	{
@@ -241,7 +240,6 @@ namespace RRTestHarness
 		{
 			return !Entry || Entry->IsChildOf(ARRShotgun::StaticClass());
 		});
-		FMinerAccess::GuaranteedWeaponClassesOf(Miner).Reset();
 		// Seeded offers of these tests were measured without new-weapon cards (task-024-04 adds them).
 		FUpgradeAccess::WeaponCardLevelIntervalOf(Miner->GetUpgrades()) = 0;
 	}

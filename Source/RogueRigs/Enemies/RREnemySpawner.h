@@ -318,10 +318,6 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Spawner")
 	void SetSpawningHeld(bool bInHeld) { bSpawningHeld = bInHeld; }
 
-	/** True while SetSpawningHeld(true) holds the timed spawning. */
-	UFUNCTION(BlueprintPure, Category = "Spawner")
-	bool IsSpawningHeld() const { return bSpawningHeld; }
-
 	/** True when the spawner runs on its own: bEnabled, not held (SetSpawningHeld) and rr.Spawner.Enabled != 0. */
 	UFUNCTION(BlueprintPure, Category = "Spawner")
 	bool IsSpawningEnabled() const;
@@ -387,9 +383,6 @@ public:
 
 	/** Forces the run heading to Direction (tests); a zero Direction means standing still. */
 	void SetHeadingOverride(const FVector2D& Direction);
-
-	/** Returns to the heading measured from the miner's movement. */
-	void ClearHeadingOverride() { bHasHeadingOverride = false; }
 
 	// --- Recycling ---
 

@@ -115,11 +115,6 @@ bool URRIntermissionShopSubsystem::GetSlot(int32 SlotIndex, FRRShopSlot& OutSlot
 	return true;
 }
 
-int32 URRIntermissionShopSubsystem::GetSlotPrice(int32 SlotIndex) const
-{
-	return Slots.IsValidIndex(SlotIndex) ? Slots[SlotIndex].Price : 0;
-}
-
 bool URRIntermissionShopSubsystem::IsSlotEmpty(int32 SlotIndex) const
 {
 	return !Slots.IsValidIndex(SlotIndex) || Slots[SlotIndex].bSold;

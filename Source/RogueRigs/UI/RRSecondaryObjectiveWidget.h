@@ -22,14 +22,6 @@ class ROGUERIGS_API URRSecondaryObjectiveWidget : public URRHUDPanelWidget
 	GENERATED_BODY()
 
 public:
-	/** Text the counter shows now (empty when none). */
-	UFUNCTION(BlueprintPure, Category = "HUD|Secondary Objective")
-	FText GetShownCounter() const { return ShownCounter; }
-
-	/** True while the completion banner is shown. */
-	UFUNCTION(BlueprintPure, Category = "HUD|Secondary Objective")
-	bool IsBannerShown() const { return bBannerShown; }
-
 	/** Banner text for Label and LuckReward ("ARMORED CRATES COMPLETE  +3 LUCK"). */
 	static FText MakeBannerText(const FText& Label, float LuckReward);
 
@@ -80,5 +72,4 @@ protected:
 	TWeakObjectPtr<URRSecondaryObjectiveSubsystem> BoundObjective;
 	FTimerHandle BannerTimer;
 	FText ShownCounter;
-	bool bBannerShown = false;
 };

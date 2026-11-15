@@ -38,9 +38,6 @@ public:
 	void InitShot(ARRShooter* InShooter, const FVector& Origin, const FVector& Center, float InZoneRadius, float InZoneDelay, bool bInLobbed,
 		float StraightSpeed, float InLobApexHeight);
 
-	/** Shooter that fired it (null once gone). */
-	ARRShooter* GetShooter() const { return Shooter.Get(); }
-
 	/** Zone centre on the floor. */
 	UFUNCTION(BlueprintPure, Category = "Elite Shell")
 	FVector GetZoneCenter() const { return ZoneCenter; }
@@ -49,10 +46,6 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Elite Shell")
 	float GetZoneRadius() const { return ZoneRadius; }
 
-	/** Seconds from the shot to the impact. */
-	UFUNCTION(BlueprintPure, Category = "Elite Shell")
-	float GetZoneDelay() const { return ZoneDelay; }
-
 	/** Seconds from the shot to the shell leaving the muzzle (0 when lobbed). */
 	UFUNCTION(BlueprintPure, Category = "Elite Shell")
 	float GetLaunchDelay() const { return LaunchDelay; }
@@ -60,10 +53,6 @@ public:
 	/** True for the arc over the rock (no line of sight at the shot). */
 	UFUNCTION(BlueprintPure, Category = "Elite Shell")
 	bool IsLobbed() const { return bLobbed; }
-
-	/** True once the shell left the muzzle. */
-	UFUNCTION(BlueprintPure, Category = "Elite Shell")
-	bool IsLaunched() const { return bLaunched; }
 
 	/** Zone progress in [0, 1]: 0 at the shot, 1 at the impact. */
 	UFUNCTION(BlueprintPure, Category = "Elite Shell")
@@ -77,9 +66,6 @@ public:
 
 	/** The danger zone signal. */
 	URRGroundTelegraphComponent* GetGroundTelegraph() const { return GroundTelegraph; }
-
-	/** The flying shell. */
-	UStaticMeshComponent* GetShellMesh() const { return ShellMesh; }
 
 	/** Advances the zone, the launch, the flight and the impact. */
 	virtual void Tick(float DeltaSeconds) override;

@@ -10,7 +10,6 @@
 #include "Algo/AnyOf.h"
 #include "Algo/Reverse.h"
 #include "Enemies/RRChaser.h"
-#include "FlowField/RREnemyMovementComponent.h"
 #include "Enemies/RREnemySpawner.h"
 #include "Enemies/RRHeavy.h"
 #include "Enemies/RRKamikaze.h"
@@ -22,7 +21,6 @@
 #include "Objectives/RRRunFlowSubsystem.h"
 #include "Tests/RRTestAccess.h"
 #include "Tests/RRTestHarness.h"
-#include "Weapons/RRAutoFireComponent.h"
 #include "Weapons/RRWeapon.h"
 
 namespace RRRecyclingTests

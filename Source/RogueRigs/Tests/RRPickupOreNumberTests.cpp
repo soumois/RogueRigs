@@ -14,7 +14,6 @@
 #include "Settings/RRGameUserSettings.h"
 #include "Tests/RRTestHarness.h"
 #include "Tests/RRTestStatsRows.h"
-#include "Weapons/RRAutoFireComponent.h"
 #include "Weapons/RRWeapon.h"
 
 namespace RRPickupOreNumberTests

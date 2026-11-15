@@ -225,9 +225,6 @@ public:
 	 */
 	void SetSpawnAtRest(bool bInSpawnAtRest) { bSpawnAtRest = bInSpawnAtRest; }
 
-	/** True when the current or next life starts at rest (SetSpawnAtRest). */
-	bool IsSpawnAtRest() const { return bSpawnAtRest; }
-
 	/**
 	 * Makes this life a secondary objective item (task-558, black box data chip): InType is the ERRSecondaryObjectiveType value
 	 * whose counter Collect advances (URRSecondaryObjectiveSubsystem::ReportItemDone); 0 = none. Call before the life starts

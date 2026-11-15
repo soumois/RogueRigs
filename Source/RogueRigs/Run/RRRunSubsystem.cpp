@@ -306,11 +306,6 @@ TSharedPtr<const FRRLayoutData> URRRunSubsystem::WaitForPreparedLayout(int32 InL
 	return GetPreparedLayout(InLevelIndex);
 }
 
-void URRRunSubsystem::SetLayoutProvider(TSharedPtr<IRRLayoutProvider> InProvider)
-{
-	LayoutProvider = InProvider ? InProvider : MakeDefaultLayoutProvider();
-}
-
 int32 URRRunSubsystem::DeriveLevelSeed(int32 InRunSeed, int32 InLevelIndex)
 {
 	// Integer mix of (run seed, level): stable across platforms and builds; kept under 1e9 so the search (seed + k) cannot overflow.

@@ -12,7 +12,6 @@
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "FlowField/RRFlowFieldSubsystem.h"
-#include "Grid/RRArenaGrid.h"
 #include "Enemies/RRWaveDirector.h"
 #include "Kismet/GameplayStatics.h"
 #include "GameFramework/PlayerController.h"
@@ -188,7 +187,6 @@ void URRRunFlowSubsystem::TickRunFlow(float DeltaTime)
 	// Bonus chest: once per level at its threshold, optional (nothing pauses); retried every tick until a cell qualifies.
 	if (!bExtractionReady && !BonusChest && Config.BonusChestAlertThreshold > 0.f && GetAlert() >= Config.BonusChestAlertThreshold)
 	{
-		bBonusChestTriggered = true;
 		DropBonusChest();
 	}
 	BroadcastAlertIfChanged();
@@ -1293,7 +1291,6 @@ void URRRunFlowSubsystem::ResetForNextLevel()
 	bConsoleTriggered = false;
 	bConsoleDone = false;
 	bExtractionReady = false;
-	bBonusChestTriggered = false;
 	bBonusChestFailureLogged = false;
 	bRunEnded = false;
 	bRunSucceeded = false;

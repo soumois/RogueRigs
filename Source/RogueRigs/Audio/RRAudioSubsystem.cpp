@@ -259,18 +259,6 @@ void URRAudioSubsystem::PruneActive(TArray<TWeakObjectPtr<UAudioComponent>>& Act
 	});
 }
 
-int32 URRAudioSubsystem::GetActiveCount(FName Event)
-{
-	const FRRSoundEventRow* Row = GetDefault<URRAudioSettings>()->FindRow(Event);
-	TArray<TWeakObjectPtr<UAudioComponent>>* Active = Row ? ActivePlays.Find(Row->Event) : nullptr;
-	if (Active == nullptr)
-	{
-		return 0;
-	}
-	PruneActive(*Active);
-	return Active->Num();
-}
-
 UAudioComponent* URRAudioSubsystem::Play(const UObject* WorldContextObject, FName Event, const FVector* Location, const FRRDistanceSound* Distance)
 {
 	return PlayInternal(WorldContextObject, Event, Location, Distance, /*bLoopStart*/ false);

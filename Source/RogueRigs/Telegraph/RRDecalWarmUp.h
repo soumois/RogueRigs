@@ -40,9 +40,6 @@ public:
 	/** Adds Material to the warmed set and (re)starts the warm-up draw; ignored when it is already in the set. */
 	void AddMaterial(UMaterialInterface* Material);
 
-	/** True while warm-up decals exist (until WarmUpSeconds of camera time have passed since the last added material). */
-	bool IsWarmingUp() const { return Decals.Num() > 0; }
-
 	/** Materials warmed in this world (kept referenced for the world's life). */
 	const TArray<TObjectPtr<UMaterialInterface>>& GetWarmedMaterials() const { return Materials; }
 

@@ -89,9 +89,6 @@ public:
 	/** Clears the counters of LogStats. */
 	void ResetStats() { Stats.Reset(); }
 
-	/** Plays of the row of Event active now (stopped and finished ones pruned). */
-	int32 GetActiveCount(FName Event);
-
 	/** Called by the input pre-processor on a left press at a screen position. */
 	void HandleMousePress(const FVector2D& ScreenPosition);
 

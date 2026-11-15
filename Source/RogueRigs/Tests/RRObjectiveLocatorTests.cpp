@@ -12,7 +12,6 @@
 #include "Tests/RRTestHarness.h"
 #include "Tests/RRTestHUDWidget.h"
 #include "UObject/StrongObjectPtr.h"
-#include "Weapons/RRAutoFireComponent.h"
 #include "Weapons/RRWeapon.h"
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRRHUDObjectiveLocatorTest, "RogueRigs.HUD.ObjectiveLocator",

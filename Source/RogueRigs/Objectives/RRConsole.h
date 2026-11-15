@@ -131,9 +131,6 @@ public:
 	/** Look the console takes in State (LockedVisual, IdleVisual, HackingVisual, CompleteVisual). */
 	const FRRConsoleStateVisual& GetStateVisual(ERRConsoleState State) const;
 
-	/** Antenna head found by name at the first visual refresh (null when the Blueprint has none, or before it ran). */
-	UStaticMeshComponent* GetAntennaHead() const { return AntennaHeadComp; }
-
 	/** Current state. */
 	UFUNCTION(BlueprintPure, Category = "Console")
 	ERRConsoleState GetConsoleState() const { return ConsoleState; }
@@ -145,10 +142,6 @@ public:
 	/** True once the hack completed. */
 	UFUNCTION(BlueprintPure, Category = "Console")
 	bool IsComplete() const { return ConsoleState == ERRConsoleState::Complete; }
-
-	/** True when no marked rock remains and the hack is not complete. */
-	UFUNCTION(BlueprintPure, Category = "Console")
-	bool IsHackable() const { return MarkedRocks.IsEmpty() && !IsComplete(); }
 
 	/** Marked rocks still standing. */
 	UFUNCTION(BlueprintPure, Category = "Console")

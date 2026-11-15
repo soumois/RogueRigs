@@ -51,9 +51,6 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Shield Chaser")
 	FVector GetShieldDebrisDirection() const;
 
-	/** Horizontal unit travel direction of the hit that broke the shield this life; zero when none was recorded. */
-	const FVector& GetShieldBreakDirection() const { return ShieldBreakDirection; }
-
 protected:
 	/** Binds the health set's OnShieldBroken (after the base applied the CSV shield). */
 	virtual void BeginPlay() override;

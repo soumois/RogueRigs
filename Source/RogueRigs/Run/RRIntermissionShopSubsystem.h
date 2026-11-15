@@ -79,25 +79,9 @@ public:
 	/** Closes the shop: offer cleared, run flow unbound, OnShopChanged when it was open. */
 	void CloseShop();
 
-	/** True between OpenShop and CloseShop (the intermission). */
-	UFUNCTION(BlueprintPure, Category = "Run|Shop")
-	bool IsShopOpen() const { return bShopOpen; }
-
-	/** Slots of the offer in display order (ShopCardCount entries, fewer only when the upgrade pool is smaller); empty when closed. */
-	UFUNCTION(BlueprintPure, Category = "Run|Shop")
-	const TArray<FRRShopSlot>& GetShopSlots() const { return Slots; }
-
-	/** Number of slots of the current offer (0 when closed). */
-	UFUNCTION(BlueprintPure, Category = "Run|Shop")
-	int32 GetSlotCount() const { return Slots.Num(); }
-
 	/** Slot SlotIndex in OutSlot; false (OutSlot default) when out of range. */
 	UFUNCTION(BlueprintPure, Category = "Run|Shop")
 	bool GetSlot(int32 SlotIndex, FRRShopSlot& OutSlot) const;
-
-	/** Ore price of slot SlotIndex; 0 when out of range. */
-	UFUNCTION(BlueprintPure, Category = "Run|Shop")
-	int32 GetSlotPrice(int32 SlotIndex) const;
 
 	/** True when slot SlotIndex was bought (empty slot) or is out of range. */
 	UFUNCTION(BlueprintPure, Category = "Run|Shop")

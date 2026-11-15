@@ -68,8 +68,7 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FRROnWeaponSlotChangedSignature, in
  * through NotifyPickupCollected, which broadcasts OnPickupCollected; no pickup effect here. XP and level live in its
  * URRProgressionComponent (GetProgression; XP pickups call AddXP on it). Upgrade offers and picked upgrades live in its
  * URRUpgradeComponent (GetUpgrades); the level-up flow (heal, effect, paused choice screens) in its URRLevelUpComponent
- * (GetLevelUp). Weapons: at BeginPlay each class of StartingWeapons, then each GuaranteedWeaponClasses entry no
- * StartingWeapons entry provides (default: none), is spawned (owner: the miner), attached (mesh socket ARRWeapon::GetHandSocketName
+ * (GetLevelUp). Weapons: at BeginPlay each class of StartingWeapons is spawned (owner: the miner), attached (mesh socket ARRWeapon::GetHandSocketName
  * when set and present on the mesh, else WeaponAttachSocketName, or the capsule at WeaponAttachOffset when that is None too) and acquired (ARRWeapon::Acquire); they are destroyed at EndPlay.
  * Collision: the capsule overlaps the Projectile channel (never blocked by any projectile; projectiles still get
  * overlap events) and ignores its weapons when moving. No dash or item logic.
@@ -131,10 +130,6 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Miner|Aim")
 	bool IsUsingMouseAim() const { return bUsingMouseAim; }
 
-	/** Aim laser from the rifle Muzzle along the aim (default subobject, task-415-02). */
-	UFUNCTION(BlueprintPure, Category = "Miner|Aim")
-	URRAimIndicatorComponent* GetAimIndicator() const { return AimIndicator; }
-
 	/** The helper drone spawned at BeginPlay (null if DroneClass is unset or the spawn failed). */
 	UFUNCTION(BlueprintPure, Category = "Miner|Drone")
 	ARRDrone* GetDrone() const { return Drone; }
@@ -162,7 +157,7 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Miner|Dig")
 	ARRArenaGrid* GetArenaGrid() const { return ArenaGrid; }
 
-	/** Weapons spawned from StartingWeapons then GuaranteedWeaponClasses, then by AddWeapon, in acquisition order (failed spawns skipped). */
+	/** Weapons spawned from StartingWeapons, then by AddWeapon, in acquisition order (failed spawns skipped). */
 	const TArray<TObjectPtr<ARRWeapon>>& GetWeapons() const { return Weapons; }
 
 	/**
@@ -221,9 +216,6 @@ public:
 
 	/** Ends the debug aim override: mouse or stick aim resumes on the next input or tick. */
 	void ClearDebugAimOverride();
-
-	/** True while a debug aim override (rr.Debug.Aim) fixes the aim. */
-	bool HasDebugAimOverride() const { return bDebugAimOverride; }
 
 	/** Current PickupRadius attribute in uu (collection radius of XP, ore and heal pickups); 0 when the attribute set is missing. */
 	UFUNCTION(BlueprintPure, Category = "Miner|Pickup")
@@ -342,7 +334,7 @@ protected:
 	void SpawnDrone();
 
 	/**
-	 * Spawns each class of StartingWeapons, then each GuaranteedWeaponClasses entry not provided by StartingWeapons, at the miner (owner and instigator: this miner), attaches it (mesh socket
+	 * Spawns each class of StartingWeapons at the miner (owner and instigator: this miner), attaches it (mesh socket
 	 * the weapon hand socket, else WeaponAttachSocketName, or the capsule at WeaponAttachOffset when None), makes the capsule ignore it when moving and calls Acquire (AddWeapon).
 	 */
 	void SpawnStartingWeapons();
@@ -502,14 +494,6 @@ protected:
 	/** Weapon classes spawned, attached and acquired at BeginPlay, in order (Blueprint subclasses of ARRWeapon). */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Miner|Weapons")
 	TArray<TSubclassOf<ARRWeapon>> StartingWeapons;
-
-	/**
-	 * Weapon classes the miner always starts with: after StartingWeapons, each class here is spawned, attached and acquired
-	 * unless an entry of StartingWeapons is that class or a subclass. Default: empty (since task-024-04 the miner starts with
-	 * the burst rifle only; the other weapons come from new-weapon cards).
-	 */
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Miner|Weapons")
-	TArray<TSubclassOf<ARRWeapon>> GuaranteedWeaponClasses;
 
 	/**
 	 * Weapons of the run (burst rifle, shotgun, turret launcher), offered by new-weapon cards while not owned and fewer than

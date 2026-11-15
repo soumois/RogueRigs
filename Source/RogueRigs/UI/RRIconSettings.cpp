@@ -3,7 +3,6 @@
 #include "UI/RRIconSettings.h"
 
 #include "Engine/Texture2D.h"
-#include "Weapons/RRWeapon.h"
 
 namespace RRIconSettingsDefaults
 {

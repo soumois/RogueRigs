@@ -68,28 +68,9 @@ public:
 	/** Hides the laser at once (miner death). The next RefreshIndicator shows it again only while the miner is alive. */
 	void HideIndicator();
 
-	/** True while drawn. */
-	UFUNCTION(BlueprintPure, Category = "Aim Indicator")
-	bool IsIndicatorShown() const;
-
-	/** The plane drawing the laser (created at BeginPlay; null before it or without mesh or material). Absolute transform. */
-	UFUNCTION(BlueprintPure, Category = "Aim Indicator")
-	UStaticMeshComponent* GetLaserMesh() const { return LaserMesh; }
-
-	/** Search bound in uu of the block and robot checks (TraceReach): the length with no block and no robot on the aim line, past the screen edge. */
-	UFUNCTION(BlueprintPure, Category = "Aim Indicator")
-	float GetTraceReach() const { return TraceReach; }
-
 	/** Laser length in uu from the Muzzle at the last refresh (TraceReach before the first one). */
 	UFUNCTION(BlueprintPure, Category = "Aim Indicator")
 	float GetLaserLength() const { return LaserLength; }
-
-	/** World location the laser started from at the last refresh (the hand weapon Muzzle). */
-	UFUNCTION(BlueprintPure, Category = "Aim Indicator")
-	FVector GetLaserOrigin() const { return LaserOrigin; }
-
-	/** The dynamic instance the parameters are written to (null without a material). */
-	UMaterialInstanceDynamic* GetIndicatorMaterialInstance() const { return IndicatorMaterialInstance; }
 
 protected:
 	/** Loads Path into Cache, again only when the path changed or the cached asset is gone; a missing asset logs one warning per run naming What. */
@@ -168,8 +149,6 @@ protected:
 	/** Laser length in uu at the last refresh. */
 	float LaserLength = 0.f;
 
-	/** Laser start (world) at the last refresh. */
-	FVector LaserOrigin = FVector::ZeroVector;
 
 	/** Plane component drawing the laser (transient, created at BeginPlay). */
 	UPROPERTY(Transient)

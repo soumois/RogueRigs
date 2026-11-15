@@ -13,17 +13,8 @@ URREnemyMovementComponent::URREnemyMovementComponent()
 	PathProviderClass = URRFlowFieldSubsystem::StaticClass();
 }
 
-void URREnemyMovementComponent::SetPathProvider(TScriptInterface<IRRPathProvider> Provider)
-{
-	OverrideProvider = Provider;
-}
-
 IRRPathProvider* URREnemyMovementComponent::ResolveProvider()
 {
-	if (IRRPathProvider* Override = OverrideProvider.GetInterface())
-	{
-		return Override;
-	}
 	UClass* ProviderClass = *PathProviderClass;
 	UWorld* World = GetWorld();
 	if (!ProviderClass || !World)

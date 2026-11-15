@@ -1,6 +1,7 @@
 // Rogue Rigs - automation tests of the pickup motion and the kamikaze flare (RogueRigs.Pickups.Motion*, RogueRigs.Kamikaze.FlareTiming, RogueRigs.DamageNumbers.CrowdStacking): task-027-01.
 
 #include "CoreMinimal.h"
+#include "GAS/RRAbilitySystemComponent.h"
 #include "Misc/AutomationTest.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
@@ -15,7 +16,6 @@
 #include "Enemies/RRShooter.h"
 #include "EngineUtils.h"
 #include "GameFramework/PlayerController.h"
-#include "GAS/RRAbilitySystemComponent.h"
 #include "GAS/RRPlayerAttributeSet.h"
 #include "Kismet/GameplayStatics.h"
 #include "Pickups/RRPickup.h"

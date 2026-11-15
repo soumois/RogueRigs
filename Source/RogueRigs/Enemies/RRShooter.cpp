@@ -93,15 +93,6 @@ float ARRShooter::GetLaserLength() const
 	return Grid ? Grid->GetClearDistance(Origin, Point - Origin, Distance) : Distance;
 }
 
-float ARRShooter::GetAimProgress() const
-{
-	if (State != ERRShooterState::Aim)
-	{
-		return 0.f;
-	}
-	return Stats.WindUp > 0.f ? static_cast<float>(FMath::Clamp(GetTimeInState() / Stats.WindUp, 0.0, 1.0)) : 1.f;
-}
-
 bool ARRShooter::IsOnScreen() const
 {
 	FBox2D Rectangle(ForceInit);

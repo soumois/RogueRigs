@@ -2,13 +2,13 @@
 // (each after the barrel fuse since task-114-01).
 
 #include "CoreMinimal.h"
+#include "Grid/RRBarrelSource.h"
 #include "Misc/AutomationTest.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
 
 #include "EngineUtils.h"
 #include "Explosions/RRExplosionSubsystem.h"
-#include "Grid/RRBarrelSource.h"
 #include "Projectiles/RRProjectile.h"
 #include "AbilitySystemComponent.h"
 #include "Tests/RRTestEventRecorder.h"

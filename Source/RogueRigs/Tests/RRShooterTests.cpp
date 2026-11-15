@@ -1,6 +1,7 @@
 // Rogue Rigs - automation tests of the shooter (RogueRigs.Shooter.*): CSV stats, approach then aim and fire cadence, on-screen gating, repositioning for line of sight, holding when approached, robot shots on rock and through robots, spawner share.
 
 #include "CoreMinimal.h"
+#include "FlowField/RREnemyMovementComponent.h"
 #include "Misc/AutomationTest.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
@@ -12,7 +13,6 @@
 #include "Enemies/RRKamikaze.h"
 #include "Enemies/RRShooter.h"
 #include "EngineUtils.h"
-#include "FlowField/RREnemyMovementComponent.h"
 #include "FlowField/RRFlowFieldSubsystem.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GAS/RRHealthAttributeSet.h"

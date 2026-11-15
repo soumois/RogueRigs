@@ -19,7 +19,6 @@
 #include "Grid/RRArenaGrid.h"
 #include "HAL/IConsoleManager.h"
 #include "Objectives/RRRunFlowSubsystem.h"
-#include "Pickups/RRPickup.h"
 #include "Pool/RRActorPoolSubsystem.h"
 #include "RogueRigs.h"
 

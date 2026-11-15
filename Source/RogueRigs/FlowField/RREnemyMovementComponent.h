@@ -13,7 +13,7 @@
  * direct path (also used inside the goal cell, where the provider direction is zero); otherwise the provider direction.
  * An optional owner filter (SetDirectionFilter) may then reshape the direction.
  * The direction goes to APawn::AddMovementInput (scale 1): speed and acceleration stay with the pawn's movement component.
- * Provider: SetPathProvider, else the world subsystem or owner component of class PathProviderClass (default the flow field).
+ * Provider: the world subsystem or owner component of class PathProviderClass (default the flow field).
  */
 UCLASS(ClassGroup = (RogueRigs), meta = (BlueprintSpawnableComponent))
 class ROGUERIGS_API URREnemyMovementComponent : public UActorComponent
@@ -26,10 +26,6 @@ public:
 
 	/** Asks the provider for a direction and adds it as movement input to the owning pawn. */
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
-
-	/** Overrides the provider (null returns to PathProviderClass). */
-	UFUNCTION(BlueprintCallable, Category = "EnemyMovement")
-	void SetPathProvider(TScriptInterface<IRRPathProvider> Provider);
 
 	/** Starts or stops adding movement input (e.g. stun, attack wind-up). */
 	UFUNCTION(BlueprintCallable, Category = "EnemyMovement")
@@ -46,10 +42,6 @@ public:
 	UFUNCTION(BlueprintPure, Category = "EnemyMovement")
 	bool HasArrived() const { return bArrived; }
 
-	/** Direction added on the last tick (zero when none). */
-	UFUNCTION(BlueprintPure, Category = "EnemyMovement")
-	FVector GetLastMoveDirection() const { return LastMoveDirection; }
-
 	/** Distance to the goal (2D, uu) under which the pawn stops. */
 	float GetArrivalDistance() const { return ArrivalDistance; }
 
@@ -64,7 +56,7 @@ public:
 	void SetDirectionFilter(TFunction<FVector(const FVector&, const FVector&)> InFilter) { DirectionFilter = MoveTemp(InFilter); }
 
 protected:
-	/** The active provider: the override, else the PathProviderClass world subsystem or owner component; null when none. */
+	/** The active provider: the PathProviderClass world subsystem or owner component; null when none. */
 	IRRPathProvider* ResolveProvider();
 
 	/** Class of the default provider: a world subsystem or an actor component implementing IRRPathProvider. */
@@ -82,10 +74,6 @@ protected:
 	/** True while the component adds movement input. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "EnemyMovement")
 	bool bMovementEnabled = true;
-
-	/** Provider set with SetPathProvider; overrides PathProviderClass. */
-	UPROPERTY(Transient)
-	TScriptInterface<IRRPathProvider> OverrideProvider;
 
 	/** True when the last tick found the pawn within ArrivalDistance. */
 	bool bArrived = false;

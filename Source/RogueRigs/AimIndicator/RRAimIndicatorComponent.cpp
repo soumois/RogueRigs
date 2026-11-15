@@ -128,11 +128,6 @@ void URRAimIndicatorComponent::EndPlay(const EEndPlayReason::Type EndPlayReason)
 	Super::EndPlay(EndPlayReason);
 }
 
-bool URRAimIndicatorComponent::IsIndicatorShown() const
-{
-	return LaserMesh && LaserMesh->IsVisible();
-}
-
 void URRAimIndicatorComponent::ApplyParameters()
 {
 	if (!IndicatorMaterialInstance)
@@ -236,8 +231,6 @@ void URRAimIndicatorComponent::RefreshIndicator()
 		HideIndicator();
 		return;
 	}
-	LaserOrigin = Origin;
-
 	const FVector Forward = Miner->GetAimDirection().GetSafeNormal2D(UE_SMALL_NUMBER, FVector::ForwardVector);
 
 	// No length cap (task-468): the nearer of the first block cell (rock, ore, barrel; the arena border is rock) and the first

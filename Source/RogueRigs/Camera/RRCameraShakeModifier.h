@@ -29,9 +29,6 @@ public:
 	/** Applies every active shake, then clamps the summed translation offset to MaxSummedTranslation. */
 	virtual bool ModifyCamera(float DeltaTime, FMinimalViewInfo& InOutPOV) override;
 
-	/** Cap on the length of the summed translation offset in uu. */
-	float GetMaxSummedTranslation() const { return MaxSummedTranslation; }
-
 	/** Scale factor a located shake keeps at its max distance (1 at the epicenter, linear in between). */
 	float GetEdgeFalloffScale() const { return EdgeFalloffScale; }
 

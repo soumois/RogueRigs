@@ -80,7 +80,7 @@ void URRHealthAttributeSet::PostGameplayEffectExecute(const FGameplayEffectModCa
 
 			// Single death (sys-damage step 6): only the hit taking Health from above 0 to 0, only once per State.Dead.
 			UAbilitySystemComponent* OwnerASC = GetOwningAbilitySystemComponent();
-			const bool bDied = bDeathEnabled && OwnerASC && HealthBefore > 0.f && GetHealth() <= 0.f
+			const bool bDied = OwnerASC && HealthBefore > 0.f && GetHealth() <= 0.f
 				&& !OwnerASC->HasMatchingGameplayTag(RRGameplayTags::State_Dead);
 			if (bDied)
 			{

@@ -29,7 +29,7 @@ struct ROGUERIGS_API FRRLayoutRequest
 /**
  * Source of level layouts. URRRunSubsystem calls BuildLayout on a worker thread (UE::Tasks), so an implementation must be
  * thread-safe: no UObject access, no game-thread state, only the request and data captured at construction. The returned
- * layout is invalid (FRRLayoutData::Error set) on failure. Installed with URRRunSubsystem::SetLayoutProvider.
+ * layout is invalid (FRRLayoutData::Error set) on failure. URRRunSubsystem picks FRRGeneratorLayoutProvider or FRRJsonLayoutProvider (URRRunSettings::bGenerateRunLayouts).
  */
 class ROGUERIGS_API IRRLayoutProvider
 {

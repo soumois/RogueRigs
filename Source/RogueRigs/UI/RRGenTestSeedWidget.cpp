@@ -36,8 +36,3 @@ void URRGenTestSeedWidget::SetLine(const FString& Text, const FLinearColor& Colo
 		LineText->SetColorAndOpacity(FSlateColor(Color));
 	}
 }
-
-FString URRGenTestSeedWidget::GetLine() const
-{
-	return LineText ? LineText->GetText().ToString() : FString();
-}

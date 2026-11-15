@@ -74,9 +74,6 @@ public:
 	 */
 	int32 GetRunKillCount(const UWorld* World) const;
 
-	/** The current (or last) run record. */
-	const FRRRunLogRecord& GetRunRecord() const { return Run; }
-
 	/** Run-log name of a level outcome (extracted, death, missed_shuttle). */
 	static FString GetLevelOutcomeName(ERRRunLevelOutcome Outcome);
 

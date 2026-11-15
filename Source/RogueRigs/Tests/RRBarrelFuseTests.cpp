@@ -3,12 +3,12 @@
 // radius 700 on arena_m1_fine (cells destroyed and game-thread cost of one explosion).
 
 #include "CoreMinimal.h"
+#include "Grid/RRBarrelSource.h"
 #include "Misc/AutomationTest.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
 
 #include "Explosions/RRExplosionSubsystem.h"
-#include "Grid/RRBarrelSource.h"
 #include "HAL/PlatformTime.h"
 #include "RogueRigs.h"
 #include "Telegraph/RRGroundTelegraphComponent.h"

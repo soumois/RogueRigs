@@ -66,8 +66,7 @@ DECLARE_MULTICAST_DELEGATE_OneParam(FRROnAnyDamageReceived, const FRRDamageEvent
  * Shield (0 for most actors) absorbs a hit before Health: the part of the damage up to Shield is taken from it, the rest
  * from Health in the same hit; the hit taking Shield from above 0 to 0 broadcasts OnShieldBroken once.
  * Single death: when a hit takes Health from above 0 to 0 and the owner has no State.Dead yet, the set adds the loose
- * tag State.Dead to the owning ASC (damage GEs then refuse the actor) and broadcasts OnDeath once. Owners that must never
- * die call SetDeathEnabled(false) in their constructor (no such owner since the target dummy was removed, task-031-01).
+ * tag State.Dead to the owning ASC (damage GEs then refuse the actor) and broadcasts OnDeath once.
  * Set MaxHealth before Health when initializing (Health is clamped against the current MaxHealth).
  */
 UCLASS()
@@ -125,9 +124,6 @@ public:
 	 */
 	static FRROnAnyDamageReceived OnAnyDamageReceived;
 
-	/** Enables or disables the death detection (State.Dead + OnDeath). Enabled by default; call from the owner constructor. */
-	void SetDeathEnabled(bool bEnabled) { bDeathEnabled = bEnabled; }
-
 	/** Class of the gameplay effect whose execution caused the last death (set just before OnDeath; null before any death). Lets OnDeath listeners tell the damage path (e.g. URRGE_DamageExplosion). */
 	TSubclassOf<UGameplayEffect> GetLethalEffectClass() const { return LethalEffectClass; }
 
@@ -147,9 +143,6 @@ protected:
 	/** Damage absorbed before Health (robots: CSV column Shield, 0 for all but the shield chaser). Never regenerates. */
 	UPROPERTY(BlueprintReadOnly, Category = "Attributes|Health")
 	FGameplayAttributeData Shield;
-
-	/** When false, reaching 0 Health adds no State.Dead and fires no OnDeath (never-dying debug targets). */
-	bool bDeathEnabled = true;
 
 	/** Effect class of the last killing hit (GetLethalEffectClass). */
 	UPROPERTY(Transient)

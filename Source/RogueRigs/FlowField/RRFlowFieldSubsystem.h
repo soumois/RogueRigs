@@ -33,7 +33,7 @@
  * Cells destroyed while a job runs stay queued and go into the next job. One job at a time; the game thread never waits for it
  * (except FlushPendingWork). rr.FlowField.Async 0 keeps the time-sliced game-thread path above (platforms without spare cores).
  * Queries never wait for pending work: they return the last valid field. FlushPendingWork completes it on demand.
- * Grid and goal: set with SetGrid / SetGoalActor, otherwise the first ARRArenaGrid and the first living ARRMiner of the world.
+ * Grid and goal: set with SetGrid, otherwise the first ARRArenaGrid; the goal is the first living ARRMiner of the world.
  * Debug: console variable rr.FlowField.Debug 1 draws the directions within rr.FlowField.DebugRadius cells of the goal.
  */
 UCLASS()
@@ -72,10 +72,6 @@ public:
 	 * marks the field dirty and recomputes it at once on the new terrain (FlushPendingWork), so no rebuild lands in the first frame.
 	 */
 	void RebuildForNewTerrain();
-
-	/** Uses Goal as the target of the field (instead of the first living miner) and marks the field dirty. */
-	UFUNCTION(BlueprintCallable, Category = "FlowField")
-	void SetGoalActor(AActor* Goal);
 
 	/** The grid the field is built on (resolved on demand); null without one. */
 	UFUNCTION(BlueprintPure, Category = "FlowField")
@@ -203,9 +199,6 @@ protected:
 
 	/** Actor the field leads to. */
 	TWeakObjectPtr<AActor> GoalActor;
-
-	/** True when the goal was set explicitly (SetGoalActor): no automatic miner lookup. */
-	bool bExplicitGoal = false;
 
 	/** Live field read by every query (walkability, distances, directions, goal cell, relaxation heap); only the game thread touches it. */
 	FRRFlowFieldData Field;

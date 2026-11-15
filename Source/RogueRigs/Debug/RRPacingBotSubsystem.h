@@ -84,9 +84,6 @@ public:
 	/** True while a run is active. */
 	bool IsRunning() const { return bRunning; }
 
-	/** Levels reached so far in the current or last run. */
-	const TArray<FRRPacingLevelTime>& GetLevelTimes() const { return LevelTimes; }
-
 protected:
 	/** Ends the run: logs the summary, writes the CSV, removes the invulnerability, exits if asked. */
 	void FinishRun();

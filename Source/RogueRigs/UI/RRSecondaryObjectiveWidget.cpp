@@ -60,7 +60,6 @@ void URRSecondaryObjectiveWidget::HandleCompleted(ERRSecondaryObjectiveType Type
 	{
 		Banner->SetVisibility(ESlateVisibility::SelfHitTestInvisible);
 	}
-	bBannerShown = true;
 	OnBannerShown();
 	if (UWorld* World = GetWorld())
 	{
@@ -89,7 +88,6 @@ void URRSecondaryObjectiveWidget::RefreshCounter()
 
 void URRSecondaryObjectiveWidget::HideBanner()
 {
-	bBannerShown = false;
 	if (UWidget* Banner = BannerPanel ? BannerPanel.Get() : BannerText.Get())
 	{
 		Banner->SetVisibility(ESlateVisibility::Collapsed);

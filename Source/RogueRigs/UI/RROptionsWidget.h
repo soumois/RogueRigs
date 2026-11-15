@@ -72,10 +72,6 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Options")
 	void ShowTab(ERROptionsTab Tab);
 
-	/** Current tab. */
-	UFUNCTION(BlueprintPure, Category = "Options")
-	ERROptionsTab GetCurrentTab() const { return CurrentTab; }
-
 	/** Back button: reverts a pending display change, closes the screen and gives the menu it came from back with focus. */
 	UFUNCTION(BlueprintCallable, Category = "Options")
 	void Back();

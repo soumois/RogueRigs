@@ -121,12 +121,6 @@ public:
 	TSharedPtr<const FRRLayoutData> WaitForPreparedLayout(int32 InLevelIndex);
 
 	/**
-	 * Replaces the layout provider; null restores the default one (FRRGeneratorLayoutProvider, or FRRJsonLayoutProvider when
-	 * URRRunSettings::bGenerateRunLayouts is false). Takes effect at the next request.
-	 */
-	void SetLayoutProvider(TSharedPtr<IRRLayoutProvider> InProvider);
-
-	/**
 	 * Prepares the next run (task-496): draws a new run seed and requests the level 1 layout off the game thread. The next
 	 * BeginRun keeps that seed and that request, and the level 1 grid builds from it. Refused (false) while a run is in progress.
 	 * ResetRun calls it unless a preparation is already waiting.
@@ -267,7 +261,7 @@ protected:
 	/** World the snapshot was captured in: a pending snapshot is applied only in another world (after the travel). */
 	TWeakObjectPtr<UWorld> CaptureWorld;
 
-	/** Builds the requested layouts on a worker thread; FRRJsonLayoutProvider unless SetLayoutProvider replaced it. */
+	/** Builds the requested layouts on a worker thread; FRRGeneratorLayoutProvider, or FRRJsonLayoutProvider when URRRunSettings::bGenerateRunLayouts is false. */
 	TSharedPtr<IRRLayoutProvider> LayoutProvider;
 
 	/** Level of the last request (0: none). */

@@ -89,10 +89,6 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Shooter")
 	float GetLaserLength() const;
 
-	/** Fraction of the aim elapsed in [0, 1] (0 outside Aim): lets the Blueprint ramp the laser before the shot. */
-	UFUNCTION(BlueprintPure, Category = "Shooter")
-	float GetAimProgress() const;
-
 	/** Grid line of sight to the target at the last behavior step (false beyond Stats.AttackRange). */
 	UFUNCTION(BlueprintPure, Category = "Shooter")
 	bool HasSightOfTarget() const { return bHasSight; }
@@ -115,9 +111,6 @@ public:
 	/** World time (s) of the last shot; negative before the first. */
 	double GetLastShotTime() const { return LastShotTime; }
 
-	/** World time (s) at which the last aim started; negative before the first. */
-	double GetLastAimStartTime() const { return LastAimStartTime; }
-
 	/**
 	 * Impact of an elite ground shot (ARREliteShell at the end of its delay): the miner is hurt (DamageEffectClass, Stats.Damage)
 	 * only if his centre is within Radius of Center (2D). Never touches terrain or robots. False when nothing was applied or this
@@ -127,15 +120,6 @@ public:
 
 	/** Last elite ground shot still in flight (null otherwise). */
 	ARREliteShell* GetLastGroundShot() const { return LastGroundShot.Get(); }
-
-	/** Elite ground shot: danger zone radius (uu). */
-	float GetGroundShotRadius() const { return GroundShotRadius; }
-
-	/** Elite ground shot: seconds from the shot to the impact. */
-	float GetGroundShotDelay() const { return GroundShotDelay; }
-
-	/** Elite ground shot: seconds between two shots. */
-	float GetGroundShotInterval() const { return GroundShotInterval; }
 
 protected:
 	/** Sets the movement arrival distance from the preferred distance and enters Approach. */

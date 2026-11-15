@@ -226,7 +226,6 @@ bool FRRIntegrationStartLoadoutRifleOnlyTest::RunTest(const FString& Parameters)
 	}
 	TestNull(TEXT("no shotgun at start"), FindShotgun(Miner));
 	TestNull(TEXT("no turret launcher at start"), Miner->FindTurretLauncher());
-	TestEqual(TEXT("no guaranteed weapon class"), FMinerAccess::GuaranteedWeaponClassesOf(Miner).Num(), 0);
 	TestEqual(TEXT("MaxWeapons 4"), FMinerAccess::MaxWeaponsOf(Miner), 4);
 	const TArray<FRRWeaponCatalogueEntry>& Catalogue = Miner->GetWeaponCatalogue();
 	TArray<UClass*> CatalogueClasses;
@@ -403,7 +402,6 @@ bool FRRIntegrationWeaponCardEquipsShotgunTest::RunTest(const FString& Parameter
 	TestTrue(TEXT("shotgun no longer acquirable"), Miner->GetAcquirableWeapons().Num() == 0);
 
 	// Its cards appear: level up until a real offer holds a card targeting the shotgun, shown on WBP_HUD; picking it raises the shotgun only.
-	const FGameplayAttribute RifleProbe = URRWeaponAttributeSet::GetDamageAttribute();
 	int32 LevelsTried = 0;
 	bool bShotgunCardPicked = false;
 	FString Trace;

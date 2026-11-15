@@ -110,7 +110,6 @@ void FRRDistanceSound::UpdateLoop(const UObject* WorldContextObject, bool bOn, c
 	float Distance = -1.f;
 	float Fade = 1.f;
 	Measure(WorldContextObject, *Row, Location, Distance, Fade);
-	LoopFade = Fade;
 
 	if (Fade <= 0.f)
 	{

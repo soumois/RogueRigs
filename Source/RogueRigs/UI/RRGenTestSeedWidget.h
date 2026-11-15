@@ -22,9 +22,6 @@ public:
 	/** Shows Text in Color. */
 	void SetLine(const FString& Text, const FLinearColor& Color);
 
-	/** Text shown now (tests, logs). */
-	FString GetLine() const;
-
 protected:
 	/** Builds the tree: a transparent border with top padding around an outlined text block; not hit-testable. */
 	virtual void NativeOnInitialized() override;

@@ -39,9 +39,6 @@ public:
 	/** The subsystem of WorldContextObject's game instance, or null. */
 	static URRMusicSubsystem* Get(const UObject* WorldContextObject);
 
-	/** Track playing (or fading in) now; None when silent. */
-	FName GetCurrentTrack() const { return CurrentTrack; }
-
 	/** Logs the current track, its sound, level, position, loops and the plays still fading out. */
 	void LogState() const;
 

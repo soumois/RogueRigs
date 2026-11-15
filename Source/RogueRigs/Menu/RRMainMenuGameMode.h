@@ -38,19 +38,11 @@ public:
 	 */
 	URRMainMenuWidget* CreateMainMenuWidget(APlayerController* PlayerController);
 
-	/** Menu widget class created for the local player (WBP_MainMenu). */
-	UFUNCTION(BlueprintPure, Category = "Menu")
-	TSubclassOf<URRMainMenuWidget> GetMainMenuWidgetClass() const { return MainMenuWidgetClass; }
-
 	/**
 	 * Creates LoadingScreenWidgetClass owned by PlayerController and adds it to the viewport above the menu (LoadingScreenWidgetZOrder),
 	 * on the New Run loading start (task-379-01). Returns the widget, or null (logged) without a class or a local player.
 	 */
 	URRLoadingScreenWidget* CreateLoadingScreenWidget(APlayerController* PlayerController);
-
-	/** Loading screen class shown over the menu after New Run (WBP_Loading). */
-	UFUNCTION(BlueprintPure, Category = "Menu")
-	TSubclassOf<URRLoadingScreenWidget> GetLoadingScreenWidgetClass() const { return LoadingScreenWidgetClass; }
 
 protected:
 	/** Menu screen created for the local player: the Blueprint subclass of URRMainMenuWidget (WBP_MainMenu). None = no menu, warning. */

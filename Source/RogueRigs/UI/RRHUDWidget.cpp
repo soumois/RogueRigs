@@ -29,7 +29,6 @@
 #include "UI/RRHUDPanelWidget.h"
 #include "Weapons/RRAutoFireComponent.h"
 #include "Weapons/RRTurretLauncher.h"
-#include "Weapons/RRWeaponAttributeSet.h"
 
 TArray<URRHUDPanelWidget*> URRHUDWidget::GetPanels() const
 {
@@ -223,50 +222,10 @@ void URRHUDWidget::HandleTurretChargesChanged(int32 Charges, int32 MaxCharges, f
 	OnTurretChargesChanged(Charges, MaxCharges, RechargeDuration);
 }
 
-float URRHUDWidget::GetTurretRechargeProgress() const
-{
-	const ARRTurretLauncher* Launcher = BoundTurretLauncher.Get();
-	return Launcher ? Launcher->GetRechargeProgress() : 0.f;
-}
-
 int32 URRHUDWidget::GetWeaponSlotCount() const
 {
 	const ARRMiner* Miner = BoundMiner.Get();
 	return Miner ? FMath::Max(Miner->GetMaxWeapons(), 0) : 0;
-}
-
-FRRWeaponSlotHUD URRHUDWidget::GetWeaponSlot(int32 SlotIndex) const
-{
-	const ARRMiner* Miner = BoundMiner.Get();
-	return Miner ? Miner->GetWeaponSlotHUD(SlotIndex) : FRRWeaponSlotHUD();
-}
-
-TArray<FRRWeaponSlotHUD> URRHUDWidget::GetWeaponSlots() const
-{
-	TArray<FRRWeaponSlotHUD> Slots;
-	const int32 SlotCount = GetWeaponSlotCount();
-	Slots.Reserve(SlotCount);
-	if (const ARRMiner* Miner = BoundMiner.Get())
-	{
-		for (const TObjectPtr<ARRWeapon>& Weapon : Miner->GetWeapons())
-		{
-			if (Slots.Num() >= SlotCount)
-			{
-				break;
-			}
-			if (IsValid(Weapon))
-			{
-				Slots.Add(MakeWeaponSlot(Weapon));
-			}
-		}
-	}
-	Slots.SetNum(SlotCount);
-	return Slots;
-}
-
-FRRWeaponSlotHUD URRHUDWidget::MakeWeaponSlot(const ARRWeapon* Weapon)
-{
-	return FRRWeaponSlotHUD::Make(Weapon);
 }
 
 bool URRHUDWidget::ChooseUpgrade(int32 Index)
@@ -279,12 +238,6 @@ bool URRHUDWidget::RequestReroll()
 {
 	URRLevelUpComponent* LevelUp = BoundLevelUp.Get();
 	return LevelUp && LevelUp->RequestReroll();
-}
-
-bool URRHUDWidget::CanRerollUpgrade() const
-{
-	const URRLevelUpComponent* LevelUp = BoundLevelUp.Get();
-	return LevelUp && LevelUp->CanReroll();
 }
 
 int32 URRHUDWidget::GetUpgradeRerollCost() const

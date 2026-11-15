@@ -92,8 +92,6 @@ public:
 	float GetRadius() const { return Radius; }
 	/** Stored progress [0, 1]. */
 	float GetProgress() const { return Progress; }
-	/** Stored opacity [0, 1]. */
-	float GetOpacity() const { return Opacity; }
 	/** Current mode. */
 	ERRGroundTelegraphMode GetMode() const { return Mode; }
 
