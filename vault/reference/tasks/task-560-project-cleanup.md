@@ -3,7 +3,7 @@ id: task-560-project-cleanup
 description: "Global task: Project-wide cleanup: remove unused resources, merge duplicated resources, remove dead C++ and replace duplicated C++ with shared code, gameplay and look unchanged."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Project review: unused and duplicated resources, dead and duplicated C++
 
@@ -16,7 +16,7 @@ status: todo
 - confirmed_by_owner: yes (2026-11-15, "et c'est ok pour les questions")
 - milestone: M2
 - next_step: task-560-01-capture-before
-- started: open
+- started: 2026-11-15T05:25:08Z
 - waiting_for: none
 - result: open
 
