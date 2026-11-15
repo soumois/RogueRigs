@@ -3,7 +3,7 @@ id: task-560-05-resources-audit
 description: "Bp: inventory of unused and duplicated resources in Content/, Art/Source/ and other asset folders, after the code cleanup"
 parent: task-560-project-cleanup
 kind: task
-status: todo
+status: in-progress
 ---
 # Project review: unused and duplicated resources, dead and duplicated C++: bp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-15T06:23:19Z
 - waiting_for: none
 - result: open
 

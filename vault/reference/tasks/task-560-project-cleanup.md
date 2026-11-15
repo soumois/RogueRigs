@@ -15,11 +15,11 @@ status: in-progress
 - family: gros
 - confirmed_by_owner: yes (2026-11-15, "et c'est ok pour les questions")
 - milestone: M2
-- next_step: task-560-04-cpp-dedup-world-ui
+- next_step: task-560-05-resources-audit
 - started: 2026-11-15T05:25:08Z
 - waiting_for: none
-- executor_tokens: input 376, cache write 377373, cache read 41867969, output 114644
-- executor_usage: runs 1, turns 188, context start 16k peak 377k, resumes 0, 44 min, units 5.23 M, USD 12.55
+- executor_tokens: input 462, cache write 448176, cache read 59525049, output 141674
+- executor_usage: runs 1, turns 231, context start 16k peak 448k, resumes 0, 58 min, units 7.22 M, USD 16.98
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
 - result: open
