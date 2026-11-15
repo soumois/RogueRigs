@@ -3,7 +3,7 @@ id: task-560-04-cpp-dedup-world-ui
 description: "Cpp: replace duplicated C++ in grid, objectives, pickups, pools, spawner, UI and tools with shared code"
 parent: task-560-project-cleanup
 kind: task
-status: todo
+status: in-progress
 ---
 # Project review: unused and duplicated resources, dead and duplicated C++: cpp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-15T06:08:42Z
 - waiting_for: none
 - result: open
 

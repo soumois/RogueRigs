@@ -15,11 +15,11 @@ status: in-progress
 - family: gros
 - confirmed_by_owner: yes (2026-11-15, "et c'est ok pour les questions")
 - milestone: M2
-- next_step: task-560-03-cpp-dedup-gameplay
+- next_step: task-560-04-cpp-dedup-world-ui
 - started: 2026-11-15T05:25:08Z
 - waiting_for: none
-- executor_tokens: input 306, cache write 319851, cache read 29741269, output 82781
-- executor_usage: runs 1, turns 153, context start 16k peak 320k, resumes 0, 35 min, units 3.79 M, USD 9.20
+- executor_tokens: input 376, cache write 377373, cache read 41867969, output 114644
+- executor_usage: runs 1, turns 188, context start 16k peak 377k, resumes 0, 44 min, units 5.23 M, USD 12.55
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
 - result: open
