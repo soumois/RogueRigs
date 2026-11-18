@@ -1,9 +1,9 @@
 ---
 id: task-562-player-laser-shot-trail
 description: "Global task: Burst rifle and turret laser bullets leave a short green tapering trail so the projectiles are noticed; shotgun pellets unchanged."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: wait-answers
+status: done
 ---
 # Trail on the player laser shots (burst rifle, turrets)
 
@@ -15,14 +15,14 @@ status: wait-answers
 - family: visuel
 - confirmed_by_owner: yes (2026-11-18, "ok")
 - milestone: M2
-- next_step: task-562-04-doc
+- next_step: none
 - started: 2026-11-18T07:20:33Z
-- waiting_for: owner go on Saved/Scratch/task562/task562-preview-sheet.png and Saved/Scratch/task562/task562-preview-front.png
-- executor_tokens: input 144, cache write 299472, cache read 7579403, output 43609
-- executor_usage: runs 1, turns 70, context start 16k peak 166k, resumes 2, 106 min, units 1.35 M, USD 3.89
+- waiting_for: none
+- executor_tokens: input 164, cache write 314982, cache read 9319996, output 50922
+- executor_usage: runs 1, turns 80, context start 16k peak 182k, resumes 2, 107 min, units 1.58 M, USD 4.46
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: open
+- result: Done. New bp-player-shot-trail-material (M_PlayerShotTrail, TrailMesh 160 x 15 uu, BeginPlay spawn-point clip, builder Tools/unreal/shot_trail.py) under blueprints-fx-index; bp-projectile and bp-turret list TrailMesh, the BeginPlay call and the new asset; sys-projectiles trail line; lint clean. Commit 55d527d5.
 
 ## Questions
 Decided 2026-11-18 (owner "ok"): every default below is accepted; values provisional, owner 2026-11-18.
@@ -36,7 +36,7 @@ Decided 2026-11-18 (owner "ok"): every default below is accepted; values provisi
 4. task-562-04-doc (vault/reference/tasks/task-562-player-laser-shot-trail/task-562-04-doc.md) — doc: Update the sys-* and bp-* nodes of the burst rifle and turret shot visuals changed by the trail.
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-562-01-preview]] — step 1, bp.
 - [[task-562-02-turret-trail]] — step 2, bp.
 - [[task-562-03-capture]] — step 3, capture.
