@@ -1,4 +1,4 @@
-// Rogue Rigs - aim indicator (gdd aim-indicator): a thin lime-green laser from the shown rifle Muzzle along the miner's aim, stopped at the first robot or block.
+// Rogue Rigs - aim indicator (gdd aim-indicator): a thin red laser sight from the shown rifle Muzzle along the miner's aim, stopped at the first robot or block, with a red dot where it touches.
 
 #pragma once
 
@@ -29,9 +29,14 @@ class UStaticMeshComponent;
  * search bound past the arena and the screen edge, never seen as a limit. The plane's UV.x runs from 0 at the Muzzle to 1
  * at the tip, UV.y across (the M_AimLaser contract). The tip ends sharp on what stops it (task-468): TipFadeFrac is pushed
  * as 0 once (M_AimLaser clamps it to 0.0001 of the length).
+ * Laser sight look (task-561, owner 2026-11-18, provisional): two planes with M_AimLaser, a red glow plane (LaserMesh, Width,
+ * Color, GlowOpacity, no core) and a pale red core plane on top (CoreMesh, CoreWidth, CoreColor, Opacity). End dot: where the
+ * line stops on a robot or block (length under TraceReach), two camera-facing discs with M_BlobShadow (DotMaterialPath): a
+ * soft red halo (DotHaloMesh) and an opaque pale red-white centre (DotMesh), pulled DotLift uu toward the camera so a wall
+ * face does not cut them; no dot when nothing is hit.
  * Visible whenever the owning miner is alive, mouse and stick aim alike; hidden at death (ARRMiner::HandleDeath calls
  * HideIndicator, and the tick hides it while the miner IsDead). A missing mesh or material logs one warning per run and
- * nothing is drawn (tick off).
+ * nothing is drawn (tick off); a missing dot material only removes the dot.
  */
 UCLASS(Config = Game, ClassGroup = (RogueRigs), meta = (BlueprintSpawnableComponent))
 class ROGUERIGS_API URRAimIndicatorComponent : public USceneComponent
@@ -46,6 +51,10 @@ public:
 	static const FName CoreFracParameterName;
 	static const FName GlowOpacityParameterName;
 	static const FName TipFadeFracParameterName;
+	/** Dot material parameter names (M_BlobShadow: Tint vector, EdgeStart scalar; opacity on custom primitive data 0). */
+	static const FName DotTintParameterName;
+	static const FName DotEdgeParameterName;
+	static constexpr int32 DotOpacityDataIndex = 0;
 
 	/** Ticks in TG_PostPhysics; no navigation. The laser mesh is created at BeginPlay, hidden until the first refresh. */
 	URRAimIndicatorComponent(const FObjectInitializer& ObjectInitializer);
@@ -76,8 +85,14 @@ protected:
 	/** Loads Path into Cache, again only when the path changed or the cached asset is gone; a missing asset logs one warning per run naming What. */
 	static UObject* ResolveAsset(const FSoftObjectPath& Path, const TCHAR* What, FSoftObjectPath& CachedPath, TWeakObjectPtr<UObject>& Cache, bool& bWarned);
 
-	/** Writes Color, EmissiveGain, Opacity, CoreFrac, GlowOpacity and TipFadeFrac 0 (sharp tip, task-468) to the dynamic instance, if any. */
+	/** Writes the glow (Color, no core, GlowOpacity), core (CoreColor, Opacity, no glow) and dot parameters; TipFadeFrac 0 (sharp tip, task-468). */
 	void ApplyParameters();
+
+	/** Creates a transient, non-colliding, shadowless plane child named Name with Mesh, hidden, placed in world space each tick. */
+	UStaticMeshComponent* CreatePlane(AActor& Owner, UStaticMesh& Mesh, const TCHAR* Name, int32 SortPriority);
+
+	/** Shows the end dot at End facing the player camera, or hides it when bShow is false. */
+	void PlaceDot(const ARRMiner& Miner, const FVector& End, bool bShow);
 
 	/** The owner as a miner (null for any other owner: the laser stays hidden). */
 	ARRMiner* GetOwnerMiner() const;
@@ -116,45 +131,102 @@ protected:
 	UPROPERTY(EditDefaultsOnly, Category = "Aim Indicator", meta = (ClampMin = "0", Units = "cm"))
 	float TraceReach = 10000.f;
 
-	/** Full laser width in uu: 3 uu core + 8 uu glow each side (task-415 Q5: 19, provisional). */
+	/** Full width in uu of the red glow plane: 1.5 uu core + about 4 uu glow each side (task-561, owner 2026-11-18, provisional; was 19). */
 	UPROPERTY(EditDefaultsOnly, Category = "Aim Indicator", meta = (ClampMin = "0", Units = "cm"))
-	float Width = 19.f;
+	float Width = 9.5f;
 
-	/** Radius in uu of the sweep that finds the first robot on the aim line (half the laser Width: the drawn laser stops where it touches a robot). */
+	/** Width in uu of the pale core plane drawn over the glow (task-561, provisional). */
+	UPROPERTY(EditDefaultsOnly, Category = "Aim Indicator", meta = (ClampMin = "0", Units = "cm"))
+	float CoreWidth = 1.5f;
+
+	/** Radius in uu of the sweep that finds the first robot on the aim line (task-468 stop rule, unchanged by task-561). */
 	UPROPERTY(EditDefaultsOnly, Category = "Aim Indicator", meta = (ClampMin = "0", Units = "cm"))
 	float RobotSweepRadius = 9.5f;
 
-	/** Laser colour, linear RGB: lime green sRGB (160, 255, 40), sampled from the owner capture
-	 *  Art/Source/aim-indicator/owner-capture-green-unlimited-2026-11-06.webp (task-469, provisional; was white-gold
-	 *  linear (1, 0.84, 0.40), still the M_AimLaser default). Material Color. */
+	/** Glow colour, linear RGB: laser-sight red about sRGB (255, 35, 25) (task-561, provisional; was lime green, task-469). Material Color of the glow plane. */
 	UPROPERTY(EditDefaultsOnly, Category = "Aim Indicator")
-	FLinearColor Color = FLinearColor(0.35f, 1.f, 0.02f, 1.f);
+	FLinearColor Color = FLinearColor(1.f, 0.017f, 0.0097f, 1.f);
 
-	/** Emissive multiplier of the colour (M_AimLaser default 1). Material EmissiveGain. */
+	/** Core colour, linear RGB: paler red about sRGB (255, 150, 140) (task-561, provisional). Material Color of the core plane. */
+	UPROPERTY(EditDefaultsOnly, Category = "Aim Indicator")
+	FLinearColor CoreColor = FLinearColor(1.f, 0.305f, 0.262f, 1.f);
+
+	/** Emissive multiplier of both colours (M_AimLaser default 1). Material EmissiveGain. */
 	UPROPERTY(EditDefaultsOnly, Category = "Aim Indicator", meta = (ClampMin = "0"))
 	float EmissiveGain = 1.f;
 
-	/** Opacity of the core (M_AimLaser default 1). Material Opacity. */
+	/** Opacity of the core (task-561: about 50 %, provisional). Material Opacity of the core plane. */
 	UPROPERTY(EditDefaultsOnly, Category = "Aim Indicator", meta = (ClampMin = "0", ClampMax = "1"))
-	float Opacity = 1.f;
+	float Opacity = 0.5f;
 
-	/** Share of the width taken by the bright core (M_AimLaser default 0.16 = 3 / 19). Material CoreFrac. */
+	/** Peak opacity of the glow at the line centre, falling to 0 at the glow edge (task-561: about 15 %, provisional). Material GlowOpacity of the glow plane. */
 	UPROPERTY(EditDefaultsOnly, Category = "Aim Indicator", meta = (ClampMin = "0", ClampMax = "1"))
-	float CoreFrac = 0.16f;
+	float GlowOpacity = 0.15f;
 
-	/** Opacity of the soft glow around the core (M_AimLaser default 0.3). Material GlowOpacity. */
-	UPROPERTY(EditDefaultsOnly, Category = "Aim Indicator", meta = (ClampMin = "0", ClampMax = "1"))
-	float GlowOpacity = 0.3f;
+	/** End dot material (M_BlobShadow soft disc, tinted). Config: [/Script/RogueRigs.RRAimIndicatorComponent]. */
+	UPROPERTY(Config, EditDefaultsOnly, Category = "Aim Indicator|Dot")
+	FSoftObjectPath DotMaterialPath = FSoftObjectPath(TEXT("/Game/RogueRigs/FX/BlobShadow/M_BlobShadow.M_BlobShadow"));
+
+	/** Diameter in uu of the opaque dot centre (task-561: about 8, provisional). */
+	UPROPERTY(EditDefaultsOnly, Category = "Aim Indicator|Dot", meta = (ClampMin = "0", Units = "cm"))
+	float DotDiameter = 8.f;
+
+	/** Width in uu of the soft red halo around the dot centre (task-561: about 6, provisional). */
+	UPROPERTY(EditDefaultsOnly, Category = "Aim Indicator|Dot", meta = (ClampMin = "0", Units = "cm"))
+	float DotHaloWidth = 6.f;
+
+	/** Dot centre colour, linear RGB, pale red-white (task-561, provisional). */
+	UPROPERTY(EditDefaultsOnly, Category = "Aim Indicator|Dot")
+	FLinearColor DotColor = FLinearColor(1.f, 0.45f, 0.40f, 1.f);
+
+	/** Emissive multiplier of the dot centre colour. */
+	UPROPERTY(EditDefaultsOnly, Category = "Aim Indicator|Dot", meta = (ClampMin = "0"))
+	float DotGain = 2.f;
+
+	/** Emissive multiplier of the halo (Color). */
+	UPROPERTY(EditDefaultsOnly, Category = "Aim Indicator|Dot", meta = (ClampMin = "0"))
+	float DotHaloGain = 1.5f;
+
+	/** Peak opacity of the halo at the dot centre, falling to 0 at its edge. */
+	UPROPERTY(EditDefaultsOnly, Category = "Aim Indicator|Dot", meta = (ClampMin = "0", ClampMax = "1"))
+	float DotHaloOpacity = 0.8f;
+
+	/** Distance in uu the dot is pulled from the line end toward the camera, so a wall or robot surface does not cut it. */
+	UPROPERTY(EditDefaultsOnly, Category = "Aim Indicator|Dot", meta = (ClampMin = "0", Units = "cm"))
+	float DotLift = 12.f;
 
 	/** Laser length in uu at the last refresh. */
 	float LaserLength = 0.f;
 
 
-	/** Plane component drawing the laser (transient, created at BeginPlay). */
+	/** Plane component drawing the red glow of the laser (transient, created at BeginPlay). */
 	UPROPERTY(Transient)
 	TObjectPtr<UStaticMeshComponent> LaserMesh;
 
-	/** Dynamic instance of the laser material (null without a material). */
+	/** Plane component drawing the pale core over the glow (transient). */
+	UPROPERTY(Transient)
+	TObjectPtr<UStaticMeshComponent> CoreMesh;
+
+	/** Camera-facing disc of the end dot halo (transient; null without the dot material). */
+	UPROPERTY(Transient)
+	TObjectPtr<UStaticMeshComponent> DotHaloMesh;
+
+	/** Camera-facing disc of the end dot centre (transient; null without the dot material). */
+	UPROPERTY(Transient)
+	TObjectPtr<UStaticMeshComponent> DotMesh;
+
+	/** Dynamic instance of the laser material on the glow plane (null without a material). */
 	UPROPERTY(Transient)
 	TObjectPtr<UMaterialInstanceDynamic> IndicatorMaterialInstance;
+
+	/** Dynamic instance of the laser material on the core plane. */
+	UPROPERTY(Transient)
+	TObjectPtr<UMaterialInstanceDynamic> CoreMaterialInstance;
+
+	/** Dynamic instances of the dot material on the halo and the centre. */
+	UPROPERTY(Transient)
+	TObjectPtr<UMaterialInstanceDynamic> DotHaloMaterialInstance;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UMaterialInstanceDynamic> DotMaterialInstance;
 };

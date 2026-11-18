@@ -1,4 +1,4 @@
-// Rogue Rigs - aim indicator (gdd aim-indicator): a thin lime-green laser from the shown rifle Muzzle along the miner's aim, stopped at the first robot or block.
+// Rogue Rigs - aim indicator (gdd aim-indicator): a thin red laser sight from the shown rifle Muzzle along the miner's aim, stopped at the first robot or block, with a red dot where it touches.
 
 #include "AimIndicator/RRAimIndicatorComponent.h"
 
@@ -8,6 +8,8 @@
 #include "Engine/CollisionProfile.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
+#include "Camera/PlayerCameraManager.h"
+#include "GameFramework/PlayerController.h"
 #include "Enemies/RREnemy.h"
 #include "Grid/RRArenaGrid.h"
 #include "Materials/MaterialInstanceDynamic.h"
@@ -23,6 +25,8 @@ const FName URRAimIndicatorComponent::OpacityParameterName(TEXT("Opacity"));
 const FName URRAimIndicatorComponent::CoreFracParameterName(TEXT("CoreFrac"));
 const FName URRAimIndicatorComponent::GlowOpacityParameterName(TEXT("GlowOpacity"));
 const FName URRAimIndicatorComponent::TipFadeFracParameterName(TEXT("TipFadeFrac"));
+const FName URRAimIndicatorComponent::DotTintParameterName(TEXT("Tint"));
+const FName URRAimIndicatorComponent::DotEdgeParameterName(TEXT("EdgeStart"));
 
 namespace RRAimIndicator
 {
@@ -33,6 +37,9 @@ namespace RRAimIndicator
 	FSoftObjectPath MaterialPath;
 	TWeakObjectPtr<UObject> Material;
 	bool bMaterialWarned = false;
+	FSoftObjectPath DotMaterialPath;
+	TWeakObjectPtr<UObject> DotMaterial;
+	bool bDotMaterialWarned = false;
 }
 
 URRAimIndicatorComponent::URRAimIndicatorComponent(const FObjectInitializer& ObjectInitializer)
@@ -91,57 +98,135 @@ void URRAimIndicatorComponent::BeginPlay()
 		return;
 	}
 
-	LaserMesh = NewObject<UStaticMeshComponent>(Owner, MakeUniqueObjectName(Owner, UStaticMeshComponent::StaticClass(), TEXT("AimLaserMesh")), RF_Transient);
-	// Pure visual.
-	LaserMesh->SetCollisionProfileName(UCollisionProfile::NoCollision_ProfileName);
-	LaserMesh->SetGenerateOverlapEvents(false);
-	LaserMesh->SetCanEverAffectNavigation(false);
-	LaserMesh->CanCharacterStepUpOn = ECB_No;
-	LaserMesh->CastShadow = false;
-	LaserMesh->bCastDynamicShadow = false;
-	LaserMesh->bReceivesDecals = false;
-	LaserMesh->PrimaryComponentTick.bCanEverTick = false;
-	// Hidden until the first refresh.
-	LaserMesh->SetVisibleFlag(false);
-	// Placed in world space every tick: the owner's rotation, scale and capsule height never leak into the plane.
-	LaserMesh->SetUsingAbsoluteLocation(true);
-	LaserMesh->SetUsingAbsoluteRotation(true);
-	LaserMesh->SetUsingAbsoluteScale(true);
-	LaserMesh->SetStaticMesh(PlaneMesh);
-	LaserMesh->SetupAttachment(this);
-	LaserMesh->RegisterComponent();
-
+	// Translucent sort: red glow under the pale core, the dot halo over the line, the dot centre on top (task-561).
+	LaserMesh = CreatePlane(*Owner, *PlaneMesh, TEXT("AimLaserMesh"), 0);
+	CoreMesh = CreatePlane(*Owner, *PlaneMesh, TEXT("AimLaserCoreMesh"), 1);
 	IndicatorMaterialInstance = UMaterialInstanceDynamic::Create(LaserMaterial, this);
 	LaserMesh->SetMaterial(0, IndicatorMaterialInstance);
+	CoreMaterialInstance = UMaterialInstanceDynamic::Create(LaserMaterial, this);
+	CoreMesh->SetMaterial(0, CoreMaterialInstance);
+
+	// A missing dot material only removes the end dot (warned once).
+	UMaterialInterface* DotMaterial = Cast<UMaterialInterface>(ResolveAsset(DotMaterialPath, TEXT("dot material"),
+		RRAimIndicator::DotMaterialPath, RRAimIndicator::DotMaterial, RRAimIndicator::bDotMaterialWarned));
+	if (DotMaterial)
+	{
+		DotHaloMesh = CreatePlane(*Owner, *PlaneMesh, TEXT("AimLaserDotHaloMesh"), 2);
+		DotMesh = CreatePlane(*Owner, *PlaneMesh, TEXT("AimLaserDotMesh"), 3);
+		DotHaloMaterialInstance = UMaterialInstanceDynamic::Create(DotMaterial, this);
+		DotHaloMesh->SetMaterial(0, DotHaloMaterialInstance);
+		DotMaterialInstance = UMaterialInstanceDynamic::Create(DotMaterial, this);
+		DotMesh->SetMaterial(0, DotMaterialInstance);
+	}
 	ApplyParameters();
 
 	RefreshIndicator();
 }
 
+UStaticMeshComponent* URRAimIndicatorComponent::CreatePlane(AActor& Owner, UStaticMesh& Mesh, const TCHAR* Name, int32 SortPriority)
+{
+	UStaticMeshComponent* Plane = NewObject<UStaticMeshComponent>(&Owner, MakeUniqueObjectName(&Owner, UStaticMeshComponent::StaticClass(), Name), RF_Transient);
+	// Pure visual.
+	Plane->SetCollisionProfileName(UCollisionProfile::NoCollision_ProfileName);
+	Plane->SetGenerateOverlapEvents(false);
+	Plane->SetCanEverAffectNavigation(false);
+	Plane->CanCharacterStepUpOn = ECB_No;
+	Plane->CastShadow = false;
+	Plane->bCastDynamicShadow = false;
+	Plane->bReceivesDecals = false;
+	Plane->PrimaryComponentTick.bCanEverTick = false;
+	Plane->TranslucencySortPriority = SortPriority;
+	// Hidden until the first refresh.
+	Plane->SetVisibleFlag(false);
+	// Placed in world space every tick: the owner's rotation, scale and capsule height never leak into the plane.
+	Plane->SetUsingAbsoluteLocation(true);
+	Plane->SetUsingAbsoluteRotation(true);
+	Plane->SetUsingAbsoluteScale(true);
+	Plane->SetStaticMesh(&Mesh);
+	Plane->SetupAttachment(this);
+	Plane->RegisterComponent();
+	return Plane;
+}
+
 void URRAimIndicatorComponent::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
-	if (LaserMesh)
+	for (TObjectPtr<UStaticMeshComponent>* Plane : { &LaserMesh, &CoreMesh, &DotHaloMesh, &DotMesh })
 	{
-		LaserMesh->DestroyComponent();
-		LaserMesh = nullptr;
+		if (*Plane)
+		{
+			(*Plane)->DestroyComponent();
+			*Plane = nullptr;
+		}
 	}
 	Super::EndPlay(EndPlayReason);
 }
 
 void URRAimIndicatorComponent::ApplyParameters()
 {
-	if (!IndicatorMaterialInstance)
+	// M_AimLaser opacity = max(core, GlowOpacity x (1 - d)^2) x Opacity, d = 0 on the line axis and 1 at the plane edge.
+	// Glow plane (task-561): no core (CoreFrac 0), red glow peaking at GlowOpacity on the axis. Core plane: all core (CoreFrac 1),
+	// pale red at Opacity, no glow.
+	if (IndicatorMaterialInstance)
+	{
+		IndicatorMaterialInstance->SetVectorParameterValue(ColorParameterName, Color);
+		IndicatorMaterialInstance->SetScalarParameterValue(EmissiveGainParameterName, EmissiveGain);
+		IndicatorMaterialInstance->SetScalarParameterValue(OpacityParameterName, 1.f);
+		IndicatorMaterialInstance->SetScalarParameterValue(CoreFracParameterName, 0.f);
+		IndicatorMaterialInstance->SetScalarParameterValue(GlowOpacityParameterName, GlowOpacity);
+		// No fade at the tip (task-468 Q2): the line ends sharp on the wall, robot or barrel that stops it. M_AimLaser divides by
+		// max(TipFadeFrac, 0.0001), so 0 keeps the whole length opaque.
+		IndicatorMaterialInstance->SetScalarParameterValue(TipFadeFracParameterName, 0.f);
+	}
+	if (CoreMaterialInstance)
+	{
+		CoreMaterialInstance->SetVectorParameterValue(ColorParameterName, CoreColor);
+		CoreMaterialInstance->SetScalarParameterValue(EmissiveGainParameterName, EmissiveGain);
+		CoreMaterialInstance->SetScalarParameterValue(OpacityParameterName, Opacity);
+		CoreMaterialInstance->SetScalarParameterValue(CoreFracParameterName, 1.f);
+		CoreMaterialInstance->SetScalarParameterValue(GlowOpacityParameterName, 0.f);
+		CoreMaterialInstance->SetScalarParameterValue(TipFadeFracParameterName, 0.f);
+	}
+	// M_BlobShadow disc opacity = (1 - smoothstep(EdgeStart, 1, 2 x distance(UV, 0.5))) x custom primitive data 0.
+	// Halo: soft from the centre out (EdgeStart 0). Centre: opaque with a short soft rim.
+	const float HaloDiameter = DotDiameter + 2.f * DotHaloWidth;
+	if (DotHaloMaterialInstance && DotHaloMesh)
+	{
+		DotHaloMaterialInstance->SetVectorParameterValue(DotTintParameterName, Color * DotHaloGain);
+		DotHaloMaterialInstance->SetScalarParameterValue(DotEdgeParameterName, 0.f);
+		DotHaloMesh->SetCustomPrimitiveDataFloat(DotOpacityDataIndex, DotHaloOpacity);
+		DotHaloMesh->SetWorldScale3D(FVector(HaloDiameter / LaserMeshSize, HaloDiameter / LaserMeshSize, 1.f));
+	}
+	if (DotMaterialInstance && DotMesh)
+	{
+		DotMaterialInstance->SetVectorParameterValue(DotTintParameterName, DotColor * DotGain);
+		DotMaterialInstance->SetScalarParameterValue(DotEdgeParameterName, 0.7f);
+		DotMesh->SetCustomPrimitiveDataFloat(DotOpacityDataIndex, 1.f);
+		DotMesh->SetWorldScale3D(FVector(DotDiameter / LaserMeshSize, DotDiameter / LaserMeshSize, 1.f));
+	}
+}
+
+void URRAimIndicatorComponent::PlaceDot(const ARRMiner& Miner, const FVector& End, bool bShow)
+{
+	if (!DotMesh || !DotHaloMesh)
 	{
 		return;
 	}
-	IndicatorMaterialInstance->SetVectorParameterValue(ColorParameterName, Color);
-	IndicatorMaterialInstance->SetScalarParameterValue(EmissiveGainParameterName, EmissiveGain);
-	IndicatorMaterialInstance->SetScalarParameterValue(OpacityParameterName, Opacity);
-	IndicatorMaterialInstance->SetScalarParameterValue(CoreFracParameterName, CoreFrac);
-	IndicatorMaterialInstance->SetScalarParameterValue(GlowOpacityParameterName, GlowOpacity);
-	// No fade at the tip (task-468 Q2): the line ends sharp on the wall, robot or barrel that stops it. M_AimLaser divides by
-	// max(TipFadeFrac, 0.0001), so 0 keeps the whole length opaque.
-	IndicatorMaterialInstance->SetScalarParameterValue(TipFadeFracParameterName, 0.f);
+	const APlayerController* Controller = Cast<APlayerController>(Miner.GetController());
+	if (!bShow || !Controller || !Controller->PlayerCameraManager)
+	{
+		DotMesh->SetVisibility(false);
+		DotHaloMesh->SetVisibility(false);
+		return;
+	}
+	// Camera-facing (plane normal +Z toward the camera), so the game camera sees a round dot; pulled toward the camera so the
+	// wall face or the robot body it rests on does not cut it (depth test stays on).
+	const FVector ToCamera = -Controller->PlayerCameraManager->GetCameraCacheView().Rotation.Vector();
+	const FQuat Rotation = FRotationMatrix::MakeFromZ(ToCamera).ToQuat();
+	const FVector Location = End + ToCamera * DotLift;
+	DotHaloMesh->SetWorldLocationAndRotation(Location, Rotation);
+	DotMesh->SetWorldLocationAndRotation(Location + ToCamera * 0.5f, Rotation);
+	DotHaloMesh->SetVisibility(true);
+	DotMesh->SetVisibility(true);
 }
 
 ARRMiner* URRAimIndicatorComponent::GetOwnerMiner() const
@@ -252,15 +337,29 @@ void URRAimIndicatorComponent::RefreshIndicator()
 	// Engine Plane: LaserMeshSize square centred on its pivot in local XY, normal +Z, UV.x = 0 at local -X and 1 at +X (checked
 	// on the mesh vertices, task-415-02). Local +X along the aim, flat (horizontal) at the Muzzle height: UV.x = 0 at the Muzzle.
 	const FQuat Rotation = FRotationMatrix::MakeFromXZ(Forward, FVector::UpVector).ToQuat();
-	LaserMesh->SetWorldLocationAndRotation(Origin + Forward * (LaserLength * 0.5f), Rotation);
+	const FVector Centre = Origin + Forward * (LaserLength * 0.5f);
+	LaserMesh->SetWorldLocationAndRotation(Centre, Rotation);
 	LaserMesh->SetWorldScale3D(FVector(LaserLength / LaserMeshSize, Width / LaserMeshSize, 1.f));
 	LaserMesh->SetVisibility(true);
+	if (CoreMesh)
+	{
+		// A hair above the glow so the two coplanar planes never fight in depth.
+		CoreMesh->SetWorldLocationAndRotation(Centre + FVector(0.f, 0.f, 0.05f), Rotation);
+		CoreMesh->SetWorldScale3D(FVector(LaserLength / LaserMeshSize, CoreWidth / LaserMeshSize, 1.f));
+		CoreMesh->SetVisibility(true);
+	}
+
+	// End dot only where the line touches a robot or a block (task-561): with nothing in the way it runs to TraceReach, off screen.
+	PlaceDot(*Miner, Origin + Forward * LaserLength, LaserLength < TraceReach - 1.f);
 }
 
 void URRAimIndicatorComponent::HideIndicator()
 {
-	if (LaserMesh)
+	for (UStaticMeshComponent* Plane : { LaserMesh.Get(), CoreMesh.Get(), DotHaloMesh.Get(), DotMesh.Get() })
 	{
-		LaserMesh->SetVisibility(false);
+		if (Plane)
+		{
+			Plane->SetVisibility(false);
+		}
 	}
 }
