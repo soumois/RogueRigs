@@ -3,7 +3,7 @@ id: task-561-01-preview
 description: "Cpp: In-game preview: red, thinner, transparent aim laser with its end dot, one capture sheet compared with the current lime laser, owner go."
 parent: task-561-aim-laser-red-sight
 kind: task
-status: todo
+status: in-progress
 ---
 # Aim laser becomes a thin red laser sight with an end dot: cpp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-18T07:02:49Z
 - waiting_for: none
 - result: open
 

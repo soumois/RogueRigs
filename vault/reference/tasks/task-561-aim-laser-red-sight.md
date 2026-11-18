@@ -3,7 +3,7 @@ id: task-561-aim-laser-red-sight
 description: "Global task: aim laser becomes a thin, transparent, static red laser sight with an end dot, unlike the green player shots."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Aim laser becomes a thin red laser sight with an end dot
 
@@ -16,7 +16,7 @@ status: todo
 - confirmed_by_owner: yes (2026-11-18, "ok")
 - milestone: M2
 - next_step: task-561-01-preview
-- started: open
+- started: 2026-11-18T07:02:49Z
 - waiting_for: none
 - result: open
 
