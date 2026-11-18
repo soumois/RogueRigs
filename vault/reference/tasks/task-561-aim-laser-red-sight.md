@@ -16,8 +16,8 @@ status: wait-answers
 - confirmed_by_owner: yes (2026-11-18, "ok")
 - milestone: M2
 - next_step: task-561-01-preview
-- started: 2026-11-18T07:02:49Z
-- waiting_for: owner go on Saved/Captures/task561-sheet/sheet-full.png and sheet-zoom.png
+- started: 2026-11-18T07:15:15Z
+- waiting_for: owner go on the barrel fix, Saved/Captures/task561-sheet/barrel-fix.png
 - result: open
 
 ## Questions

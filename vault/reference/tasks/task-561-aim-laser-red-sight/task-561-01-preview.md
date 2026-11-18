@@ -20,8 +20,8 @@ status: wait-answers
 - usage: open
 - runs: open
 - milestone: M2
-- started: 2026-11-18T07:02:49Z
-- waiting_for: owner go on Saved/Captures/task561-sheet/sheet-full.png and sheet-zoom.png
+- started: 2026-11-18T07:15:15Z
+- waiting_for: owner go on the barrel fix, Saved/Captures/task561-sheet/barrel-fix.png
 - result: open
 
 ## Relations
