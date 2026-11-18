@@ -6,6 +6,7 @@
 #include "Components/SceneComponent.h"
 #include "RRAimIndicatorComponent.generated.h"
 
+class ARRArenaGrid;
 class ARRMiner;
 class UMaterialInstanceDynamic;
 class UMaterialInterface;
@@ -110,6 +111,13 @@ protected:
 	 * are skipped). MaxDistance when none.
 	 */
 	float FindRobotDistance(const ARRMiner& Miner, const FVector& Origin, const FVector& Direction, float VerticalHalfHeight, float MaxDistance) const;
+
+	/**
+	 * Distance in uu from Origin along Direction (horizontal, unit) to the first block (ARRArenaGrid::GetClearDistance), except that a
+	 * barrel stops it on its drawn body (ARRArenaGrid::GetBarrelBodyRadius around the cell centre), not on its cell edge, and a
+	 * barrel cell crossed without touching the body does not stop it (task-561, owner 2026-11-18). MaxDistance when none.
+	 */
+	float FindBlockDistance(const ARRArenaGrid& Grid, const FVector& Origin, const FVector& Direction, float MaxDistance) const;
 
 	/** Laser plane mesh (task-415-02). Config: [/Script/RogueRigs.RRAimIndicatorComponent]. */
 	UPROPERTY(Config, EditDefaultsOnly, Category = "Aim Indicator")

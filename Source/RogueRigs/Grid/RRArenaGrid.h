@@ -448,6 +448,9 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Grid")
 	FVector GetCellCenter(int32 X, int32 Y) const;
 
+	/** Radius in uu of the drawn barrel body (BarrelMesh bounds at its render scale, see GetBlockRenderTransform); half a cell without a BarrelMesh. Used by the aim laser to stop on the barrel itself (task-561). */
+	float GetBarrelBodyRadius() const;
+
 	/** Cell containing a world position (projected on the grid plane). May be outside the grid: check with GetCellType or IsBlockCell. */
 	UFUNCTION(BlueprintPure, Category = "Grid")
 	FIntPoint GetCellAtWorld(FVector WorldLocation) const;

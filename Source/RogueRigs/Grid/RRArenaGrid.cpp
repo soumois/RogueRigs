@@ -2454,6 +2454,21 @@ int32 ARRArenaGrid::GetPlacedVeinCount(FName OreId) const
 	return Count ? *Count : 0;
 }
 
+float ARRArenaGrid::GetBarrelBodyRadius() const
+{
+	// Same uniform scale as GetBlockRenderTransform: the mesh fits one cell in width and BarrelHeight in height.
+	if (BarrelMesh)
+	{
+		const FVector Size = BarrelMesh->GetBoundingBox().GetSize();
+		const float Width = FMath::Max(Size.X, Size.Y);
+		if (Width > UE_KINDA_SMALL_NUMBER && Size.Z > UE_KINDA_SMALL_NUMBER)
+		{
+			return 0.5f * Width * FMath::Min(CellSize / Width, BarrelHeight / Size.Z);
+		}
+	}
+	return 0.5f * CellSize;
+}
+
 float ARRArenaGrid::GetClearDistance(FVector From, FVector Direction, float MaxDistance) const
 {
 	if (MaxDistance <= 0.f || CellSize <= 0.f)

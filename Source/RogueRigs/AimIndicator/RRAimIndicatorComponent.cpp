@@ -267,6 +267,48 @@ bool URRAimIndicatorComponent::FindLaserOrigin(const ARRMiner& Miner, FVector& O
 	return true;
 }
 
+float URRAimIndicatorComponent::FindBlockDistance(const ARRArenaGrid& Grid, const FVector& Origin, const FVector& Direction, float MaxDistance) const
+{
+	// Owner 2026-11-18 (task-561, "Corrige juste le baril"): a barrel stops the line on its drawn body, not on its cell edge.
+	// Rock and the other blocks keep the cell face. A line that crosses a barrel cell without touching the body goes on.
+	const float BarrelRadius = Grid.GetBarrelBodyRadius();
+	const float Step = FMath::Max(Grid.GetCellSize() * 0.05f, 1.f);
+	float Start = 0.f;
+	for (int32 Barrels = 0; Barrels < 8; ++Barrels)
+	{
+		const float Clear = Start + Grid.GetClearDistance(Origin + Direction * Start, Direction, MaxDistance - Start);
+		if (Clear >= MaxDistance)
+		{
+			return MaxDistance;
+		}
+		const FIntPoint Cell = Grid.GetCellAtWorld(Origin + Direction * (Clear + 0.5f));
+		if (Grid.GetCellType(Cell) != ERRCellType::Barrel)
+		{
+			return Clear;
+		}
+		// 2D ray against the barrel body circle around the cell centre.
+		const FVector2D ToCentre = FVector2D(Grid.GetCellCenter(Cell.X, Cell.Y) - Origin);
+		const FVector2D Dir2D = FVector2D(Direction).GetSafeNormal();
+		const float Along = FVector2D::DotProduct(ToCentre, Dir2D);
+		const float MissSq = ToCentre.SizeSquared() - Along * Along;
+		if (MissSq <= BarrelRadius * BarrelRadius)
+		{
+			return FMath::Clamp(Along - FMath::Sqrt(BarrelRadius * BarrelRadius - MissSq), Clear, MaxDistance);
+		}
+		// Missed the body: walk past this barrel cell and search again.
+		Start = Clear + 0.5f;
+		while (Start < MaxDistance && Grid.GetCellAtWorld(Origin + Direction * Start) == Cell)
+		{
+			Start += Step;
+		}
+		if (Start >= MaxDistance)
+		{
+			return MaxDistance;
+		}
+	}
+	return Start;
+}
+
 float URRAimIndicatorComponent::FindRobotDistance(const ARRMiner& Miner, const FVector& Origin, const FVector& Direction, float VerticalHalfHeight, float MaxDistance) const
 {
 	const UWorld* World = GetWorld();
@@ -323,7 +365,7 @@ void URRAimIndicatorComponent::RefreshIndicator()
 	float Length = TraceReach;
 	if (const ARRArenaGrid* Grid = Miner->GetArenaGrid(); IsValid(Grid))
 	{
-		Length = FMath::Min(Length, Grid->GetClearDistance(Origin, Forward, Length));
+		Length = FMath::Min(Length, FindBlockDistance(*Grid, Origin, Forward, Length));
 	}
 	Length = FMath::Min(Length, FindRobotDistance(*Miner, Origin, Forward, VerticalHalfHeight, Length));
 	LaserLength = FMath::Max(Length, 0.f);
