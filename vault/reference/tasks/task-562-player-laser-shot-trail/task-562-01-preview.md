@@ -3,7 +3,7 @@ id: task-562-01-preview
 description: "Bp: In-game preview: trail on the burst rifle bullets only, one capture sheet compared with the current shots, owner go."
 parent: task-562-player-laser-shot-trail
 kind: task
-status: in-progress
+status: wait-answers
 ---
 # Trail on the player laser shots (burst rifle, turrets): bp
 
@@ -21,7 +21,7 @@ status: in-progress
 - runs: open
 - milestone: M2
 - started: 2026-11-18T07:20:33Z
-- waiting_for: none
+- waiting_for: owner go on Saved/Scratch/task562/task562-preview-sheet.png and Saved/Scratch/task562/task562-preview-front.png
 - result: open
 
 ## Relations
