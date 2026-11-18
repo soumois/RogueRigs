@@ -22,7 +22,7 @@ status: done
 - executor_usage: runs 1, turns 63, context start 16k peak 170k, resumes 3, 17 min, units 1.22 M, USD 3.43
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: Done. sys-aim-indicator rewritten to the red laser sight as built (glow and core planes, values, end dot, barrel body stop, rr.Debug.AimAtBlock, verified captures), matching aim-indicator; bp-aim-laser-material colour line updated (was lime), bp-blob-shadow-material notes the dot reuse; lint clean; commit 7be73602.
+- result: Aim laser is a thin static red laser sight with a red end dot (commits 54a329e3, d9602895, doc 7be73602). Acceptance A1-A6 validated by the owner on the captures 2026-11-18 (Saved/Captures/task561-sheet/sheet-full.png, sheet-zoom.png, barrel-fix.png); barrel stop rule changed at owner request: the line stops on the barrel body, dot on the lid rim. ALERT on task-561-01: 2 resumes for the preview gate and the barrel correction.
 
 ## Questions
 Decided 2026-11-18 (owner "ok"): every default below is accepted; values provisional, owner 2026-11-18.
