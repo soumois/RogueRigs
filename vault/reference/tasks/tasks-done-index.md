@@ -569,3 +569,4 @@ Archive: it exceeds the index size limits of [[_authoring]] on purpose (owner, 2
 - [[task-558-black-boxes]] — Second secondary objective type: Rig wrecks buried in rock, dug out by the drone, each popping a magenta data chip; runs after task-557. Status done.
 - [[task-559-special-barrels]] — Third secondary objective type: marked company barrels hidden in walls and rock, X to destroy; runs after task-557. Status done.
 - [[task-560-project-cleanup]] — Project-wide cleanup: remove unused resources, merge duplicated resources, remove dead C++ and replace duplicated C++ with shared code, gameplay and look unchanged. Status done.
+- [[task-561-aim-laser-red-sight]] — Aim laser recoloured red, thinner, fairly transparent, static, with a bright red dot where it touches, so it no longer reads as the green player shots. Status done.

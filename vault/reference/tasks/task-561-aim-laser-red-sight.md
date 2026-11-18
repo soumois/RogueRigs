@@ -1,9 +1,9 @@
 ---
 id: task-561-aim-laser-red-sight
 description: "Global task: aim laser becomes a thin, transparent, static red laser sight with an end dot, unlike the green player shots."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Aim laser becomes a thin red laser sight with an end dot
 
@@ -15,14 +15,14 @@ status: in-progress
 - family: visuel
 - confirmed_by_owner: yes (2026-11-18, "ok")
 - milestone: M2
-- next_step: task-561-02-doc
+- next_step: none
 - started: 2026-11-18T07:19:09Z
 - waiting_for: none
-- executor_tokens: input 124, cache write 163782, cache read 6360024, output 52190
-- executor_usage: runs 1, turns 58, context start 16k peak 164k, resumes 3, 16 min, units 1.10 M, USD 3.14
+- executor_tokens: input 134, cache write 170261, cache read 7190728, output 57166
+- executor_usage: runs 1, turns 63, context start 16k peak 170k, resumes 3, 17 min, units 1.22 M, USD 3.43
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: open
+- result: Done. sys-aim-indicator rewritten to the red laser sight as built (glow and core planes, values, end dot, barrel body stop, rr.Debug.AimAtBlock, verified captures), matching aim-indicator; bp-aim-laser-material colour line updated (was lime), bp-blob-shadow-material notes the dot reuse; lint clean; commit 7be73602.
 
 ## Questions
 Decided 2026-11-18 (owner "ok"): every default below is accepted; values provisional, owner 2026-11-18.
@@ -35,6 +35,6 @@ Decided 2026-11-18 (owner "ok"): every default below is accepted; values provisi
 2. task-561-02-doc (vault/reference/tasks/task-561-aim-laser-red-sight/task-561-02-doc.md) — doc: Update sys-aim-indicator to the red laser sight and its end dot.
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-561-01-preview]] — step 1, cpp.
 - [[task-561-02-doc]] — step 2, doc.
