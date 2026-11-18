@@ -22,7 +22,7 @@ status: done
 - executor_usage: runs 1, turns 80, context start 16k peak 182k, resumes 2, 107 min, units 1.58 M, USD 4.46
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: Done. New bp-player-shot-trail-material (M_PlayerShotTrail, TrailMesh 160 x 15 uu, BeginPlay spawn-point clip, builder Tools/unreal/shot_trail.py) under blueprints-fx-index; bp-projectile and bp-turret list TrailMesh, the BeginPlay call and the new asset; sys-projectiles trail line; lint clean. Commit 55d527d5.
+- result: Done. A1 rifle bullets leave a 160 x 15 uu green tapering trail (pale head to transparent dark green), owner go on the preview; A2 turret bullets carry the same trail; A3 shotgun pellets unchanged, no trail; A4 trail dies with the bullet at impact, no hanging streak, bursts and numbers readable, plus a spawn-point clip so no streak is drawn behind the miner or turret; A5 Shooter spotted at once among shots (task562-final); A6 no C++, speed, damage or collision change. Assets M_PlayerShotTrail, TrailMesh on BP_Projectile and BP_TurretBullet, builder Tools/unreal/shot_trail.py; doc bp-player-shot-trail-material. Budget: ALERT at closing, 80 turns and 1.58 M units over 1.5 M: cause an extra before capture from the side, a spawn-clip correction round, and a stale editor (opened outside this run) that had to be closed and its BP_TurretBullet save reverted.
 
 ## Questions
 Decided 2026-11-18 (owner "ok"): every default below is accepted; values provisional, owner 2026-11-18.
