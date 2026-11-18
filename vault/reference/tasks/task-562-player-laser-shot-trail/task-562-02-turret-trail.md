@@ -3,7 +3,7 @@ id: task-562-02-turret-trail
 description: "Bp: Give the turret laser bullets the same trail as the approved burst rifle trail."
 parent: task-562-player-laser-shot-trail
 kind: task
-status: todo
+status: in-progress
 ---
 # Trail on the player laser shots (burst rifle, turrets): bp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-18T09:03:28Z
 - waiting_for: none
 - result: open
 

@@ -15,9 +15,13 @@ status: wait-answers
 - family: visuel
 - confirmed_by_owner: yes (2026-11-18, "ok")
 - milestone: M2
-- next_step: task-562-01-preview
+- next_step: task-562-02-turret-trail
 - started: 2026-11-18T07:20:33Z
 - waiting_for: owner go on Saved/Scratch/task562/task562-preview-sheet.png and Saved/Scratch/task562/task562-preview-front.png
+- executor_tokens: input 116, cache write 280537, cache read 5427212, output 36685
+- executor_usage: runs 1, turns 56, context start 16k peak 147k, resumes 2, 103 min, units 1.08 M, USD 3.22
+- planning_tokens: none (no planner run attributed)
+- planning_usage: none
 - result: open
 
 ## Questions
