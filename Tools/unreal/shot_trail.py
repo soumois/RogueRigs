@@ -188,7 +188,12 @@ def setup_component(bp_path, mat, length, width):
     for h, o in hs:
         if o is None:
             continue
-        log("component {} {}".format(o.get_name(), o.get_class().get_name()))
+        extra = ""
+        if isinstance(o, unreal.StaticMeshComponent):
+            s = o.get_editor_property("relative_scale3d")
+            mesh = o.get_editor_property("static_mesh")
+            extra = " mesh={} scale=({:g},{:g},{:g})".format(mesh.get_name() if mesh else None, s.x, s.y, s.z)
+        log("component {} {}{}".format(o.get_name(), o.get_class().get_name(), extra))
         if isinstance(o, unreal.StaticMeshComponent) and o.get_name().startswith(COMPONENT):
             comp = o
         if isinstance(o, unreal.CapsuleComponent) and root is None:
