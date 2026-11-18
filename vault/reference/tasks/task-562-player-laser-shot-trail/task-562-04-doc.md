@@ -3,7 +3,7 @@ id: task-562-04-doc
 description: "Doc: Update the sys-* and bp-* nodes of the burst rifle and turret shot visuals changed by the trail."
 parent: task-562-player-laser-shot-trail
 kind: task
-status: todo
+status: in-progress
 ---
 # Trail on the player laser shots (burst rifle, turrets): doc
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-18T09:06:43Z
 - waiting_for: none
 - result: open
 

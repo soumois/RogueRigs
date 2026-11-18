@@ -15,11 +15,11 @@ status: wait-answers
 - family: visuel
 - confirmed_by_owner: yes (2026-11-18, "ok")
 - milestone: M2
-- next_step: task-562-03-capture
+- next_step: task-562-04-doc
 - started: 2026-11-18T07:20:33Z
 - waiting_for: owner go on Saved/Scratch/task562/task562-preview-sheet.png and Saved/Scratch/task562/task562-preview-front.png
-- executor_tokens: input 134, cache write 288408, cache read 6783807, output 41458
-- executor_usage: runs 1, turns 65, context start 16k peak 155k, resumes 2, 105 min, units 1.25 M, USD 3.63
+- executor_tokens: input 144, cache write 299472, cache read 7579403, output 43609
+- executor_usage: runs 1, turns 70, context start 16k peak 166k, resumes 2, 106 min, units 1.35 M, USD 3.89
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
 - result: open
