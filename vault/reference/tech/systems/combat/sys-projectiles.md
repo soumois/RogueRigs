@@ -26,6 +26,7 @@ kind: doc
 
 - entry_points: static `ARRProjectile::SpawnProjectile(World, Class, Transform, Owner, Instigator, Spec, Speed, Lifetime, MaxHits = 1, KnockbackSpeed = 0, CapsuleHalfHeight = 0)` (0 keeps the default half height = radius) (deferred spawn, `InitProjectile`, `FinishSpawning`; `GetMaxHits()`, `GetHitCount()`, `GetKnockbackSpeed()`; lifetime goes through `InitialLifeSpan`, speed through `InitialSpeed`), called by `ARRWeapon::FireOnce` and `ARRShotgun::FireOnce` ([[sys-weapons]]). Hit filter (task-020-02): virtual `CanHit(Actor)`, checked on overlap after the ignored actors; default = instance of `HitActorClass` (`EditDefaultsOnly`, None = any actor with an ASC); non-hittable actors are passed through. `bDamagesTerrain` (default true): barrel damage on a blocking hit. Robot shots: `ARREnemyProjectile` (`RREnemyProjectile.h/.cpp`, Blueprintable, task-021-01) sets `HitActorClass` = `ARRMiner` and `bDamagesTerrain` off: robots pass through, rock and barrels only stop it; fired by the shooter with its flat damage spec ([[sys-enemies-shooter]]).
 - data: none of its own; values come from the weapon. Blueprint subclass sets the mesh (collision forced off at spawn) and may change the capsule radius.
+- trail (task-562): the rifle and turret bullet Blueprints add a `TrailMesh` plane with a green tapering material and write their spawn point at BeginPlay ([[bp-player-shot-trail-material]]); no C++ change, the trail mesh gets NoCollision from `DisableVisualCollision` like ShotMesh. Shotgun pellets have none.
 - depends_on: [[sys-weapons]], [[sys-damage]].
 - implements: [[burst-rifle]], [[shotgun]], [[turret]], [[enemy-shooter]].
 - gotchas: see [[perf-risks]]. Fast bullets rely on the movement sweep for overlaps; no sub-stepping.
@@ -34,3 +35,4 @@ kind: doc
 - [[systems-index]] — parent index.
 - [[bp-shot-impact-spark]] — the former sparks, still the C++ default.
 - [[bp-shot-impact-burst]] — the bursts played at a hit on a robot or a stop on a block.
+- [[bp-player-shot-trail-material]] — the green trail of rifle and turret bullets.

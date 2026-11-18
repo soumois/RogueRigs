@@ -43,6 +43,7 @@ Pickups, explosion and heal visuals, damage numbers: effects and collectibles.
 - [[bp-shot-impact-spark]] — NS_ShotImpactSpark, the former impact spark, no longer played by any shot Blueprint (NS_ShotImpactSparkGreen deleted in task-560).
 - [[bp-shot-impact-burst]] — NS_ShotImpactBurstGreen, GreenSmall and White, the flat cartoon burst where a player shot hits a robot or a block.
 - [[bp-player-laser-shot-material]] — M_PlayerLaserShot, the unlit green material of the rifle and turret shots.
+- [[bp-player-shot-trail-material]] — M_PlayerShotTrail and the TrailMesh plane, the green tapering trail behind rifle and turret bullets.
 
 ## Relations
 - [[blueprints-index]] — parent index.
