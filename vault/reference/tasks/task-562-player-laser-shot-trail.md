@@ -3,7 +3,7 @@ id: task-562-player-laser-shot-trail
 description: "Global task: Burst rifle and turret laser bullets leave a short green tapering trail so the projectiles are noticed; shotgun pellets unchanged."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Trail on the player laser shots (burst rifle, turrets)
 
@@ -16,7 +16,7 @@ status: todo
 - confirmed_by_owner: yes (2026-11-18, "ok")
 - milestone: M2
 - next_step: task-562-01-preview
-- started: open
+- started: 2026-11-18T07:20:33Z
 - waiting_for: none
 - result: open
 
