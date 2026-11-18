@@ -1,6 +1,6 @@
 ---
 id: task-561-aim-laser-red-sight
-description: "Global task: Aim laser recoloured red, thinner, fairly transparent, static, with a bright red dot where it touches, so it no longer reads as the green player shots."
+description: "Global task: aim laser becomes a thin, transparent, static red laser sight with an end dot, unlike the green player shots."
 parent: tasks-to-do-index
 kind: task
 status: wait-answers
