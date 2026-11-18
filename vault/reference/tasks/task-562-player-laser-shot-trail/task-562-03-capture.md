@@ -3,7 +3,7 @@ id: task-562-03-capture
 description: "Capture: Final -game capture of the shot trails."
 parent: task-562-player-laser-shot-trail
 kind: task
-status: todo
+status: in-progress
 ---
 # Trail on the player laser shots (burst rifle, turrets): capture
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-18T09:05:49Z
 - waiting_for: none
 - result: open
 
