@@ -3,7 +3,7 @@ id: task-561-02-doc
 description: "Doc: Update sys-aim-indicator to the red laser sight and its end dot."
 parent: task-561-aim-laser-red-sight
 kind: task
-status: todo
+status: in-progress
 ---
 # Aim laser becomes a thin red laser sight with an end dot: doc
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-18T07:19:12Z
 - waiting_for: none
 - result: open
 
