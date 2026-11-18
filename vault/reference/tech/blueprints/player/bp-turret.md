@@ -1,6 +1,6 @@
 ---
 id: bp-turret
-description: "BP_TurretLauncher, BP_Turret and BP_TurretBullet, the turret launcher, placed turret and bullet: Meshy base and yawing head, green muzzle flash and green shots with a tapering trail."
+description: "BP_TurretLauncher, BP_Turret and BP_TurretBullet, the turret launcher, placed turret and bullet: Meshy base, yawing head, green muzzle flash, green trailed shots."
 parent: blueprints-player-index
 kind: doc
 ---
