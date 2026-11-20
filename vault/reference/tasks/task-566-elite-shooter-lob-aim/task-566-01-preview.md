@@ -3,7 +3,7 @@ id: task-566-01-preview
 description: "Bp: one in-game slice of the dotted arc on one elite shot, one capture, owner go"
 parent: task-566-elite-shooter-lob-aim
 kind: task
-status: todo
+status: in-progress
 ---
 # Elite shooter: dotted arc aim toward the circle centre: bp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-20T12:23:36Z
 - waiting_for: none
 - result: open
 
