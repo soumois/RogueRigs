@@ -3,25 +3,25 @@ id: task-569-secondary-objectives-more-items
 description: "Global task: Owner met few secondary-objective items: fix any missing or unreachable items, and double the items per level."
 parent: tasks-to-do-index
 kind: task
-status: wait-answers
+status: todo
 ---
 # Secondary objectives: fix missing items and double their count
 
-- request: Owner 2026-11-20, verbatim: "Je n'ai pas croisé beaucoup d'objectifs secondaires durant ma game." Asked: (a) fix a defect, counts unchanged; (b) double the items (8 crates, 8 black boxes, 16 barrels); (c) both. Owner answer 2026-11-20, verbatim: "569 : Les deux".
+- request: Owner 2026-11-20, verbatim: "Je n'ai pas croisé beaucoup d'objectifs secondaires durant ma game." Asked: (a) fix a defect, counts unchanged; (b) double the items (8 crates, 8 black boxes, 16 barrels); (c) both. Owner answer 2026-11-20, verbatim: "569 : Les deux". Owner answer 2026-11-20 (relayed by the main session, verbatim): "3/3/6 inchangés" = the plan and the defaults of Q1 accepted.
 - goal: In a normal run the player meets the secondary objective of every level, with twice as many items as before.
 - acceptance: A1 every level draws one secondary objective and its HUD counter shows; A2 the level holds 8 armored crates, 8 black boxes or 16 special barrels, each with the blinking white beacon, placed by the existing rules (crate barrel within 350 uu, box 3 cells inside rock, barrels in walls along paths); A3 on a logged sample of generated levels the items stand where the miner goes in a normal level, not all out of reach, and any defect that left items missing is fixed; A4 the counts needed to finish follow the owner answer to Q1 (default 3 / 3 / 6 unchanged); reward (+3 luck) unchanged.
 - gdd_check: Read objective-variants (secondary objective, tasks 557 to 559). Owner chose both: fix and double the items (edits). Count needed to finish open: asked in Q1. Not diagnosed at planning.
 - verification_level: standard
 - family: gros
-- confirmed_by_owner: no (plan and questions handed back 2026-11-20)
+- confirmed_by_owner: yes (2026-11-20, "3/3/6 inchangés")
 - milestone: M2
 - next_step: task-569-01-cpp-check-fix
 - started: open
-- waiting_for: owner answer on Q1
+- waiting_for: none
 - result: open
 
 ## Questions
-Asked 2026-11-20, each with a default; open until the owner answers.
+Decided 2026-11-20 (owner "3/3/6 inchangés"): every default below is accepted; values provisional, owner 2026-11-20.
 - Q1 Le nombre d'éléments double (8 caisses, 8 boîtes noires, 16 barils). Le nombre à réussir pour valider reste-t-il 3 / 3 / 6, ce qui rend l'objectif plus facile, ou double-t-il aussi (6 / 6 / 12) ? Défaut : 3 / 3 / 6 inchangés.
 
 ## Subtasks
