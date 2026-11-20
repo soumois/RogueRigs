@@ -1,9 +1,9 @@
 ---
 id: task-569-secondary-objectives-more-items
 description: "Global task: Owner met few secondary-objective items: fix any missing or unreachable items, and double the items per level."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Secondary objectives: fix missing items and double their count
 
@@ -15,14 +15,14 @@ status: in-progress
 - family: gros
 - confirmed_by_owner: yes (2026-11-20, "3/3/6 inchangés")
 - milestone: M2
-- next_step: task-569-03-doc
+- next_step: none
 - started: 2026-11-20T14:43:11Z
 - waiting_for: none
-- executor_tokens: input 148, cache write 188243, cache read 9851807, output 51657
-- executor_usage: runs 1, turns 74, context start 16k peak 201k, resumes 0, 20 min, units 1.48 M, USD 3.95
+- executor_tokens: input 158, cache write 196168, cache read 10874829, output 55585
+- executor_usage: runs 1, turns 79, context start 16k peak 209k, resumes 0, 21 min, units 1.61 M, USD 4.27
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: open
+- result: Done. 8eeb6733: sys-objectives-secondary (counts doubled in the CSV with targets and reward unchanged, path rule ComputePathDistances / SquarePathDistance, before/after sample, fixed draw per level noted), sys-objectives-black-boxes and sys-objectives-special-barrels (ItemCount from the CSV, path placement, measured after), sys-automation-tests (SecondaryObjective.Sample, updated SpecialBarrel and Ore tests, two unrelated failures). Lint clean (0 errors).
 
 ## Questions
 Decided 2026-11-20 (owner "3/3/6 inchangés"): every default below is accepted; values provisional, owner 2026-11-20.
@@ -34,7 +34,7 @@ Decided 2026-11-20 (owner "3/3/6 inchangés"): every default below is accepted; 
 3. task-569-03-doc (vault/reference/tasks/task-569-secondary-objectives-more-items/task-569-03-doc.md) — doc: sys nodes of the secondary objective placement and counts
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-569-01-cpp-check-fix]] — step 1, cpp.
 - [[task-569-02-capture]] — step 2, capture.
 - [[task-569-03-doc]] — step 3, doc.

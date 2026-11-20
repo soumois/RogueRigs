@@ -577,3 +577,4 @@ Archive: it exceeds the index size limits of [[_authoring]] on purpose (owner, 2
 - [[task-566-elite-shooter-lob-aim]] — Replace the straight aim line of the elite shooter by a dotted arc pointing at the centre of the danger circle; runs after task-565. Status done.
 - [[task-567-upgrade-values-nov20]] — Targeted damage and reload purple 40 % yellow 60 %, move speed 3/5/8/12/16, luck -/2/5/10/15, level-up yellow about 2 % per offer. Status done.
 - [[task-568-piercing-values]] — Piercing stays a fixed whole number: global purple +1 and yellow +2, targeted blue +1, purple +2, yellow +3; plus the DRGS formula explained. Status done.
+- [[task-569-secondary-objectives-more-items]] — Owner met few secondary-objective items: fix any missing or unreachable items, and double the items per level. Status done.
