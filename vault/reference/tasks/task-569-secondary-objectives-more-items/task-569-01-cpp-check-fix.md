@@ -3,7 +3,7 @@ id: task-569-01-cpp-check-fix
 description: "Cpp: measure secondary items per level, fix what is missing or out of reach, double the counts"
 parent: task-569-secondary-objectives-more-items
 kind: task
-status: todo
+status: in-progress
 ---
 # Secondary objectives: fix missing items and double their count: cpp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-20T14:43:11Z
 - waiting_for: none
 - result: open
 

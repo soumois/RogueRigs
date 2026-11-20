@@ -10,5 +10,5 @@ A global task moves to [[tasks-done-index]] when it is done or cancelled (`vault
 
 ## Relations
 - [[tasks-index]] — parent index.
-- [[task-569-secondary-objectives-more-items]] — Owner met few secondary-objective items: fix any missing or unreachable items, and double the items per level. Status todo.
+- [[task-569-secondary-objectives-more-items]] — Owner met few secondary-objective items: fix any missing or unreachable items, and double the items per level. Status in-progress.
 - [[task-570-duskite-vein-chaotic-shape]] — Duskite deposits of a vein stay grouped 2 x 2 entities but form a chaotic, irregular clump instead of a straight line. Status todo.

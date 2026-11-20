@@ -3,7 +3,7 @@ id: task-569-secondary-objectives-more-items
 description: "Global task: Owner met few secondary-objective items: fix any missing or unreachable items, and double the items per level."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Secondary objectives: fix missing items and double their count
 
@@ -16,7 +16,7 @@ status: todo
 - confirmed_by_owner: yes (2026-11-20, "3/3/6 inchangés")
 - milestone: M2
 - next_step: task-569-01-cpp-check-fix
-- started: open
+- started: 2026-11-20T14:43:11Z
 - waiting_for: none
 - result: open
 
