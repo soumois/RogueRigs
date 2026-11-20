@@ -34,7 +34,7 @@ ok pour le reste")
 - executor_usage: runs 1, turns 110, context start 16k peak 277k, resumes 4, 27 min, units 2.88 M, USD 7.41
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: Done. Commit of sys-enemies-shooter-elite (rewritten: arc, timing, arm, data, tests), bp-shooter (arm_565 pivot), bp-elite-shell (scale 0.525, TrailFX, trail_565, OnLaunch), bp-robot-eye-material (arm_pitch_565 in MF_RobotAnimWPO), sys-ground-telegraph (elite shell user). Lint clean. Over the standard budget since subtask 02 (see 02/03 results).
+- result: A1-A7 met: every elite shell lobbed (apex at least 200 above the muzzle at 300 uu), horizontal speed 533 at every range, impact at circle full within one frame, far flights over 1.5 s leave before the circle, arm raised to the launch angle (60-83 deg) then back, shell 1.5x with a 0.7 s red ribbon trail, cadence 2.5 s unchanged; tests RogueRigs.Shooter 9/9; frames Saved/Captures/t565_04_sheet.png. The trail had no earlier asset: 2x measured against the 0.35 s pickup ribbon. Over the standard budget (110 turns, 2.88 M units): arm rig built in MF_RobotAnimWPO (no arm pose existed), muzzle fix, new trail asset.
 
 ## Questions
 Decided 2026-11-20 (owner "566 : J'aimerais un arc en pointillé qui pointe vers le centre du cercle.
