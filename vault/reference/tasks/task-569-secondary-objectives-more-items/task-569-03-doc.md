@@ -3,7 +3,7 @@ id: task-569-03-doc
 description: "Doc: sys nodes of the secondary objective placement and counts"
 parent: task-569-secondary-objectives-more-items
 kind: task
-status: todo
+status: in-progress
 ---
 # Secondary objectives: fix missing items and double their count: doc
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-20T15:03:07Z
 - waiting_for: none
 - result: open
 

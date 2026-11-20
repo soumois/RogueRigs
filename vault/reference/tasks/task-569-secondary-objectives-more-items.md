@@ -15,11 +15,11 @@ status: in-progress
 - family: gros
 - confirmed_by_owner: yes (2026-11-20, "3/3/6 inchangés")
 - milestone: M2
-- next_step: task-569-02-capture
+- next_step: task-569-03-doc
 - started: 2026-11-20T14:43:11Z
 - waiting_for: none
-- executor_tokens: input 122, cache write 170544, cache read 7358812, output 46821
-- executor_usage: runs 1, turns 61, context start 16k peak 183k, resumes 0, 18 min, units 1.18 M, USD 3.26
+- executor_tokens: input 148, cache write 188243, cache read 9851807, output 51657
+- executor_usage: runs 1, turns 74, context start 16k peak 201k, resumes 0, 20 min, units 1.48 M, USD 3.95
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
 - result: open
