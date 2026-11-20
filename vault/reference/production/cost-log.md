@@ -1440,6 +1440,7 @@ kind: note
 | [[task-572-01-corrige-roguerigs-cheats-lighthalo]] | opus | 1 | 0k | 0k | 0k | 0k | 0.00 | 0 | 0 |
 | [[task-576-01-point-blank-test]] | opus | 1 | 0k | 0k | 0k | 0k | 0.00 | 0 | 0 |
 | [[task-573-01-cut]] | opus | 1 | 0k | 20k | 24k | 2k | 0.04 | 3 | 0 |
+| [[task-573-02-doc]] | opus | 1 | 0k | 0k | 0k | 0k | 0.00 | 0 | 0 |
 
 ## Totals
 Rebuilt by `record-cost.js` at each closing; do not edit. USD is the API list price of each model (`prices` in `vault/scripts/cost-rates.json`, the API equivalent on a subscription); units are the legacy input-token equivalents that `token_ceiling` and the executor budgets are written in. Subtask rows are rounded to k; the lines below them come from the usage snapshot (exact).
@@ -1451,10 +1452,10 @@ Rebuilt by `record-cost.js` at each closing; do not edit. USD is the API list pr
 | model none | — | 0.00 | 0k | 0.00 M | 0.00 M | 0k |
 | model opus | — | 211.33 | 0k | 47.48 M | 1050.45 M | 9389k |
 | model sonnet | — | 168.42 | 0k | 41.39 M | 817.20 M | 7004k |
-| Executors and legacy orchestrators that ran a task (pilot) | 579.77 | 224.62 | 23k | 37.58 M | 1401.05 M | 7504k |
-| Planning runs (planners and legacy planning passes) | 175.17 | 52.92 | 6k | 15.89 M | 182.58 M | 2959k |
+| Executors and legacy orchestrators that ran a task (pilot) | 580.11 | 224.75 | 23k | 37.58 M | 1402.02 M | 7509k |
+| Planning runs (planners and legacy planning passes) | 175.41 | 53.00 | 6k | 15.90 M | 182.92 M | 2965k |
 | Agents without a subtask id (other) | 42.67 | 17.19 | 2k | 3.12 M | 104.59 M | 567k |
-| Main sessions (all of them, also chat outside tasks) | 1077.14 | 319.78 | 85k | 66.29 M | 1948.74 M | 8391k |
+| Main sessions (all of them, also chat outside tasks) | 1077.19 | 319.79 | 85k | 66.29 M | 1948.90 M | 8391k |
 
 ## Lessons for estimates
 - Per C++ subtask: output 20k to 115k, cache write 50k to 250k, cache read 0.5 M to 11 M.

@@ -1,9 +1,9 @@
 ---
 id: task-573-itchio-trailer-v2
 description: "Global task: new 16:9 itch.io trailer cut from the 2026-11-20 run, after the old trailer, with the existing end-card art; method in the vault."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # New itch.io trailer cut from the 2026-11-20 run
 
@@ -15,14 +15,14 @@ status: in-progress
 - family: gros
 - confirmed_by_owner: yes (2026-11-20, "Pour le 5, tu peux commencer à faire une branche communication puis vidéo. Chaque fois tu expliqueras le plan de la vidéo. Seulement ça sera commit (owner 2026-11-20; Q1-Q4 and Q6-Q8 not mentioned: defaults kept)")
 - milestone: M2
-- next_step: task-573-02-doc
+- next_step: none
 - started: 2026-11-20T20:14:15Z
 - waiting_for: none
-- executor_tokens: input 104, cache write 256216, cache read 3816374, output 28618
-- executor_usage: runs 1, turns 46, context start 17k peak 135k, resumes 6, 38 min, units 0.85 M, USD 2.62
+- executor_tokens: input 118, cache write 265239, cache read 4788097, output 33488
+- executor_usage: runs 1, turns 53, context start 17k peak 144k, resumes 6, 39 min, units 0.98 M, USD 2.95
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: open
+- result: Done. Commit 2f27c4eb (vault nodes only): new branch communication-index (routed from root) > video-index > video-itchio-trailer-v2 (sources, shot list with run timestamps, captions, music, end card, ffmpeg render method, final file path, open points); art-prompts-itch-trailer-endcard links to it; lint OK (root prose-length warning is pre-existing).
 
 ## Questions
 Decided 2026-11-20 (owner "Pour le 5, tu peux commencer à faire une branche communication puis vidéo. Chaque fois tu expliqueras le plan de la vidéo. Seulement ça sera commit (owner 2026-11-20; Q1-Q4 and Q6-Q8 not mentioned: defaults kept)"): every default below is accepted; values provisional, owner 2026-11-20.
@@ -39,6 +39,6 @@ Decided 2026-11-20 (owner "Pour le 5, tu peux commencer à faire une branche com
 2. task-573-02-doc (vault/reference/tasks/task-573-itchio-trailer-v2/task-573-02-doc.md) — doc: Write the vault node of the trailer method: sources, tools, cut list, texts, sound, end card, render command
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-573-01-cut]] — step 1, cpp.
 - [[task-573-02-doc]] — step 2, doc.
