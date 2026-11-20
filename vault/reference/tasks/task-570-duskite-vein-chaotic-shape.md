@@ -34,7 +34,7 @@ ok pour le reste")
 - executor_usage: runs 1, turns 30, context start 16k peak 104k, resumes 0, 8 min, units 0.44 M, USD 1.32
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: Done. f5d5ea6a: sys-grid-deposits veins bullet rewritten for the chaotic clump (growth rule, slide, span rule, before/after figures on 4 layouts, capture, tests) and the logged sample line updated; lint clean.
+- result: Done. Veins grow as chaotic clumps of touching 2 x 2 deposits (932ecd34). A1-A4 met on the Ore.Placement sample (seed 1, 4 layouts): 14-15 veins, 75-81 deposits, 300-324 Duskite, lengths 3-8, 0 straight veins (was 6-8 per layout), every vein a distinct shape. A5 and C1-C3 seen in -game: Saved/Captures/task570_veins/crop_vein_a-veinA.png, crop_vein_b-veinB.png, before_after.png. Doc f5d5ea6a.
 
 ## Questions
 Decided 2026-11-20 (owner "566 : J'aimerais un arc en pointillé qui pointe vers le centre du cercle.
