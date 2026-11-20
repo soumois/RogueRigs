@@ -3,7 +3,7 @@ id: task-566-02-build
 description: "Cpp: dotted arc on every elite shot, straight line removed"
 parent: task-566-elite-shooter-lob-aim
 kind: task
-status: todo
+status: in-progress
 ---
 # Elite shooter: dotted arc aim toward the circle centre: cpp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-20T14:26:47Z
 - waiting_for: none
 - result: open
 

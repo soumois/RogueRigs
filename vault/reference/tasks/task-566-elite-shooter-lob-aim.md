@@ -3,7 +3,7 @@ id: task-566-elite-shooter-lob-aim
 description: "Global task: elite shooter aim becomes a dotted arc pointing at the danger circle centre; runs after task-565."
 parent: tasks-to-do-index
 kind: task
-status: wait-answers
+status: in-progress
 ---
 # Elite shooter: dotted arc aim toward the circle centre
 
@@ -27,9 +27,13 @@ ok pour le reste" = the plan and the defaults of Q1 accepted.
 
 ok pour le reste")
 - milestone: M2
-- next_step: task-566-01-preview
-- started: 2026-11-20T12:23:36Z
-- waiting_for: owner go on Saved/Captures/t566_01_preview.png
+- next_step: task-566-02-build
+- started: 2026-11-20T14:26:45Z
+- waiting_for: none
+- executor_tokens: input 70, cache write 262968, cache read 2766809, output 22275
+- executor_usage: runs 1, turns 30, context start 16k peak 139k, resumes 4, 123 min, units 0.72 M, USD 2.31
+- planning_tokens: none (no planner run attributed)
+- planning_usage: none
 - result: open
 
 ## Questions
