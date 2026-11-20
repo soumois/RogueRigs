@@ -3,7 +3,7 @@ id: task-574-01-cut
 description: "Cpp: Cut and render the vertical 9:16 video from the run, reusing the trailer cut list and tooling, first cut shown to the owner"
 parent: task-574-vertical-social-video
 kind: task
-status: in-progress
+status: wait-answers
 ---
 # Vertical Instagram / TikTok video cut from the same run: cpp
 
@@ -21,7 +21,7 @@ status: in-progress
 - runs: open
 - milestone: M2
 - started: 2026-11-20T20:16:06Z
-- waiting_for: none
+- waiting_for: owner go on the first cut C:/Users/soumo/Videos/RogueRigs_vertical_v1.mp4 (sheet Saved/Scratch/vertical-v1/cut1_sheet.png)
 - result: open
 
 ## Relations
