@@ -689,7 +689,7 @@ bool FRRRunFlowEliteShooterTest::RunTest(const FString& Parameters)
 	using namespace RRTestHarness;
 	using namespace RRRunFlowTests;
 
-	// task-556: the second elite kind is the shooter, same health and scale rule, named ELITE SHOOTER; the draw reaches both kinds.
+	// task-556: the second elite kind is the shooter, same health and scale rule (scale 1.75 since task-564), named ELITE SHOOTER; the draw reaches both kinds.
 	IConsoleVariable* Force = IConsoleManager::Get().FindConsoleVariable(TEXT("rr.Elite.Force"));
 	IConsoleVariable* Kind = IConsoleManager::Get().FindConsoleVariable(TEXT("rr.Elite.Kind"));
 	if (!TestNotNull(TEXT("rr.Elite.Force"), Force) || !TestNotNull(TEXT("rr.Elite.Kind"), Kind))
@@ -737,7 +737,7 @@ bool FRRRunFlowEliteShooterTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("elite flag"), Elite->IsElite());
 	TestEqual(TEXT("health 3000 (task-563)"), Elite->GetMaxHealth(), 3000.f);
 	TestEqual(TEXT("immune to knockback"), Elite->GetKnockbackResistance(), 1.f);
-	TestEqual(TEXT("visual scale 1.5"), Elite->GetEliteVisualScale(), 1.5f);
+	TestEqual(TEXT("visual scale 1.75 (task-564)"), Elite->GetEliteVisualScale(), 1.75f);
 	TestEqual(TEXT("root capsule unchanged (terrain radius 24 uu, like the heavy)"), Elite->GetCapsuleComponent()->GetUnscaledCapsuleRadius(), 24.f);
 	FRREnemyStatsRow ShooterRow;
 	ARREnemy::LoadStatsRow(TEXT("Shooter"), ShooterRow);
