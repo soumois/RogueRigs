@@ -12,7 +12,7 @@ status: todo
 - depends_on: task-576-02-point-blank-fix
 - inputs: burst-rifle (vault/reference/gdd/weapons/burst-rifle.md)
 - expected_output: see done_when
-- done_when: C1 a chaser in contact with the miner, shot, shows a hit (damage number or impact burst) on the frame; C2 a heavy in contact, shot, shows a hit; C3 the shot or its muzzle flash is at the rifle Muzzle, not ahead of the miner centre; frames sent to the owner, unverified points said plainly.
+- done_when: C1 the cursor on a chaser in contact with the miner, shot, shows a hit (damage number or impact burst) on the frame; C2 the cursor on a heavy in contact below the miner on screen, shot, shows a hit; C3 the shot or its muzzle flash is at the rifle Muzzle, not ahead of the miner centre; C4 the aim laser points as Q7 decides while the cursor is on a robot; frames sent to the owner, unverified points said plainly.
 - editor_state: decided by the Executor
 - token_ceiling: open
 - model: open

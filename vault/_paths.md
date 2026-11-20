@@ -181,6 +181,7 @@ code-review-m1-hooks  reference/tech/conventions/code-review-m1/code-review-m1-h
 code-review-m1-plan  reference/tech/conventions/code-review-m1/code-review-m1-plan.md
 code-review-m1-systems  reference/tech/conventions/code-review-m1/code-review-m1-systems.md
 color-code  reference/gdd/art-audio/color-code.md
+communication-index  reference/communication/communication-index.md
 company-voice  reference/gdd/company-voice.md
 conventions-index  reference/tech/conventions/conventions-index.md
 cost-log  reference/production/cost-log.md
@@ -476,6 +477,8 @@ unreal-mcp-quirks  reference/tech/pipelines/unreal-mcp-quirks.md
 upgrades  reference/gdd/weapons/upgrades.md
 validation-checklist-2026-10-12  reference/production/validation-checklist-2026-10-12.md
 verification-levels  reference/agents/verification-levels.md
+video-index  reference/communication/video/video-index.md
+video-itchio-trailer-v2  reference/communication/video/video-itchio-trailer-v2.md
 visual-style  reference/gdd/art-audio/visual-style.md
 wbp-alert-objectives  reference/tech/blueprints/ui/wbp-alert-objectives.md
 wbp-elite-health-bar  reference/tech/blueprints/ui/wbp-elite-health-bar.md

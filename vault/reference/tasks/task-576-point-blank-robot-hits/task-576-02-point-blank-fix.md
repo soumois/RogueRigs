@@ -1,18 +1,18 @@
 ---
 id: task-576-02-point-blank-fix
-description: "Cpp: Fix what the test points to so every point-blank case is hit, shot look unchanged"
+description: "Cpp: mouse aim at the robot under the cursor (option A) and aim assist raised, with a point-blank cursor test"
 parent: task-576-point-blank-robot-hits
 kind: task
 status: wait-answers
 ---
 # Burst rifle shots must hit robots very close to the miner: cpp
 
-- goal: Fix what the test points to so every point-blank case is hit, shot look unchanged
+- goal: Option A in the miner mouse aim (a cursor over a robot aims at its centre, floor point elsewhere) and the burst rifle aim assist raised to the Q5 value, per the global Q5-Q8 answers
 - agent: cpp
 - depends_on: task-576-01-point-blank-test
-- inputs: burst-rifle (vault/reference/gdd/weapons/burst-rifle.md), miner (vault/reference/gdd/player/miner.md), sys-weapons (vault/reference/tech/systems/combat/sys-weapons.md)
+- inputs: miner (vault/reference/gdd/player/miner.md), aim-indicator (vault/reference/gdd/art-audio/aim-indicator.md), burst-rifle (vault/reference/gdd/weapons/burst-rifle.md), sys-weapons (vault/reference/tech/systems/combat/sys-weapons.md), Source/RogueRigs/Tests/RRPointBlankTests.cpp (subtask 01 test and its findings)
 - expected_output: see done_when
-- done_when: A3 and A4 hold: every point-blank case hits on every shot; the new test and the existing weapon, aim assist and projectile tests pass; shots still leave from the Muzzle, flat and parallel to the aim; rock blocking, pierce and normal-range aim assist unchanged.
+- done_when: A3, A4 and A5 of the global hold: cursor on a chaser or a heavy at contact to 100 uu on every side of the miner, below it on screen included, hits on every shot in an automated test; cursor on floor unchanged; aim assist at the Q5 value for both angles with the existing aim assist tests passing (only old-value expectations updated); Q4 priority kept; stick aim (per Q6), turret placement (per Q8), rock blocking, pierce and the existing weapon, aim and projectile tests unchanged; the aim laser follows Q7.
 - editor_state: decided by the Executor
 - token_ceiling: open
 - model: open
@@ -21,7 +21,7 @@ status: wait-answers
 - runs: open
 - milestone: M2
 - started: 2026-11-20T19:46:33Z
-- waiting_for: owner decision: the three suspects cause no miss (720/720 hits when the aim points at the robot); the misses come from the mouse aim: a cursor on a close robot body is projected on the floor beyond it (camera 50 deg), aim 10-98 deg off, up to 180 deg for a heavy below the miner on screen (131/192 chaser, 120/192 heavy hits). Fix options: (a) default, cursor over a robot = aim at that robot centre (trace under the cursor on the robot hit capsules), floor plane otherwise; (b) raise the mouse aim plane to the shot height (simple value, helps the heavy, the chaser error flips toward the camera); (c) change nothing and close the task. Shot look unchanged in (a) and (b).
+- waiting_for: Owner answers to Q5-Q8 (aim assist value for "un peu" and option A details; defaults accepted with "ok").
 - result: open
 
 ## Relations
