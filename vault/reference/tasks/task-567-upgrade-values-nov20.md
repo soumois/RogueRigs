@@ -34,7 +34,7 @@ ok pour le reste")
 - executor_usage: runs 1, turns 22, context start 16k peak 81k, resumes 0, 3 min, units 0.27 M, USD 0.83
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: Done. Done in 7b7fb8b4: sys-upgrades states the task-567 rows (targeted Damage/ReloadSpeed purple and yellow, MoveSpeed, Luck), the missing Luck_Grey row (grey luck draw dropped and redrawn), the Yellow LevelUpWeight 0.66 with the measured 10 000-offer sample (2.42 % of offers with a yellow card, 0 grey luck) and refreshed tier shares; lint clean.
+- result: A1-A3 values in UpgradeValues.csv (71858338), Luck_Grey removed, Yellow LevelUpWeight 0.66; RogueRigs.Upgrades 15/15. Logged 10 000 level-up offers at luck 0: yellow in 2.42 % of offers (0.81 % per card), 0 grey luck cards; the excess over 2.0 % comes from the drop-and-redraw of piercing and luck below their lowest row, weight kept at the decided 0.66 (owner to re-evaluate). Shop, chest, elite weights and LuckFactor unchanged. Doc sys-upgrades (7b7fb8b4).
 
 ## Questions
 Decided 2026-11-20 (owner "566 : J'aimerais un arc en pointillé qui pointe vers le centre du cercle.
