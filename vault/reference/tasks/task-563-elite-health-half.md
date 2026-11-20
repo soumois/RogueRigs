@@ -27,9 +27,13 @@ ok pour le reste" = the plan and the defaults of Q1 accepted.
 
 ok pour le reste")
 - milestone: M2
-- next_step: task-563-01-cpp-health
+- next_step: task-563-02-doc
 - started: 2026-11-20T11:26:21Z
 - waiting_for: none
+- executor_tokens: input 34, cache write 65060, cache read 817573, output 5604
+- executor_usage: runs 1, turns 17, context start 17k peak 65k, resumes 0, 3 min, units 0.19 M, USD 0.60
+- planning_tokens: none (no planner run attributed)
+- planning_usage: none
 - result: open
 
 ## Questions
