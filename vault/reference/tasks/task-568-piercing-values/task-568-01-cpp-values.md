@@ -3,7 +3,7 @@ id: task-568-01-cpp-values
 description: "Cpp: new piercing values per target and tier"
 parent: task-568-piercing-values
 kind: task
-status: todo
+status: in-progress
 ---
 # Piercing: fixed values global -/-/-/+1/+2, targeted -/-/+1/+2/+3: cpp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-20T14:37:25Z
 - waiting_for: none
 - result: open
 

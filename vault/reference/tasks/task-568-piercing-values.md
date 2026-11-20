@@ -3,7 +3,7 @@ id: task-568-piercing-values
 description: "Global task: fixed piercing, global purple +1 yellow +2, targeted blue +1 purple +2 yellow +3; DRGS formula explained."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Piercing: fixed values global -/-/-/+1/+2, targeted -/-/+1/+2/+3
 
@@ -28,7 +28,7 @@ ok pour le reste" = the plan and the defaults of Q1 accepted.
 ok pour le reste")
 - milestone: M2
 - next_step: task-568-01-cpp-values
-- started: open
+- started: 2026-11-20T14:37:25Z
 - waiting_for: none
 - result: open
 
