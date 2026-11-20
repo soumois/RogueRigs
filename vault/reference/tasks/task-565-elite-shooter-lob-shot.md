@@ -3,25 +3,43 @@ id: task-565-elite-shooter-lob-shot
 description: "Global task: elite shooter always lobs at constant speed, landing as the circle fills; raised arm, bigger shell, longer trail."
 parent: tasks-to-do-index
 kind: task
-status: wait-answers
+status: todo
 ---
 # Elite shooter: visible lob shot timed to the circle
 
-- request: Owner 2026-11-20, verbatim: "Le boss tireur tire en cloche, mais ça ne se voit pas dans l'animation : il doit avoir le bras plus haut selon la cloche. On doit voir le projectile être tiré avec une traînée plus longue, et le projectile peut être un peu plus gros. Le projectile touche le sol au moment où le cercle est rempli. Il ne va pas plus vite selon la distance : le robot tire plus tôt si nécessaire pour correspondre au cercle. Il faut une cloche minimum, même s'il tire tout près."
+- request: Owner 2026-11-20, verbatim: "Le boss tireur tire en cloche, mais ça ne se voit pas dans l'animation : il doit avoir le bras plus haut selon la cloche. On doit voir le projectile être tiré avec une traînée plus longue, et le projectile peut être un peu plus gros. Le projectile touche le sol au moment où le cercle est rempli. Il ne va pas plus vite selon la distance : le robot tire plus tôt si nécessaire pour correspondre au cercle. Il faut une cloche minimum, même s'il tire tout près.". Owner answer 2026-11-20 (relayed by the main session, verbatim): "566 : J'aimerais un arc en pointillé qui pointe vers le centre du cercle.
+567 : Peut être que la probabilité d'une carte jaune est trop élévée ? ( sur trois carte, il faudrait que 2% ça soit par tirage ( je te laisse calculé la probabilité par carte )
+568 : Piercing global ( -/-/-/+1/+2 ), le piercing par arme suit la régle ( -/-/+1/+2/+3 )
+569 : Les deux
+570 : les dépots sont toujours des 2x2 tuiles, je parle en terme d'entité. Ils doivent être groupé ( ça c'est déjà fait actuellement ), mais leur groupement doit être plus chaotique ( pas faire une ligne droite )
+
+ok pour le reste" = the plan and the defaults of Q1, Q2, Q3, Q4 accepted.
 - goal: The elite shooter lob reads on screen: arm raised to the arc, shell visible in flight with a long trail, impact exactly at the full circle.
 - acceptance: A1 every elite shooter shell flies a lob, with or without line of sight, and at the closest range its apex is still at least the minimum height; A2 the shell horizontal speed is the same at any distance; the robot fires earlier for a far target; A3 the shell touches the ground when the growing circle reaches the zone edge (within one frame at 60 fps), and the damage applies then, rules unchanged (250 uu, 1.5 s fill, hurts the miner only, breaks no rock); A4 when the flight is longer than 1.5 s the shot leaves before the circle appears; A5 at firing the arm points up along the launch angle, higher for a higher arc; A6 the shell is 1.5 x its earlier size and its trail twice as long; A7 rate of fire (one ground shot every 2.5 s, on screen only) unchanged.
 - gdd_check: Read objective-variants (elite shooter attack: "Straight fast shell with line of sight, lobbed shell over the rock without": conflict with "cloche minimum, même s'il tire tout près", replaced by default edit: always lobbed) and ground-telegraph (danger circle, fill 1.5 s). Open values, asked with defaults: minimum apex, shell speed, size and trail factors, case flight longer than the fill. Aim look is a separate global (task after this one).
 - verification_level: standard
 - family: gros
-- confirmed_by_owner: no (plan and questions handed back 2026-11-20)
+- confirmed_by_owner: yes (2026-11-20, "566 : J'aimerais un arc en pointillé qui pointe vers le centre du cercle.
+567 : Peut être que la probabilité d'une carte jaune est trop élévée ? ( sur trois carte, il faudrait que 2% ça soit par tirage ( je te laisse calculé la probabilité par carte )
+568 : Piercing global ( -/-/-/+1/+2 ), le piercing par arme suit la régle ( -/-/+1/+2/+3 )
+569 : Les deux
+570 : les dépots sont toujours des 2x2 tuiles, je parle en terme d'entité. Ils doivent être groupé ( ça c'est déjà fait actuellement ), mais leur groupement doit être plus chaotique ( pas faire une ligne droite )
+
+ok pour le reste")
 - milestone: M2
 - next_step: task-565-01-cpp-trajectory
 - started: open
-- waiting_for: owner answers on Q1 to Q4
+- waiting_for: none
 - result: open
 
 ## Questions
-Asked 2026-11-20, each with a default; open until the owner answers.
+Decided 2026-11-20 (owner "566 : J'aimerais un arc en pointillé qui pointe vers le centre du cercle.
+567 : Peut être que la probabilité d'une carte jaune est trop élévée ? ( sur trois carte, il faudrait que 2% ça soit par tirage ( je te laisse calculé la probabilité par carte )
+568 : Piercing global ( -/-/-/+1/+2 ), le piercing par arme suit la régle ( -/-/+1/+2/+3 )
+569 : Les deux
+570 : les dépots sont toujours des 2x2 tuiles, je parle en terme d'entité. Ils doivent être groupé ( ça c'est déjà fait actuellement ), mais leur groupement doit être plus chaotique ( pas faire une ligne droite )
+
+ok pour le reste"): every default below is accepted; values provisional, owner 2026-11-20.
 - Q1 Tous les tirs de l'élite tireur passent en cloche, y compris avec ligne de vue (le tir droit rapide disparaît). Défaut : oui.
 - Q2 Vitesse du projectile : constante, celle du tir en cloche actuel ; cloche minimum : sommet au moins 200 uu au-dessus du canon, même tout près. Défaut : ces valeurs, provisoires.
 - Q3 Si le vol dure plus que les 1,5 s de remplissage du cercle (cible lointaine), le robot tire avant que le cercle apparaisse et l'impact tombe toujours au cercle plein. Défaut : oui (l'autre option : allonger le remplissage pour ces tirs).
