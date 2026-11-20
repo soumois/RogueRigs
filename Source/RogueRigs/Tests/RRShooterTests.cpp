@@ -785,8 +785,7 @@ bool FRRShooterEliteGroundShotTest::RunTest(const FString& Parameters)
 		{
 			return false;
 		}
-		// The arc is exact (EliteLobArc); the robot settles a few uu between the commit and a late launch, the flight time is kept: 1 %.
-		TestTrue(FString::Printf(TEXT("offset %.0f: horizontal speed 533 (1 %%)"), Offset), FMath::IsNearlyEqual(Speed, 533.f, 5.4f));
+		TestTrue(FString::Printf(TEXT("offset %.0f: horizontal speed 533"), Offset), FMath::IsNearlyEqual(Speed, 533.f, 1.f));
 		TestTrue(FString::Printf(TEXT("offset %.0f: apex >= 200 above the launch point"), Offset), Shot.MaxHeight >= 198.f && Shot.Arc.ApexHeight >= 200.f - 1e-3f);
 		TestTrue(FString::Printf(TEXT("offset %.0f: impact = launch + flight (one frame)"), Offset), FMath::Abs(Shot.ImpactTime - Shot.LaunchTime - Shot.Arc.FlightTime) <= FrameTolerance);
 		TestTrue(FString::Printf(TEXT("offset %.0f: impact = circle full (one frame)"), Offset), FMath::Abs(Shot.ImpactTime - Shot.ZoneShownTime - 1.5) <= FrameTolerance);

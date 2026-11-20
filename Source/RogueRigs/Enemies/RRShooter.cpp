@@ -372,12 +372,15 @@ void ARRShooter::FireGroundShot(ARRMiner* Target)
 	FaceLocation(GroundShotCenter);
 
 	// Arm to the launch angle (task-565): the launch origin turns with the arm, so the angle is computed again from it.
+	// A few passes converge (the muzzle moves little with the angle); the last origin is the one of the last angle.
 	SetArmPitch(0.f);
-	FRRLobArc Arc = ARREliteShell::ComputeLobArc(GetGroundShotLaunchOrigin(), GroundShotCenter, GroundShotLobSpeed, GroundShotLobGravity, GroundShotMinApexHeight);
-	SetArmPitch(Arc.LaunchPitchDegrees);
+	FRRLobArc Arc;
+	for (int32 Pass = 0; Pass < 4; ++Pass)
+	{
+		Arc = ARREliteShell::ComputeLobArc(GetGroundShotLaunchOrigin(), GroundShotCenter, GroundShotLobSpeed, GroundShotLobGravity, GroundShotMinApexHeight);
+		SetArmPitch(Arc.LaunchPitchDegrees);
+	}
 	const FVector LaunchOrigin = GetGroundShotLaunchOrigin();
-	Arc = ARREliteShell::ComputeLobArc(LaunchOrigin, GroundShotCenter, GroundShotLobSpeed, GroundShotLobGravity, GroundShotMinApexHeight);
-	SetArmPitch(Arc.LaunchPitchDegrees);
 
 	ARREliteShell* Shell = nullptr;
 	if (GroundShotShellClass)
@@ -419,31 +422,38 @@ void ARRShooter::FireGroundShot(ARRMiner* Target)
 
 FVector ARRShooter::GetGroundShotLaunchOrigin() const
 {
-	const FVector Muzzle = GetAimOrigin();
-	if (FMath::IsNearlyZero(ArmPitchDegrees))
-	{
-		return Muzzle;
-	}
-	// Shoulder in the robot's frame: mesh origin on the floor (capsule bottom), scaled like the elite body.
-	const UCapsuleComponent* Capsule = GetCapsuleComponent();
-	const FTransform& ActorTransform = Capsule->GetComponentTransform();
-	const FVector PivotLocal = GroundShotArmPivot * GetEliteVisualScale() - FVector(0.f, 0.f, Capsule->GetUnscaledCapsuleHalfHeight());
-	const FVector Pivot = ActorTransform.TransformPosition(PivotLocal);
-	const FVector Offset = ActorTransform.InverseTransformVectorNoScale(Muzzle - Pivot);
-	double Sin = 0.0;
-	double Cos = 1.0;
-	FMath::SinCos(&Sin, &Cos, FMath::DegreesToRadians(static_cast<double>(ArmPitchDegrees)));
-	// Pitch up about the robot's right axis: forward turns toward up.
-	const FVector Turned(Offset.X * Cos - Offset.Z * Sin, Offset.Y, Offset.X * Sin + Offset.Z * Cos);
-	return Pivot + ActorTransform.TransformVectorNoScale(Turned);
+	// SetArmPitch turns MuzzlePoint with the arm: the muzzle is the launch point.
+	return GetAimOrigin();
 }
 
 void ARRShooter::SetArmPitch(float Degrees)
 {
-	ArmPitchDegrees = Degrees;
+	const bool bWasRaised = !FMath::IsNearlyZero(ArmPitchDegrees);
+	const bool bRaise = !FMath::IsNearlyZero(Degrees);
+	if (!bWasRaised && bRaise)
+	{
+		// Rest muzzle of the aim pose (the Blueprint may move it, e.g. OnBecameElite): kept to turn it and to restore it.
+		MuzzleRestLocation = MuzzlePoint->GetRelativeLocation();
+	}
+	ArmPitchDegrees = bRaise ? Degrees : 0.f;
+	if (bRaise)
+	{
+		// Shoulder in the capsule's frame: mesh origin on the floor (capsule bottom), scaled like the elite body.
+		const FVector Pivot = GroundShotArmPivot * GetEliteVisualScale() - FVector(0.f, 0.f, GetCapsuleComponent()->GetUnscaledCapsuleHalfHeight());
+		const FVector Offset = MuzzleRestLocation - Pivot;
+		double Sin = 0.0;
+		double Cos = 1.0;
+		FMath::SinCos(&Sin, &Cos, FMath::DegreesToRadians(static_cast<double>(Degrees)));
+		// Pitch up about the robot's right axis: forward turns toward up (the body material turns the arm the same way).
+		MuzzlePoint->SetRelativeLocation(Pivot + FVector(Offset.X * Cos - Offset.Z * Sin, Offset.Y, Offset.X * Sin + Offset.Z * Cos));
+	}
+	else if (bWasRaised)
+	{
+		MuzzlePoint->SetRelativeLocation(MuzzleRestLocation);
+	}
 	if (AnimatedMesh)
 	{
-		AnimatedMesh->SetCustomPrimitiveDataFloat(ArmPitchDataIndex, FMath::DegreesToRadians(Degrees));
+		AnimatedMesh->SetCustomPrimitiveDataFloat(ArmPitchDataIndex, FMath::DegreesToRadians(ArmPitchDegrees));
 	}
 }
 

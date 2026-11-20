@@ -126,8 +126,8 @@ public:
 	ARREliteShell* GetLastGroundShot() const { return LastGroundShot.Get(); }
 
 	/**
-	 * Elite ground shot launch point: MuzzlePoint turned up by the arm pitch about the shoulder (GroundShotArmPivot scaled by the
-	 * elite visual scale, in the robot's frame). Equals GetAimOrigin while the arm pitch is 0.
+	 * Elite ground shot launch point: the muzzle (GetAimOrigin), which SetArmPitch turns up with the arm about the shoulder
+	 * (GroundShotArmPivot scaled by the elite visual scale, in the robot's frame).
 	 */
 	UFUNCTION(BlueprintPure, Category = "Shooter|Elite")
 	FVector GetGroundShotLaunchOrigin() const;
@@ -195,13 +195,16 @@ protected:
 
 	/**
 	 * Commits one ground shot (task-565): faces the target's position on the floor, raises the arm to the launch angle of the lob
-	 * arc (ARREliteShell::ComputeLobArc from the launch origin, two passes since the origin turns with the arm), spawns
+	 * arc (ARREliteShell::ComputeLobArc from the launch origin, a few passes since the origin turns with the arm), spawns
 	 * GroundShotShellClass there. Shell launch after max(0, GroundShotDelay - flight): Aim (aim clip, OnAimStart, no laser) until
 	 * then, then the fire clip and OnFire; no wait: the fire clip and OnFire at once.
 	 */
 	void FireGroundShot(ARRMiner* Target);
 
-	/** Sets the arm pitch (degrees) and writes it in radians to the animated mesh (ArmPitchDataIndex). */
+	/**
+	 * Sets the arm pitch (degrees), writes it in radians to the animated mesh (ArmPitchDataIndex) and turns MuzzlePoint (and what
+	 * is attached to it, the charge glow) about the shoulder by it; 0 puts the muzzle back at its rest location.
+	 */
 	void SetArmPitch(float Degrees);
 
 	/** Turns the robot (yaw only) toward a world location. */
@@ -315,10 +318,13 @@ protected:
 	 * turns the arm about the same point.
 	 */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Shooter|Elite")
-	FVector GroundShotArmPivot = FVector(0.f, 44.f, 109.03f);
+	FVector GroundShotArmPivot = FVector(2.f, 36.f, 125.f);
 
 	/** Arm pitch (degrees) of the running elite shot; 0 otherwise. */
 	float ArmPitchDegrees = 0.f;
+
+	/** MuzzlePoint relative location before the arm was raised (restored when the pitch returns to 0). */
+	FVector MuzzleRestLocation = FVector::ZeroVector;
 
 	/** Elite: world time (s) at which the straight shell leaves and the aim ends. */
 	double GroundShotAimEndTime = -1.0;
