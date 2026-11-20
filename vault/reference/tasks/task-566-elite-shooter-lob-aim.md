@@ -1,9 +1,9 @@
 ---
 id: task-566-elite-shooter-lob-aim
 description: "Global task: elite shooter aim becomes a dotted arc pointing at the danger circle centre; runs after task-565."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Elite shooter: dotted arc aim toward the circle centre
 
@@ -27,14 +27,14 @@ ok pour le reste" = the plan and the defaults of Q1 accepted.
 
 ok pour le reste")
 - milestone: M2
-- next_step: task-566-04-doc
+- next_step: none
 - started: 2026-11-20T14:26:45Z
 - waiting_for: none
-- executor_tokens: input 112, cache write 309622, cache read 5536189, output 34293
-- executor_usage: runs 1, turns 47, context start 16k peak 185k, resumes 9, 129 min, units 1.11 M, USD 3.34
+- executor_tokens: input 128, cache write 318598, cache read 7053272, output 39833
+- executor_usage: runs 1, turns 55, context start 16k peak 194k, resumes 9, 130 min, units 1.30 M, USD 3.80
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: open
+- result: Done. Commit 41609bbe. Updated sys-enemies-shooter-elite (aim line, Elite Shell|Aim data, EliteAimArc test, commits), bp-elite-shell (AimArc component, aim_566: Sphere + MI_GB_Laser, M_GreyBox ISM flag, script), sys-ground-telegraph (elite user: arc shown with the zone), ground-telegraph gdd Uses (elite shooter zone with its dotted aim arc) and Relations, bp-shooter elite_556_02 marked superseded (1.5 scale and muzzle constant -> 1.75 of elite_564_02). Lint clean.
 
 ## Questions
 Decided 2026-11-20 (owner "566 : J'aimerais un arc en pointillé qui pointe vers le centre du cercle.
@@ -53,7 +53,7 @@ ok pour le reste"): every default below is accepted; values provisional, owner 2
 4. task-566-04-doc (vault/reference/tasks/task-566-elite-shooter-lob-aim/task-566-04-doc.md) — doc: sys/bp nodes and ground-telegraph use
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-566-01-preview]] — step 1, bp.
 - [[task-566-02-build]] — step 2, cpp.
 - [[task-566-03-capture]] — step 3, capture.
