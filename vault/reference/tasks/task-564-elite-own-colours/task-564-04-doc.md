@@ -3,7 +3,7 @@ id: task-564-04-doc
 description: "Doc: color-code elite row and bp nodes"
 parent: task-564-elite-own-colours
 kind: task
-status: todo
+status: in-progress
 ---
 # Elites: own main colour each: doc
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-20T11:54:13Z
 - waiting_for: none
 - result: open
 
