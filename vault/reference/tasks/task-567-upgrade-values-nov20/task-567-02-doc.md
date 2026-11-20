@@ -3,7 +3,7 @@ id: task-567-02-doc
 description: "Doc: sys-upgrades values and weights"
 parent: task-567-upgrade-values-nov20
 kind: task
-status: todo
+status: in-progress
 ---
 # Upgrades: targeted damage and reload, move speed, luck, yellow level-up chance: doc
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-20T14:36:23Z
 - waiting_for: none
 - result: open
 
