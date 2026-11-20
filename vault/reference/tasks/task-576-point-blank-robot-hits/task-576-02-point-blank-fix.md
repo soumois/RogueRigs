@@ -3,7 +3,7 @@ id: task-576-02-point-blank-fix
 description: "Cpp: Fix what the test points to so every point-blank case is hit, shot look unchanged"
 parent: task-576-point-blank-robot-hits
 kind: task
-status: todo
+status: in-progress
 ---
 # Burst rifle shots must hit robots very close to the miner: cpp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-20T19:46:33Z
 - waiting_for: none
 - result: open
 

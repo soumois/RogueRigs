@@ -15,9 +15,13 @@ status: in-progress
 - family: comportement
 - confirmed_by_owner: yes (2026-11-20, "ok")
 - milestone: M2
-- next_step: task-576-01-point-blank-test
+- next_step: task-576-02-point-blank-fix
 - started: 2026-11-20T19:33:34Z
 - waiting_for: none
+- executor_tokens: input 124, cache write 219368, cache read 8451169, output 46032
+- executor_usage: runs 1, turns 59, context start 16k peak 232k, resumes 3, 13 min, units 1.35 M, USD 3.71
+- planning_tokens: none (no planner run attributed)
+- planning_usage: none
 - result: open
 
 ## Questions
