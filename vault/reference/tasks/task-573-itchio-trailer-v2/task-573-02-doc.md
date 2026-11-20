@@ -1,18 +1,18 @@
 ---
 id: task-573-02-doc
-description: "Doc: Write the vault node of the trailer method: sources, tools, cut list, texts, sound, end card, render command"
+description: "Doc: create the vault branch communication > video and the plan node of the itch.io trailer v2; only these nodes are committed."
 parent: task-573-itchio-trailer-v2
 kind: task
 status: todo
 ---
 # New itch.io trailer cut from the 2026-11-20 run: doc
 
-- goal: Write the vault node of the trailer method: sources, tools, cut list, texts, sound, end card, render command
+- goal: Create the vault branch communication > video asked by the owner (Q5) and write the plan node of the itch.io trailer v2.
 - agent: doc
 - depends_on: task-573-01-cut
-- inputs: pipelines-index (vault/reference/tech/pipelines/pipelines-index.md), art-prompts-itch-trailer-endcard (vault/reference/gdd/art-audio/art-prompts-itch-trailer-endcard.md), tool-capture (vault/reference/tech/pipelines/tool-capture.md)
+- inputs: root (vault/root.md), _authoring (vault/_authoring.md), art-prompts-itch-trailer-endcard (vault/reference/gdd/art-audio/art-prompts-itch-trailer-endcard.md)
 - expected_output: see done_when
-- done_when: A pipelines node for the trailer exists and is listed in pipelines-index; it names the source run, the old trailer used as example, the cut list and script paths, the texts, the sound choice, the end card image and the render command; art-prompts-itch-trailer-endcard links to it; lint clean.
+- done_when: root routes communication work to a new communication-index, whose child video-index lists one node per video; the itch.io trailer v2 node explains its plan: source run and old trailer used as example, shot list with source timestamps, texts, sound choice, end card image, render method (tools and settings, described in the node since the script is not committed), final file path; art-prompts-itch-trailer-endcard links to it; lint clean; the commit holds only vault nodes (no video, script or cut file).
 - editor_state: decided by the Executor
 - token_ceiling: open
 - model: open
