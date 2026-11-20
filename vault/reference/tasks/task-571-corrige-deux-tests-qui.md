@@ -22,7 +22,7 @@ status: done
 - executor_usage: runs 1, turns 14, context start 16k peak 56k, resumes 0, 2 min, units 0.15 M, USD 0.48
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: Done. RogueRigs.RunFlow.EliteShooterKind now expects visual scale 1.75 (task-564 value in RRRunFlowSubsystem), build OK, test 1/1 pass. RogueRigs.Cheats.LightHalo still fails (2 point lights on the miner, expected 1; 1 left after off, expected 0): the extra light is BP_Miner FloorWallLight (task-425, 2026-11-04), no 2026-11-20 commit touched BP_Miner, the cheat code or its test, so it predates our changes and is reported to the owner, not fixed. Lint clean via task-next.
+- result: EliteShooterKind fixed (expects 1.75, passes). Cheats.LightHalo fails since task-425 (BP_Miner FloorWallLight counted as a miner point light), predates 2026-11-20: reported, not fixed.
 
 ## Subtasks
 1. task-571-01-corrige-deux-tests-qui (vault/reference/tasks/task-571-corrige-deux-tests-qui/task-571-01-corrige-deux-tests-qui.md) — executor: Apply the setting change of the request and check it at light size.
