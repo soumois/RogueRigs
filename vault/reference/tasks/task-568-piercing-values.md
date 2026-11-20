@@ -1,9 +1,9 @@
 ---
 id: task-568-piercing-values
 description: "Global task: fixed piercing, global purple +1 yellow +2, targeted blue +1 purple +2 yellow +3; DRGS formula explained."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Piercing: fixed values global -/-/-/+1/+2, targeted -/-/+1/+2/+3
 
@@ -27,14 +27,14 @@ ok pour le reste" = the plan and the defaults of Q1 accepted.
 
 ok pour le reste")
 - milestone: M2
-- next_step: task-568-02-doc
+- next_step: none
 - started: 2026-11-20T14:37:25Z
 - waiting_for: none
-- executor_tokens: input 48, cache write 73537, cache read 1516505, output 14035
-- executor_usage: runs 1, turns 24, context start 16k peak 86k, resumes 0, 4 min, units 0.31 M, USD 0.95
+- executor_tokens: input 62, cache write 88052, cache read 2075667, output 17538
+- executor_usage: runs 1, turns 30, context start 16k peak 101k, resumes 0, 5 min, units 0.41 M, USD 1.21
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: open
+- result: Done. 4be16222: sys-upgrades states Pierce rows global 0/1/2, targeted 1/2/3, GetUpgradeValue false on 0, measured sample; upgrades holds the dated DRGS piercing note with the wiki source (Add Punch rare 25 % / epic 50 %, High Caliber Rounds epic 50 % / legendary 100 %; the page gives no formula). Lint clean. French explanation in the Executor report.
 
 ## Questions
 Decided 2026-11-20 (owner "566 : J'aimerais un arc en pointillé qui pointe vers le centre du cercle.
@@ -51,6 +51,6 @@ ok pour le reste"): every default below is accepted; values provisional, owner 2
 2. task-568-02-doc (vault/reference/tasks/task-568-piercing-values/task-568-02-doc.md) — doc: sys-upgrades piercing rows and the DRGS explanation
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-568-01-cpp-values]] — step 1, cpp.
 - [[task-568-02-doc]] — step 2, doc.

@@ -10,6 +10,5 @@ A global task moves to [[tasks-done-index]] when it is done or cancelled (`vault
 
 ## Relations
 - [[tasks-index]] — parent index.
-- [[task-568-piercing-values]] — Piercing stays a fixed whole number: global purple +1 and yellow +2, targeted blue +1, purple +2, yellow +3; plus the DRGS formula explained. Status in-progress.
 - [[task-569-secondary-objectives-more-items]] — Owner met few secondary-objective items: fix any missing or unreachable items, and double the items per level. Status todo.
 - [[task-570-duskite-vein-chaotic-shape]] — Duskite deposits of a vein stay grouped 2 x 2 entities but form a chaotic, irregular clump instead of a straight line. Status todo.
