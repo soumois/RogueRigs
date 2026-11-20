@@ -3,7 +3,7 @@ id: task-573-itchio-trailer-v2
 description: "Global task: new 16:9 itch.io trailer cut from the 2026-11-20 run, after the old trailer, with the existing end-card art; method in the vault."
 parent: tasks-to-do-index
 kind: task
-status: wait-answers
+status: in-progress
 ---
 # New itch.io trailer cut from the 2026-11-20 run
 
@@ -15,9 +15,13 @@ status: wait-answers
 - family: gros
 - confirmed_by_owner: yes (2026-11-20, "Pour le 5, tu peux commencer à faire une branche communication puis vidéo. Chaque fois tu expliqueras le plan de la vidéo. Seulement ça sera commit (owner 2026-11-20; Q1-Q4 and Q6-Q8 not mentioned: defaults kept)")
 - milestone: M2
-- next_step: task-573-01-cut
-- started: 2026-11-20T19:36:31Z
-- waiting_for: owner go or corrections on first cut Saved/Scratch/itch-trailer-v2/RogueRigs_itchio_trailer_v2_cut1.mp4 (sheet cut1_sheet.png)
+- next_step: task-573-02-doc
+- started: 2026-11-20T20:14:15Z
+- waiting_for: none
+- executor_tokens: input 104, cache write 256216, cache read 3816374, output 28618
+- executor_usage: runs 1, turns 46, context start 17k peak 135k, resumes 6, 38 min, units 0.85 M, USD 2.62
+- planning_tokens: none (no planner run attributed)
+- planning_usage: none
 - result: open
 
 ## Questions

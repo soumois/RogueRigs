@@ -1439,21 +1439,22 @@ kind: note
 | [[task-571-01-corrige-deux-tests-qui]] | opus | 1 | 0k | 0k | 0k | 0k | 0.00 | 0 | 0 |
 | [[task-572-01-corrige-roguerigs-cheats-lighthalo]] | opus | 1 | 0k | 0k | 0k | 0k | 0.00 | 0 | 0 |
 | [[task-576-01-point-blank-test]] | opus | 1 | 0k | 0k | 0k | 0k | 0.00 | 0 | 0 |
+| [[task-573-01-cut]] | opus | 1 | 0k | 20k | 24k | 2k | 0.04 | 3 | 0 |
 
 ## Totals
 Rebuilt by `record-cost.js` at each closing; do not edit. USD is the API list price of each model (`prices` in `vault/scripts/cost-rates.json`, the API equivalent on a subscription); units are the legacy input-token equivalents that `token_ceiling` and the executor budgets are written in. Subtask rows are rounded to k; the lines below them come from the usage snapshot (exact).
 
 | Scope | USD | Units (M) | Input | Cache write | Cache read | Output |
 |---|---|---|---|---|---|---|
-| All subtask rows above (workers) | 395.89 | 389.22 | 0k | 92.14 M | 1896.74 M | 16888k |
+| All subtask rows above (workers) | 395.89 | 389.26 | 0k | 92.16 M | 1896.76 M | 16890k |
 | model mixed | — | 9.51 | 0k | 3.29 M | 29.11 M | 497k |
 | model none | — | 0.00 | 0k | 0.00 M | 0.00 M | 0k |
-| model opus | — | 211.29 | 0k | 47.46 M | 1050.43 M | 9387k |
+| model opus | — | 211.33 | 0k | 47.48 M | 1050.45 M | 9389k |
 | model sonnet | — | 168.42 | 0k | 41.39 M | 817.20 M | 7004k |
-| Executors and legacy orchestrators that ran a task (pilot) | 578.66 | 224.27 | 23k | 37.43 M | 1399.72 M | 7497k |
-| Planning runs (planners and legacy planning passes) | 174.85 | 52.84 | 6k | 15.84 M | 182.49 M | 2957k |
+| Executors and legacy orchestrators that ran a task (pilot) | 579.77 | 224.62 | 23k | 37.58 M | 1401.05 M | 7504k |
+| Planning runs (planners and legacy planning passes) | 175.17 | 52.92 | 6k | 15.89 M | 182.58 M | 2959k |
 | Agents without a subtask id (other) | 42.67 | 17.19 | 2k | 3.12 M | 104.59 M | 567k |
-| Main sessions (all of them, also chat outside tasks) | 1076.61 | 319.57 | 85k | 66.28 M | 1947.10 M | 8385k |
+| Main sessions (all of them, also chat outside tasks) | 1077.14 | 319.78 | 85k | 66.29 M | 1948.74 M | 8391k |
 
 ## Lessons for estimates
 - Per C++ subtask: output 20k to 115k, cache write 50k to 250k, cache read 0.5 M to 11 M.

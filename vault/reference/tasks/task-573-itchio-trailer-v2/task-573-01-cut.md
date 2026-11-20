@@ -3,7 +3,7 @@ id: task-573-01-cut
 description: "Cpp: cut and render the new 16:9 itch.io trailer from the run video, after the old one, first cut shown to the owner."
 parent: task-573-itchio-trailer-v2
 kind: task
-status: wait-answers
+status: done
 ---
 # New itch.io trailer cut from the 2026-11-20 run: cpp
 
@@ -15,14 +15,14 @@ status: wait-answers
 - done_when: ffprobe of the final file shows 1920 x 1080, the run frame rate, an AAC track and a duration inside Q1; a frame sheet of the final file (about one frame per 2 s) shows a hook in the first 3 s, no desktop or recorder frame, and the end card of A4 readable; the video plan was explained to the owner with the first cut; the owner gave his go on the final cut (Q6).
 - editor_state: decided by the Executor
 - token_ceiling: open
-- model: open
-- tokens: open
-- usage: open
-- runs: open
+- model: opus
+- tokens: input 6, cache write 19787, cache read 24495, output 2075
+- usage: turns 3, context start 8k peak 20k, resumes 0, 0 min, units 0.04 M, USD 0.15
+- runs: 1
 - milestone: M2
-- started: 2026-11-20T19:36:31Z
-- waiting_for: owner go or corrections on first cut Saved/Scratch/itch-trailer-v2/RogueRigs_itchio_trailer_v2_cut1.mp4 (sheet cut1_sheet.png)
-- result: open
+- started: 2026-11-20T20:14:15Z
+- waiting_for: none
+- result: Final trailer C:/Users/soumo/Videos/RogueRigs_itchio_trailer_v2.mp4 (not committed): 1920x1080 16:9, H.264 30 fps, AAC 48 kHz, 53.8 s, peak -1.9 dBFS; 18 shots from the 2026-11-20 run, 4 captions (SHOOT, UPGRADE, SURVIVE, ESCAPE), music SW_MusicInGame.mp3 as in the old trailer, end card 20261114-003551-1 held 6 s; frame sheet checked (hook in 3 s, no desktop/menu/pause frame); style-guide: SURVIVE line corrected to 'The company sends its robots.'; owner go 2026-11-20 on cut 1 without corrections. Open, not blocking: Suno music licence and placeholder status; UPGRADE caption over the card text. Render script and drafts in Saved/Scratch/itch-trailer-v2 (temporary).
 
 ## Relations
 - [[task-573-itchio-trailer-v2]] — parent global task.

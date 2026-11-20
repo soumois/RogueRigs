@@ -3,7 +3,7 @@ id: task-573-02-doc
 description: "Doc: create the vault branch communication > video and the plan node of the itch.io trailer v2; only these nodes are committed."
 parent: task-573-itchio-trailer-v2
 kind: task
-status: todo
+status: in-progress
 ---
 # New itch.io trailer cut from the 2026-11-20 run: doc
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-20T20:14:24Z
 - waiting_for: none
 - result: open
 
