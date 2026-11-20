@@ -152,6 +152,8 @@ void ARREliteShell::Tick(float DeltaSeconds)
 		// The arm may have turned since the commit: the arc starts from the launch origin now, same flight time.
 		LaunchOrigin = FiringShooter->GetGroundShotLaunchOrigin();
 		Arc = ComputeLobArcForTime(LaunchOrigin, ZoneCenter, Arc.FlightTime, ReferenceGravity, MinApexHeight);
+		// At the muzzle before OnLaunch: a trail activated there starts at the muzzle, not at the zone centre.
+		ShellMesh->SetWorldLocation(LaunchOrigin);
 		ShellMesh->SetVisibility(true);
 		OnLaunch(LaunchOrigin, true);
 	}
