@@ -13,3 +13,4 @@ A global task moves to [[tasks-done-index]] when it is done or cancelled (`vault
 - [[task-573-itchio-trailer-v2]] — New 16:9 itch.io trailer of Rogue Rigs cut from the owner run of 2026-11-20, following the old trailer as an example, with the existing end-card key art; method recorded in the vault. Status wait-answers.
 - [[task-574-vertical-social-video]] — A separate 9:16 short video for Instagram Reels and TikTok from the 2026-11-20 run, not a crop of the itch.io trailer; method added to the trailer vault node. Status wait-answers.
 - [[task-575-regarde-nombre-monstre-aussi]] — Réglage (no planner): Regarde le nombre de monstre aussi, tu peux comparer avec la vidéo de ma run de ... Status in-progress.
+- [[task-576-point-blank-robot-hits]] — Burst rifle shots miss robots touching the miner; a point-blank test, then the fix it shows, shot look unchanged. Status wait-answers.
