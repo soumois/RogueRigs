@@ -1,33 +1,33 @@
 ---
 id: task-567-upgrade-values-nov20
-description: "Global task: New card values: targeted damage and reload purple 40 % yellow 60 %, move speed 3/5/8/12/16, luck -/2/5/10/15 (no grey luck card)."
+description: "Global task: Targeted damage and reload purple 40 % yellow 60 %, move speed 3/5/8/12/16, luck -/2/5/10/15, level-up yellow about 2 % per offer."
 parent: tasks-to-do-index
 kind: task
 status: wait-answers
 ---
-# Upgrades: targeted damage and reload, move speed, luck values
+# Upgrades: targeted damage and reload, move speed, luck, yellow level-up chance
 
-- request: Owner 2026-11-20, verbatim: "Upgrades (https://deeprockgalactic.wiki.gg/wiki/Survivor:Mid-dive_Upgrades) : [...] Dégâts d'arme spécifique et rechargement : épique à 40 %, orange à 60 %. Vitesse de déplacement : 3/5/8/12/16. Chance : -/2/5/10/15. Les améliorations par mastery arriveront plus tard."
-- goal: The level-up, shop and chest cards give the new values.
-- acceptance: A1 targeted damage and targeted reload speed cards give purple 40 %, yellow 60 % (lower tiers and global unchanged); A2 move speed cards give 3 / 5 / 8 / 12 / 16 %; A3 luck cards give green 2, blue 5, purple 10, yellow 15, and no grey luck card is ever offered; A4 other stats unchanged; mastery upgrades not added.
-- gdd_check: Read upgrades (values of task-553), rarities (luck weight = base x (1 + k x luck)^rank). Targeted read of UpgradeRarities.csv and UpgradeValues.csv because Q2 depends on it: k = LuckFactor 0.1 on every tier, luck rows 1/2/3/4/5, grey row exists. With k 0.1 one yellow luck card (+15) takes level-up yellow cards from about 2 % to about 24 % (before: +5 gave about 7 %). "épique" = purple, "orange" = yellow tier. Mastery: later, not planned.
+- request: Owner 2026-11-20, verbatim: "Upgrades (https://deeprockgalactic.wiki.gg/wiki/Survivor:Mid-dive_Upgrades) : [...] Dégâts d'arme spécifique et rechargement : épique à 40 %, orange à 60 %. Vitesse de déplacement : 3/5/8/12/16. Chance : -/2/5/10/15. Les améliorations par mastery arriveront plus tard." Owner answers 2026-11-20, verbatim: "567 : Peut être que la probabilité d'une carte jaune est trop élévée ? ( sur trois carte, il faudrait que 2% ça soit par tirage ( je te laisse calculé la probabilité par carte )" and "ok pour le reste".
+- goal: The cards give the new values and a level-up offer holds a yellow card about 2 % of the time at luck 0.
+- acceptance: A1 targeted damage and targeted reload speed cards give purple 40 %, yellow 60 % (lower tiers and global unchanged); A2 move speed cards give 3 / 5 / 8 / 12 / 16 %; A3 luck cards give green 2, blue 5, purple 10, yellow 15, and no grey luck card is ever offered; A4 level-up yellow base weight 0.66 (grey / green / blue / purple / yellow 46 / 42 / 6 / 4 / 0.66): about 0.67 % per card, so a 3-card level-up at luck 0 holds a yellow card about 2.0 % of the time (checked on a logged draw sample); shop and chest weights and LuckFactor 0.1 unchanged; A5 other stats unchanged; mastery upgrades not added.
+- gdd_check: Read upgrades, rarities (luck weight = base x (1 + 0.1 x luck)^rank, read in UpgradeRarities.csv). Per card p = 1 - 0.98^(1/3) = 0.67 %; yellow weight 0.66 over 98.66 gives 1.99 % per offer. With LuckFactor 0.1 kept: luck 5 gives about 2.4 % per card (7 % per offer), luck 15 about 9.3 % per card (25 % per offer); reported to the owner, to re-evaluate in game. "épique" = purple, "orange" = yellow. Q1 default accepted (targeted damage and targeted reload). Edits: upgrades (in task-563 defaults and here), rarities here.
 - verification_level: light
 - family: gros
 - confirmed_by_owner: no (plan and questions handed back 2026-11-20)
 - milestone: M2
 - next_step: task-567-01-cpp-values
 - started: open
-- waiting_for: owner answers on Q1 and Q2
+- waiting_for: owner confirmation
 - result: open
 
 ## Questions
 Asked 2026-11-20, each with a default; open until the owner answers.
-- Q1 « Dégâts d'arme spécifique et rechargement » : je lis dégâts ciblés ET rechargement ciblé à violet 40 % / jaune 60 % ; les valeurs globales ne bougent pas. Défaut : oui.
-- Q2 Chance : avec la formule actuelle (k = 0,1), une seule carte chance jaune (+15) fait passer les cartes jaunes au level-up d'environ 2 % à environ 24 % (avec +5 avant : environ 7 %). Défaut : on garde k = 0,1 tel quel, à réévaluer en jeu.
+- Q1 Dégâts ciblés ET rechargement ciblé à violet 40 % / jaune 60 %, valeurs globales inchangées (défaut accepté, "ok pour le reste"). Décidé.
+- Q2 Jaune au level-up : 2 % par tirage de 3 cartes, soit environ 0,67 % par carte (poids jaune 0,66) ; facteur de chance 0,1 gardé. Décidé.
 
 ## Subtasks
-1. task-567-01-cpp-values (vault/reference/tasks/task-567-upgrade-values-nov20/task-567-01-cpp-values.md) — cpp: new card values and no grey luck card
-2. task-567-02-doc (vault/reference/tasks/task-567-upgrade-values-nov20/task-567-02-doc.md) — doc: sys-upgrades values
+1. task-567-01-cpp-values (vault/reference/tasks/task-567-upgrade-values-nov20/task-567-01-cpp-values.md) — cpp: new card values, no grey luck card, level-up yellow weight
+2. task-567-02-doc (vault/reference/tasks/task-567-upgrade-values-nov20/task-567-02-doc.md) — doc: sys-upgrades values and weights
 
 ## Relations
 - [[tasks-to-do-index]] — parent index.

@@ -5,7 +5,7 @@ parent: task-566-elite-shooter-lob-aim
 kind: task
 status: todo
 ---
-# Elite shooter: lob aim that is not a straight line: doc
+# Elite shooter: dotted arc aim toward the circle centre: doc
 
 - goal: sys/bp nodes and ground-telegraph use
 - agent: doc

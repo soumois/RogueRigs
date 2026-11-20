@@ -1,18 +1,18 @@
 ---
-id: task-570-03-capture
+id: task-570-02-capture
 description: "Capture: check the veins in game"
-parent: task-570-duskite-vein-crystal-clumps
+parent: task-570-duskite-vein-chaotic-shape
 kind: task
 status: todo
 ---
-# Duskite veins: crystal clumps, not a row: capture
+# Duskite veins: chaotic grouping, not a straight line: capture
 
 - goal: check the veins in game
 - agent: capture
-- depends_on: task-570-02-build
+- depends_on: task-570-01-cpp-shape
 - inputs: ore-blocks (vault/reference/gdd/terrain/ore-blocks.md)
 - expected_output: see done_when
-- done_when: C1 a vein shows irregular clumps, no even row; C2 a second vein differs; C3 deposits still read as ore.
+- done_when: C1 a vein on screen forms an irregular clump, not a line; C2 a second vein has another shape; C3 crystals still show on wall tops.
 - editor_state: decided by the Executor
 - token_ceiling: open
 - model: open
@@ -25,4 +25,4 @@ status: todo
 - result: open
 
 ## Relations
-- [[task-570-duskite-vein-crystal-clumps]] — parent global task.
+- [[task-570-duskite-vein-chaotic-shape]] — parent global task.

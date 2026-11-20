@@ -1,6 +1,6 @@
 ---
 id: task-565-elite-shooter-lob-shot
-description: "Global task: Elite shooter: every shell lobbed with a minimum arc, constant speed, fired so it lands when the circle fills; raised arm, bigger shell, longer trail."
+description: "Global task: elite shooter always lobs at constant speed, landing as the circle fills; raised arm, bigger shell, longer trail."
 parent: tasks-to-do-index
 kind: task
 status: wait-answers

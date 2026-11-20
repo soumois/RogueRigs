@@ -1,0 +1,36 @@
+---
+id: task-570-duskite-vein-chaotic-shape
+description: "Global task: Duskite deposits of a vein stay grouped 2 x 2 entities but form a chaotic, irregular clump instead of a straight line."
+parent: tasks-to-do-index
+kind: task
+status: wait-answers
+---
+# Duskite veins: chaotic grouping, not a straight line
+
+- request: Owner 2026-11-20, verbatim: "Images de cristaux (capture jointe) : éviter les lignes de cristaux, il faut des paquets plutôt qu'une belle ligne." The capture shows an even row of pink crystal formations along a vein on a violet wall top. Owner answers 2026-11-20, verbatim: "570 : les dépots sont toujours des 2x2 tuiles, je parle en terme d'entité. Ils doivent être groupé ( ça c'est déjà fait actuellement ), mais leur groupement doit être plus chaotique ( pas faire une ligne droite )".
+- goal: A Duskite vein reads as a chaotic clump of deposits, never a straight line.
+- acceptance: A1 each vein is a group of 2 x 2 deposits, each touching another deposit of its vein; A2 no vein is a straight line: on a logged sample of generated layouts, every vein of 3 or more deposits spans at least 2 deposits in both grid axes; A3 veins differ in shape from one another; A4 vein count (about 14), length (3 to 8 deposits), Duskite per level (about 300), deposit look, mining and dig rules unchanged; A5 crystals still show on wall tops.
+- gdd_check: Read ore-blocks: veins are strips of 2 x 2 deposits in a row, straight or with one bend (task-552): conflict with the answer, replaced by edit (chaotic clump). Deposit entity and crystal look unchanged (task-234). A2 is the testable reading of "pas une ligne droite" (provisional).
+- verification_level: standard
+- family: gros
+- confirmed_by_owner: no (plan and questions handed back 2026-11-20)
+- milestone: M2
+- next_step: task-570-01-cpp-shape
+- started: open
+- waiting_for: owner confirmation
+- result: open
+
+## Questions
+Asked 2026-11-20, each with a default; open until the owner answers.
+- Q1 Dépôts 2 x 2 inchangés et toujours groupés, mais groupement chaotique, pas en ligne droite (réponse du propriétaire). Décidé.
+
+## Subtasks
+1. task-570-01-cpp-shape (vault/reference/tasks/task-570-duskite-vein-chaotic-shape/task-570-01-cpp-shape.md) — cpp: chaotic vein grouping at grid build
+2. task-570-02-capture (vault/reference/tasks/task-570-duskite-vein-chaotic-shape/task-570-02-capture.md) — capture: check the veins in game
+3. task-570-03-doc (vault/reference/tasks/task-570-duskite-vein-chaotic-shape/task-570-03-doc.md) — doc: sys-grid-deposits vein shape
+
+## Relations
+- [[tasks-to-do-index]] — parent index.
+- [[task-570-01-cpp-shape]] — step 1, cpp.
+- [[task-570-02-capture]] — step 2, capture.
+- [[task-570-03-doc]] — step 3, doc.
