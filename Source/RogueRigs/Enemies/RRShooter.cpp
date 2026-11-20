@@ -369,8 +369,15 @@ void ARRShooter::FireGroundShot(ARRMiner* Target)
 	const float FloorZ = Grid ? static_cast<float>(Grid->GetActorLocation().Z)
 		: static_cast<float>(TargetLocation.Z - Target->GetSimpleCollisionHalfHeight());
 	GroundShotCenter = FVector(TargetLocation.X, TargetLocation.Y, FloorZ);
-	const bool bLobbed = !bHasSight;
 	FaceLocation(GroundShotCenter);
+
+	// Arm to the launch angle (task-565): the launch origin turns with the arm, so the angle is computed again from it.
+	SetArmPitch(0.f);
+	FRRLobArc Arc = ARREliteShell::ComputeLobArc(GetGroundShotLaunchOrigin(), GroundShotCenter, GroundShotLobSpeed, GroundShotLobGravity, GroundShotMinApexHeight);
+	SetArmPitch(Arc.LaunchPitchDegrees);
+	const FVector LaunchOrigin = GetGroundShotLaunchOrigin();
+	Arc = ARREliteShell::ComputeLobArc(LaunchOrigin, GroundShotCenter, GroundShotLobSpeed, GroundShotLobGravity, GroundShotMinApexHeight);
+	SetArmPitch(Arc.LaunchPitchDegrees);
 
 	ARREliteShell* Shell = nullptr;
 	if (GroundShotShellClass)
@@ -388,14 +395,14 @@ void ARRShooter::FireGroundShot(ARRMiner* Target)
 		OnFire();
 		return;
 	}
-	Shell->InitShot(this, GetAimOrigin(), GroundShotCenter, GroundShotRadius, GroundShotDelay, bLobbed, GroundShotStraightSpeed, GroundShotLobApexHeight);
+	Shell->InitShot(this, LaunchOrigin, GroundShotCenter, GroundShotRadius, GroundShotDelay, GroundShotLobSpeed, GroundShotLobGravity, GroundShotMinApexHeight);
 	LastGroundShot = Shell;
-	UE_LOG(LogRogueRigs, Verbose, TEXT("%s: elite ground shot %d at t=%.3f, %s, launch in %.2f s."), *GetName(), ShotCount, Now,
-		bLobbed ? TEXT("lobbed") : TEXT("straight"), Shell->GetLaunchDelay());
+	UE_LOG(LogRogueRigs, Verbose, TEXT("%s: elite ground shot %d at t=%.3f, flight %.2f s, apex %.0f uu, pitch %.1f deg, launch in %.2f s, zone in %.2f s."),
+		*GetName(), ShotCount, Now, Shell->GetArc().FlightTime, Shell->GetArc().ApexHeight, Arc.LaunchPitchDegrees, Shell->GetLaunchDelay(), Shell->GetZoneShowDelay());
 
 	if (Shell->GetLaunchDelay() > 0.f)
 	{
-		// Straight: aim pose until the shell leaves (no laser: the zone is the telegraph).
+		// Short flight: aim pose, arm raised, until the shell leaves (no laser: the zone is the telegraph).
 		GroundShotAimEndTime = Now + Shell->GetLaunchDelay();
 		EnterState(ERRShooterState::Aim);
 		AimTarget = Target;
@@ -404,8 +411,39 @@ void ARRShooter::FireGroundShot(ARRMiner* Target)
 	}
 	else
 	{
+		// Flight at least the fill: the shell leaves now, the zone appears later.
 		PlayClip(FireClipId, FireClipDuration);
 		OnFire();
+	}
+}
+
+FVector ARRShooter::GetGroundShotLaunchOrigin() const
+{
+	const FVector Muzzle = GetAimOrigin();
+	if (FMath::IsNearlyZero(ArmPitchDegrees))
+	{
+		return Muzzle;
+	}
+	// Shoulder in the robot's frame: mesh origin on the floor (capsule bottom), scaled like the elite body.
+	const UCapsuleComponent* Capsule = GetCapsuleComponent();
+	const FTransform& ActorTransform = Capsule->GetComponentTransform();
+	const FVector PivotLocal = GroundShotArmPivot * GetEliteVisualScale() - FVector(0.f, 0.f, Capsule->GetUnscaledCapsuleHalfHeight());
+	const FVector Pivot = ActorTransform.TransformPosition(PivotLocal);
+	const FVector Offset = ActorTransform.InverseTransformVectorNoScale(Muzzle - Pivot);
+	double Sin = 0.0;
+	double Cos = 1.0;
+	FMath::SinCos(&Sin, &Cos, FMath::DegreesToRadians(static_cast<double>(ArmPitchDegrees)));
+	// Pitch up about the robot's right axis: forward turns toward up.
+	const FVector Turned(Offset.X * Cos - Offset.Z * Sin, Offset.Y, Offset.X * Sin + Offset.Z * Cos);
+	return Pivot + ActorTransform.TransformVectorNoScale(Turned);
+}
+
+void ARRShooter::SetArmPitch(float Degrees)
+{
+	ArmPitchDegrees = Degrees;
+	if (AnimatedMesh)
+	{
+		AnimatedMesh->SetCustomPrimitiveDataFloat(ArmPitchDataIndex, FMath::DegreesToRadians(Degrees));
 	}
 }
 
@@ -511,6 +549,7 @@ void ARRShooter::ResetForNewLife()
 	LastAimStartTime = -1.0;
 	ShotCount = 0;
 	LaserBeam->SetVisibility(false);
+	SetArmPitch(0.f);
 	EnemyMovement->SetArrivalDistance(Stats.PreferredDistance * ArrivalRangeRatio);
 	EnterState(ERRShooterState::Approach);
 }
@@ -522,6 +561,8 @@ void ARRShooter::OnAnimClipEnded()
 		// Death leaves the clip (base rule).
 		return;
 	}
+	// End of the fire clip: the arm comes back from the launch angle (task-565).
+	SetArmPitch(0.f);
 	Super::OnAnimClipEnded();
 }
 

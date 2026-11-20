@@ -1,4 +1,4 @@
-// Rogue Rigs - elite shooter shell (task-556): an orange danger zone on the ground at the aimed point, a shell flying to it (straight and fast with sight, lobbed over rock without), impact at the end of the zone delay.
+// Rogue Rigs - elite shooter shell (task-556, task-565): an orange danger zone on the ground at the aimed point and a shell always lobbed to it at a constant horizontal speed, landing as the zone circle fills.
 
 #include "Projectiles/RREliteShell.h"
 
@@ -9,6 +9,12 @@
 #include "Telegraph/RRGroundTelegraphComponent.h"
 
 #include UE_INLINE_GENERATED_CPP_BY_NAME(RREliteShell)
+
+namespace RREliteShellPrivate
+{
+	/** Shortest flight (s): a target right under the muzzle still gets a (very quick) arc instead of a division by zero. */
+	constexpr float MinFlightTime = 0.05f;
+}
 
 ARREliteShell::ARREliteShell(const FObjectInitializer& ObjectInitializer)
 	: Super(ObjectInitializer)
@@ -34,19 +40,55 @@ ARREliteShell::ARREliteShell(const FObjectInitializer& ObjectInitializer)
 	ShellMesh->SetVisibleFlag(false);
 }
 
-void ARREliteShell::InitShot(ARRShooter* InShooter, const FVector& Origin, const FVector& Center, float InZoneRadius, float InZoneDelay, bool bInLobbed,
-	float StraightSpeed, float InLobApexHeight)
+FRRLobArc ARREliteShell::ComputeLobArcForTime(const FVector& Origin, const FVector& Center, float FlightTime, float InReferenceGravity, float InMinApexHeight)
+{
+	FRRLobArc Result;
+	const double Flight = FMath::Max(static_cast<double>(FlightTime), static_cast<double>(RREliteShellPrivate::MinFlightTime));
+	const double Dz = Center.Z - Origin.Z;
+	const double RefGravity = FMath::Max(static_cast<double>(InReferenceGravity), 1.0);
+
+	// Natural arc under the reference gravity, then the apex raised to the minimum (and over a higher landing point).
+	const double NaturalVz = (Dz + 0.5 * RefGravity * Flight * Flight) / Flight;
+	const double NaturalApex = NaturalVz > 0.0 ? NaturalVz * NaturalVz / (2.0 * RefGravity) : 0.0;
+	const double Apex = FMath::Max3(NaturalApex, static_cast<double>(FMath::Max(InMinApexHeight, 0.f)), FMath::Max(Dz, 0.0));
+
+	// z(t) = vz t - g t^2 / 2 peaks at Apex and ends at Dz at Flight: sqrt(g) = (sqrt(2 Apex) + sqrt(2 (Apex - Dz))) / Flight.
+	const double RootUp = FMath::Sqrt(2.0 * Apex);
+	const double RootDown = FMath::Sqrt(FMath::Max(2.0 * (Apex - Dz), 0.0));
+	const double SqrtGravity = (RootUp + RootDown) / Flight;
+
+	Result.FlightTime = static_cast<float>(Flight);
+	Result.HorizontalSpeed = static_cast<float>(FVector::Dist2D(Origin, Center) / Flight);
+	Result.Gravity = static_cast<float>(SqrtGravity * SqrtGravity);
+	Result.VerticalSpeed = static_cast<float>(RootUp * SqrtGravity);
+	Result.ApexHeight = static_cast<float>(Apex);
+	Result.LaunchPitchDegrees = static_cast<float>(FMath::RadiansToDegrees(FMath::Atan2(static_cast<double>(Result.VerticalSpeed), static_cast<double>(Result.HorizontalSpeed))));
+	return Result;
+}
+
+FRRLobArc ARREliteShell::ComputeLobArc(const FVector& Origin, const FVector& Center, float HorizontalSpeed, float InReferenceGravity, float InMinApexHeight)
+{
+	const double Distance = FVector::Dist2D(Origin, Center);
+	const float FlightTime = HorizontalSpeed > 0.f ? static_cast<float>(Distance / HorizontalSpeed) : 0.f;
+	return ComputeLobArcForTime(Origin, Center, FlightTime, InReferenceGravity, InMinApexHeight);
+}
+
+void ARREliteShell::InitShot(ARRShooter* InShooter, const FVector& Origin, const FVector& Center, float InZoneRadius, float InZoneDelay,
+	float InHorizontalSpeed, float InReferenceGravity, float InMinApexHeight)
 {
 	Shooter = InShooter;
 	LaunchOrigin = Origin;
 	ZoneCenter = Center;
 	ZoneRadius = FMath::Max(InZoneRadius, 0.f);
 	ZoneDelay = FMath::Max(InZoneDelay, 0.f);
-	bLobbed = bInLobbed;
-	LobApexHeight = FMath::Max(InLobApexHeight, 0.f);
-	const double FlightTime = StraightSpeed > 0.f ? FVector::Dist(Origin, Center) / StraightSpeed : 0.0;
-	LaunchDelay = bLobbed ? 0.f : static_cast<float>(FMath::Max(0.0, ZoneDelay - FlightTime));
+	ReferenceGravity = InReferenceGravity;
+	MinApexHeight = FMath::Max(InMinApexHeight, 0.f);
+	Arc = ComputeLobArc(Origin, Center, InHorizontalSpeed, ReferenceGravity, MinApexHeight);
+	// Impact = commit + max(flight, zone delay): a short flight waits for the circle, a long one leaves before it appears.
+	LaunchDelay = FMath::Max(0.f, ZoneDelay - Arc.FlightTime);
+	ZoneShowDelay = FMath::Max(0.f, Arc.FlightTime - ZoneDelay);
 	bLaunched = false;
+	bZoneShown = false;
 	bImpacted = false;
 	MaxShellHeight = 0.f;
 	ShotTime = GetWorld()->GetTimeSeconds();
@@ -55,7 +97,10 @@ void ARREliteShell::InitShot(ARRShooter* InShooter, const FVector& Origin, const
 	GroundTelegraph->SetRadius(ZoneRadius);
 	GroundTelegraph->SetMode(ERRGroundTelegraphMode::Danger);
 	GroundTelegraph->SetProgress(0.f);
-	GroundTelegraph->Show();
+	if (ZoneShowDelay <= 0.f)
+	{
+		bZoneShown = GroundTelegraph->Show();
+	}
 }
 
 float ARREliteShell::GetZoneProgress() const
@@ -64,22 +109,17 @@ float ARREliteShell::GetZoneProgress() const
 	{
 		return 0.f;
 	}
-	const double Elapsed = GetWorld()->GetTimeSeconds() - ShotTime;
+	const double Elapsed = GetWorld()->GetTimeSeconds() - ShotTime - ZoneShowDelay;
 	return ZoneDelay > 0.f ? static_cast<float>(FMath::Clamp(Elapsed / ZoneDelay, 0.0, 1.0)) : 1.f;
 }
 
 FVector ARREliteShell::GetShellLocationAt(double Elapsed) const
 {
-	const double Flight = FMath::Max(static_cast<double>(ZoneDelay - LaunchDelay), UE_KINDA_SMALL_NUMBER);
-	const double Alpha = FMath::Clamp((Elapsed - LaunchDelay) / Flight, 0.0, 1.0);
-	FVector Location = FMath::Lerp(LaunchOrigin, ZoneCenter, Alpha);
-	if (bLobbed)
-	{
-		// Parabola through both ends, LobApexHeight above the higher end at mid-flight.
-		const double Apex = FMath::Max(LaunchOrigin.Z, ZoneCenter.Z) + LobApexHeight;
-		const double MidZ = 0.5 * (LaunchOrigin.Z + ZoneCenter.Z);
-		Location.Z += 4.0 * (Apex - MidZ) * Alpha * (1.0 - Alpha);
-	}
+	const double Flight = FMath::Max(static_cast<double>(Arc.FlightTime), UE_KINDA_SMALL_NUMBER);
+	const double Time = FMath::Clamp(Elapsed - LaunchDelay, 0.0, Flight);
+	// Constant horizontal speed; parabola in Z from the launch point.
+	FVector Location = FMath::Lerp(LaunchOrigin, ZoneCenter, Time / Flight);
+	Location.Z = LaunchOrigin.Z + Arc.VerticalSpeed * Time - 0.5 * Arc.Gravity * Time * Time;
 	return Location;
 }
 
@@ -100,14 +140,20 @@ void ARREliteShell::Tick(float DeltaSeconds)
 	}
 
 	const double Elapsed = GetWorld()->GetTimeSeconds() - ShotTime;
+	if (!bZoneShown && Elapsed + 1e-4 >= ZoneShowDelay)
+	{
+		bZoneShown = GroundTelegraph->Show();
+	}
 	GroundTelegraph->SetProgress(GetZoneProgress());
 
 	if (!bLaunched && Elapsed + 1e-4 >= LaunchDelay)
 	{
 		bLaunched = true;
-		LaunchOrigin = FiringShooter->GetAimOrigin();
+		// The arm may have turned since the commit: the arc starts from the launch origin now, same flight time.
+		LaunchOrigin = FiringShooter->GetGroundShotLaunchOrigin();
+		Arc = ComputeLobArcForTime(LaunchOrigin, ZoneCenter, Arc.FlightTime, ReferenceGravity, MinApexHeight);
 		ShellMesh->SetVisibility(true);
-		OnLaunch(LaunchOrigin, bLobbed);
+		OnLaunch(LaunchOrigin, true);
 	}
 	if (bLaunched)
 	{
@@ -118,10 +164,10 @@ void ARREliteShell::Tick(float DeltaSeconds)
 		{
 			ShellMesh->SetWorldRotation(Velocity.Rotation());
 		}
-		MaxShellHeight = FMath::Max(MaxShellHeight, static_cast<float>(Location.Z - ZoneCenter.Z));
+		MaxShellHeight = FMath::Max(MaxShellHeight, static_cast<float>(Location.Z - LaunchOrigin.Z));
 	}
 
-	if (Elapsed + 1e-4 >= ZoneDelay)
+	if (Elapsed + 1e-4 >= GetImpactDelay())
 	{
 		bImpacted = true;
 		ShellMesh->SetVisibility(false);

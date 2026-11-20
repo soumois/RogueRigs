@@ -535,18 +535,32 @@ bool FRRShooterSpawnerShareTest::RunTest(const FString& Parameters)
 
 namespace RRShooterTests
 {
-	/** Result of following one elite ground shot from its spawn to its impact. */
+	/** ARRShooter elite lob values (protected). */
+	struct FEliteShotAccess : public ARRShooter
+	{
+		static float LobSpeedOf(const ARRShooter* Shooter) { return Shooter->*(&FEliteShotAccess::GroundShotLobSpeed); }
+		static float LobGravityOf(const ARRShooter* Shooter) { return Shooter->*(&FEliteShotAccess::GroundShotLobGravity); }
+		static float MinApexOf(const ARRShooter* Shooter) { return Shooter->*(&FEliteShotAccess::GroundShotMinApexHeight); }
+	};
+
+	/** Result of following one elite ground shot from its commit to its impact. */
 	struct FGroundShotTrace
 	{
 		bool bFound = false;
-		bool bLobbed = false;
-		bool bTelegraphShown = false;
+		bool bTelegraphShownAtShot = false;
+		bool bLaunchedAtShot = false;
 		bool bProgressMonotonic = true;
 		float Radius = 0.f;
 		float LaunchDelay = 0.f;
 		float MaxHeight = 0.f;
+		float ArmPitchAtShot = 0.f;
+		float ProgressBeforeImpact = 0.f;
+		FRRLobArc Arc;
 		FVector Center = FVector::ZeroVector;
+		FVector LaunchOrigin = FVector::ZeroVector;
 		double ShotTime = -1.0;
+		double LaunchTime = -1.0;
+		double ZoneShownTime = -1.0;
 		double ImpactTime = -1.0;
 		float HealthBefore = 0.f;
 		float HealthAfter = 0.f;
@@ -567,27 +581,99 @@ namespace RRShooterTests
 			return Trace;
 		}
 		Trace.bFound = true;
-		Trace.bLobbed = Shell->IsLobbed();
 		Trace.Radius = Shell->GetZoneRadius();
 		Trace.LaunchDelay = Shell->GetLaunchDelay();
 		Trace.Center = Shell->GetZoneCenter();
 		Trace.ShotTime = Shell->GetShotTime();
-		Trace.bTelegraphShown = Shell->GetGroundTelegraph()->IsShown();
+		Trace.ArmPitchAtShot = Shooter->GetArmPitchDegrees();
+		Trace.bTelegraphShownAtShot = Shell->GetGroundTelegraph()->IsShown();
+		Trace.bLaunchedAtShot = Shell->IsLaunched();
+		Trace.LaunchTime = Trace.bLaunchedAtShot ? Trace.ShotTime : -1.0;
+		Trace.ZoneShownTime = Trace.bTelegraphShownAtShot ? Trace.ShotTime : -1.0;
 		OnShot();
 		Trace.HealthBefore = Health(Miner);
 		float LastProgress = -1.f;
-		for (int32 Frame = 0; Frame < 60 * 3 && Shell.IsValid() && !Shell->IsActorBeingDestroyed(); ++Frame)
+		for (int32 Frame = 0; Frame < 60 * 4 && Shell.IsValid() && !Shell->IsActorBeingDestroyed(); ++Frame)
 		{
 			const float Progress = Shell->GetGroundTelegraph()->GetProgress();
 			Trace.bProgressMonotonic &= Progress >= LastProgress;
 			LastProgress = Progress;
+			Trace.ProgressBeforeImpact = Progress;
 			Trace.MaxHeight = Shell->GetMaxShellHeight();
+			Trace.Arc = Shell->GetArc();
+			Trace.LaunchOrigin = Shell->GetLaunchOrigin();
 			TestWorld.Tick();
-			Trace.ImpactTime = TestWorld.Get()->GetTimeSeconds();
+			const double Now = TestWorld.Get()->GetTimeSeconds();
+			if (Shell.IsValid() && !Shell->IsActorBeingDestroyed())
+			{
+				if (Trace.LaunchTime < 0.0 && Shell->IsLaunched())
+				{
+					Trace.LaunchTime = Now;
+				}
+				if (Trace.ZoneShownTime < 0.0 && Shell->GetGroundTelegraph()->IsShown())
+				{
+					Trace.ZoneShownTime = Now;
+				}
+			}
+			Trace.ImpactTime = Now;
 		}
 		Trace.HealthAfter = Health(Miner);
 		return Trace;
 	}
+
+	/** Elite shooter (scale 1.75) at Offset (uu, +X) from the miner's floor point, range widened to Range, view over both. */
+	ARRShooter* SpawnEliteShooter(FAutomationTestBase& Test, FTestWorld& TestWorld, const FVector& MinerFloor, float Offset, float Range)
+	{
+		ARRShooter* Shooter = SpawnRobot<ARRShooter>(Test, TestWorld, MinerFloor + FVector(Offset, 0.f, 0.f));
+		if (Shooter)
+		{
+			Shooter->MakeElite(6000.f, 1.75f, 1.f, 1.f);
+			FEnemyAccess::StatsOf(Shooter).AttackRange = Range;
+			Shooter->SetViewRectangleOverride(ViewAround(MinerFloor, 4000.f));
+		}
+		return Shooter;
+	}
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRRShooterLobArcTest, "RogueRigs.Shooter.EliteLobArc",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+
+bool FRRShooterLobArcTest::RunTest(const FString& Parameters)
+{
+	using namespace RRShooterTests;
+
+	// task-565: the lob arc alone. Constant horizontal speed, apex >= the minimum, lands on the floor point at the flight time.
+	const ARRShooter* Defaults = GetDefault<ARRShooter>();
+	const float Speed = FEliteShotAccess::LobSpeedOf(Defaults);
+	const float Gravity = FEliteShotAccess::LobGravityOf(Defaults);
+	const float MinApex = FEliteShotAccess::MinApexOf(Defaults);
+	TestEqual(TEXT("minimum apex 200 uu (Q2)"), MinApex, 200.f);
+	const FVector Origin(0.f, 0.f, 190.f);
+	float NearPitch = 0.f;
+	for (const float Distance : {50.f, 250.f, 500.f, 800.f, 960.f, 1400.f})
+	{
+		const FVector Center(Distance, 0.f, 0.f);
+		const FRRLobArc Arc = ARREliteShell::ComputeLobArc(Origin, Center, Speed, Gravity, MinApex);
+		const double LandZ = Origin.Z + Arc.VerticalSpeed * Arc.FlightTime - 0.5 * Arc.Gravity * Arc.FlightTime * Arc.FlightTime;
+		const double ApexAbove = static_cast<double>(Arc.VerticalSpeed) * Arc.VerticalSpeed / (2.0 * Arc.Gravity);
+		AddInfo(FString::Printf(TEXT("d=%.0f: flight %.3f s, speed %.1f, apex %.0f, gravity %.0f, pitch %.1f deg"), Distance, Arc.FlightTime,
+			Arc.HorizontalSpeed, Arc.ApexHeight, Arc.Gravity, Arc.LaunchPitchDegrees));
+		TestTrue(FString::Printf(TEXT("d=%.0f: same horizontal speed"), Distance), FMath::IsNearlyEqual(Arc.HorizontalSpeed, Speed, 0.5f));
+		TestTrue(FString::Printf(TEXT("d=%.0f: flight = d / speed"), Distance), FMath::IsNearlyEqual(Arc.FlightTime, Distance / Speed, 1e-3f));
+		TestTrue(FString::Printf(TEXT("d=%.0f: apex >= minimum"), Distance), Arc.ApexHeight >= MinApex - 1e-3f && ApexAbove >= MinApex - 0.5);
+		TestTrue(FString::Printf(TEXT("d=%.0f: apex consistent"), Distance), FMath::IsNearlyEqual(ApexAbove, static_cast<double>(Arc.ApexHeight), 0.5));
+		TestTrue(FString::Printf(TEXT("d=%.0f: lands on the floor point"), Distance), FMath::IsNearlyEqual(LandZ, 0.0, 0.5));
+		TestTrue(FString::Printf(TEXT("d=%.0f: launch angle up"), Distance), Arc.LaunchPitchDegrees > 0.f && Arc.LaunchPitchDegrees < 90.f);
+		NearPitch = Distance == 250.f ? Arc.LaunchPitchDegrees : NearPitch;
+	}
+	// Mid range under the reference gravity peaks well above the minimum (the earlier 600 uu lob at 1.5 s).
+	const FRRLobArc Mid = ARREliteShell::ComputeLobArc(FVector::ZeroVector, FVector(800.f, 0.f, 0.f), Speed, Gravity, MinApex);
+	TestTrue(TEXT("800 uu between equal heights: apex about 600"), FMath::IsNearlyEqual(Mid.ApexHeight, 600.f, 5.f));
+	// Same flight, higher arc: steeper launch.
+	const FRRLobArc Low = ARREliteShell::ComputeLobArcForTime(Origin, FVector(500.f, 0.f, 0.f), 1.f, Gravity, 200.f);
+	const FRRLobArc High = ARREliteShell::ComputeLobArcForTime(Origin, FVector(500.f, 0.f, 0.f), 1.f, Gravity, 600.f);
+	TestTrue(TEXT("higher arc, higher launch angle"), High.LaunchPitchDegrees > Low.LaunchPitchDegrees);
+	return true;
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRRShooterEliteGroundShotTest, "RogueRigs.Shooter.EliteGroundShot",
@@ -597,10 +683,12 @@ bool FRRShooterEliteGroundShotTest::RunTest(const FString& Parameters)
 {
 	using namespace RRShooterTests;
 
-	// task-556: the elite shooter's ground shots (zone 250 uu, impact 1.5 s, every 2.5 s, straight with sight, lobbed without).
+	// task-556 rules (zone 250 uu, fill 1.5 s, every 2.5 s, miner only) with the task-565 always-lob timing.
 	const FRREnemyStatsRow Row = RRTestStats::EnemyRow(*this, RRTestStats::ShooterRow);
+	const double FrameTolerance = FrameSeconds + 1e-3;
+	const float FullProgress = 1.f - FrameSeconds / 1.5f - 1e-3f;
 	{
-		FTestWorld TestWorld(TEXT("RRShooterEliteStraight"));
+		FTestWorld TestWorld(TEXT("RRShooterEliteMid"));
 		ARRArenaGrid* Grid = nullptr;
 		ARRMiner* Miner = nullptr;
 		if (!MakeArena(*this, TestWorld, OpenMinerCell, Grid, Miner))
@@ -608,7 +696,7 @@ bool FRRShooterEliteGroundShotTest::RunTest(const FString& Parameters)
 			return false;
 		}
 		const FVector MinerFloor = Grid->GetCellCenter(OpenMinerCell.X, OpenMinerCell.Y);
-		ARRShooter* Shooter = SpawnRobot<ARRShooter>(*this, TestWorld, MinerFloor + FVector(800.f, 0.f, 0.f));
+		ARRShooter* Shooter = SpawnEliteShooter(*this, TestWorld, MinerFloor, 800.f, 960.f);
 		// A regular shooter kept off screen (never fires) standing inside the zone: the impact must spare it.
 		ARRShooter* Bystander = SpawnRobot<ARRShooter>(*this, TestWorld, MinerFloor + FVector(-150.f, 0.f, 0.f));
 		if (!Shooter || !Bystander)
@@ -616,8 +704,6 @@ bool FRRShooterEliteGroundShotTest::RunTest(const FString& Parameters)
 			return false;
 		}
 		Bystander->SetViewRectangleOverride(FBox2D(FVector2D(-2.f, -2.f), FVector2D(-1.f, -1.f)));
-		Shooter->MakeElite(6000.f, 1.5f, 1.f, 1.f);
-		Shooter->SetViewRectangleOverride(ViewAround(MinerFloor, 4000.f));
 		const float BystanderHealth = Health(Bystander);
 
 		// Terrain around the zone, to compare after the impacts.
@@ -632,19 +718,23 @@ bool FRRShooterEliteGroundShotTest::RunTest(const FString& Parameters)
 
 		const FVector MinerAtShot = Miner->GetActorLocation();
 		const FGroundShotTrace First = FollowGroundShot(TestWorld, Shooter, Miner, 30, [] {});
-		AddInfo(FString::Printf(TEXT("straight shot: t=%.3f, impact %.3f, launch delay %.3f, radius %.0f, miner %.0f -> %.0f"), First.ShotTime, First.ImpactTime,
-			First.LaunchDelay, First.Radius, First.HealthBefore, First.HealthAfter));
+		AddInfo(FString::Printf(TEXT("shot with sight: t=%.3f, launch %.3f, impact %.3f, flight %.3f, apex %.0f (seen %.0f), pitch %.1f, miner %.0f -> %.0f"),
+			First.ShotTime, First.LaunchTime, First.ImpactTime, First.Arc.FlightTime, First.Arc.ApexHeight, First.MaxHeight, First.ArmPitchAtShot,
+			First.HealthBefore, First.HealthAfter));
 		if (!TestTrue(TEXT("first ground shot at once"), First.bFound))
 		{
 			return false;
 		}
-		TestFalse(TEXT("straight with sight"), First.bLobbed);
-		TestTrue(TEXT("straight shell leaves late (fast flight)"), First.LaunchDelay > 0.5f);
+		TestTrue(TEXT("lobbed with sight: apex >= 200"), First.MaxHeight >= 198.f);
+		TestTrue(TEXT("short flight: the shell leaves late"), First.LaunchDelay > 0.f && !First.bLaunchedAtShot);
+		TestTrue(TEXT("shell leaves at 1.5 s - flight (one frame)"), FMath::Abs(First.LaunchTime - First.ShotTime - (1.5 - First.Arc.FlightTime)) <= FrameTolerance);
+		TestTrue(TEXT("arm raised to the launch angle at the shot"), First.ArmPitchAtShot > 10.f);
 		TestEqual(TEXT("zone radius 250"), First.Radius, 250.f);
 		TestTrue(TEXT("zone at the miner's position at the shot"), FVector::Dist2D(First.Center, MinerAtShot) < 1.f);
-		TestTrue(TEXT("danger zone shown at the shot"), First.bTelegraphShown);
+		TestTrue(TEXT("danger zone shown at the shot"), First.bTelegraphShownAtShot);
 		TestTrue(TEXT("progress circle grows"), First.bProgressMonotonic);
-		TestTrue(TEXT("impact 1.5 s after the shot (one frame)"), FMath::Abs(First.ImpactTime - First.ShotTime - 1.5) <= FrameSeconds + 1e-3);
+		TestTrue(TEXT("circle full at the impact"), First.ProgressBeforeImpact >= FullProgress);
+		TestTrue(TEXT("impact 1.5 s after the shot (one frame)"), FMath::Abs(First.ImpactTime - First.ShotTime - 1.5) <= FrameTolerance);
 		TestEqual(TEXT("miner inside: hurt for the CSV Damage"), First.HealthAfter, First.HealthBefore - Row.Damage);
 		TestEqual(TEXT("no laser shot from the elite"), CountEnemyShots(TestWorld.Get()), 0);
 
@@ -654,9 +744,14 @@ bool FRRShooterEliteGroundShotTest::RunTest(const FString& Parameters)
 			Miner->SetActorLocation(Miner->GetActorLocation() + FVector(400.f, 0.f, 0.f), false, nullptr, ETeleportType::TeleportPhysics);
 		});
 		AddInfo(FString::Printf(TEXT("second shot: t=%.3f, impact %.3f, miner %.0f -> %.0f"), Second.ShotTime, Second.ImpactTime, Second.HealthBefore, Second.HealthAfter));
-		TestTrue(TEXT("second shot 2.5 s after the first (one frame)"), Second.bFound && FMath::Abs(Second.ShotTime - First.ShotTime - 2.5) <= FrameSeconds + 1e-3);
+		TestTrue(TEXT("second shot 2.5 s after the first (one frame)"), Second.bFound && FMath::Abs(Second.ShotTime - First.ShotTime - 2.5) <= FrameTolerance);
 		TestEqual(TEXT("miner out of the zone: unhurt"), Second.HealthAfter, Second.HealthBefore);
 		TestEqual(TEXT("robot in the zone unhurt"), Health(Bystander), BystanderHealth);
+		for (int32 Frame = 0; Frame < 30; ++Frame)
+		{
+			TestWorld.Tick();
+		}
+		TestEqual(TEXT("arm back down after the fire clip"), Shooter->GetArmPitchDegrees(), 0.f);
 		bool bTerrainSame = true;
 		for (const TPair<FIntPoint, float>& Cell : Cells)
 		{
@@ -664,6 +759,52 @@ bool FRRShooterEliteGroundShotTest::RunTest(const FString& Parameters)
 		}
 		TestTrue(TEXT("terrain around the zones unchanged"), bTerrainSame);
 	}
+
+	// Near, mid and far: same horizontal speed, impact = circle full, minimum apex; far flights leave before the circle.
+	TArray<FGroundShotTrace> Shots;
+	for (const float Offset : {300.f, 700.f, 1300.f})
+	{
+		FTestWorld TestWorld(TEXT("RRShooterEliteRange"));
+		ARRArenaGrid* Grid = nullptr;
+		ARRMiner* Miner = nullptr;
+		if (!MakeArena(*this, TestWorld, OpenMinerCell, Grid, Miner))
+		{
+			return false;
+		}
+		const FVector MinerFloor = Grid->GetCellCenter(OpenMinerCell.X, OpenMinerCell.Y);
+		ARRShooter* Shooter = SpawnEliteShooter(*this, TestWorld, MinerFloor, Offset, 1500.f);
+		if (!Shooter)
+		{
+			return false;
+		}
+		const FGroundShotTrace Shot = FollowGroundShot(TestWorld, Shooter, Miner, 30, [] {});
+		const float Speed = Shot.Arc.FlightTime > 0.f ? static_cast<float>(FVector::Dist2D(Shot.LaunchOrigin, Shot.Center) / Shot.Arc.FlightTime) : 0.f;
+		AddInfo(FString::Printf(TEXT("offset %.0f: flight %.3f s, speed %.1f, apex %.0f (seen %.0f), pitch %.1f, shot %.3f, zone %.3f, launch %.3f, impact %.3f"),
+			Offset, Shot.Arc.FlightTime, Speed, Shot.Arc.ApexHeight, Shot.MaxHeight, Shot.ArmPitchAtShot, Shot.ShotTime, Shot.ZoneShownTime, Shot.LaunchTime, Shot.ImpactTime));
+		if (!TestTrue(FString::Printf(TEXT("offset %.0f: shot fired"), Offset), Shot.bFound))
+		{
+			return false;
+		}
+		// The arc is exact (EliteLobArc); the robot settles a few uu between the commit and a late launch, the flight time is kept: 1 %.
+		TestTrue(FString::Printf(TEXT("offset %.0f: horizontal speed 533 (1 %%)"), Offset), FMath::IsNearlyEqual(Speed, 533.f, 5.4f));
+		TestTrue(FString::Printf(TEXT("offset %.0f: apex >= 200 above the launch point"), Offset), Shot.MaxHeight >= 198.f && Shot.Arc.ApexHeight >= 200.f - 1e-3f);
+		TestTrue(FString::Printf(TEXT("offset %.0f: impact = launch + flight (one frame)"), Offset), FMath::Abs(Shot.ImpactTime - Shot.LaunchTime - Shot.Arc.FlightTime) <= FrameTolerance);
+		TestTrue(FString::Printf(TEXT("offset %.0f: impact = circle full (one frame)"), Offset), FMath::Abs(Shot.ImpactTime - Shot.ZoneShownTime - 1.5) <= FrameTolerance);
+		TestTrue(FString::Printf(TEXT("offset %.0f: circle full at the impact"), Offset), Shot.ProgressBeforeImpact >= FullProgress);
+		TestTrue(FString::Printf(TEXT("offset %.0f: arm pitch = launch angle"), Offset), FMath::IsNearlyEqual(Shot.ArmPitchAtShot, Shot.Arc.LaunchPitchDegrees, 0.5f));
+		const bool bLong = Shot.Arc.FlightTime > 1.5f;
+		TestEqual(FString::Printf(TEXT("offset %.0f: leaves before the circle iff the flight is over 1.5 s"), Offset), Shot.bLaunchedAtShot && !Shot.bTelegraphShownAtShot, bLong);
+		TestEqual(FString::Printf(TEXT("offset %.0f: miner inside: hurt"), Offset), Shot.HealthAfter, Shot.HealthBefore - Row.Damage);
+		Shots.Add(Shot);
+	}
+	if (Shots.Num() == 3)
+	{
+		TestTrue(TEXT("far flight over 1.5 s"), Shots[2].Arc.FlightTime > 1.5f);
+		TestTrue(TEXT("near flight under 1.5 s"), Shots[0].Arc.FlightTime < 1.5f);
+		TestTrue(TEXT("far shot leaves earlier before its impact than the near one"),
+			Shots[2].ImpactTime - Shots[2].LaunchTime > Shots[0].ImpactTime - Shots[0].LaunchTime);
+	}
+
 	{
 		// Behind the rock mass: no sight, the shell is lobbed over it to the same zone with the same timing.
 		FTestWorld TestWorld(TEXT("RRShooterEliteLob"));
@@ -678,22 +819,20 @@ bool FRRShooterEliteGroundShotTest::RunTest(const FString& Parameters)
 		{
 			return false;
 		}
-		Shooter->MakeElite(6000.f, 1.5f, 1.f, 1.f);
+		Shooter->MakeElite(6000.f, 1.75f, 1.f, 1.f);
 		// The cover cells are 1000 uu apart: the range is widened so the first step is a shot from behind the rock.
 		FEnemyAccess::StatsOf(Shooter).AttackRange = 1200.f;
 		Shooter->SetViewRectangleOverride(ViewAround(Miner->GetActorLocation(), 4000.f));
 		TestFalse(TEXT("no sight through the rock"), Grid->HasLineOfSight(Shooter->GetActorLocation(), Miner->GetActorLocation()));
 		const FGroundShotTrace Lob = FollowGroundShot(TestWorld, Shooter, Miner, 30, [] {});
-		AddInfo(FString::Printf(TEXT("lobbed shot: t=%.3f, impact %.3f, apex %.0f uu, miner %.0f -> %.0f"), Lob.ShotTime, Lob.ImpactTime, Lob.MaxHeight,
-			Lob.HealthBefore, Lob.HealthAfter));
+		AddInfo(FString::Printf(TEXT("lob over rock: t=%.3f, zone %.3f, impact %.3f, apex %.0f uu, miner %.0f -> %.0f"), Lob.ShotTime, Lob.ZoneShownTime, Lob.ImpactTime,
+			Lob.MaxHeight, Lob.HealthBefore, Lob.HealthAfter));
 		if (!TestTrue(TEXT("lobbed shot fired without sight"), Lob.bFound))
 		{
 			return false;
 		}
-		TestTrue(TEXT("lobbed"), Lob.bLobbed);
-		TestEqual(TEXT("lobbed shell leaves at once"), Lob.LaunchDelay, 0.f);
 		TestTrue(TEXT("arc above the rock (over 500 uu)"), Lob.MaxHeight > 500.f);
-		TestTrue(TEXT("impact 1.5 s after the shot (one frame)"), FMath::Abs(Lob.ImpactTime - Lob.ShotTime - 1.5) <= FrameSeconds + 1e-3);
+		TestTrue(TEXT("impact = circle full (one frame)"), FMath::Abs(Lob.ImpactTime - Lob.ZoneShownTime - 1.5) <= FrameTolerance);
 		TestEqual(TEXT("miner inside: hurt"), Lob.HealthAfter, Lob.HealthBefore - Row.Damage);
 	}
 	return true;

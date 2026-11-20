@@ -53,8 +53,12 @@ enum class ERRShooterState : uint8
  * (3, clamped: recoil, back to the aim pose by FireClipDuration 0.2 s), whose end (OnAnimClipEnded) plays the movement clip.
  * Death leaves the clip.
  * Elite (task-556, objective-variants): once MakeElite ran, the laser shots are replaced by ground shots (UpdateEliteBehavior,
- * FireGroundShot, ARREliteShell): a danger zone of GroundShotRadius at the miner's position, impact GroundShotDelay later, one shot
- * every GroundShotInterval, straight shell with sight, lobbed over rock without, only while on screen and within AttackRange.
+ * FireGroundShot, ARREliteShell): a danger zone of GroundShotRadius at the miner's position, filled GroundShotDelay after it
+ * appears, one shot every GroundShotInterval, only while on screen and within AttackRange. Since task-565 every shell is lobbed
+ * (with or without sight) at the constant horizontal speed GroundShotLobSpeed, apex at least GroundShotMinApexHeight above the
+ * launch point, and lands as the circle fills: a short flight leaves late (Aim until then), a flight over GroundShotDelay leaves
+ * at once and the circle appears later. The arm is raised to the launch angle (GetArmPitchDegrees, Custom Primitive Data
+ * ArmPitchDataIndex on the animated mesh) from the shot to the end of the fire clip.
  */
 UCLASS(Blueprintable)
 class ROGUERIGS_API ARRShooter : public ARREnemy
@@ -121,6 +125,20 @@ public:
 	/** Last elite ground shot still in flight (null otherwise). */
 	ARREliteShell* GetLastGroundShot() const { return LastGroundShot.Get(); }
 
+	/**
+	 * Elite ground shot launch point: MuzzlePoint turned up by the arm pitch about the shoulder (GroundShotArmPivot scaled by the
+	 * elite visual scale, in the robot's frame). Equals GetAimOrigin while the arm pitch is 0.
+	 */
+	UFUNCTION(BlueprintPure, Category = "Shooter|Elite")
+	FVector GetGroundShotLaunchOrigin() const;
+
+	/** Arm pitch (degrees above the aim pose): the launch angle of the elite shot from its commit to the end of the fire clip, else 0. */
+	UFUNCTION(BlueprintPure, Category = "Shooter|Elite")
+	float GetArmPitchDegrees() const { return ArmPitchDegrees; }
+
+	/** Custom Primitive Data index of the arm pitch (radians) on the animated mesh, read by the shooter body material (task-565). */
+	static constexpr int32 ArmPitchDataIndex = 2;
+
 protected:
 	/** Sets the movement arrival distance from the preferred distance and enters Approach. */
 	virtual void BeginPlay() override;
@@ -171,16 +189,20 @@ protected:
 	/**
 	 * Elite step (task-556), replaces the laser shots: the movement rules are unchanged; when the target is within Stats.AttackRange,
 	 * the robot on screen and GroundShotInterval passed since the last shot (the first at once), FireGroundShot. Line of sight is
-	 * not needed (lobbed without it). While a straight shell waits for its launch the robot stays in Aim facing the zone.
+	 * not needed (always lobbed). While a shell waits for its launch the robot stays in Aim facing the zone.
 	 */
 	void UpdateEliteBehavior(ARRMiner* Target, float Distance);
 
 	/**
-	 * Spawns GroundShotShellClass at the target's position on the floor: straight (GroundShotStraightSpeed) with grid sight, lobbed
-	 * (GroundShotLobApexHeight) without; impact GroundShotDelay later. Straight: Aim (aim clip, OnAimStart, no laser) until the
-	 * shell leaves, then the fire clip and OnFire; lobbed: the fire clip and OnFire at once.
+	 * Commits one ground shot (task-565): faces the target's position on the floor, raises the arm to the launch angle of the lob
+	 * arc (ARREliteShell::ComputeLobArc from the launch origin, two passes since the origin turns with the arm), spawns
+	 * GroundShotShellClass there. Shell launch after max(0, GroundShotDelay - flight): Aim (aim clip, OnAimStart, no laser) until
+	 * then, then the fire clip and OnFire; no wait: the fire clip and OnFire at once.
 	 */
 	void FireGroundShot(ARRMiner* Target);
+
+	/** Sets the arm pitch (degrees) and writes it in radians to the animated mesh (ArmPitchDataIndex). */
+	void SetArmPitch(float Degrees);
 
 	/** Turns the robot (yaw only) toward a world location. */
 	void FaceLocation(const FVector& Location);
@@ -269,13 +291,34 @@ protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Shooter|Elite", meta = (ClampMin = 0.1, Units = "s"))
 	float GroundShotInterval = 2.5f;
 
-	/** Elite ground shot with sight: speed of the straight shell (uu/s), fast: 2 x the regular shot (EnemyStats ProjectileSpeed 1200). */
+	/**
+	 * Elite ground shot: horizontal speed of the lobbed shell (uu/s), the same at every distance (task-565 Q2, provisional, owner
+	 * 2026-11-20: the speed of the earlier lob, 1.5 s over the 800 uu preferred distance = 533).
+	 */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Shooter|Elite", meta = (ClampMin = 1))
-	float GroundShotStraightSpeed = 2400.f;
+	float GroundShotLobSpeed = 533.f;
 
-	/** Elite ground shot without sight: apex of the lobbed shell above the higher end (uu), well over the rock blocks. */
+	/**
+	 * Elite ground shot: reference gravity of the lob (uu/s^2). 2133 gives the earlier 600 uu apex to a 1.5 s flight between equal
+	 * heights; a longer flight peaks higher. Short arcs below GroundShotMinApexHeight are raised to it (stronger gravity).
+	 */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Shooter|Elite", meta = (ClampMin = 1))
+	float GroundShotLobGravity = 2133.f;
+
+	/** Elite ground shot: minimum apex of the lob above the launch point (uu), even at the closest range (task-565 Q2, provisional, owner 2026-11-20). */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Shooter|Elite", meta = (ClampMin = 0, Units = "cm"))
-	float GroundShotLobApexHeight = 600.f;
+	float GroundShotMinApexHeight = 200.f;
+
+	/**
+	 * Elite ground shot: shoulder pivot of the cannon arm, mesh space from the floor origin at scale 1 (x forward, y right, z up);
+	 * scaled by the elite visual scale, it is the point the launch origin turns about with the arm pitch. The body material
+	 * turns the arm about the same point.
+	 */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Shooter|Elite")
+	FVector GroundShotArmPivot = FVector(0.f, 44.f, 109.03f);
+
+	/** Arm pitch (degrees) of the running elite shot; 0 otherwise. */
+	float ArmPitchDegrees = 0.f;
 
 	/** Elite: world time (s) at which the straight shell leaves and the aim ends. */
 	double GroundShotAimEndTime = -1.0;

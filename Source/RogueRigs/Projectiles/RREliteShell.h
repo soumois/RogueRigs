@@ -1,4 +1,4 @@
-// Rogue Rigs - elite shooter shell (task-556): an orange danger zone on the ground at the aimed point, a shell flying to it (straight and fast with sight, lobbed over rock without), impact at the end of the zone delay.
+// Rogue Rigs - elite shooter shell (task-556, task-565): an orange danger zone on the ground at the aimed point and a shell always lobbed to it at a constant horizontal speed, landing as the zone circle fills.
 
 #pragma once
 
@@ -10,15 +10,47 @@ class ARRShooter;
 class UStaticMeshComponent;
 class URRGroundTelegraphComponent;
 
+/** One lob arc (task-565): parabola from a launch point to a floor point, horizontal speed constant over the flight. */
+USTRUCT(BlueprintType)
+struct ROGUERIGS_API FRRLobArc
+{
+	GENERATED_BODY()
+
+	/** Seconds from the launch to the impact. */
+	UPROPERTY(BlueprintReadOnly, Category = "Lob")
+	float FlightTime = 0.f;
+
+	/** Horizontal speed (uu/s), the same at every distance. */
+	UPROPERTY(BlueprintReadOnly, Category = "Lob")
+	float HorizontalSpeed = 0.f;
+
+	/** Vertical speed at the launch (uu/s, up). */
+	UPROPERTY(BlueprintReadOnly, Category = "Lob")
+	float VerticalSpeed = 0.f;
+
+	/** Downward acceleration of this arc (uu/s^2): the reference gravity, or more when the minimum apex raises a short arc. */
+	UPROPERTY(BlueprintReadOnly, Category = "Lob")
+	float Gravity = 0.f;
+
+	/** Apex of the arc above the launch point (uu), at least the minimum apex. */
+	UPROPERTY(BlueprintReadOnly, Category = "Lob")
+	float ApexHeight = 0.f;
+
+	/** Launch angle above the horizontal (degrees): atan(VerticalSpeed / HorizontalSpeed); higher for a higher arc. */
+	UPROPERTY(BlueprintReadOnly, Category = "Lob")
+	float LaunchPitchDegrees = 0.f;
+};
+
 /**
- * Ground shot of the elite shooter (objective-variants, task-556). Spawned by ARRShooter::FireGroundShot at the zone centre (floor
- * level), it lives for ZoneDelay seconds: the GroundTelegraph (Danger mode, radius ZoneRadius) shows at once and its progress
- * circle grows to the edge over ZoneDelay (ground-telegraph). The ShellMesh is hidden until LaunchDelay, then flies from the
- * shooter's muzzle (read at launch; the stored origin if the shooter is gone) to the centre and lands exactly at ZoneDelay:
- * straight (constant speed, the launch is delayed so the flight ends on time) or lobbed (parabola of apex LobApexHeight over the
- * higher end, the whole delay). No collision: it never stops on rock and never touches robots. At ZoneDelay the shooter resolves
- * the impact (ARRShooter::ResolveGroundShotImpact: the miner is hurt only if still inside; no terrain, no robot), then OnImpact
- * and the actor is destroyed. A dead, pending-death or destroyed shooter takes its shells with it (zone and shell vanish at once,
+ * Ground shot of the elite shooter (objective-variants, task-556; always lobbed since task-565). Spawned by
+ * ARRShooter::FireGroundShot at the zone centre (floor level) at the shot commit. Its flight time F = horizontal distance /
+ * HorizontalSpeed (constant speed). Timing: impact at max(F, ZoneDelay) after the commit; the GroundTelegraph (Danger mode,
+ * radius ZoneRadius) shows at max(0, F - ZoneDelay) and its progress circle reaches the edge over ZoneDelay, at the impact
+ * (ground-telegraph); the ShellMesh leaves the muzzle at max(0, ZoneDelay - F) (LaunchDelay). So a short flight waits for the
+ * circle and a flight over ZoneDelay leaves before the circle appears. The arc (ComputeLobArc) peaks at least MinApexHeight above
+ * the launch point. No collision: it never stops on rock and never touches robots. At the impact the shooter resolves it
+ * (ARRShooter::ResolveGroundShotImpact: the miner is hurt only if still inside; no terrain, no robot), then OnImpact and the
+ * actor is destroyed. A dead, pending-death or destroyed shooter takes its shells with it (zone and shell vanish at once,
  * ground-telegraph). Subclass in Blueprint for the shell mesh, trail and impact effect.
  */
 UCLASS(Blueprintable)
@@ -31,12 +63,23 @@ public:
 	ARREliteShell(const FObjectInitializer& ObjectInitializer = FObjectInitializer::Get());
 
 	/**
-	 * Starts the shot at the world time of the call. Center = zone centre on the floor (the actor is moved there); Origin = launch
-	 * point used when the shooter is gone at launch. Straight: LaunchDelay = ZoneDelay - |Center - Origin| / StraightSpeed (>= 0).
-	 * Lobbed: LaunchDelay 0, flight = ZoneDelay. Shows the telegraph (progress 0).
+	 * Lob arc from Origin to Center flown in FlightTime seconds. Natural arc under ReferenceGravity; when its apex above Origin is
+	 * below MinApexHeight, the apex is MinApexHeight and the gravity grows so the arc still lands at FlightTime. FlightTime is
+	 * kept at 0.05 s at least (a target under the muzzle).
 	 */
-	void InitShot(ARRShooter* InShooter, const FVector& Origin, const FVector& Center, float InZoneRadius, float InZoneDelay, bool bInLobbed,
-		float StraightSpeed, float InLobApexHeight);
+	static FRRLobArc ComputeLobArcForTime(const FVector& Origin, const FVector& Center, float FlightTime, float ReferenceGravity, float MinApexHeight);
+
+	/** Lob arc at HorizontalSpeed: FlightTime = 2D distance / HorizontalSpeed, then ComputeLobArcForTime. */
+	static FRRLobArc ComputeLobArc(const FVector& Origin, const FVector& Center, float HorizontalSpeed, float ReferenceGravity, float MinApexHeight);
+
+	/**
+	 * Starts the shot at the world time of the call (the commit). Center = zone centre on the floor (the actor is moved there);
+	 * Origin = launch point used when the shooter is gone at launch. Flight time from ComputeLobArc(Origin, Center, ...); the
+	 * launch reads the shooter's launch origin again and keeps that flight time. Shows the telegraph now (progress 0) unless the
+	 * flight is longer than ZoneDelay.
+	 */
+	void InitShot(ARRShooter* InShooter, const FVector& Origin, const FVector& Center, float InZoneRadius, float InZoneDelay,
+		float InHorizontalSpeed, float InReferenceGravity, float InMinApexHeight);
 
 	/** Zone centre on the floor. */
 	UFUNCTION(BlueprintPure, Category = "Elite Shell")
@@ -46,23 +89,41 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Elite Shell")
 	float GetZoneRadius() const { return ZoneRadius; }
 
-	/** Seconds from the shot to the shell leaving the muzzle (0 when lobbed). */
+	/** Seconds from the commit to the shell leaving the muzzle (0 when the flight is at least ZoneDelay). */
 	UFUNCTION(BlueprintPure, Category = "Elite Shell")
 	float GetLaunchDelay() const { return LaunchDelay; }
 
-	/** True for the arc over the rock (no line of sight at the shot). */
+	/** Seconds from the commit to the zone appearing (0 when the flight is at most ZoneDelay). */
 	UFUNCTION(BlueprintPure, Category = "Elite Shell")
-	bool IsLobbed() const { return bLobbed; }
+	float GetZoneShowDelay() const { return ZoneShowDelay; }
 
-	/** Zone progress in [0, 1]: 0 at the shot, 1 at the impact. */
+	/** Seconds from the commit to the impact = LaunchDelay + flight = ZoneShowDelay + ZoneDelay. */
+	UFUNCTION(BlueprintPure, Category = "Elite Shell")
+	float GetImpactDelay() const { return LaunchDelay + Arc.FlightTime; }
+
+	/** Arc of the flight (the launch arc once launched). */
+	UFUNCTION(BlueprintPure, Category = "Elite Shell")
+	FRRLobArc GetArc() const { return Arc; }
+
+	/** True once the shell left the muzzle. */
+	UFUNCTION(BlueprintPure, Category = "Elite Shell")
+	bool IsLaunched() const { return bLaunched; }
+
+	/** Zone progress in [0, 1]: 0 until the zone shows, 1 at the impact. */
 	UFUNCTION(BlueprintPure, Category = "Elite Shell")
 	float GetZoneProgress() const;
 
-	/** World time (s) of the shot (InitShot). */
+	/** World time (s) of the commit (InitShot). */
 	double GetShotTime() const { return ShotTime; }
 
-	/** Highest shell Z reached so far above the zone centre (uu; tests check the arc). */
+	/** Highest shell Z reached so far above the launch point (uu; tests check the arc). */
 	float GetMaxShellHeight() const { return MaxShellHeight; }
+
+	/** Launch point (the shooter's launch origin read at launch; the InitShot origin before). */
+	FVector GetLaunchOrigin() const { return LaunchOrigin; }
+
+	/** Shell position at Elapsed seconds after the commit (on the arc once launched). */
+	FVector GetShellLocationAt(double Elapsed) const;
 
 	/** The danger zone signal. */
 	URRGroundTelegraphComponent* GetGroundTelegraph() const { return GroundTelegraph; }
@@ -71,7 +132,7 @@ public:
 	virtual void Tick(float DeltaSeconds) override;
 
 protected:
-	/** Called when the shell leaves the muzzle (Origin = muzzle). */
+	/** Called when the shell leaves the muzzle (Origin = launch point; bIsLobbed is always true since task-565). */
 	UFUNCTION(BlueprintImplementableEvent, Category = "Elite Shell")
 	void OnLaunch(FVector Origin, bool bIsLobbed);
 
@@ -79,14 +140,11 @@ protected:
 	UFUNCTION(BlueprintImplementableEvent, Category = "Elite Shell")
 	void OnImpact(FVector Center, float Radius, bool bHitMiner);
 
-	/** Shell position at Elapsed seconds after the shot (launched). */
-	FVector GetShellLocationAt(double Elapsed) const;
-
 	/** Root at the zone centre (floor). */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
 	TObjectPtr<USceneComponent> Root;
 
-	/** Orange danger zone at the centre, progress growing to the edge over ZoneDelay. */
+	/** Orange danger zone at the centre, progress growing to the edge over ZoneDelay, full at the impact. */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
 	TObjectPtr<URRGroundTelegraphComponent> GroundTelegraph;
 
@@ -103,12 +161,17 @@ protected:
 	/** Zone centre on the floor. */
 	FVector ZoneCenter = FVector::ZeroVector;
 
+	/** Flight arc (recomputed at launch from the launch point, same flight time). */
+	FRRLobArc Arc;
+
 	float ZoneRadius = 0.f;
 	float ZoneDelay = 0.f;
 	float LaunchDelay = 0.f;
-	float LobApexHeight = 0.f;
-	bool bLobbed = false;
+	float ZoneShowDelay = 0.f;
+	float ReferenceGravity = 0.f;
+	float MinApexHeight = 0.f;
 	bool bLaunched = false;
+	bool bZoneShown = false;
 	bool bImpacted = false;
 	double ShotTime = -1.0;
 	float MaxShellHeight = 0.f;
