@@ -34,7 +34,7 @@ ok pour le reste")
 - executor_usage: runs 1, turns 55, context start 16k peak 194k, resumes 9, 130 min, units 1.30 M, USD 3.80
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: Done. Commit 41609bbe. Updated sys-enemies-shooter-elite (aim line, Elite Shell|Aim data, EliteAimArc test, commits), bp-elite-shell (AimArc component, aim_566: Sphere + MI_GB_Laser, M_GreyBox ISM flag, script), sys-ground-telegraph (elite user: arc shown with the zone), ground-telegraph gdd Uses (elite shooter zone with its dotted aim arc) and Relations, bp-shooter elite_556_02 marked superseded (1.5 scale and muzzle constant -> 1.75 of elite_564_02). Lint clean.
+- result: A1-A5 pass. Elite shot aim = red dotted arc (AimArc on ARREliteShell) along the shell path from the cannon to the danger circle centre, dots marching toward the impact (owner 'Points qui avancent'), larger dots inside the circle; shown with the circle, gone at impact or with the robot; no straight line from the elite (the straight red line on frames is the miner's aim laser). Rules unchanged (RogueRigs.Shooter 10/10 incl. new EliteAimArc). Frames Saved/Captures/t566_01_preview.png, Saved/Captures/t566_03_sheet.png. Known: shots from the top of the screen foreshorten the arc toward a line (camera); far arcs leave the top of the frame at their apex.
 
 ## Questions
 Decided 2026-11-20 (owner "566 : J'aimerais un arc en pointillé qui pointe vers le centre du cercle.
