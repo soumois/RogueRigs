@@ -837,4 +837,110 @@ bool FRRShooterEliteGroundShotTest::RunTest(const FString& Parameters)
 	return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRRShooterEliteAimArcTest, "RogueRigs.Shooter.EliteAimArc",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+
+bool FRRShooterEliteAimArcTest::RunTest(const FString& Parameters)
+{
+	using namespace RRShooterTests;
+
+	// task-566: a dotted arc from the cannon to the zone centre, shown with the zone, marching, gone at the impact or with the robot.
+	for (const float Offset : {300.f, 1300.f})
+	{
+		FTestWorld TestWorld(TEXT("RRShooterEliteAimArc"));
+		ARRArenaGrid* Grid = nullptr;
+		ARRMiner* Miner = nullptr;
+		if (!MakeArena(*this, TestWorld, OpenMinerCell, Grid, Miner))
+		{
+			return false;
+		}
+		const FVector MinerFloor = Grid->GetCellCenter(OpenMinerCell.X, OpenMinerCell.Y);
+		ARRShooter* Shooter = SpawnEliteShooter(*this, TestWorld, MinerFloor, Offset, 1500.f);
+		if (!Shooter)
+		{
+			return false;
+		}
+		TWeakObjectPtr<ARREliteShell> Shell;
+		for (int32 Frame = 0; Frame < 30 && !Shell.IsValid(); ++Frame)
+		{
+			TestWorld.Tick();
+			Shell = Shooter->GetLastGroundShot();
+		}
+		if (!TestTrue(FString::Printf(TEXT("offset %.0f: shot fired"), Offset), Shell.IsValid()))
+		{
+			return false;
+		}
+		bool bVisibleMatchesZone = true;
+		bool bEndsAtCentre = true;
+		bool bStartsAtCannon = true;
+		bool bArched = true;
+		bool bMarches = false;
+		bool bSeen = false;
+		FVector PreviousFirst = FVector::ZeroVector;
+		int32 Frames = 0;
+		while (Shell.IsValid() && !Shell->IsActorBeingDestroyed() && Frames++ < 60 * 4)
+		{
+			const bool bZone = Shell->GetGroundTelegraph()->IsShown();
+			bVisibleMatchesZone &= Shell->IsAimArcVisible() == bZone;
+			if (bZone && Shell->GetAimArcDotCount() >= 3)
+			{
+				const int32 Count = Shell->GetAimArcDotCount();
+				const FVector First = Shell->GetAimArcDotLocation(0);
+				bEndsAtCentre &= FVector::Dist(Shell->GetAimArcDotLocation(Count - 1), Shell->GetZoneCenter()) < 1.f;
+				bStartsAtCannon &= FVector::Dist(First, Shell->GetLaunchOrigin()) < 100.f;
+				// Not a straight line: the middle dot stands above the chord between the launch point and the centre.
+				const FVector Mid = Shell->GetAimArcDotLocation(Count / 2);
+				const float Alpha = static_cast<float>(FVector::Dist2D(Shell->GetLaunchOrigin(), Mid) / FMath::Max(FVector::Dist2D(Shell->GetLaunchOrigin(), Shell->GetZoneCenter()), 1.0));
+				const float ChordZ = FMath::Lerp(Shell->GetLaunchOrigin().Z, Shell->GetZoneCenter().Z, Alpha);
+				bArched &= Mid.Z > ChordZ + 50.f;
+				bMarches |= bSeen && !First.Equals(PreviousFirst, 0.5f);
+				PreviousFirst = First;
+				bSeen = true;
+			}
+			TestWorld.Tick();
+		}
+		TestTrue(FString::Printf(TEXT("offset %.0f: arc seen"), Offset), bSeen);
+		TestTrue(FString::Printf(TEXT("offset %.0f: arc shown exactly with the zone"), Offset), bVisibleMatchesZone);
+		TestTrue(FString::Printf(TEXT("offset %.0f: arc ends on the zone centre"), Offset), bEndsAtCentre);
+		TestTrue(FString::Printf(TEXT("offset %.0f: arc starts at the cannon"), Offset), bStartsAtCannon);
+		TestTrue(FString::Printf(TEXT("offset %.0f: arc, not a straight line"), Offset), bArched);
+		TestTrue(FString::Printf(TEXT("offset %.0f: dots march"), Offset), bMarches);
+		TestTrue(FString::Printf(TEXT("offset %.0f: arc gone at the impact"), Offset), !Shell.IsValid() || Shell->IsActorBeingDestroyed());
+		TestEqual(FString::Printf(TEXT("offset %.0f: no laser beam shot"), Offset), CountEnemyShots(TestWorld.Get()), 0);
+	}
+
+	{
+		// The robot goes: its shell, zone and arc go with it.
+		FTestWorld TestWorld(TEXT("RRShooterEliteAimArcDeath"));
+		ARRArenaGrid* Grid = nullptr;
+		ARRMiner* Miner = nullptr;
+		if (!MakeArena(*this, TestWorld, OpenMinerCell, Grid, Miner))
+		{
+			return false;
+		}
+		const FVector MinerFloor = Grid->GetCellCenter(OpenMinerCell.X, OpenMinerCell.Y);
+		ARRShooter* Shooter = SpawnEliteShooter(*this, TestWorld, MinerFloor, 700.f, 1500.f);
+		if (!Shooter)
+		{
+			return false;
+		}
+		TWeakObjectPtr<ARREliteShell> Shell;
+		for (int32 Frame = 0; Frame < 30 && !Shell.IsValid(); ++Frame)
+		{
+			TestWorld.Tick();
+			Shell = Shooter->GetLastGroundShot();
+		}
+		if (!TestTrue(TEXT("death case: shot fired"), Shell.IsValid()))
+		{
+			return false;
+		}
+		TestWorld.Tick();
+		TestTrue(TEXT("death case: arc shown"), Shell.IsValid() && Shell->IsAimArcVisible());
+		Shooter->Destroy();
+		TestWorld.Tick();
+		TestTrue(TEXT("arc gone with the robot"), !Shell.IsValid() || Shell->IsActorBeingDestroyed());
+	}
+	return true;
+}
+
 #endif // WITH_DEV_AUTOMATION_TESTS

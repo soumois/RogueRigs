@@ -113,7 +113,7 @@ void ARREliteShell::InitShot(ARRShooter* InShooter, const FVector& Origin, const
 	GroundTelegraph->SetRadius(ZoneRadius);
 	GroundTelegraph->SetMode(ERRGroundTelegraphMode::Danger);
 	GroundTelegraph->SetProgress(0.f);
-	RebuildAimArc();
+	UpdateAimArc();
 	AimArc->SetVisibility(false);
 	if (ZoneShowDelay <= 0.f)
 	{
@@ -132,18 +132,27 @@ FVector ARREliteShell::GetArcPointAt(double FlightElapsed) const
 	return Location;
 }
 
-void ARREliteShell::RebuildAimArc()
+void ARREliteShell::UpdateAimArc()
 {
-	AimArc->ClearInstances();
 	const double Flight = FMath::Max(static_cast<double>(Arc.FlightTime), UE_KINDA_SMALL_NUMBER);
 	const double Spacing = FMath::Max(static_cast<double>(AimArcDotSpacing), 1.0);
 	const float Scale = AimArcDotSize / FMath::Max(AimArcMeshSize, 1.f);
+	const float ZoneScale = Scale * FMath::Max(AimArcZoneDotScale, 1.f);
+	const double Elapsed = ShotTime >= 0.0 ? GetWorld()->GetTimeSeconds() - ShotTime : 0.0;
+	// March: the row moves away from the cannon; a dot leaves the launch point every Spacing / speed seconds.
+	const double Phase = FMath::Fmod(FMath::Max(Elapsed, 0.0) * FMath::Max(static_cast<double>(AimArcMarchSpeed), 0.0), Spacing);
+	const double ZoneRadiusSq = static_cast<double>(ZoneRadius) * ZoneRadius;
+	auto MakeDot = [&](const FVector& Location)
+	{
+		const bool bInZone = FVector::DistSquared2D(Location, ZoneCenter) <= ZoneRadiusSq;
+		return FTransform(FQuat::Identity, Location, FVector(bInZone ? ZoneScale : Scale));
+	};
 
-	// Arc length by samples; a dot every Spacing uu from the launch point (the first one Spacing out, clear of the cannon),
-	// then one on the zone centre so the arc ends where the shell lands.
+	// Arc length by samples; dots at Phase, Phase + Spacing, ... of arc length (none in the first half step, inside the
+	// cannon), then a fixed dot on the zone centre: the arc always ends where the shell lands.
 	TArray<FTransform> Dots;
 	double Travelled = 0.0;
-	double NextDot = Spacing;
+	double NextDot = Phase < Spacing * 0.5 ? Phase + Spacing : Phase;
 	FVector Previous = GetArcPointAt(0.0);
 	for (int32 Sample = 1; Sample <= RREliteShellPrivate::AimArcSamples; ++Sample)
 	{
@@ -151,20 +160,28 @@ void ARREliteShell::RebuildAimArc()
 		const double Step = FVector::Dist(Previous, Point);
 		while (Step > 0.0 && Travelled + Step >= NextDot)
 		{
-			const double Alpha = (NextDot - Travelled) / Step;
-			Dots.Add(FTransform(FQuat::Identity, FMath::Lerp(Previous, Point, Alpha), FVector(Scale)));
+			Dots.Add(MakeDot(FMath::Lerp(Previous, Point, (NextDot - Travelled) / Step)));
 			NextDot += Spacing;
 		}
 		Travelled += Step;
 		Previous = Point;
 	}
-	// A last regular dot too close to the centre gives way to the centre dot.
-	if (Dots.Num() > 0 && FVector::Dist(Dots.Last().GetLocation(), ZoneCenter) < Spacing * 0.5)
+	// A last moving dot too close to the centre gives way to the centre dot.
+	while (Dots.Num() > 0 && FVector::Dist(Dots.Last().GetLocation(), ZoneCenter) < Spacing * 0.5)
 	{
 		Dots.Pop();
 	}
-	Dots.Add(FTransform(FQuat::Identity, ZoneCenter, FVector(Scale)));
-	AimArc->AddInstances(Dots, false, true);
+	Dots.Add(MakeDot(ZoneCenter));
+
+	if (Dots.Num() == AimArc->GetInstanceCount())
+	{
+		AimArc->BatchUpdateInstancesTransforms(0, Dots, true, true);
+	}
+	else
+	{
+		AimArc->ClearInstances();
+		AimArc->AddInstances(Dots, false, true);
+	}
 }
 
 int32 ARREliteShell::GetAimArcDotCount() const
@@ -230,7 +247,6 @@ void ARREliteShell::Tick(float DeltaSeconds)
 		// The arm may have turned since the commit: the arc starts from the launch origin now, same flight time.
 		LaunchOrigin = FiringShooter->GetGroundShotLaunchOrigin();
 		Arc = ComputeLobArcForTime(LaunchOrigin, ZoneCenter, Arc.FlightTime, ReferenceGravity, MinApexHeight);
-		RebuildAimArc();
 		// At the muzzle before OnLaunch: a trail activated there starts at the muzzle, not at the zone centre.
 		ShellMesh->SetWorldLocation(LaunchOrigin);
 		ShellMesh->SetVisibility(true);
@@ -246,6 +262,11 @@ void ARREliteShell::Tick(float DeltaSeconds)
 			ShellMesh->SetWorldRotation(Velocity.Rotation());
 		}
 		MaxShellHeight = FMath::Max(MaxShellHeight, static_cast<float>(Location.Z - LaunchOrigin.Z));
+	}
+
+	if (bZoneShown)
+	{
+		UpdateAimArc();
 	}
 
 	if (Elapsed + 1e-4 >= GetImpactDelay())

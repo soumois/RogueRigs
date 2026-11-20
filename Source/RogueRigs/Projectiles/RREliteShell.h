@@ -53,7 +53,8 @@ struct ROGUERIGS_API FRRLobArc
  * (ARRShooter::ResolveGroundShotImpact: the miner is hurt only if still inside; no terrain, no robot), then OnImpact and the
  * actor is destroyed. A dead, pending-death or destroyed shooter takes its shells with it (zone and shell vanish at once,
  * ground-telegraph). Aim (task-566): AimArc, a dotted arc along the flight path from the launch point to the zone centre,
- * shows with the zone and goes at the impact (or with the actor); rebuilt from the launch point at the launch.
+ * its dots marching from the cannon toward the impact, shows with the zone and goes at the impact (or with the actor);
+ * it follows the launch point read at the launch.
  * Subclass in Blueprint for the shell mesh, the arc dot mesh, the trail and the impact effect.
  */
 UCLASS(Blueprintable)
@@ -169,8 +170,10 @@ protected:
 
 	/**
 	 * Aim of the shot (task-566): one instance of the dot mesh (set in the Blueprint, red like the robot shots) every
-	 * AimArcDotSpacing uu of arc length from the launch point, the last one on the zone centre. Hidden until the zone shows,
-	 * hidden at the impact; no collision, no shadow.
+	 * AimArcDotSpacing uu of arc length, the row moving from the launch point toward the zone at AimArcMarchSpeed (owner
+	 * 2026-11-20 "Points qui avancent": a robot shot is a moving line, the miner's aim laser a static one), plus a fixed dot on
+	 * the zone centre. Dots inside the zone radius are AimArcZoneDotScale times larger (readable on the lit circle).
+	 * Hidden until the zone shows, hidden at the impact; no collision, no shadow.
 	 */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
 	TObjectPtr<UInstancedStaticMeshComponent> AimArc;
@@ -183,12 +186,20 @@ protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Elite Shell|Aim", meta = (ClampMin = 1, Units = "cm"))
 	float AimArcDotSize = 16.f;
 
+	/** Aim arc: speed (uu/s) of the dots along the arc, from the cannon to the impact: one spacing step about every 0.25 s (owner 2026-11-20, provisional). */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Elite Shell|Aim", meta = (ClampMin = 0))
+	float AimArcMarchSpeed = 240.f;
+
+	/** Aim arc: size factor of the dots inside the zone radius and of the centre dot (provisional, task-566). */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Elite Shell|Aim", meta = (ClampMin = 1))
+	float AimArcZoneDotScale = 1.6f;
+
 	/** Aim arc: size (uu) of the dot mesh at scale 1 (engine Sphere: 100). */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Elite Shell|Aim", meta = (ClampMin = 1, Units = "cm"))
 	float AimArcMeshSize = 100.f;
 
-	/** Places the aim arc dots along the current arc (from LaunchOrigin with Arc). */
-	void RebuildAimArc();
+	/** Places the aim arc dots along the current arc (from LaunchOrigin with Arc), the row shifted by the march at the current time. */
+	void UpdateAimArc();
 
 	/** Shooter that fired it. */
 	TWeakObjectPtr<ARRShooter> Shooter;
