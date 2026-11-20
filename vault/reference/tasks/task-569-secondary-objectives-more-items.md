@@ -15,9 +15,13 @@ status: in-progress
 - family: gros
 - confirmed_by_owner: yes (2026-11-20, "3/3/6 inchangés")
 - milestone: M2
-- next_step: task-569-01-cpp-check-fix
+- next_step: task-569-02-capture
 - started: 2026-11-20T14:43:11Z
 - waiting_for: none
+- executor_tokens: input 122, cache write 170544, cache read 7358812, output 46821
+- executor_usage: runs 1, turns 61, context start 16k peak 183k, resumes 0, 18 min, units 1.18 M, USD 3.26
+- planning_tokens: none (no planner run attributed)
+- planning_usage: none
 - result: open
 
 ## Questions

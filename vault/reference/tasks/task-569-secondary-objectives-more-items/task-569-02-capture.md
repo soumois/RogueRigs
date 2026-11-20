@@ -3,7 +3,7 @@ id: task-569-02-capture
 description: "Capture: check the counter and items in game"
 parent: task-569-secondary-objectives-more-items
 kind: task
-status: todo
+status: in-progress
 ---
 # Secondary objectives: fix missing items and double their count: capture
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-20T15:00:47Z
 - waiting_for: none
 - result: open
 
