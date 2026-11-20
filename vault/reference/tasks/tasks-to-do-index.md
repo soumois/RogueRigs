@@ -10,4 +10,3 @@ A global task moves to [[tasks-done-index]] when it is done or cancelled (`vault
 
 ## Relations
 - [[tasks-index]] — parent index.
-- [[task-571-corrige-deux-tests-qui]] — Réglage (no planner): Corrige les deux tests qui échouent : RogueRigs.RunFlow.EliteShooterKind (attend l'échelle 1,5, elle vaut 1,75 depuis task-564) ... Status in-progress.
