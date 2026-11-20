@@ -11,7 +11,8 @@
  * One row of Content/RogueRigs/Data/Tables/UpgradeValues.csv, one row per (stat, tier); row name <Stat>_<Tier> (e.g.
  * Damage_Blue). GlobalValue is the value of a player-stat card or an all-weapons card; a one-weapon card gives
  * TargetedValue (unused for player stats). A stat is offered at the tiers it has rows
- * for (Pierce: blue, purple, yellow only).
+ * for (Pierce: blue, purple, yellow only); a value of 0 means no card of that target at that tier (Pierce_Blue
+ * GlobalValue: no blue all-weapons piercing card, owner 2026-11-20).
  * Read once by URRUpgradeComponent.
  */
 USTRUCT(BlueprintType)

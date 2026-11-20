@@ -77,12 +77,21 @@ namespace RRTextContentTests
 		return Test.TestNotNull(TEXT("upgrade component"), Out.Upgrades);
 	}
 
-	/** Builds a grey (green for piercing, which has no grey row: blue) card of Stat on its natural target; false when no row. */
+	/**
+	 * Builds a card of Stat on its natural target at its lowest tier with a card (grey for most stats; luck green since task-567,
+	 * all-weapons piercing purple since task-568); false when the stat has no card at any tier.
+	 */
 	bool MakeStatCard(const URRUpgradeComponent& Upgrades, ARRWeapon* Rifle, ERRUpgradeStat Stat, FRRUpgradeCard& OutCard)
 	{
-		const ERRUpgradeRarity Tier = Stat == ERRUpgradeStat::Pierce ? ERRUpgradeRarity::Blue : ERRUpgradeRarity::Grey;
 		const ERRUpgradeTarget Target = URRUpgradeComponent::IsWeaponStat(Stat) ? ERRUpgradeTarget::AllWeapons : ERRUpgradeTarget::Player;
-		return Upgrades.MakeCard(Stat, Tier, Target, Rifle, OutCard);
+		for (int32 Rank = 0; Rank < URRUpgradeComponent::TierCount; ++Rank)
+		{
+			if (Upgrades.MakeCard(Stat, static_cast<ERRUpgradeRarity>(Rank), Target, Rifle, OutCard))
+			{
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/** True when Text holds a digit. */

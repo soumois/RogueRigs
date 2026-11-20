@@ -130,7 +130,7 @@ public:
 
 	/**
 	 * Value of Stat at Tier from the table: GlobalValue, or TargetedValue when bTargeted. Returns false when
-	 * the table has no such row.
+	 * the table has no such row, or when the value read is 0 (no card of that target at that tier: Pierce_Blue global).
 	 */
 	UFUNCTION(BlueprintPure, Category = "Upgrades")
 	bool GetUpgradeValue(ERRUpgradeStat Stat, ERRUpgradeRarity Tier, bool bTargeted, float& OutValue) const;

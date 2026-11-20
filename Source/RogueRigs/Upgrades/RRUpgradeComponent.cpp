@@ -177,7 +177,13 @@ bool URRUpgradeComponent::GetUpgradeValue(ERRUpgradeStat Stat, ERRUpgradeRarity 
 		return false;
 	}
 	const FRRUpgradeValueRow& Row = (*ByTier)[Rank].GetValue();
-	OutValue = bTargeted ? Row.TargetedValue : Row.GlobalValue;
+	const float Value = bTargeted ? Row.TargetedValue : Row.GlobalValue;
+	// A 0 value means no card of that target at that tier (Pierce_Blue global, owner 2026-11-20, task-568).
+	if (FMath::IsNearlyZero(Value))
+	{
+		return false;
+	}
+	OutValue = Value;
 	return true;
 }
 

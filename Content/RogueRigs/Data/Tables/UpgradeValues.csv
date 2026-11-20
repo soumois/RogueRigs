@@ -53,6 +53,6 @@ Luck_Green,Luck,Green,2,2,AddBase,1
 Luck_Blue,Luck,Blue,5,5,AddBase,1
 Luck_Purple,Luck,Purple,10,10,AddBase,1
 Luck_Yellow,Luck,Yellow,15,15,AddBase,1
-Pierce_Blue,Pierce,Blue,1,1,AddBase,1
-Pierce_Purple,Pierce,Purple,2,2,AddBase,1
-Pierce_Yellow,Pierce,Yellow,3,3,AddBase,1
+Pierce_Blue,Pierce,Blue,0,1,AddBase,1
+Pierce_Purple,Pierce,Purple,1,2,AddBase,1
+Pierce_Yellow,Pierce,Yellow,2,3,AddBase,1

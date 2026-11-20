@@ -1349,11 +1349,13 @@ bool FRRWeaponPierceUpgradeTest::RunTest(const FString& Parameters)
 	Rifle->GetAutoFireComponent()->StopFiring();
 	Upgrades->SetRandomSeed(20261005);
 
-	// Value rows (UpgradeValues.csv Pierce_Blue, Pierce_Purple, Pierce_Yellow): whole points, targeted = TargetedValue;
-	// none for grey or green.
+	// Value rows (UpgradeValues.csv Pierce_Blue, Pierce_Purple, Pierce_Yellow; owner 2026-11-20, task-568): whole points,
+	// all-weapons cards from purple (GlobalValue 0 at blue = no card), one-weapon cards from blue; none for grey or green.
+	constexpr int32 FirstGlobalRank = 3;
+	constexpr int32 FirstTargetedRank = 2;
 	float Expected[URRUpgradeComponent::TierCount] = {};
 	float ExpectedTargeted[URRUpgradeComponent::TierCount] = {};
-	for (int32 Rank = 2; Rank < URRUpgradeComponent::TierCount; ++Rank)
+	for (int32 Rank = FirstTargetedRank; Rank < URRUpgradeComponent::TierCount; ++Rank)
 	{
 		Expected[Rank] = RRTestStats::UpgradeCardValue(*this, ERRUpgradeStat::Pierce, static_cast<ERRUpgradeRarity>(Rank), false);
 		ExpectedTargeted[Rank] = RRTestStats::UpgradeCardValue(*this, ERRUpgradeStat::Pierce, static_cast<ERRUpgradeRarity>(Rank), true);
@@ -1364,20 +1366,35 @@ bool FRRWeaponPierceUpgradeTest::RunTest(const FString& Parameters)
 		const FString Label = UEnum::GetValueAsString(Tier);
 		float Global = -1.f;
 		float Targeted = -1.f;
-		const bool bHasRow = Upgrades->GetUpgradeValue(ERRUpgradeStat::Pierce, Tier, false, Global);
-		Upgrades->GetUpgradeValue(ERRUpgradeStat::Pierce, Tier, true, Targeted);
+		const bool bHasGlobal = Upgrades->GetUpgradeValue(ERRUpgradeStat::Pierce, Tier, false, Global);
+		const bool bHasTargeted = Upgrades->GetUpgradeValue(ERRUpgradeStat::Pierce, Tier, true, Targeted);
 		FRRUpgradeCard Card;
 		const bool bCard = Upgrades->MakeCard(ERRUpgradeStat::Pierce, Tier, ERRUpgradeTarget::AllWeapons, nullptr, Card);
-		if (Rank < 2)
+		FRRUpgradeCard RifleCard;
+		const bool bRifleCard = Upgrades->MakeCard(ERRUpgradeStat::Pierce, Tier, ERRUpgradeTarget::Weapon, Rifle, RifleCard);
+		AddInfo(FString::Printf(TEXT("%s piercing: all weapons %s, one weapon %s"), *Label,
+			bCard ? *Card.ValueText.ToString() : TEXT("-"), bRifleCard ? *RifleCard.ValueText.ToString() : TEXT("-")));
+		if (Rank < FirstTargetedRank)
 		{
-			TestFalse(Label + TEXT(": no piercing row"), bHasRow);
-			TestFalse(Label + TEXT(": no piercing card"), bCard);
+			TestFalse(Label + TEXT(": no global piercing value"), bHasGlobal);
+			TestFalse(Label + TEXT(": no targeted piercing value"), bHasTargeted);
+			TestFalse(Label + TEXT(": no all-weapons piercing card"), bCard);
+			TestFalse(Label + TEXT(": no one-weapon piercing card"), bRifleCard);
 			continue;
 		}
-		TestTrue(Label + TEXT(": piercing row"), bHasRow);
-		TestNearlyEqual(Label + TEXT(": global value"), Global, Expected[Rank]);
+		TestTrue(Label + TEXT(": targeted piercing value"), bHasTargeted);
 		TestNearlyEqual(Label + TEXT(": targeted value"), Targeted, ExpectedTargeted[Rank]);
-		TestTrue(Label + TEXT(": card"), bCard);
+		TestTrue(Label + TEXT(": one-weapon card"), bRifleCard);
+		TestEqual(Label + TEXT(": one-weapon card value text"), RifleCard.ValueText.ToString(), FString::Printf(TEXT("+%d"), FMath::RoundToInt32(ExpectedTargeted[Rank])));
+		if (Rank < FirstGlobalRank)
+		{
+			TestFalse(Label + TEXT(": no global piercing value"), bHasGlobal);
+			TestFalse(Label + TEXT(": no all-weapons piercing card"), bCard);
+			continue;
+		}
+		TestTrue(Label + TEXT(": global piercing value"), bHasGlobal);
+		TestNearlyEqual(Label + TEXT(": global value"), Global, Expected[Rank]);
+		TestTrue(Label + TEXT(": all-weapons card"), bCard);
 		TestEqual(Label + TEXT(": card name"), Card.DisplayName.ToString(), FString(TEXT("Piercing")));
 		TestEqual(Label + TEXT(": card value text"), Card.ValueText.ToString(), FString::Printf(TEXT("+%d"), FMath::RoundToInt32(Expected[Rank])));
 		TestTrue(Label + TEXT(": weapon stat"), URRUpgradeComponent::IsWeaponStat(Card.Stat));
@@ -1385,9 +1402,11 @@ bool FRRWeaponPierceUpgradeTest::RunTest(const FString& Parameters)
 	FRRUpgradeCard PlayerPierce;
 	TestFalse(TEXT("piercing cannot target the player"), Upgrades->MakeCard(ERRUpgradeStat::Pierce, ERRUpgradeRarity::Blue, ERRUpgradeTarget::Player, nullptr, PlayerPierce));
 
-	// Offers: piercing cards appear, never grey or green.
+	// Offers: piercing cards appear, never grey or green, never a blue all-weapons card.
 	int32 PierceCards = 0;
 	int32 LowTierPierce = 0;
+	int32 BlueGlobalPierce = 0;
+	int32 TierTargetCounts[2][URRUpgradeComponent::TierCount] = {};
 	int32 ShortOffers = 0;
 	for (int32 Offer = 0; Offer < 400; ++Offer)
 	{
@@ -1399,27 +1418,33 @@ bool FRRWeaponPierceUpgradeTest::RunTest(const FString& Parameters)
 			{
 				++PierceCards;
 				LowTierPierce += Card.Tier < ERRUpgradeRarity::Blue ? 1 : 0;
+				const bool bGlobal = Card.Target == ERRUpgradeTarget::AllWeapons;
+				BlueGlobalPierce += bGlobal && Card.Tier <= ERRUpgradeRarity::Blue ? 1 : 0;
+				++TierTargetCounts[bGlobal ? 0 : 1][static_cast<int32>(Card.Tier)];
 			}
 		}
 	}
-	AddInfo(FString::Printf(TEXT("400 offers: %d piercing cards"), PierceCards));
+	AddInfo(FString::Printf(TEXT("400 offers: %d piercing cards; all weapons G/g/B/P/Y %d/%d/%d/%d/%d; one weapon %d/%d/%d/%d/%d"), PierceCards,
+		TierTargetCounts[0][0], TierTargetCounts[0][1], TierTargetCounts[0][2], TierTargetCounts[0][3], TierTargetCounts[0][4],
+		TierTargetCounts[1][0], TierTargetCounts[1][1], TierTargetCounts[1][2], TierTargetCounts[1][3], TierTargetCounts[1][4]));
 	TestEqual(TEXT("every offer has 3 cards"), ShortOffers, 0);
 	TestTrue(TEXT("piercing cards are offered"), PierceCards > 0);
 	TestEqual(TEXT("no grey or green piercing card"), LowTierPierce, 0);
+	TestEqual(TEXT("no blue all-weapons piercing card"), BlueGlobalPierce, 0);
 
-	// Application: all-weapons blue then targeted yellow on the CSV Pierce; the next bullet carries the sum.
+	// Application: all-weapons purple then targeted yellow on the CSV Pierce; the next bullet carries the sum.
 	const float BasePierce = ReadRifleRow(*this).Pierce;
-	const float AfterBlue = BasePierce + Expected[2];
-	const float AfterYellow = AfterBlue + ExpectedTargeted[4];
+	const float AfterPurple = BasePierce + Expected[3];
+	const float AfterYellow = AfterPurple + ExpectedTargeted[4];
 	TestNearlyEqual(TEXT("rifle Pierce = CSV Pierce"), WeaponAttribute(Rifle, URRWeaponAttributeSet::GetPierceAttribute()), BasePierce);
-	FRRUpgradeCard Blue;
+	FRRUpgradeCard Purple;
 	FRRUpgradeCard Yellow;
-	TestTrue(TEXT("blue all-weapons card"), Upgrades->MakeCard(ERRUpgradeStat::Pierce, ERRUpgradeRarity::Blue, ERRUpgradeTarget::AllWeapons, nullptr, Blue));
+	TestTrue(TEXT("purple all-weapons card"), Upgrades->MakeCard(ERRUpgradeStat::Pierce, ERRUpgradeRarity::Purple, ERRUpgradeTarget::AllWeapons, nullptr, Purple));
 	TestTrue(TEXT("yellow rifle card"), Upgrades->MakeCard(ERRUpgradeStat::Pierce, ERRUpgradeRarity::Yellow, ERRUpgradeTarget::Weapon, Rifle, Yellow));
-	TestTrue(TEXT("blue applied"), Upgrades->ApplyUpgrade(Blue));
-	TestNearlyEqual(TEXT("Pierce + blue value after blue"), WeaponAttribute(Rifle, URRWeaponAttributeSet::GetPierceAttribute()), AfterBlue);
+	TestTrue(TEXT("purple applied"), Upgrades->ApplyUpgrade(Purple));
+	TestNearlyEqual(TEXT("Pierce + purple value after purple"), WeaponAttribute(Rifle, URRWeaponAttributeSet::GetPierceAttribute()), AfterPurple);
 	TestTrue(TEXT("yellow applied"), Upgrades->ApplyUpgrade(Yellow));
-	TestNearlyEqual(TEXT("Pierce + blue + yellow after yellow"), WeaponAttribute(Rifle, URRWeaponAttributeSet::GetPierceAttribute()), AfterYellow);
+	TestNearlyEqual(TEXT("Pierce + purple + yellow after yellow"), WeaponAttribute(Rifle, URRWeaponAttributeSet::GetPierceAttribute()), AfterYellow);
 	TestEqual(TEXT("pierce count after both cards"), Rifle->GetPierceCount(), FMath::RoundToInt32(AfterYellow));
 	TestNearlyEqual(TEXT("base Pierce unchanged"),
 		Rifle->GetAbilitySystemComponent()->GetNumericAttributeBase(URRWeaponAttributeSet::GetPierceAttribute()), BasePierce);
