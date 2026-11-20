@@ -1,9 +1,9 @@
 ---
 id: task-564-elite-own-colours
 description: "Global task: Each elite gets a main colour different from its base robot and from the other elite, picked by the owner at a preview."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Elites: own main colour each
 
@@ -27,14 +27,14 @@ ok pour le reste" = the plan and the defaults of Q1, Q2 accepted.
 
 ok pour le reste")
 - milestone: M2
-- next_step: task-564-04-doc
+- next_step: none
 - started: 2026-11-20T11:48:53Z
 - waiting_for: none
-- executor_tokens: input 168, cache write 329325, cache read 10512610, output 49404
-- executor_usage: runs 1, turns 81, context start 16k peak 192k, resumes 3, 24 min, units 1.71 M, USD 4.74
+- executor_tokens: input 182, cache write 335582, cache read 11874086, output 54080
+- executor_usage: runs 1, turns 88, context start 16k peak 199k, resumes 3, 25 min, units 1.88 M, USD 5.14
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: open
+- result: Done. color-code: rows Elite heavy (bordeaux) and Elite shooter (copper), owner 2026-11-20; bp-heavy and bp-shooter elite_564_02, bp-robot-meshy-material elite_tint_564, sys-objectives-elite shooter VisualScale 1.75; lint clean. Not changed (gdd, not listed): objective-variants still says 'Shown 1.5 x' for both elites.
 
 ## Questions
 Decided 2026-11-20 (owner "566 : J'aimerais un arc en pointillé qui pointe vers le centre du cercle.
@@ -54,7 +54,7 @@ ok pour le reste"): every default below is accepted; values provisional, owner 2
 4. task-564-04-doc (vault/reference/tasks/task-564-elite-own-colours/task-564-04-doc.md) — doc: color-code elite row and bp nodes
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-564-01-preview]] — step 1, bp.
 - [[task-564-02-build]] — step 2, bp.
 - [[task-564-03-capture]] — step 3, capture.

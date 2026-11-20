@@ -572,3 +572,4 @@ Archive: it exceeds the index size limits of [[_authoring]] on purpose (owner, 2
 - [[task-561-aim-laser-red-sight]] — Aim laser recoloured red, thinner, fairly transparent, static, with a bright red dot where it touches, so it no longer reads as the green player shots. Status done.
 - [[task-562-player-laser-shot-trail]] — Burst rifle and turret laser bullets leave a short green tapering trail so the projectiles are noticed; shotgun pellets unchanged. Status done.
 - [[task-563-elite-health-half]] — Halve the health of both elites (heavy and shooter), owner play-test 2026-11-20. Status done.
+- [[task-564-elite-own-colours]] — Each elite gets a main colour different from its base robot and from the other elite, picked by the owner at a preview. Status done.
