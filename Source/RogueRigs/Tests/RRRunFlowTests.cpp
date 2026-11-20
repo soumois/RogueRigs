@@ -620,7 +620,7 @@ bool FRRRunFlowEliteTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("objective pending"), RunFlow->HasPendingObjective());
 	TestTrue(TEXT("a heavy"), Elite->IsA<ARRHeavy>());
 	TestTrue(TEXT("elite flag"), Elite->IsElite());
-	TestEqual(TEXT("health 6000"), Elite->GetMaxHealth(), 6000.f);
+	TestEqual(TEXT("health 3000 (task-563)"), Elite->GetMaxHealth(), 3000.f);
 	TestEqual(TEXT("immune to knockback"), Elite->GetKnockbackResistance(), 1.f);
 	FRREnemyStatsRow HeavyRow;
 	ARREnemy::LoadStatsRow(TEXT("Heavy"), HeavyRow);
@@ -633,7 +633,7 @@ bool FRRRunFlowEliteTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("locator on the elite"), RunFlow->GetLocatorTarget(Target, TargetLocation) && Target == ERRLocatorTarget::Elite);
 	float Health = 0.f;
 	float MaxHealth = 0.f;
-	TestTrue(TEXT("elite health readable"), RunFlow->GetEliteHealth(Health, MaxHealth) && Health == 6000.f && MaxHealth == 6000.f);
+	TestTrue(TEXT("elite health readable"), RunFlow->GetEliteHealth(Health, MaxHealth) && Health == 3000.f && MaxHealth == 3000.f);
 	TestEqual(TEXT("name ELITE HEAVY"), RunFlow->GetEliteDisplayName().ToString(), FString(TEXT("ELITE HEAVY")));
 
 	// Paused while it lives.
@@ -735,7 +735,7 @@ bool FRRRunFlowEliteShooterTest::RunTest(const FString& Parameters)
 	}
 	TestTrue(TEXT("a shooter"), Elite->IsA<ARRShooter>());
 	TestTrue(TEXT("elite flag"), Elite->IsElite());
-	TestEqual(TEXT("health 6000"), Elite->GetMaxHealth(), 6000.f);
+	TestEqual(TEXT("health 3000 (task-563)"), Elite->GetMaxHealth(), 3000.f);
 	TestEqual(TEXT("immune to knockback"), Elite->GetKnockbackResistance(), 1.f);
 	TestEqual(TEXT("visual scale 1.5"), Elite->GetEliteVisualScale(), 1.5f);
 	TestEqual(TEXT("root capsule unchanged (terrain radius 24 uu, like the heavy)"), Elite->GetCapsuleComponent()->GetUnscaledCapsuleRadius(), 24.f);

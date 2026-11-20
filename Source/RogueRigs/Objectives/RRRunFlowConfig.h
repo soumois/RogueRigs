@@ -29,11 +29,12 @@ struct ROGUERIGS_API FRREliteKind
 	FText DisplayName;
 
 	/**
-	 * Health of the elite (heavy: about 40 s of focused fire at the owner's level-2 damage per second of the 2026-11-13 run, 35280
-	 * weapon damage in 234.6 s = 150 per second, Saved/RunLogs/20261113-112823.json: 6000).
+	 * Health of the elite, both kinds: 3000, about 20 s of focused fire at the owner's level-2 damage per second of the 2026-11-13
+	 * run (35280 weapon damage in 234.6 s = 150 per second, Saved/RunLogs/20261113-112823.json). Was 6000 (40 s, task-555); halved
+	 * by the owner 2026-11-20, provisional (task-563).
 	 */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Elite", meta = (ClampMin = 1))
-	float MaxHealth = 6000.f;
+	float MaxHealth = 3000.f;
 
 	/** On-screen size multiplier (collision unchanged, so it still passes every 3-cell corridor): 1.5. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Elite", meta = (ClampMin = 0.1))
