@@ -22,7 +22,7 @@ status: done
 - executor_usage: runs 1, turns 7, context start 16k peak 40k, resumes 0, 2 min, units 0.08 M, USD 0.28
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: Done. Test only: RogueRigs.Cheats.LightHalo counts the miner point lights before the cheat (Blueprint FloorWallLight, task-425) and expects that count +1 while on and the same count after off. Build OK, RogueRigs.Cheats 3 passed 0 failed. No asset, no system, no gameplay code changed.
+- result: RogueRigs.Cheats.LightHalo now counts only the halo point light added by the cheat (baseline of the miner's own point lights, FloorWallLight since task-425); test file only, build OK, RogueRigs.Cheats 3/3 passed.
 
 ## Subtasks
 1. task-572-01-corrige-roguerigs-cheats-lighthalo (vault/reference/tasks/task-572-corrige-roguerigs-cheats-lighthalo/task-572-01-corrige-roguerigs-cheats-lighthalo.md) — executor: Apply the setting change of the request and check it at light size.
