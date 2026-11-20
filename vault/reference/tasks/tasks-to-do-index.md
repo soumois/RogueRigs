@@ -10,4 +10,4 @@ A global task moves to [[tasks-done-index]] when it is done or cancelled (`vault
 
 ## Relations
 - [[tasks-index]] — parent index.
-- [[task-572-corrige-roguerigs-cheats-lighthalo]] — Réglage (no planner): Corrige RogueRigs.Cheats.LightHalo : le test doit compter seulement la lumière de halo ajoutée par le cheat, ... Status todo.
+- [[task-572-corrige-roguerigs-cheats-lighthalo]] — Réglage (no planner): Corrige RogueRigs.Cheats.LightHalo : le test doit compter seulement la lumière de halo ajoutée par le cheat, ... Status in-progress.

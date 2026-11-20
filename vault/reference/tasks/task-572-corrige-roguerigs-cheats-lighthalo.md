@@ -3,7 +3,7 @@ id: task-572-corrige-roguerigs-cheats-lighthalo
 description: "Global task: Réglage (no planner): Corrige RogueRigs.Cheats.LightHalo : le test doit compter seulement la lumière de halo ajoutée par le cheat, ..."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Réglage: Corrige RogueRigs.Cheats.LightHalo : le test doit compter seulement la lumière de halo ajoutée par le cheat, ...
 
@@ -16,7 +16,7 @@ status: todo
 - confirmed_by_owner: yes (2026-11-20, the request itself, réglage family)
 - milestone: M2
 - next_step: task-572-01-corrige-roguerigs-cheats-lighthalo
-- started: open
+- started: 2026-11-20T17:39:30Z
 - waiting_for: none
 - result: open
 
