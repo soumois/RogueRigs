@@ -3,7 +3,7 @@ id: task-573-itchio-trailer-v2
 description: "Global task: new 16:9 itch.io trailer cut from the 2026-11-20 run, after the old trailer, with the existing end-card art; method in the vault."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # New itch.io trailer cut from the 2026-11-20 run
 
@@ -16,7 +16,7 @@ status: todo
 - confirmed_by_owner: yes (2026-11-20, "Pour le 5, tu peux commencer à faire une branche communication puis vidéo. Chaque fois tu expliqueras le plan de la vidéo. Seulement ça sera commit (owner 2026-11-20; Q1-Q4 and Q6-Q8 not mentioned: defaults kept)")
 - milestone: M2
 - next_step: task-573-01-cut
-- started: open
+- started: 2026-11-20T19:36:31Z
 - waiting_for: none
 - result: open
 

@@ -3,7 +3,7 @@ id: task-573-01-cut
 description: "Cpp: cut and render the new 16:9 itch.io trailer from the run video, after the old one, first cut shown to the owner."
 parent: task-573-itchio-trailer-v2
 kind: task
-status: todo
+status: in-progress
 ---
 # New itch.io trailer cut from the 2026-11-20 run: cpp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-20T19:36:31Z
 - waiting_for: none
 - result: open
 
