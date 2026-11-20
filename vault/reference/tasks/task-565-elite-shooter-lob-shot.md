@@ -27,9 +27,13 @@ ok pour le reste" = the plan and the defaults of Q1, Q2, Q3, Q4 accepted.
 
 ok pour le reste")
 - milestone: M2
-- next_step: task-565-01-cpp-trajectory
+- next_step: task-565-02-bp-arm
 - started: 2026-11-20T11:55:43Z
 - waiting_for: none
+- executor_tokens: input 70, cache write 152032, cache read 3766803, output 54221
+- executor_usage: runs 1, turns 35, context start 16k peak 165k, resumes 0, 9 min, units 0.84 M, USD 2.60
+- planning_tokens: none (no planner run attributed)
+- planning_usage: none
 - result: open
 
 ## Questions
