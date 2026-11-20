@@ -3,7 +3,7 @@ id: task-576-point-blank-robot-hits
 description: "Global task: Burst rifle shots miss robots touching the miner; a point-blank test, then the fix it shows, shot look unchanged."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Burst rifle shots must hit robots very close to the miner
 
@@ -16,7 +16,7 @@ status: todo
 - confirmed_by_owner: yes (2026-11-20, "ok")
 - milestone: M2
 - next_step: task-576-01-point-blank-test
-- started: open
+- started: 2026-11-20T19:33:34Z
 - waiting_for: none
 - result: open
 

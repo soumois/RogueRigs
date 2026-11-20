@@ -3,7 +3,7 @@ id: task-576-01-point-blank-test
 description: "Cpp: Look at the owner video at the misses, then write the automated point-blank test of A2 and record, per suspect, whether it causes misses"
 parent: task-576-point-blank-robot-hits
 kind: task
-status: todo
+status: in-progress
 ---
 # Burst rifle shots must hit robots very close to the miner: cpp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-20T19:33:34Z
 - waiting_for: none
 - result: open
 
