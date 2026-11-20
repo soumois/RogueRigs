@@ -1,9 +1,9 @@
 ---
 id: task-575-regarde-nombre-monstre-aussi
 description: "Global task: Réglage (no planner): Regarde le nombre de monstre aussi, tu peux comparer avec la vidéo de ma run de ..."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: cancelled
 ---
 # Réglage: Regarde le nombre de monstre aussi, tu peux comparer avec la vidéo de ma run de ...
 
@@ -15,15 +15,15 @@ status: in-progress
 - family: reglage
 - confirmed_by_owner: yes (2026-11-20, the request itself, réglage family)
 - milestone: M2
-- next_step: task-575-01-regarde-nombre-monstre-aussi
+- next_step: none
 - started: 2026-11-20T19:31:07Z
 - waiting_for: none
-- result: open
+- result: wrong family: the request names no value to set. 'ok pour les trois' refers to three proposals that are not in the node, and the owner words ask for an analysis (robot count compared with the Deep Rock video, pressure outside hordes on the way to the zone). Picking new spawn band distances, sector weights, MaxAlive, pack timings or director phase values is a pacing design choice (sys-spawner-director: open to tune pacing; values owner 2026-10-06 provisional). Relaunch through the planner (comportement), or as a réglage that quotes the three changes with their values. Nothing edited.
 
 ## Subtasks
 1. task-575-01-regarde-nombre-monstre-aussi (vault/reference/tasks/task-575-regarde-nombre-monstre-aussi/task-575-01-regarde-nombre-monstre-aussi.md) — executor: Apply the setting change of the request and check it at light size.
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-575-01-regarde-nombre-monstre-aussi]] — step 1, executor.
 - [[request-families]] — the family path this task follows.

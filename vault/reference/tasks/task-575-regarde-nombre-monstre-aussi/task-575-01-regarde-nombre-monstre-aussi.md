@@ -3,7 +3,7 @@ id: task-575-01-regarde-nombre-monstre-aussi
 description: "Executor: Apply the setting change of the request and check it at light size."
 parent: task-575-regarde-nombre-monstre-aussi
 kind: task
-status: in-progress
+status: cancelled
 ---
 # Réglage: Regarde le nombre de monstre aussi, tu peux comparer avec la vidéo de ma run de ...: executor
 
