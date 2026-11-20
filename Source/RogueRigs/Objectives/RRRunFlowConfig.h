@@ -36,7 +36,7 @@ struct ROGUERIGS_API FRREliteKind
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Elite", meta = (ClampMin = 1))
 	float MaxHealth = 3000.f;
 
-	/** On-screen size multiplier (collision unchanged, so it still passes every 3-cell corridor): 1.5. */
+	/** On-screen size multiplier (collision unchanged, so it still passes every 3-cell corridor): 1.5; the shooter 1.75 (task-564, owner 2026-11-20). */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Elite", meta = (ClampMin = 0.1))
 	float VisualScale = 1.5f;
 

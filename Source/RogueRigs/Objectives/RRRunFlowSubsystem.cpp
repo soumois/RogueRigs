@@ -70,6 +70,8 @@ FRRRunFlowConfig::FRRRunFlowConfig()
 	Shooter.EnemyClass = ARRShooter::StaticClass();
 	Shooter.DisplayName = LOCTEXT("EliteShooterName", "ELITE SHOOTER");
 	Shooter.AttackRangeScale = 1.f;
+	// Owner 2026-11-20 (task-564, "agrandit encore un peu le tireur"): a bit bigger than the 1.5 of the heavy, provisional.
+	Shooter.VisualScale = 1.75f;
 }
 
 void URRRunFlowSubsystem::Initialize(FSubsystemCollectionBase& Collection)
