@@ -908,11 +908,12 @@ protected:
 	void BuildDeposits();
 
 	/**
-	 * Places the veins of one ore type row (task-552, ore-blocks owner 2026-11-14). A vein is a strip GroupSize cells wide of
-	 * GroupSize x GroupSize deposits in a row: it starts on a square of rock whose back side touches open floor (Floor or
-	 * Spawn) along its whole width and runs away from it, straight or with one bend (a drawn bend, or one forced bend on an
-	 * obstacle), for its drawn length; it ends early, crossing the mass, when its next square reaches open floor (kept when at
-	 * least VeinLengthMin long). Every square is all rock with no other vein's ore in its 8-neighbourhood (veins never touch).
+	 * Places the veins of one ore type row (task-552, ore-blocks owner 2026-11-14; clump shape task-570, owner 2026-11-20). A
+	 * vein is a chaotic clump of GroupSize x GroupSize deposits: it starts on a square of rock whose back side touches open floor
+	 * (Floor or Spawn) along its whole width, its second deposit goes into the rock away from it, and each next deposit touches
+	 * a hashed deposit of the vein on a hashed side, slid by up to GroupSize - 1 cells along it; the third one must make the vein
+	 * span two deposits in both axes (never a straight line). A start that cannot grow to the drawn length is skipped.
+	 * Every square is all rock with no other vein's ore in its 8-neighbourhood (veins never touch).
 	 * Lengths come from a shuffled bag of VeinLengthMin..VeinLengthMax; starts are tried in hash order. Veins are added until
 	 * their blocks reach VeinBlockTarget or VeinCountMax veins stand. Returns the deposits placed; OutVeins the veins.
 	 */

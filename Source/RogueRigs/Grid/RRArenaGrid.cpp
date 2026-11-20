@@ -435,19 +435,21 @@ int32 ARRArenaGrid::PlaceOreVeins(FName OreId, const FRROreTypeRow& Row, int32& 
 		}
 		return true;
 	};
-	auto HasOpenCell = [&](int32 X, int32 Y)
+	// A square the growing vein may take: free rock, not overlapping a square it already holds.
+	auto CanClaim = [&](FIntPoint Square)
 	{
 		for (int32 DY = 0; DY < Size; ++DY)
 		{
 			for (int32 DX = 0; DX < Size; ++DX)
 			{
-				if (IsOpen(TypeAt(X + DX, Y + DY)))
+				const FIntPoint Cell(Square.X + DX, Square.Y + DY);
+				if (IsValidCell(Cell) && OwnCells.Contains(GetCellIndex(Cell)))
 				{
-					return true;
+					return false;
 				}
 			}
 		}
-		return false;
+		return IsFreeSquare(Square.X, Square.Y);
 	};
 	// The back side of the square (opposite to the direction) is open floor along its whole width.
 	auto IsBackOpen = [&](int32 X, int32 Y, int32 Dir)
@@ -517,6 +519,7 @@ int32 ARRArenaGrid::PlaceOreVeins(FName OreId, const FRROreTypeRow& Row, int32& 
 	const int32 BlocksPerDeposit = Size * Size;
 	int32 PlacedDeposits = 0;
 	TArray<FIntPoint> Squares;
+	TArray<FIntPoint> Candidates;
 	while (OutVeins < Row.VeinCountMax && PlacedDeposits * BlocksPerDeposit < Row.VeinBlockTarget)
 	{
 		const int32 Wanted = DrawLength();
@@ -531,13 +534,11 @@ int32 ARRArenaGrid::PlaceOreVeins(FName OreId, const FRROreTypeRow& Row, int32& 
 			{
 				continue;
 			}
-			// Drawn bend: about half of the veins turn once after a random deposit (never before the second, so the vein first
-			// goes straight into the rock away from its floor face), to a random side.
-			const uint32 BendHash = MixHash(MixHash(Start.Key ^ 0x9e3779b9u));
-			int32 BendAt = (BendHash & 1u) != 0 && Wanted > 2 ? 2 + static_cast<int32>((BendHash >> 1) % static_cast<uint32>(Wanted - 2)) : Wanted;
-			const int32 TurnedDir = (StartDir + (((BendHash >> 16) & 1u) != 0 ? 1 : 3)) % 4;
-			int32 Dir = StartDir;
-			bool bCrossed = false;
+			// Chaotic clump (task-570, owner 2026-11-20: grouped, but not a straight line). The second deposit goes into the rock
+			// away from the floor face; every next one touches a random deposit of the vein on a random side, slid by up to
+			// Size - 1 cells along that side, picked by a hash of the start among the distinct free squares. The third one must
+			// make the vein span two deposits in both axes, so no vein of 3 or more is a line.
+			uint32 ShapeHash = MixHash(MixHash(Start.Key ^ 0x9e3779b9u));
 			Squares.Reset();
 			auto Claim = [&](FIntPoint Square)
 			{
@@ -550,50 +551,55 @@ int32 ARRArenaGrid::PlaceOreVeins(FName OreId, const FRROreTypeRow& Row, int32& 
 				}
 				Squares.Add(Square);
 			};
-			Claim(Pos);
-			for (int32 Step = 1; Step < Wanted; ++Step)
+			auto SpansBothAxes = [&](FIntPoint Extra)
 			{
-				if (Step == BendAt)
+				FIntPoint Min = Extra;
+				FIntPoint Max = Extra;
+				for (const FIntPoint& Square : Squares)
 				{
-					Dir = TurnedDir;
+					Min = FIntPoint(FMath::Min(Min.X, Square.X), FMath::Min(Min.Y, Square.Y));
+					Max = FIntPoint(FMath::Max(Max.X, Square.X), FMath::Max(Max.Y, Square.Y));
 				}
-				FIntPoint Next = Pos + Dirs[Dir] * Size;
-				if (!IsFreeSquare(Next.X, Next.Y))
+				return Max.X - Min.X >= Size && Max.Y - Min.Y >= Size;
+			};
+			Claim(Pos);
+			while (Squares.Num() < Wanted)
+			{
+				const bool bFirstStep = Squares.Num() == 1;
+				Candidates.Reset();
+				for (int32 From = 0; From < Squares.Num(); ++From)
 				{
-					if (HasOpenCell(Next.X, Next.Y))
+					for (int32 Dir = 0; Dir < 4; ++Dir)
 					{
-						bCrossed = true; // out on the far floor face: the vein crosses the mass and ends here
-						break;
-					}
-					if (BendAt < Wanted || Step < 2)
-					{
-						break; // already bent once, or still leaving the floor face
-					}
-					// Forced bend on an obstacle: the drawn side first, then the other.
-					bool bTurned = false;
-					for (const int32 TryDir : { TurnedDir, (TurnedDir + 2) % 4 })
-					{
-						const FIntPoint Side = Pos + Dirs[TryDir] * Size;
-						if (IsFreeSquare(Side.X, Side.Y))
+						if (bFirstStep && Dir != StartDir)
 						{
-							Dir = TryDir;
-							BendAt = Step;
-							Next = Side;
-							bTurned = true;
-							break;
+							continue;
+						}
+						const FIntPoint Perp(-Dirs[Dir].Y, Dirs[Dir].X);
+						for (int32 Shift = 1 - Size; Shift < Size; ++Shift)
+						{
+							const FIntPoint Candidate = Squares[From] + Dirs[Dir] * Size + Perp * Shift;
+							if (!Candidates.Contains(Candidate) && CanClaim(Candidate))
+							{
+								Candidates.Add(Candidate);
+							}
 						}
 					}
-					if (!bTurned)
-					{
-						break;
-					}
 				}
-				Claim(Next);
-				Pos = Next;
+				if (Squares.Num() == 2 && Wanted >= 3)
+				{
+					Candidates.RemoveAll([&](const FIntPoint& Candidate) { return !SpansBothAxes(Candidate); });
+				}
+				if (Candidates.IsEmpty())
+				{
+					break;
+				}
+				ShapeHash = MixHash(ShapeHash + 0x7f4a7c15u);
+				Claim(Candidates[static_cast<int32>(ShapeHash % static_cast<uint32>(Candidates.Num()))]);
 			}
-			if (Squares.Num() < Wanted && !(bCrossed && Squares.Num() >= LengthMin))
+			if (Squares.Num() < Wanted)
 			{
-				continue;
+				continue; // no room for the drawn length from this start
 			}
 
 			const int32 VeinId = OutVeins;
@@ -623,8 +629,8 @@ int32 ARRArenaGrid::PlaceOreVeins(FName OreId, const FRROreTypeRow& Row, int32& 
 			PlacedDeposits += Squares.Num();
 			++OutVeins;
 			bPlaced = true;
-			UE_LOG(LogRogueRigs, Verbose, TEXT("ARRArenaGrid: %s vein %d from %s, %d of %d deposits%s."),
-				*OreId.ToString(), VeinId, *Squares[0].ToString(), Squares.Num(), Wanted, bCrossed ? TEXT(", crosses the mass") : TEXT(""));
+			UE_LOG(LogRogueRigs, Verbose, TEXT("ARRArenaGrid: %s vein %d from %s, %d deposits."),
+				*OreId.ToString(), VeinId, *Squares[0].ToString(), Squares.Num());
 			break;
 		}
 		if (!bPlaced)

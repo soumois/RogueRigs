@@ -247,13 +247,15 @@ bool FRROrePlacementTest::RunTest(const FString& Parameters)
 		TestEqual(*FString::Printf(TEXT("%s: every deposit is a GroupSize square of Duskite on former rock, in a vein"), *Layout), Errors, 0);
 		TestEqual(*FString::Printf(TEXT("%s: one table deposit per placed count"), *Layout), Ids.Num(), Grid->GetPlacedDepositCount(DuskiteId));
 
-		// A1: each vein is a chain of squares GroupSize apart, straight or with one bend, starting on an open floor face; veins
-		// never touch (no Duskite of another vein in the 8-neighbourhood), so no isolated deposit remains.
+		// A1: each vein is a clump of GroupSize squares, each touching another of its vein, grown from an open floor face (task-570,
+		// owner 2026-11-20: grouped, chaotic, never a straight line); veins never touch (no Duskite of another vein in the
+		// 8-neighbourhood), so no isolated deposit remains.
 		const FVector SpawnCenter = Grid->GetCellCenter(Grid->GetSpawnCell().X, Grid->GetSpawnCell().Y);
 		TMap<int32, int32> LengthCounts;
 		int32 ShapeErrors = 0;
-		int32 Bent = 0;
-		int32 Crossing = 0;
+		int32 Spanning = 0;
+		int32 LineErrors = 0;
+		TSet<FString> Shapes;
 		double Nearest = TNumericLimits<double>::Max();
 		TArray<TPair<double, int32>> VeinDistances;
 		for (int32 Vein = 0; Vein < Veins.Num(); ++Vein)
@@ -271,42 +273,66 @@ bool FRROrePlacementTest::RunTest(const FString& Parameters)
 			}
 			LengthCounts.FindOrAdd(Chain.Num())++;
 			bool bOk = Chain.Num() >= DuskiteRow.VeinLengthMin && Chain.Num() <= DuskiteRow.VeinLengthMax;
-			int32 Turns = 0;
+			// A1 (task-570): every deposit touches an earlier deposit of its vein (shares a cell edge), so the vein is one group.
+			auto Touch = [Size](FIntPoint A, FIntPoint B)
+			{
+				const FIntPoint D = B - A;
+				return (FMath::Abs(D.X) == Size && FMath::Abs(D.Y) < Size) || (FMath::Abs(D.Y) == Size && FMath::Abs(D.X) < Size);
+			};
 			for (int32 K = 1; K < Anchors.Num(); ++K)
 			{
-				const FIntPoint Step = Anchors[K] - Anchors[K - 1];
-				bOk &= FMath::Abs(Step.X) + FMath::Abs(Step.Y) == Size && (Step.X == 0 || Step.Y == 0);
-				if (K >= 2 && Step != Anchors[K - 1] - Anchors[K - 2])
+				bool bTouches = false;
+				for (int32 J = 0; J < K; ++J)
 				{
-					++Turns;
+					bTouches |= Touch(Anchors[J], Anchors[K]);
 				}
+				bOk &= bTouches;
 			}
-			bOk &= Turns <= 1;
-			Bent += Turns > 0 ? 1 : 0;
-			// Start: the side of the first square facing away from the second is open floor along its whole width.
-			if (Anchors.Num() >= 2)
+			// A2 (task-570): a vein of 3 or more deposits spans at least 2 deposits in both axes (never a straight line).
+			FIntPoint BoxMin = Anchors.Num() > 0 ? Anchors[0] : FIntPoint::ZeroValue;
+			FIntPoint BoxMax = BoxMin;
+			for (const FIntPoint& Anchor : Anchors)
 			{
-				const FIntPoint Dir = (Anchors[1] - Anchors[0]) / Size;
-				bool bBackOpen = true;
-				for (int32 K = 0; K < Size; ++K)
+				BoxMin = FIntPoint(FMath::Min(BoxMin.X, Anchor.X), FMath::Min(BoxMin.Y, Anchor.Y));
+				BoxMax = FIntPoint(FMath::Max(BoxMax.X, Anchor.X), FMath::Max(BoxMax.Y, Anchor.Y));
+			}
+			const bool bSpans = BoxMax.X - BoxMin.X >= Size && BoxMax.Y - BoxMin.Y >= Size;
+			if (Chain.Num() >= 3)
+			{
+				bOk &= bSpans;
+				Spanning += bSpans ? 1 : 0;
+				LineErrors += bSpans ? 0 : 1;
+			}
+			// A3 figure: the shape of the vein (anchors relative to its box, sorted), counted once per distinct shape.
+			TArray<FIntPoint> Shape;
+			for (const FIntPoint& Anchor : Anchors)
+			{
+				Shape.Add(Anchor - BoxMin);
+			}
+			Shape.Sort([](const FIntPoint& A, const FIntPoint& B) { return A.Y != B.Y ? A.Y < B.Y : A.X < B.X; });
+			FString ShapeKey;
+			for (const FIntPoint& Point : Shape)
+			{
+				ShapeKey += FString::Printf(TEXT("%d,%d;"), Point.X, Point.Y);
+			}
+			Shapes.Add(ShapeKey);
+			// Start: one side of the first square is open floor along its whole width (the vein grows from a floor face).
+			if (Anchors.Num() >= 1)
+			{
+				bool bAnyBackOpen = false;
+				for (const FIntPoint Dir : { FIntPoint(1, 0), FIntPoint(-1, 0), FIntPoint(0, 1), FIntPoint(0, -1) })
 				{
-					const FIntPoint Back = Dir.X != 0
-						? FIntPoint(Dir.X > 0 ? Anchors[0].X - 1 : Anchors[0].X + Size, Anchors[0].Y + K)
-						: FIntPoint(Anchors[0].X + K, Dir.Y > 0 ? Anchors[0].Y - 1 : Anchors[0].Y + Size);
-					bBackOpen &= IsOpenIn(Back);
-				}
-				bOk &= bBackOpen;
-				const FIntPoint LastDir = (Anchors.Last() - Anchors[Anchors.Num() - 2]) / Size;
-				const FIntPoint Front = Anchors.Last() + LastDir * Size;
-				bool bOut = false;
-				for (int32 DY = 0; DY < Size; ++DY)
-				{
-					for (int32 DX = 0; DX < Size; ++DX)
+					bool bBackOpen = true;
+					for (int32 K = 0; K < Size; ++K)
 					{
-						bOut |= IsOpenIn(Front + FIntPoint(DX, DY));
+						const FIntPoint Back = Dir.X != 0
+							? FIntPoint(Dir.X > 0 ? Anchors[0].X - 1 : Anchors[0].X + Size, Anchors[0].Y + K)
+							: FIntPoint(Anchors[0].X + K, Dir.Y > 0 ? Anchors[0].Y - 1 : Anchors[0].Y + Size);
+						bBackOpen &= IsOpenIn(Back);
 					}
+					bAnyBackOpen |= bBackOpen;
 				}
-				Crossing += bOut ? 1 : 0;
+				bOk &= bAnyBackOpen;
 			}
 			// No Duskite of another vein around any cell of this vein.
 			for (const int32 Id : Chain)
@@ -332,11 +358,15 @@ bool FRROrePlacementTest::RunTest(const FString& Parameters)
 			VeinDistances.Emplace(VeinNearest, Chain.Num());
 			if (!bOk && ++ShapeErrors <= 5)
 			{
-				AddError(FString::Printf(TEXT("%s: vein %d (%d deposits from %s) breaks the vein shape (length, chain, one bend, floor start, no touching vein)"),
+				AddError(FString::Printf(TEXT("%s: vein %d (%d deposits from %s) breaks the vein shape (length, touching deposits, spans both axes, floor start, no touching vein)"),
 					*Layout, Vein, Chain.Num(), Anchors.Num() > 0 ? *Anchors[0].ToString() : TEXT("-")));
 			}
 		}
 		TestEqual(*FString::Printf(TEXT("%s: every vein has the vein shape"), *Layout), ShapeErrors, 0);
+		TestEqual(*FString::Printf(TEXT("%s: no vein of 3 or more deposits is a straight line"), *Layout), LineErrors, 0);
+		// A3: veins differ in shape: distinct shapes (up to translation) reach at least 3 in 4 of the veins.
+		TestTrue(*FString::Printf(TEXT("%s: veins differ in shape (%d distinct of %d)"), *Layout, Shapes.Num(), Veins.Num()),
+			Shapes.Num() * 4 >= Veins.Num() * 3);
 
 		// A2: about 14 veins (12 to 16) and about 300 Duskite (250 to 350).
 		const int32 Duskite = Ids.Num() * GroupCells * DuskiteRow.ChunkValue;
@@ -363,8 +393,8 @@ bool FRROrePlacementTest::RunTest(const FString& Parameters)
 			}
 			Thirds += FString::Printf(TEXT(" %.1f"), To > From ? static_cast<float>(Sum) / (To - From) : 0.f);
 		}
-		const FString Figures = FString::Printf(TEXT("%s: %d veins, %d deposits, %d Duskite (baseline %d single deposits = %d); lengths (count x deposits):%s; %d bent, %d crossing; nearest vein to spawn %.0f uu; mean length near/mid/far third:%s"),
-			*Layout, VeinCount, Ids.Num(), Duskite, Baseline[LayoutIndex], Baseline[LayoutIndex] * GroupCells, *Lengths, Bent, Crossing, Nearest, *Thirds);
+		const FString Figures = FString::Printf(TEXT("%s: %d veins, %d deposits, %d Duskite (baseline %d single deposits = %d); lengths (count x deposits):%s; %d of 3+ spanning both axes, %d distinct shapes; nearest vein to spawn %.0f uu; mean length near/mid/far third:%s"),
+			*Layout, VeinCount, Ids.Num(), Duskite, Baseline[LayoutIndex], Baseline[LayoutIndex] * GroupCells, *Lengths, Spanning, Shapes.Num(), Nearest, *Thirds);
 		UE_LOG(LogRogueRigs, Display, TEXT("RogueRigs.Ore.Placement: %s"), *Figures);
 		AddInfo(Figures);
 
