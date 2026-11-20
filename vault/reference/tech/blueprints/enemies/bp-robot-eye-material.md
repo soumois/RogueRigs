@@ -17,6 +17,7 @@ kind: doc
 - sync_rule: an eye instance's RunRate and ClipOffset equal those of its body instance, or the eye drifts from the head.
 - revert: delete the six assets above (and the folder if empty); nothing references them until the slot assignment subtasks.
 - verified: all four instances read back (switches, scalars, vector, textures); M_RobotEye compile without error, saved. The MF alone logs a preview-material compile warning on save (no preview texture on its AnimTex input); the materials using it compile. Not verified: any render, PIE.
+- arm_pitch_565 (task-565, 2026-11-20): MF_RobotAnimWPO has a scalar ArmPitch (Custom Primitive Data 2, radians, default 0) and a vector ArmPivot (default (2, 36, 125)) feeding its Custom node: after the baked pose, the vertices of parts 3 and 5 (the shooter's cannon arm UpperArm_R and ForearmHand_R) turn by ArmPitch about the animated shoulder (ArmPivot moved by the baked transform of part 3) around the mesh Y axis, forward toward up. ARRShooter writes it for the elite shot ([[sys-enemies-shooter-elite]]); every other robot leaves CPD 2 at 0 and is unchanged. M_RobotMeshy and M_RobotEye recompiled. Script Tools/unreal/robot_arm_pitch.py (headless, idempotent). Revert: `git checkout 95f39fc2 --` MF_RobotAnimWPO, M_RobotMeshy, M_RobotEye.
 - owner_agent: agent-bp
 - removed (task-560): MI_RobotEye_GreyBox deleted as unused (no referencer in a map, Blueprint, C++, config, data file or tool script); the mentions above are history.
 
@@ -25,4 +26,5 @@ kind: doc
 - [[bp-chaser]] — body whose animation code this function shares.
 - [[bp-shield-chaser]] — body whose code (ClipOffset) the function holds.
 - [[bp-robot-readability]] — body glow parameters, for comparison.
+- [[sys-enemies-shooter-elite]] — writes ArmPitch.
 - [[bp-robot-meshy-material]] — four more eye instances (Heavy, Kamikaze, Shooter, ChaserV2) and the body master.

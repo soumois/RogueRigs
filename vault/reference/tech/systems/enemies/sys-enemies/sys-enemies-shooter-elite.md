@@ -1,25 +1,29 @@
 ---
 id: sys-enemies-shooter-elite
-description: "Elite shooter ground shot as built: ARREliteShell danger zone, delay, straight or lobbed shell, impact rules, tunables, tests. Open to change the elite shooter attack."
+description: "Elite shooter ground shot: always-lob arc at constant speed, fire timing against the danger circle, raised arm, impact, tunables, tests. Open to change that attack."
 parent: sys-enemies
 kind: doc
 ---
 # Elite shooter ground shot (`ARRShooter` elite, `ARREliteShell`)
 
-- responsibility: the attack of the elite shooter (task-556, [[objective-variants]]): once `MakeElite` ran, the laser shots of [[sys-enemies-shooter]] are replaced by ground shots.
-- main_classes: `ARRShooter::UpdateEliteBehavior`, `FireGroundShot`, `ResolveGroundShotImpact`, `FaceLocation` (`Enemies/RRShooter.*`); `ARREliteShell` (`Projectiles/RREliteShell.*`, Blueprint [[bp-elite-shell]]). Commit bc1c2b30.
-- rule: movement unchanged (Approach, Hold, Reposition). Each tick, when the miner is within `AttackRange` (CSV row `Shooter`, not scaled for this elite), the robot on screen (`IsOnScreen`) and `GroundShotInterval` passed since the last shot (the first at once): `FireGroundShot`. Line of sight is not needed: with grid sight the shell is straight, without it is lobbed.
-- shot: zone centre = the miner's position at the shot on the grid floor height; a `GroundShotShellClass` actor spawns there and `InitShot` shows its `GroundTelegraph` (Danger, radius `GroundShotRadius`, progress = elapsed / `GroundShotDelay`, [[sys-ground-telegraph]]). Straight: launch delay = delay − distance / `GroundShotStraightSpeed`; the robot stays in Aim facing the zone (aim clip, `OnAimStart`, no laser) until then, then fire clip and `OnFire`. Lobbed: launch at once (fire clip, `OnFire`), parabola with apex `GroundShotLobApexHeight` over the higher end, flight = the whole delay. The shell reads the muzzle at launch; no collision, it never stops on rock.
-- impact: at `GroundShotDelay`, `ResolveGroundShotImpact` hurts the miner (`URRGE_DamageFlat`, CSV `Damage`) only if his centre is within the radius (2D); no terrain damage, no robot damage; then `OnImpact(Center, Radius, bHitMiner)` and the shell is destroyed. A dead or destroyed shooter takes its zone and shell with it.
-- entry_points: `ResolveGroundShotImpact`, `GetLastGroundShot`; shell getters `GetZoneCenter`, `GetZoneRadius`, `GetLaunchDelay`, `IsLobbed`, `GetZoneProgress`, `GetMaxShellHeight`; events `OnLaunch(Origin, bIsLobbed)`, `OnImpact`.
-- data: `EditDefaultsOnly` on `ARRShooter` (`Shooter|Elite`): `GroundShotRadius` 250, `GroundShotDelay` 1.5 s, `GroundShotInterval` 2.5 s (owner 2026-11-14 Q1, Q4, provisional), `GroundShotStraightSpeed` 2400 (2 × the regular shot), `GroundShotLobApexHeight` 600 (task-556 choices), `GroundShotShellClass` (native, BP_Shooter sets BP_EliteShell). Elite kind ELITE SHOOTER in [[sys-objectives-elite]].
+- responsibility: the attack of the elite shooter (task-556, always lobbed since task-565, [[objective-variants]]): once `MakeElite` ran, the laser shots of [[sys-enemies-shooter]] are replaced by ground shots.
+- main_classes: `ARRShooter::UpdateEliteBehavior`, `FireGroundShot`, `SetArmPitch`, `ResolveGroundShotImpact` (`Enemies/RRShooter.*`); `ARREliteShell`, `FRRLobArc` (`Projectiles/RREliteShell.*`, Blueprint [[bp-elite-shell]]). Commits bc1c2b30 (556), a6a2fd23, 2c2cc63c, 261f1398 (565).
+- rule: movement unchanged. When the miner is within `AttackRange`, the robot on screen and `GroundShotInterval` passed since the last commit (the first at once): `FireGroundShot` commits a shot. Sight is not needed: every shell is lobbed.
+- arc: `ComputeLobArc` = constant horizontal speed `GroundShotLobSpeed`, flight F = 2D distance / speed; natural parabola under `GroundShotLobGravity`, apex raised to at least `GroundShotMinApexHeight` above the launch point (gravity grows for short arcs, F kept). Launch angle = atan(vertical / horizontal speed).
+- timing (from the commit): impact at max(F, `GroundShotDelay`); zone shown at max(0, F − delay), its progress circle full at the impact ([[sys-ground-telegraph]]); shell launch at max(0, delay − F). Short flight: the robot stays in Aim facing the zone (aim clip, `OnAimStart`, no laser) until the launch, then fire clip and `OnFire`. Flight over the delay: launch at once and the circle appears later. The launch re-reads the muzzle and keeps F.
+- arm: at the commit `SetArmPitch(launch angle)` (4 passes, the muzzle turns with the arm): writes the angle in radians to Custom Primitive Data 2 of BodyMesh (`ArmPitchDataIndex`, read by MF_RobotAnimWPO, [[bp-robot-eye-material]]) and turns `MuzzlePoint` (and the charge glow on it) about `GroundShotArmPivot` × elite scale; back to 0 at the end of the fire clip and on reuse. `GetArmPitchDegrees`, `GetGroundShotLaunchOrigin`.
+- impact: `ResolveGroundShotImpact` hurts the miner (`URRGE_DamageFlat`, CSV `Damage`) only if his centre is within the radius (2D); no terrain, no robot; then `OnImpact` and the shell is destroyed. A dead or destroyed shooter takes its zone and shell with it.
+- entry_points: shell getters `GetLaunchDelay`, `GetZoneShowDelay`, `GetImpactDelay`, `GetArc`, `IsLaunched`, `GetZoneProgress`, `GetMaxShellHeight` (above the launch point); events `OnLaunch(Origin, bIsLobbed = true)`, `OnImpact`.
+- data (`EditDefaultsOnly`, `Shooter|Elite`): `GroundShotRadius` 250, `GroundShotDelay` 1.5 s, `GroundShotInterval` 2.5 s (owner 2026-11-14, provisional); `GroundShotLobSpeed` 533 (the earlier lob: 800 uu in 1.5 s), `GroundShotMinApexHeight` 200 (owner 2026-11-20 Q2, provisional); `GroundShotLobGravity` 2133 (earlier 600 uu apex at 1.5 s); `GroundShotArmPivot` (2, 36, 125) mesh cm, shoulder of the cannon arm; `GroundShotShellClass` (BP_Shooter sets BP_EliteShell). Removed: `GroundShotStraightSpeed`, `GroundShotLobApexHeight`.
 - depends_on: [[sys-enemies-shooter]], [[sys-ground-telegraph]], [[sys-grid]].
 - implements: [[objective-variants]] (elite shooter attack), [[ground-telegraph]].
-- tests: `RogueRigs.Shooter.EliteGroundShot` (straight: zone at the miner, launch late, impact 1.5 s, damage inside, none outside, second shot 2.5 s later, a robot in the zone and the terrain untouched, no laser shot; lobbed behind rock: launch at once, apex 652 uu, impact 1.5 s, damage), `RogueRigs.RunFlow.EliteShooterKind` ([[sys-automation-tests]]).
-- gotchas: the on-screen rule uses the floor rectangle under the HUD too, so the elite often fires from the top edge, partly under the alert bar (seen in the task-556 captures). The zone decal also draws on rock tops in the radius (as every ground telegraph). Debug: `rr.Elite.Kind 1`, `rr.Elite.Place <X> <Y>` ([[sys-cheats]]).
+- tests: `RogueRigs.Shooter.EliteLobArc` (speed, apex, landing, angle at 50 to 1400 uu); `RogueRigs.Shooter.EliteGroundShot` (300 / 700 / 1300 uu: flights 0.23 / 1.0 / 2.1 s, speed 533, apex ≥ 200, impact = circle full within one frame, far shell leaves before the circle; damage, cadence, terrain, bystander, arm back down; lob behind rock), `RogueRigs.RunFlow.EliteShooterKind` ([[sys-automation-tests]]).
+- gotchas: the elite often fires from under the HUD top bar (on-screen rule). Launch angles are steep (60 to 83°); the top-down camera foreshortens the raised arm. Debug: `rr.Elite.Kind 1`, `rr.Elite.Place <X> <Y>` ([[sys-cheats]]).
 
 ## Relations
 - [[sys-enemies]] — parent index.
 - [[sys-enemies-shooter]] — the regular shooter it replaces the shots of.
 - [[bp-elite-shell]] — the shell Blueprint.
+- [[bp-shooter]] — the arm pivot default and the muzzle.
+- [[bp-robot-eye-material]] — MF_RobotAnimWPO turns the arm.
 - [[sys-objectives-elite]] — the elite objective that spawns it.
