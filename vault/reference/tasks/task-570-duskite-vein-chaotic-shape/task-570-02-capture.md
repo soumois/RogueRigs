@@ -3,7 +3,7 @@ id: task-570-02-capture
 description: "Capture: check the veins in game"
 parent: task-570-duskite-vein-chaotic-shape
 kind: task
-status: todo
+status: in-progress
 ---
 # Duskite veins: chaotic grouping, not a straight line: capture
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-20T15:11:02Z
 - waiting_for: none
 - result: open
 

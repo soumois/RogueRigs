@@ -27,9 +27,13 @@ ok pour le reste" = the plan and the defaults of Q1 accepted.
 
 ok pour le reste")
 - milestone: M2
-- next_step: task-570-01-cpp-shape
+- next_step: task-570-02-capture
 - started: 2026-11-20T15:04:33Z
 - waiting_for: none
+- executor_tokens: input 36, cache write 70277, cache read 1065384, output 15543
+- executor_usage: runs 1, turns 18, context start 16k peak 83k, resumes 0, 7 min, units 0.27 M, USD 0.88
+- planning_tokens: none (no planner run attributed)
+- planning_usage: none
 - result: open
 
 ## Questions
