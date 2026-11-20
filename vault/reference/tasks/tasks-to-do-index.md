@@ -10,7 +10,6 @@ A global task moves to [[tasks-done-index]] when it is done or cancelled (`vault
 
 ## Relations
 - [[tasks-index]] — parent index.
-- [[task-563-elite-health-half]] — Halve the health of both elites (heavy and shooter), owner play-test 2026-11-20. Status in-progress.
 - [[task-564-elite-own-colours]] — Each elite gets a main colour different from its base robot and from the other elite, picked by the owner at a preview. Status todo.
 - [[task-565-elite-shooter-lob-shot]] — Elite shooter: every shell lobbed with a minimum arc, constant speed, fired so it lands when the circle fills; raised arm, bigger shell, longer trail. Status todo.
 - [[task-566-elite-shooter-lob-aim]] — Replace the straight aim line of the elite shooter by a dotted arc pointing at the centre of the danger circle; runs after task-565. Status todo.
