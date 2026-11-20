@@ -34,7 +34,7 @@ ok pour le reste")
 - executor_usage: runs 1, turns 25, context start 17k peak 71k, resumes 0, 4 min, units 0.26 M, USD 0.79
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: Done. sys-objectives-elite data line: MaxHealth 3000 for heavy and shooter, about 20 s at the 2026-11-13 level-2 DPS, was 6000 (40 s), link to task-563. No other sys/bp node of the elite (sys-enemies-heavy, -shooter, -shooter-elite, sys-cheats, sys-hud-events, bp-heavy, bp-shooter, wbp-elite-health-bar) states the value. Lint clean. Commit fd133279.
+- result: Both elites now spawn with 3000 health instead of 6000 (about 20 s of focused fire at the owner level-2 DPS instead of 40 s), read back on BP_RRGameMode for ELITE HEAVY and ELITE SHOOTER. A1 passed (tests RogueRigs.RunFlow.Elite 2/2 with 3000); A2 health bar logic unchanged, test checks Health == MaxHealth at spawn; A3 only MaxHealth changed. Commits dd99aed6 (code), fd133279 (doc).
 
 ## Questions
 Decided 2026-11-20 (owner "566 : J'aimerais un arc en pointillé qui pointe vers le centre du cercle.
