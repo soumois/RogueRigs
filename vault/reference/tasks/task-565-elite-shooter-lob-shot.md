@@ -3,7 +3,7 @@ id: task-565-elite-shooter-lob-shot
 description: "Global task: elite shooter always lobs at constant speed, landing as the circle fills; raised arm, bigger shell, longer trail."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Elite shooter: visible lob shot timed to the circle
 
@@ -28,7 +28,7 @@ ok pour le reste" = the plan and the defaults of Q1, Q2, Q3, Q4 accepted.
 ok pour le reste")
 - milestone: M2
 - next_step: task-565-01-cpp-trajectory
-- started: open
+- started: 2026-11-20T11:55:43Z
 - waiting_for: none
 - result: open
 

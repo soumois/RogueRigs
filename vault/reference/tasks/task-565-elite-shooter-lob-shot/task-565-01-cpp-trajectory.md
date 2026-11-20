@@ -3,7 +3,7 @@ id: task-565-01-cpp-trajectory
 description: "Cpp: always-lob trajectory, constant speed, minimum apex, fire time so the impact lands at the full circle"
 parent: task-565-elite-shooter-lob-shot
 kind: task
-status: todo
+status: in-progress
 ---
 # Elite shooter: visible lob shot timed to the circle: cpp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-20T11:55:43Z
 - waiting_for: none
 - result: open
 
