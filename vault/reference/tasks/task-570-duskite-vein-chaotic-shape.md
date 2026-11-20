@@ -3,7 +3,7 @@ id: task-570-duskite-vein-chaotic-shape
 description: "Global task: Duskite deposits of a vein stay grouped 2 x 2 entities but form a chaotic, irregular clump instead of a straight line."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Duskite veins: chaotic grouping, not a straight line
 
@@ -28,7 +28,7 @@ ok pour le reste" = the plan and the defaults of Q1 accepted.
 ok pour le reste")
 - milestone: M2
 - next_step: task-570-01-cpp-shape
-- started: open
+- started: 2026-11-20T15:04:33Z
 - waiting_for: none
 - result: open
 
