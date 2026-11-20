@@ -3,7 +3,7 @@ id: task-571-01-corrige-deux-tests-qui
 description: "Executor: Apply the setting change of the request and check it at light size."
 parent: task-571-corrige-deux-tests-qui
 kind: task
-status: todo
+status: in-progress
 ---
 # Réglage: Corrige les deux tests qui échouent : RogueRigs.RunFlow.EliteShooterKind (attend l'échelle 1,5, elle vaut 1,75 depuis task-564) ...: executor
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-20T16:22:10Z
 - waiting_for: none
 - result: open
 

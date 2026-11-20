@@ -3,7 +3,7 @@ id: task-571-corrige-deux-tests-qui
 description: "Global task: Réglage (no planner): Corrige les deux tests qui échouent : RogueRigs.RunFlow.EliteShooterKind (attend l'échelle 1,5, elle vaut 1,75 depuis task-564) ..."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Réglage: Corrige les deux tests qui échouent : RogueRigs.RunFlow.EliteShooterKind (attend l'échelle 1,5, elle vaut 1,75 depuis task-564) ...
 
@@ -16,7 +16,7 @@ status: todo
 - confirmed_by_owner: yes (2026-11-20, the request itself, réglage family)
 - milestone: M2
 - next_step: task-571-01-corrige-deux-tests-qui
-- started: open
+- started: 2026-11-20T16:22:10Z
 - waiting_for: none
 - result: open
 
