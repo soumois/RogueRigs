@@ -3,7 +3,7 @@ id: task-564-01-preview
 description: "Bp: colour candidates on both elites in game, one capture, owner go"
 parent: task-564-elite-own-colours
 kind: task
-status: todo
+status: in-progress
 ---
 # Elites: own main colour each: bp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-20T11:30:20Z
 - waiting_for: none
 - result: open
 

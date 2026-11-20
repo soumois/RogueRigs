@@ -3,7 +3,7 @@ id: task-564-elite-own-colours
 description: "Global task: Each elite gets a main colour different from its base robot and from the other elite, picked by the owner at a preview."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Elites: own main colour each
 
@@ -28,7 +28,7 @@ ok pour le reste" = the plan and the defaults of Q1, Q2 accepted.
 ok pour le reste")
 - milestone: M2
 - next_step: task-564-01-preview
-- started: open
+- started: 2026-11-20T11:30:20Z
 - waiting_for: none
 - result: open
 
