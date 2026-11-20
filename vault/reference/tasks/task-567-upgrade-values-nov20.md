@@ -1,9 +1,9 @@
 ---
 id: task-567-upgrade-values-nov20
 description: "Global task: Targeted damage and reload purple 40 % yellow 60 %, move speed 3/5/8/12/16, luck -/2/5/10/15, level-up yellow about 2 % per offer."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Upgrades: targeted damage and reload, move speed, luck, yellow level-up chance
 
@@ -27,14 +27,14 @@ ok pour le reste" = the plan and the defaults of Q1, Q2 accepted.
 
 ok pour le reste")
 - milestone: M2
-- next_step: task-567-02-doc
+- next_step: none
 - started: 2026-11-20T14:34:14Z
 - waiting_for: none
-- executor_tokens: input 34, cache write 58756, cache read 845319, output 9446
-- executor_usage: runs 1, turns 17, context start 16k peak 71k, resumes 0, 2 min, units 0.21 M, USD 0.65
+- executor_tokens: input 44, cache write 68829, cache read 1227227, output 11963
+- executor_usage: runs 1, turns 22, context start 16k peak 81k, resumes 0, 3 min, units 0.27 M, USD 0.83
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: open
+- result: Done. Done in 7b7fb8b4: sys-upgrades states the task-567 rows (targeted Damage/ReloadSpeed purple and yellow, MoveSpeed, Luck), the missing Luck_Grey row (grey luck draw dropped and redrawn), the Yellow LevelUpWeight 0.66 with the measured 10 000-offer sample (2.42 % of offers with a yellow card, 0 grey luck) and refreshed tier shares; lint clean.
 
 ## Questions
 Decided 2026-11-20 (owner "566 : J'aimerais un arc en pointillé qui pointe vers le centre du cercle.
@@ -52,6 +52,6 @@ ok pour le reste"): every default below is accepted; values provisional, owner 2
 2. task-567-02-doc (vault/reference/tasks/task-567-upgrade-values-nov20/task-567-02-doc.md) — doc: sys-upgrades values and weights
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-567-01-cpp-values]] — step 1, cpp.
 - [[task-567-02-doc]] — step 2, doc.
