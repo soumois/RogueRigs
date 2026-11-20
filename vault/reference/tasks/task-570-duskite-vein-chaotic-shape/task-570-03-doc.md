@@ -3,7 +3,7 @@ id: task-570-03-doc
 description: "Doc: sys-grid-deposits vein shape"
 parent: task-570-duskite-vein-chaotic-shape
 kind: task
-status: in-progress
+status: done
 ---
 # Duskite veins: chaotic grouping, not a straight line: doc
 
@@ -15,14 +15,14 @@ status: in-progress
 - done_when: sys-grid-deposits describes the chaotic vein shape; lint clean.
 - editor_state: decided by the Executor
 - token_ceiling: open
-- model: open
-- tokens: open
-- usage: open
-- runs: open
+- model: opus
+- tokens: included in the executor run of task-570
+- usage: included in the executor run of task-570
+- runs: 1
 - milestone: M2
 - started: 2026-11-20T15:12:10Z
 - waiting_for: none
-- result: open
+- result: f5d5ea6a: sys-grid-deposits veins bullet rewritten for the chaotic clump (growth rule, slide, span rule, before/after figures on 4 layouts, capture, tests) and the logged sample line updated; lint clean.
 
 ## Relations
 - [[task-570-duskite-vein-chaotic-shape]] — parent global task.

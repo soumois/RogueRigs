@@ -10,4 +10,3 @@ A global task moves to [[tasks-done-index]] when it is done or cancelled (`vault
 
 ## Relations
 - [[tasks-index]] — parent index.
-- [[task-570-duskite-vein-chaotic-shape]] — Duskite deposits of a vein stay grouped 2 x 2 entities but form a chaotic, irregular clump instead of a straight line. Status in-progress.

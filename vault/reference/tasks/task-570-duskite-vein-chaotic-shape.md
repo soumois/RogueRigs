@@ -1,9 +1,9 @@
 ---
 id: task-570-duskite-vein-chaotic-shape
 description: "Global task: Duskite deposits of a vein stay grouped 2 x 2 entities but form a chaotic, irregular clump instead of a straight line."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Duskite veins: chaotic grouping, not a straight line
 
@@ -27,14 +27,14 @@ ok pour le reste" = the plan and the defaults of Q1 accepted.
 
 ok pour le reste")
 - milestone: M2
-- next_step: task-570-03-doc
+- next_step: none
 - started: 2026-11-20T15:04:33Z
 - waiting_for: none
-- executor_tokens: input 54, cache write 87427, cache read 1870650, output 18656
-- executor_usage: runs 1, turns 27, context start 16k peak 100k, resumes 0, 8 min, units 0.39 M, USD 1.18
+- executor_tokens: input 60, cache write 91202, cache read 2175109, output 21371
+- executor_usage: runs 1, turns 30, context start 16k peak 104k, resumes 0, 8 min, units 0.44 M, USD 1.32
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: open
+- result: Done. f5d5ea6a: sys-grid-deposits veins bullet rewritten for the chaotic clump (growth rule, slide, span rule, before/after figures on 4 layouts, capture, tests) and the logged sample line updated; lint clean.
 
 ## Questions
 Decided 2026-11-20 (owner "566 : J'aimerais un arc en pointillé qui pointe vers le centre du cercle.
@@ -52,7 +52,7 @@ ok pour le reste"): every default below is accepted; values provisional, owner 2
 3. task-570-03-doc (vault/reference/tasks/task-570-duskite-vein-chaotic-shape/task-570-03-doc.md) — doc: sys-grid-deposits vein shape
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-570-01-cpp-shape]] — step 1, cpp.
 - [[task-570-02-capture]] — step 2, capture.
 - [[task-570-03-doc]] — step 3, doc.
