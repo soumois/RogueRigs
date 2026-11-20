@@ -292,6 +292,8 @@ bool FRRCheatLightHaloTest::RunTest(const FString& Parameters)
 	const float Bias = Camera->PostProcessSettings.AutoExposureBias;
 	TestWorld.Tick();
 	TestNull(TEXT("no halo while off"), Cheats->GetLightHalo());
+	// The miner Blueprint carries its own point lights (FloorWallLight since task-425): only the halo added by the cheat is counted.
+	const int32 OwnPointLights = TInlineComponentArray<UPointLightComponent*>(Miner).Num();
 
 	// On through the console variable: a point light above the miner, sun and sky scaled, exposure bias on the camera.
 	RRCheatTests::SetCheat(*this, TEXT("rr.Cheat.LightHalo"), TEXT("1"));
@@ -318,13 +320,13 @@ bool FRRCheatLightHaloTest::RunTest(const FString& Parameters)
 	Halo = Cheats->GetLightHalo();
 	TestTrue(TEXT("edited intensity applied"), Halo && FMath::IsNearlyEqual(Halo->Intensity, 120.f));
 	TestNearlyEqual(TEXT("sun dimmed once"), Sun->Intensity, SunIntensity * Settings->LightHaloAmbientScale, KINDA_SMALL_NUMBER);
-	TestEqual(TEXT("one halo light on the miner"), TInlineComponentArray<UPointLightComponent*>(Miner).Num(), 1);
+	TestEqual(TEXT("one halo light added on the miner"), TInlineComponentArray<UPointLightComponent*>(Miner).Num(), OwnPointLights + 1);
 
 	// Off through the property: everything restored.
 	Settings->bLightHalo = false;
 	TestWorld.Tick();
 	TestNull(TEXT("halo removed"), Cheats->GetLightHalo());
-	TestEqual(TEXT("no point light left on the miner"), TInlineComponentArray<UPointLightComponent*>(Miner).Num(), 0);
+	TestEqual(TEXT("no halo light left on the miner"), TInlineComponentArray<UPointLightComponent*>(Miner).Num(), OwnPointLights);
 	TestNearlyEqual(TEXT("sun restored"), Sun->Intensity, SunIntensity, KINDA_SMALL_NUMBER);
 	TestNearlyEqual(TEXT("sky restored"), Sky->Intensity, SkyIntensity, KINDA_SMALL_NUMBER);
 	TestEqual(TEXT("camera bias override restored"), Camera->PostProcessSettings.bOverride_AutoExposureBias != 0, bBiasOverride);
