@@ -34,7 +34,7 @@ ok pour le reste")
 - executor_usage: runs 1, turns 30, context start 16k peak 101k, resumes 0, 5 min, units 0.41 M, USD 1.21
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: Done. 4be16222: sys-upgrades states Pierce rows global 0/1/2, targeted 1/2/3, GetUpgradeValue false on 0, measured sample; upgrades holds the dated DRGS piercing note with the wiki source (Add Punch rare 25 % / epic 50 %, High Caliber Rounds epic 50 % / legendary 100 %; the page gives no formula). Lint clean. French explanation in the Executor report.
+- result: A1 global piercing purple +1, yellow +2 only; A2 targeted blue +1, purple +2, yellow +3; A3 400-offer sample: no grey, green or blue all-weapons piercing card (b93f66f1); A4 DRGS note with source in upgrades (4be16222), French explanation in the report.
 
 ## Questions
 Decided 2026-11-20 (owner "566 : J'aimerais un arc en pointillé qui pointe vers le centre du cercle.
