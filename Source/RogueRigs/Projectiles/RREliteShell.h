@@ -7,6 +7,7 @@
 #include "RREliteShell.generated.h"
 
 class ARRShooter;
+class UInstancedStaticMeshComponent;
 class UStaticMeshComponent;
 class URRGroundTelegraphComponent;
 
@@ -51,7 +52,9 @@ struct ROGUERIGS_API FRRLobArc
  * the launch point. No collision: it never stops on rock and never touches robots. At the impact the shooter resolves it
  * (ARRShooter::ResolveGroundShotImpact: the miner is hurt only if still inside; no terrain, no robot), then OnImpact and the
  * actor is destroyed. A dead, pending-death or destroyed shooter takes its shells with it (zone and shell vanish at once,
- * ground-telegraph). Subclass in Blueprint for the shell mesh, trail and impact effect.
+ * ground-telegraph). Aim (task-566): AimArc, a dotted arc along the flight path from the launch point to the zone centre,
+ * shows with the zone and goes at the impact (or with the actor); rebuilt from the launch point at the launch.
+ * Subclass in Blueprint for the shell mesh, the arc dot mesh, the trail and the impact effect.
  */
 UCLASS(Blueprintable)
 class ROGUERIGS_API ARREliteShell : public AActor
@@ -125,6 +128,18 @@ public:
 	/** Shell position at Elapsed seconds after the commit (on the arc once launched). */
 	FVector GetShellLocationAt(double Elapsed) const;
 
+	/** Point of the current arc FlightElapsed seconds after the launch (clamped to the flight): the launch point at 0, the zone centre at the end. */
+	FVector GetArcPointAt(double FlightElapsed) const;
+
+	/** Number of dots of the aim arc (task-566). */
+	int32 GetAimArcDotCount() const;
+
+	/** World location of one aim arc dot (zero for a bad index). */
+	FVector GetAimArcDotLocation(int32 Index) const;
+
+	/** True while the aim arc is shown (with the zone, until the impact). */
+	bool IsAimArcVisible() const;
+
 	/** The danger zone signal. */
 	URRGroundTelegraphComponent* GetGroundTelegraph() const { return GroundTelegraph; }
 
@@ -151,6 +166,29 @@ protected:
 	/** Visible shell (mesh and material set in the Blueprint); placed in world space each frame of the flight; no collision. */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
 	TObjectPtr<UStaticMeshComponent> ShellMesh;
+
+	/**
+	 * Aim of the shot (task-566): one instance of the dot mesh (set in the Blueprint, red like the robot shots) every
+	 * AimArcDotSpacing uu of arc length from the launch point, the last one on the zone centre. Hidden until the zone shows,
+	 * hidden at the impact; no collision, no shadow.
+	 */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
+	TObjectPtr<UInstancedStaticMeshComponent> AimArc;
+
+	/** Aim arc: distance (uu) between two dots along the arc (provisional, task-566 preview). */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Elite Shell|Aim", meta = (ClampMin = 10, Units = "cm"))
+	float AimArcDotSpacing = 60.f;
+
+	/** Aim arc: dot diameter (uu) (provisional, task-566 preview). */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Elite Shell|Aim", meta = (ClampMin = 1, Units = "cm"))
+	float AimArcDotSize = 16.f;
+
+	/** Aim arc: size (uu) of the dot mesh at scale 1 (engine Sphere: 100). */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Elite Shell|Aim", meta = (ClampMin = 1, Units = "cm"))
+	float AimArcMeshSize = 100.f;
+
+	/** Places the aim arc dots along the current arc (from LaunchOrigin with Arc). */
+	void RebuildAimArc();
 
 	/** Shooter that fired it. */
 	TWeakObjectPtr<ARRShooter> Shooter;
