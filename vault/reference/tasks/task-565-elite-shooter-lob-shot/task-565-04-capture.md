@@ -3,7 +3,7 @@ id: task-565-04-capture
 description: "Capture: check the lob in game"
 parent: task-565-elite-shooter-lob-shot
 kind: task
-status: todo
+status: in-progress
 ---
 # Elite shooter: visible lob shot timed to the circle: capture
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-20T12:20:43Z
 - waiting_for: none
 - result: open
 
