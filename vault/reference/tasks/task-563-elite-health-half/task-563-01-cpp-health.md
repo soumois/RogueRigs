@@ -3,7 +3,7 @@ id: task-563-01-cpp-health
 description: "Cpp: halve the health of both elites"
 parent: task-563-elite-health-half
 kind: task
-status: todo
+status: in-progress
 ---
 # Elites: health -50 %: cpp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-20T11:26:21Z
 - waiting_for: none
 - result: open
 

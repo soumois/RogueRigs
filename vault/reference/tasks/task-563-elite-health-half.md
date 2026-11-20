@@ -3,7 +3,7 @@ id: task-563-elite-health-half
 description: "Global task: Halve the health of both elites (heavy and shooter), owner play-test 2026-11-20."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Elites: health -50 %
 
@@ -28,7 +28,7 @@ ok pour le reste" = the plan and the defaults of Q1 accepted.
 ok pour le reste")
 - milestone: M2
 - next_step: task-563-01-cpp-health
-- started: open
+- started: 2026-11-20T11:26:21Z
 - waiting_for: none
 - result: open
 
