@@ -150,7 +150,11 @@ void ARRArenaGrid::PlaceBlackBoxes()
 	};
 	const int32 MinDepth = FMath::Max(Row.BurialDepth, 0);
 	const uint32 LayoutHash = FCrc::StrCrc32(*LayoutName);
+	// Task-569: a black box lies exactly BurialDepth cells of rock from a floor path the miner walks from his spawn (its nearest
+	// walkable floor on ring BurialDepth + 1); deeper spots, or spots near only the void edge or a sealed pocket, are fallbacks.
+	const TArray<int32> PathDistance = RRGridItemPlacement::ComputePathDistances(Cells, GridWidth, GridHeight, SpawnCell);
 	TArray<FCandidate> Candidates;
+	TArray<FCandidate> FallbackCandidates;
 	for (int32 Y = 0; Y + 1 < GridHeight; ++Y)
 	{
 		for (int32 X = 0; X + 1 < GridWidth; ++X)
@@ -166,46 +170,52 @@ void ARRArenaGrid::PlaceBlackBoxes()
 			}
 			const uint32 Order = Mix(Mix(static_cast<uint32>(X) * 0x9e3779b1u ^ static_cast<uint32>(OreSeed) * 0x632be5abu)
 				^ static_cast<uint32>(Y) * 0x85ebca77u ^ LayoutHash);
-			Candidates.Add({ FIntPoint(X, Y), FVector2D((X + 1) * CellSize, (Y + 1) * CellSize), Depth, Order });
+			const bool bNearPath = RRGridItemPlacement::SquarePathDistance(PathDistance, GridWidth, FIntPoint(X, Y), 2) == MinDepth + 1;
+			(bNearPath ? Candidates : FallbackCandidates).Add({ FIntPoint(X, Y), FVector2D((X + 1) * CellSize, (Y + 1) * CellSize), Depth, Order });
 		}
 	}
-	Candidates.Sort([](const FCandidate& A, const FCandidate& B)
+	auto ByOrder = [](const FCandidate& A, const FCandidate& B)
 	{
 		return A.Order != B.Order ? A.Order < B.Order : (A.MinCell.Y != B.MinCell.Y ? A.MinCell.Y < B.MinCell.Y : A.MinCell.X < B.MinCell.X);
-	});
+	};
+	Candidates.Sort(ByOrder);
+	FallbackCandidates.Sort(ByOrder);
 
-	// Spread first (MinItemSpacing), then relaxed spacing when the layout has too few far-apart spots.
+	// Spread first (MinItemSpacing), then relaxed spacing when the layout has too few far-apart spots; spots by a path before the rest.
 	TArray<FVector2D> PlacedCenters;
-	RRGridItemPlacement::PlaceSpread(Candidates, Row.MinItemSpacing, Row.ItemCount, PlacedCenters,
-		[&](const FCandidate& Candidate)
-		{
-			// A black box placed meanwhile turned rock into BlackBox cells: overlapping and touching squares drop out here.
-			return IsRockSquare(Candidate.MinCell.X, Candidate.MinCell.Y) && RingDepth(Candidate.MinCell.X, Candidate.MinCell.Y, MinDepth) >= MinDepth;
-		},
-		[&](const FCandidate& Candidate)
-		{
-			const int32 BlackBoxId = BlackBoxes.Num();
-			FRRGridBlackBox& BlackBox = BlackBoxes.AddDefaulted_GetRef();
-			BlackBox.MinCell = Candidate.MinCell;
-			BlackBox.BurialDepth = Candidate.Depth;
-			for (int32 DY = 0; DY < 2; ++DY)
+	for (const TArray<FCandidate>* Pass : { &Candidates, &FallbackCandidates })
+	{
+		RRGridItemPlacement::PlaceSpread(*Pass, Row.MinItemSpacing, Row.ItemCount, PlacedCenters,
+			[&](const FCandidate& Candidate)
 			{
-				for (int32 DX = 0; DX < 2; ++DX)
+				// A black box placed meanwhile turned rock into BlackBox cells: overlapping and touching squares drop out here.
+				return IsRockSquare(Candidate.MinCell.X, Candidate.MinCell.Y) && RingDepth(Candidate.MinCell.X, Candidate.MinCell.Y, MinDepth) >= MinDepth;
+			},
+			[&](const FCandidate& Candidate)
+			{
+				const int32 BlackBoxId = BlackBoxes.Num();
+				FRRGridBlackBox& BlackBox = BlackBoxes.AddDefaulted_GetRef();
+				BlackBox.MinCell = Candidate.MinCell;
+				BlackBox.BurialDepth = Candidate.Depth;
+				for (int32 DY = 0; DY < 2; ++DY)
 				{
-					const int32 Index = GetCellIndex(Candidate.MinCell + FIntPoint(DX, DY));
-					Cells[Index] = ERRCellType::BlackBox;
-					CellBlackBoxId[Index] = BlackBoxId;
+					for (int32 DX = 0; DX < 2; ++DX)
+					{
+						const int32 Index = GetCellIndex(Candidate.MinCell + FIntPoint(DX, DY));
+						Cells[Index] = ERRCellType::BlackBox;
+						CellBlackBoxId[Index] = BlackBoxId;
+					}
 				}
-			}
-		});
+			});
+	}
 
 	FString Spots;
 	for (const FRRGridBlackBox& BlackBox : BlackBoxes)
 	{
 		Spots += FString::Printf(TEXT("%s(%d, %d)"), Spots.IsEmpty() ? TEXT("") : TEXT(", "), BlackBox.MinCell.X, BlackBox.MinCell.Y);
 	}
-	UE_LOG(LogRogueRigs, Log, TEXT("ARRArenaGrid %s: %d black box(es) placed of %d (%d candidate spots, burial depth >= %d) on layout %s, seed %d: %s."),
-		*GetName(), BlackBoxes.Num(), Row.ItemCount, Candidates.Num(), MinDepth, *LayoutName, OreSeed, *Spots);
+	UE_LOG(LogRogueRigs, Log, TEXT("ARRArenaGrid %s: %d black box(es) placed of %d (%d candidate spots by a path, %d deeper or off the paths, burial depth >= %d) on layout %s, seed %d: %s."),
+		*GetName(), BlackBoxes.Num(), Row.ItemCount, Candidates.Num(), FallbackCandidates.Num(), MinDepth, *LayoutName, OreSeed, *Spots);
 	if (BlackBoxes.Num() < Row.ItemCount)
 	{
 		UE_LOG(LogRogueRigs, Warning, TEXT("ARRArenaGrid %s: only %d black box(es) fit layout %s (wanted %d)."), *GetName(), BlackBoxes.Num(), *LayoutName, Row.ItemCount);

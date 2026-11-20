@@ -79,7 +79,7 @@ bool FRRSpecialBarrelPlacementTest::RunTest(const FString& Parameters)
 		return false;
 	}
 	TestTrue(TEXT("special barrels are a built type"), URRSecondaryObjectiveSubsystem::GetBuiltTypes().Contains(ERRSecondaryObjectiveType::SpecialBarrels));
-	TestEqual(TEXT("row: 8 per level"), Row.ItemCount, 8);
+	TestEqual(TEXT("row: 16 per level"), Row.ItemCount, 16);
 	TestEqual(TEXT("row: 6 to destroy"), Row.TargetCount, 6);
 
 	const TCHAR* const Layouts[] = { FineLayoutName, TEXT("arena_l2"), TEXT("arena_l3"), TEXT("arena_l4") };

@@ -124,7 +124,10 @@ void ARRArenaGrid::PlaceArmoredCrates()
 		uint32 Order;
 	};
 	const uint32 LayoutHash = FCrc::StrCrc32(*LayoutName);
+	// Task-569: a crate stands on floor the miner can walk to from his spawn; a square in a sealed floor pocket is only a fallback.
+	const TArray<int32> PathDistance = RRGridItemPlacement::ComputePathDistances(Cells, GridWidth, GridHeight, SpawnCell);
 	TArray<FCandidate> Candidates;
+	TArray<FCandidate> FallbackCandidates;
 	for (int32 Y = 1; Y + 2 < GridHeight; ++Y)
 	{
 		for (int32 X = 1; X + 2 < GridWidth; ++X)
@@ -145,42 +148,48 @@ void ARRArenaGrid::PlaceArmoredCrates()
 			}
 			const uint32 Order = Mix(Mix(static_cast<uint32>(X) * 0x85ebca6bu ^ static_cast<uint32>(OreSeed) * 0x27d4eb2fu)
 				^ static_cast<uint32>(Y) * 0xc2b2ae35u ^ LayoutHash);
-			Candidates.Add({ FIntPoint(X, Y), Center, static_cast<float>(Nearest), Order });
+			const bool bOnPath = RRGridItemPlacement::SquarePathDistance(PathDistance, GridWidth, FIntPoint(X, Y), 2) == 0;
+			(bOnPath ? Candidates : FallbackCandidates).Add({ FIntPoint(X, Y), Center, static_cast<float>(Nearest), Order });
 		}
 	}
-	Candidates.Sort([](const FCandidate& A, const FCandidate& B)
+	auto ByOrder = [](const FCandidate& A, const FCandidate& B)
 	{
 		return A.Order != B.Order ? A.Order < B.Order : (A.MinCell.Y != B.MinCell.Y ? A.MinCell.Y < B.MinCell.Y : A.MinCell.X < B.MinCell.X);
-	});
+	};
+	Candidates.Sort(ByOrder);
+	FallbackCandidates.Sort(ByOrder);
 
-	// Spread first (MinItemSpacing), then relaxed spacing when the layout has too few far-apart spots.
+	// Spread first (MinItemSpacing), then relaxed spacing when the layout has too few far-apart spots; walkable spots before the rest.
 	TArray<FVector2D> PlacedCenters;
-	RRGridItemPlacement::PlaceSpread(Candidates, Row.MinItemSpacing, Row.ItemCount, PlacedCenters,
-		[&](const FCandidate& Candidate) { return IsFreeSquare(Candidate.MinCell.X, Candidate.MinCell.Y); },
-		[&](const FCandidate& Candidate)
-		{
-			const int32 CrateId = ArmoredCrates.Num();
-			FRRGridArmoredCrate& Crate = ArmoredCrates.AddDefaulted_GetRef();
-			Crate.MinCell = Candidate.MinCell;
-			Crate.BarrelDistance = Candidate.BarrelDistance;
-			for (int32 DY = 0; DY < 2; ++DY)
+	for (const TArray<FCandidate>* Pass : { &Candidates, &FallbackCandidates })
+	{
+		RRGridItemPlacement::PlaceSpread(*Pass, Row.MinItemSpacing, Row.ItemCount, PlacedCenters,
+			[&](const FCandidate& Candidate) { return IsFreeSquare(Candidate.MinCell.X, Candidate.MinCell.Y); },
+			[&](const FCandidate& Candidate)
 			{
-				for (int32 DX = 0; DX < 2; ++DX)
+				const int32 CrateId = ArmoredCrates.Num();
+				FRRGridArmoredCrate& Crate = ArmoredCrates.AddDefaulted_GetRef();
+				Crate.MinCell = Candidate.MinCell;
+				Crate.BarrelDistance = Candidate.BarrelDistance;
+				for (int32 DY = 0; DY < 2; ++DY)
 				{
-					const int32 Index = GetCellIndex(Candidate.MinCell + FIntPoint(DX, DY));
-					Cells[Index] = ERRCellType::ArmoredCrate;
-					CellCrateId[Index] = CrateId;
+					for (int32 DX = 0; DX < 2; ++DX)
+					{
+						const int32 Index = GetCellIndex(Candidate.MinCell + FIntPoint(DX, DY));
+						Cells[Index] = ERRCellType::ArmoredCrate;
+						CellCrateId[Index] = CrateId;
+					}
 				}
-			}
-		});
+			});
+	}
 
 	FString Distances;
 	for (const FRRGridArmoredCrate& Crate : ArmoredCrates)
 	{
 		Distances += FString::Printf(TEXT("%s(%d, %d) %.0f"), Distances.IsEmpty() ? TEXT("") : TEXT(", "), Crate.MinCell.X, Crate.MinCell.Y, Crate.BarrelDistance);
 	}
-	UE_LOG(LogRogueRigs, Log, TEXT("ARRArenaGrid %s: %d armored crate(s) placed of %d (%d candidate spots) on layout %s, level %d, seed %d; nearest barrel: %s."),
-		*GetName(), ArmoredCrates.Num(), Row.ItemCount, Candidates.Num(), *LayoutName, Level, OreSeed, *Distances);
+	UE_LOG(LogRogueRigs, Log, TEXT("ARRArenaGrid %s: %d armored crate(s) placed of %d (%d candidate spots on walkable floor, %d off it) on layout %s, level %d, seed %d; nearest barrel: %s."),
+		*GetName(), ArmoredCrates.Num(), Row.ItemCount, Candidates.Num(), FallbackCandidates.Num(), *LayoutName, Level, OreSeed, *Distances);
 	if (ArmoredCrates.Num() < Row.ItemCount)
 	{
 		UE_LOG(LogRogueRigs, Warning, TEXT("ARRArenaGrid %s: only %d armored crate(s) fit layout %s (wanted %d)."), *GetName(), ArmoredCrates.Num(), *LayoutName, Row.ItemCount);

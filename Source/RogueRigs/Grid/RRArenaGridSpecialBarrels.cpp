@@ -120,8 +120,13 @@ void ARRArenaGrid::PlaceSpecialBarrels()
 	};
 	const int32 MinDepth = FMath::Max(Row.BurialDepth, 1);
 	const uint32 LayoutHash = FCrc::StrCrc32(*LayoutName);
+	// Task-569: a wall barrel touches a floor path the miner walks from his spawn; a rock barrel lies exactly MinDepth cells of rock
+	// from one (nearest walkable floor on ring MinDepth + 1). Other spots (deeper, by the void edge, by a sealed pocket) are fallbacks.
+	const TArray<int32> PathDistance = RRGridItemPlacement::ComputePathDistances(Cells, GridWidth, GridHeight, SpawnCell);
 	TArray<FCandidate> WallCandidates;
 	TArray<FCandidate> MassCandidates;
+	TArray<FCandidate> FallbackWallCandidates;
+	TArray<FCandidate> FallbackMassCandidates;
 	for (int32 Y = 0; Y < GridHeight; ++Y)
 	{
 		for (int32 X = 0; X < GridWidth; ++X)
@@ -133,15 +138,16 @@ void ARRArenaGrid::PlaceSpecialBarrels()
 			const uint32 Order = Mix(Mix(static_cast<uint32>(X) * 0xcc9e2d51u ^ static_cast<uint32>(OreSeed) * 0x1b873593u)
 				^ static_cast<uint32>(Y) * 0xe6546b64u ^ LayoutHash);
 			const FVector2D Center((X + 0.5) * CellSize, (Y + 0.5) * CellSize);
+			const int32 Path = PathDistance[GetCellIndex(FIntPoint(X, Y))];
 			if (IsWallSpot(X, Y))
 			{
-				WallCandidates.Add({ FIntPoint(X, Y), Center, 0, Order });
+				(Path == 1 ? WallCandidates : FallbackWallCandidates).Add({ FIntPoint(X, Y), Center, 0, Order });
 				continue;
 			}
 			const int32 Depth = RingDepth(X, Y, MinDepth);
 			if (Depth >= MinDepth)
 			{
-				MassCandidates.Add({ FIntPoint(X, Y), Center, Depth, Order });
+				(Path == MinDepth + 1 ? MassCandidates : FallbackMassCandidates).Add({ FIntPoint(X, Y), Center, Depth, Order });
 			}
 		}
 	}
@@ -151,6 +157,8 @@ void ARRArenaGrid::PlaceSpecialBarrels()
 	};
 	WallCandidates.Sort(ByOrder);
 	MassCandidates.Sort(ByOrder);
+	FallbackWallCandidates.Sort(ByOrder);
+	FallbackMassCandidates.Sort(ByOrder);
 
 	// Half in walls along paths, half inside rock masses (the wall half rounded up); a short kind is filled from the other.
 	const int32 WallWanted = (Row.ItemCount + 1) / 2;
@@ -178,6 +186,8 @@ void ARRArenaGrid::PlaceSpecialBarrels()
 	Take(WallCandidates, /*bWall*/ true, WallWanted);
 	Take(MassCandidates, /*bWall*/ false, Row.ItemCount);
 	Take(WallCandidates, /*bWall*/ true, Row.ItemCount);
+	Take(FallbackWallCandidates, /*bWall*/ true, Row.ItemCount);
+	Take(FallbackMassCandidates, /*bWall*/ false, Row.ItemCount);
 
 	FString Spots;
 	int32 InWall = 0;
@@ -187,8 +197,9 @@ void ARRArenaGrid::PlaceSpecialBarrels()
 		Spots += FString::Printf(TEXT("%s(%d, %d) %s"), Spots.IsEmpty() ? TEXT("") : TEXT(", "), SpecialBarrel.Cell.X, SpecialBarrel.Cell.Y,
 			SpecialBarrel.bInWall ? TEXT("wall") : *FString::Printf(TEXT("rock depth %d"), SpecialBarrel.BurialDepth));
 	}
-	UE_LOG(LogRogueRigs, Log, TEXT("ARRArenaGrid %s: %d special barrel(s) placed of %d (%d in walls, %d in rock; %d wall and %d rock candidate spots, depth >= %d) on layout %s, seed %d: %s."),
-		*GetName(), SpecialBarrels.Num(), Row.ItemCount, InWall, SpecialBarrels.Num() - InWall, WallCandidates.Num(), MassCandidates.Num(), MinDepth,
+	UE_LOG(LogRogueRigs, Log, TEXT("ARRArenaGrid %s: %d special barrel(s) placed of %d (%d in walls, %d in rock; %d wall and %d rock candidate spots by a path, %d and %d off the paths, depth >= %d) on layout %s, seed %d: %s."),
+		*GetName(), SpecialBarrels.Num(), Row.ItemCount, InWall, SpecialBarrels.Num() - InWall, WallCandidates.Num(), MassCandidates.Num(),
+		FallbackWallCandidates.Num(), FallbackMassCandidates.Num(), MinDepth,
 		*LayoutName, OreSeed, *Spots);
 	if (SpecialBarrels.Num() < Row.ItemCount)
 	{

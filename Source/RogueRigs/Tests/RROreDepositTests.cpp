@@ -62,6 +62,9 @@ namespace RROreDepositTests
 		FGridAccess::LayoutNameOf(Grid) = Layout;
 		FGridAccess::CellSizeOf(Grid) = FineCellSize;
 		FGridAccess::PlaceOreDepositsOf(Grid) = bPlaceDeposits;
+		// The plain grid is the bare layout: no secondary objective items either (task-569: black boxes now lie by the paths,
+		// where the deposits of the other grid stand, so they would differ there).
+		FGridAccess::PlaceArmoredCratesOf(Grid) = bPlaceDeposits;
 		FGridAccess::OreSeedOf(Grid) = Seed;
 		if (!FGridAccess::OreClassRef(Grid))
 		{
