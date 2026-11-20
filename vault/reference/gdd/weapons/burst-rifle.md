@@ -24,6 +24,7 @@ Final English name: open (one name for tag, asset and this node; "burst rifle" i
 - milestone: M1
 
 - Player projectiles (rifle bullets, shotgun pellets, turret bullets) collide with a 14 uu sphere, larger than they look (owner 2026-10-06 fourth test; was 12, before that 10); robot shots keep 10 uu. Shots fired by the miner's weapons from the rifle Muzzle keep the 14 uu radius but stretch vertically into the capsule of the shot origin line above (provisional, owner 2026-10-31, task-412); turret bullets and robot shots unchanged.
+- Point-blank hits (provisional, owner 2026-11-20, [[task-576-point-blank-robot-hits]]): a robot in contact with the miner, or with a gap of up to 100 uu, that the aim line (raw or after aim assist) crosses, is hit by the burst rifle shot like any other robot, whether it stands straight on the aim line or off it by up to its own half-width on either side of the Muzzle; the shot keeps leaving from the Muzzle, flying parallel to the aim, with the same look; the point-blank hit counts as one robot pierced.
 
 ## Relations
 - [[weapons-index]] — parent index.
