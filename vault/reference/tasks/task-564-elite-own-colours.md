@@ -3,11 +3,11 @@ id: task-564-elite-own-colours
 description: "Global task: Each elite gets a main colour different from its base robot and from the other elite, picked by the owner at a preview."
 parent: tasks-to-do-index
 kind: task
-status: wait-answers
+status: in-progress
 ---
 # Elites: own main colour each
 
-- request: Owner 2026-11-20, verbatim: "Chaque boss doit avoir une couleur différente (ex : le boss tireur ne doit pas être vert aussi).". Owner answer 2026-11-20 (relayed by the main session, verbatim): "566 : J'aimerais un arc en pointillé qui pointe vers le centre du cercle.
+- request: Owner 2026-11-20, verbatim: "Chaque boss doit avoir une couleur différente (ex : le boss tireur ne doit pas être vert aussi).". Preview choice 2026-11-20 (relayed by the main session, verbatim): "H2+S1 et agrandit encore un peu le tireur" = elite heavy H2 bordeaux, elite shooter S1 copper, elite shooter a bit bigger than 1.5x; elite heavy eyes not answered, left as they are. Owner answer 2026-11-20 (relayed by the main session, verbatim): "566 : J'aimerais un arc en pointillé qui pointe vers le centre du cercle.
 567 : Peut être que la probabilité d'une carte jaune est trop élévée ? ( sur trois carte, il faudrait que 2% ça soit par tirage ( je te laisse calculé la probabilité par carte )
 568 : Piercing global ( -/-/-/+1/+2 ), le piercing par arme suit la régle ( -/-/+1/+2/+3 )
 569 : Les deux
@@ -28,8 +28,8 @@ ok pour le reste" = the plan and the defaults of Q1, Q2 accepted.
 ok pour le reste")
 - milestone: M2
 - next_step: task-564-01-preview
-- started: 2026-11-20T11:30:20Z
-- waiting_for: owner go on Saved/Captures/t564_01_preview2/ep_01.png: one colour per elite (heavy H1 gunmetal+gold stripes, H2 bordeaux, H3 anthracite; shooter S1 copper, S2 carmine, S3 gunmetal) and whether elite heavy eyes go back to red
+- started: 2026-11-20T11:48:53Z
+- waiting_for: none
 - result: open
 
 ## Questions
