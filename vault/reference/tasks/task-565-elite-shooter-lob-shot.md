@@ -1,9 +1,9 @@
 ---
 id: task-565-elite-shooter-lob-shot
 description: "Global task: elite shooter always lobs at constant speed, landing as the circle fills; raised arm, bigger shell, longer trail."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Elite shooter: visible lob shot timed to the circle
 
@@ -27,14 +27,14 @@ ok pour le reste" = the plan and the defaults of Q1, Q2, Q3, Q4 accepted.
 
 ok pour le reste")
 - milestone: M2
-- next_step: task-565-05-doc
+- next_step: none
 - started: 2026-11-20T11:55:43Z
 - waiting_for: none
-- executor_tokens: input 214, cache write 253575, cache read 18666545, output 92192
-- executor_usage: runs 1, turns 103, context start 16k peak 266k, resumes 4, 26 min, units 2.64 M, USD 6.85
+- executor_tokens: input 228, cache write 264170, cache read 20563603, output 98526
+- executor_usage: runs 1, turns 110, context start 16k peak 277k, resumes 4, 27 min, units 2.88 M, USD 7.41
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: open
+- result: Done. Commit of sys-enemies-shooter-elite (rewritten: arc, timing, arm, data, tests), bp-shooter (arm_565 pivot), bp-elite-shell (scale 0.525, TrailFX, trail_565, OnLaunch), bp-robot-eye-material (arm_pitch_565 in MF_RobotAnimWPO), sys-ground-telegraph (elite shell user). Lint clean. Over the standard budget since subtask 02 (see 02/03 results).
 
 ## Questions
 Decided 2026-11-20 (owner "566 : J'aimerais un arc en pointillé qui pointe vers le centre du cercle.
@@ -57,7 +57,7 @@ ok pour le reste"): every default below is accepted; values provisional, owner 2
 5. task-565-05-doc (vault/reference/tasks/task-565-elite-shooter-lob-shot/task-565-05-doc.md) — doc: sys and bp nodes of the elite shell, arm and timing
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-565-01-cpp-trajectory]] — step 1, cpp.
 - [[task-565-02-bp-arm]] — step 2, bp.
 - [[task-565-03-bp-shell]] — step 3, bp.
