@@ -34,7 +34,7 @@ ok pour le reste")
 - executor_usage: runs 1, turns 88, context start 16k peak 199k, resumes 3, 25 min, units 1.88 M, USD 5.14
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: Done. color-code: rows Elite heavy (bordeaux) and Elite shooter (copper), owner 2026-11-20; bp-heavy and bp-shooter elite_564_02, bp-robot-meshy-material elite_tint_564, sys-objectives-elite shooter VisualScale 1.75; lint clean. Not changed (gdd, not listed): objective-variants still says 'Shown 1.5 x' for both elites.
+- result: A1 elite shooter copper (not green, not bordeaux); A2 elite heavy bordeaux (not steel blue, not copper); A3 owner pick H2+S1 at the preview, critic flags (red = enemy fire, copper near barrel orange) reported; A4 stripes glow, shooter eyes red, heavy elite eyes keep the amber task-555 glow (owner did not ask to change them), logo plates yellow; A5 regular shooter and heavy unchanged (seen). Elite shooter VisualScale 1.75 (owner). Budget over standard (88 turns, 1.88 M units): preview round, owner wait, added shooter scale.
 
 ## Questions
 Decided 2026-11-20 (owner "566 : J'aimerais un arc en pointillé qui pointe vers le centre du cercle.
