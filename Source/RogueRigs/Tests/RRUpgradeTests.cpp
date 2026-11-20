@@ -114,7 +114,8 @@ bool FRRUpgradeValueLookupTest::RunTest(const FString& Parameters)
 		ERRUpgradeStat::MiningSpeed, ERRUpgradeStat::Luck };
 	for (const ERRUpgradeStat Stat : Stats)
 	{
-		for (int32 Rank = 0; Rank < 5; ++Rank)
+		// Luck has no grey row (owner 2026-11-20, task-567): its rows start at green.
+		for (int32 Rank = Stat == ERRUpgradeStat::Luck ? 1 : 0; Rank < 5; ++Rank)
 		{
 			const ERRUpgradeRarity Tier = static_cast<ERRUpgradeRarity>(Rank);
 			const FString Label = UEnum::GetValueAsString(Stat) + TEXT(" ") + UEnum::GetValueAsString(Tier);
@@ -135,6 +136,7 @@ bool FRRUpgradeValueLookupTest::RunTest(const FString& Parameters)
 	}
 	float Unused = 0.f;
 	TestFalse(TEXT("no magazine row (M1)"), S.Upgrades->GetUpgradeValue(ERRUpgradeStat::MagazineSize, ERRUpgradeRarity::Grey, false, Unused));
+	TestFalse(TEXT("no grey luck row (task-567)"), S.Upgrades->GetUpgradeValue(ERRUpgradeStat::Luck, ERRUpgradeRarity::Grey, false, Unused));
 
 	// Cards carry the value and the English texts.
 	const FRRUpgradeCard Global = MakeUpgradeCard(*this, S.Upgrades, ERRUpgradeStat::Damage, ERRUpgradeRarity::Blue, ERRUpgradeTarget::AllWeapons);
@@ -164,7 +166,7 @@ bool FRRUpgradeValueLookupTest::RunTest(const FString& Parameters)
 		ExpectedValueText(ERRUpgradeStat::CritChance, CsvValue(*this, ERRUpgradeStat::CritChance, ERRUpgradeRarity::Blue)));
 
 	FRRUpgradeCard Invalid;
-	TestFalse(TEXT("a player stat cannot target a weapon"), S.Upgrades->MakeCard(ERRUpgradeStat::Luck, ERRUpgradeRarity::Grey, ERRUpgradeTarget::Weapon, S.Rifle, Invalid));
+	TestFalse(TEXT("a player stat cannot target a weapon"), S.Upgrades->MakeCard(ERRUpgradeStat::Luck, ERRUpgradeRarity::Green, ERRUpgradeTarget::Weapon, S.Rifle, Invalid));
 	TestFalse(TEXT("a weapon stat cannot target the player"), S.Upgrades->MakeCard(ERRUpgradeStat::Damage, ERRUpgradeRarity::Grey, ERRUpgradeTarget::Player, nullptr, Invalid));
 	return true;
 }
@@ -324,6 +326,37 @@ bool FRRUpgradeRaritySourcesTest::RunTest(const FString& Parameters)
 		TestTrue(FString::Printf(TEXT("%s: luck 5 gives more %s than luck 0 (%.4f > %.4f)"), *UEnum::GetValueAsString(Source),
 			Source == ERRUpgradeSource::Chest ? TEXT("purple or higher") : TEXT("blue or higher"),
 			HighShare[SourceIndex][1], HighShare[SourceIndex][0]), HighShare[SourceIndex][1] > HighShare[SourceIndex][0]);
+	}
+
+	// Level-up offers of 3 cards at luck 0 (task-567, owner 2026-11-20): a yellow card in about 2 % of the offers (LevelUpWeight
+	// yellow 0.66, about 0.67 % per card); never a grey luck card (no Luck_Grey row).
+	{
+		constexpr int32 Offers = 10000;
+		S.Upgrades->SetRandomSeed(20261120);
+		int32 YellowOffers = 0;
+		int32 YellowCards = 0;
+		int32 CardCount = 0;
+		int32 LuckCards = 0;
+		int32 GreyLuckCards = 0;
+		for (int32 Offer = 0; Offer < Offers; ++Offer)
+		{
+			bool bYellow = false;
+			for (const FRRUpgradeCard& Card : S.Upgrades->BuildOffer(3, 0.f, 0, ERRUpgradeSource::LevelUp))
+			{
+				++CardCount;
+				bYellow |= Card.Tier == ERRUpgradeRarity::Yellow;
+				YellowCards += Card.Tier == ERRUpgradeRarity::Yellow ? 1 : 0;
+				LuckCards += Card.Stat == ERRUpgradeStat::Luck ? 1 : 0;
+				GreyLuckCards += (Card.Stat == ERRUpgradeStat::Luck && Card.Tier == ERRUpgradeRarity::Grey) ? 1 : 0;
+			}
+			YellowOffers += bYellow ? 1 : 0;
+		}
+		const double OfferShare = static_cast<double>(YellowOffers) / Offers;
+		AddInfo(FString::Printf(TEXT("level-up luck 0: %d offers, %d cards, yellow in %d offers = %.2f %%, yellow cards %.2f %%; %d luck cards, %d grey luck cards"),
+			Offers, CardCount, YellowOffers, OfferShare * 100.0, CardCount > 0 ? 100.0 * YellowCards / CardCount : 0.0, LuckCards, GreyLuckCards));
+		TestTrue(TEXT("level-up luck 0: a yellow card in about 2 % of the offers (1.5 to 2.6 %)"), OfferShare >= 0.015 && OfferShare <= 0.026);
+		TestTrue(TEXT("level-up sample holds luck cards"), LuckCards > 0);
+		TestEqual(TEXT("level-up sample: no grey luck card"), GreyLuckCards, 0);
 	}
 
 	// A chest offer and its rerolls keep the chest table: only blue or higher; no weapon card at level 0.
@@ -513,7 +546,7 @@ bool FRRUpgradeStackingTest::RunTest(const FString& Parameters)
 		return false;
 	}
 
-	// CSV rows: BurstRifle Damage / CritDamage, Miner Luck, upgrade values Damage_Blue (global, targeted), CritDamage_Blue, Luck_Blue, Luck_Grey.
+	// CSV rows: BurstRifle Damage / CritDamage, Miner Luck, upgrade values Damage_Blue (global, targeted), CritDamage_Blue, Luck_Blue, Luck_Green.
 	const FRRWeaponStatsRow RifleRow = RRTestStats::WeaponRow(*this, RRTestStats::BurstRifleRow);
 	const float DamageBlue = CsvValue(*this, ERRUpgradeStat::Damage, ERRUpgradeRarity::Blue);
 	const float DamageBlueTargeted = CsvValue(*this, ERRUpgradeStat::Damage, ERRUpgradeRarity::Blue, true);
@@ -535,9 +568,9 @@ bool FRRUpgradeStackingTest::RunTest(const FString& Parameters)
 
 	const FGameplayAttribute Luck = URRPlayerAttributeSet::GetLuckAttribute();
 	S.Upgrades->ApplyUpgrade(MakeUpgradeCard(*this, S.Upgrades, ERRUpgradeStat::Luck, ERRUpgradeRarity::Blue, ERRUpgradeTarget::Player));
-	S.Upgrades->ApplyUpgrade(MakeUpgradeCard(*this, S.Upgrades, ERRUpgradeStat::Luck, ERRUpgradeRarity::Grey, ERRUpgradeTarget::Player));
-	TestEqual(TEXT("luck base + Luck_Blue + Luck_Grey"), UpgradeAttr(S.Miner, Luck), RRTestStats::PlayerRow(*this).Luck
-		+ CsvValue(*this, ERRUpgradeStat::Luck, ERRUpgradeRarity::Blue) + CsvValue(*this, ERRUpgradeStat::Luck, ERRUpgradeRarity::Grey), 1e-4f);
+	S.Upgrades->ApplyUpgrade(MakeUpgradeCard(*this, S.Upgrades, ERRUpgradeStat::Luck, ERRUpgradeRarity::Green, ERRUpgradeTarget::Player));
+	TestEqual(TEXT("luck base + Luck_Blue + Luck_Green"), UpgradeAttr(S.Miner, Luck), RRTestStats::PlayerRow(*this).Luck
+		+ CsvValue(*this, ERRUpgradeStat::Luck, ERRUpgradeRarity::Blue) + CsvValue(*this, ERRUpgradeStat::Luck, ERRUpgradeRarity::Green), 1e-4f);
 	return true;
 }
 
