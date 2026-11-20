@@ -27,11 +27,11 @@ ok pour le reste" = the plan and the defaults of Q1 accepted.
 
 ok pour le reste")
 - milestone: M2
-- next_step: task-566-02-build
+- next_step: task-566-03-capture
 - started: 2026-11-20T14:26:45Z
 - waiting_for: none
-- executor_tokens: input 70, cache write 262968, cache read 2766809, output 22275
-- executor_usage: runs 1, turns 30, context start 16k peak 139k, resumes 4, 123 min, units 0.72 M, USD 2.31
+- executor_tokens: input 82, cache write 281079, cache read 3649291, output 30556
+- executor_usage: runs 1, turns 36, context start 16k peak 157k, resumes 4, 126 min, units 0.87 M, USD 2.75
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
 - result: open
