@@ -3,7 +3,7 @@ id: task-573-itchio-trailer-v2
 description: "Global task: new 16:9 itch.io trailer cut from the 2026-11-20 run, after the old trailer, with the existing end-card art; method in the vault."
 parent: tasks-to-do-index
 kind: task
-status: in-progress
+status: wait-answers
 ---
 # New itch.io trailer cut from the 2026-11-20 run
 
@@ -17,7 +17,7 @@ status: in-progress
 - milestone: M2
 - next_step: task-573-01-cut
 - started: 2026-11-20T19:36:31Z
-- waiting_for: none
+- waiting_for: owner go or corrections on first cut Saved/Scratch/itch-trailer-v2/RogueRigs_itchio_trailer_v2_cut1.mp4 (sheet cut1_sheet.png)
 - result: open
 
 ## Questions

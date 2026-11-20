@@ -3,7 +3,7 @@ id: task-573-01-cut
 description: "Cpp: cut and render the new 16:9 itch.io trailer from the run video, after the old one, first cut shown to the owner."
 parent: task-573-itchio-trailer-v2
 kind: task
-status: in-progress
+status: wait-answers
 ---
 # New itch.io trailer cut from the 2026-11-20 run: cpp
 
@@ -21,7 +21,7 @@ status: in-progress
 - runs: open
 - milestone: M2
 - started: 2026-11-20T19:36:31Z
-- waiting_for: none
+- waiting_for: owner go or corrections on first cut Saved/Scratch/itch-trailer-v2/RogueRigs_itchio_trailer_v2_cut1.mp4 (sheet cut1_sheet.png)
 - result: open
 
 ## Relations
