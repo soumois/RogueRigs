@@ -31,6 +31,8 @@ status: approved
 | Chaser shield | physical riot shield: charcoal #33363B plate front and back, yellow and black diagonal stripes on the cut corners and over the top edge, dark gunmetal grip and bolts, yellow Kessler-Voss logo (KV and facets only, no plate) on the front; its fragments use the same texture (owner 2026-10-17, provisional: charcoal chosen over yellow and light grey so the shield stands out from the yellow chaser and the floor, task-225, task-226; [[art-prompts-shield]]) |
 | Shooter | acid green |
 | Heavy | steel blue + yellow/black hazard stripes |
+| Elite heavy | bordeaux, linear about (0.16, 0.008, 0.025), in place of the steel blue; yellow/black stripes kept and glowing (owner 2026-11-20, provisional, picked at the preview of [[task-564-elite-own-colours]]; the critic flagged red as the enemy-fire colour; the owner picked it after the preview) |
+| Elite shooter | copper, linear about (0.479, 0.171, 0.033), in place of the acid green; red eyes and yellow logo plate kept (owner 2026-11-20, provisional, [[task-564-elite-own-colours]]; the critic flagged that it reads orange under the miner light, near the barrel orange; the owner picked it after the preview) |
 | Normal / critical damage number | white / larger white-gold |
 | Void space background | clouds in saturated indigo, electric violet and magenta (the floor's violet-magenta family, saturation raised), plus deep ultramarine blue as second hue, mainly in the deep layer (saturated, never grey steel blue); stars white with a slight warm or cool shift; never acid green, steel blue, red, orange, cyan, teal, salmon or pink (owner 2026-10-27, provisional, [[task-332-space-background]]; B3 of [[task-335-space-texture-layers]] replaces "low saturation"; pink cores in the brightest cloud centres tolerated by the owner 2026-10-27, deviation kept on purpose, task-335-02) |
 | Background asteroids (void) | breakable rock family, light grey tinted violet, flat, no crystals, darker than the arena rocks so they read as background, not ground (owner 2026-10-27, provisional, [[task-334-near-asteroids]]) |
@@ -53,3 +55,4 @@ Exception "console state lamps" (owner 2026-10-23, provisional): the command con
 - [[barrel-asset]] — the barrel and its yellow and black warning sign.
 - [[objective-console]] — the console state lamps exception.
 - [[damage-numbers]] — damage and heal number rules.
+- [[task-564-elite-own-colours]] — the task that picked the elite colours.
