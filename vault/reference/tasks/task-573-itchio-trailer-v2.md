@@ -22,7 +22,7 @@ status: done
 - executor_usage: runs 1, turns 53, context start 17k peak 144k, resumes 6, 39 min, units 0.98 M, USD 2.95
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: Done. Commit 2f27c4eb (vault nodes only): new branch communication-index (routed from root) > video-index > video-itchio-trailer-v2 (sources, shot list with run timestamps, captions, music, end card, ffmpeg render method, final file path, open points); art-prompts-itch-trailer-endcard links to it; lint OK (root prose-length warning is pre-existing).
+- result: New itch.io trailer v2 at C:/Users/soumo/Videos/RogueRigs_itchio_trailer_v2.mp4 (1920x1080, 30 fps, AAC, 53.8 s; not committed), owner go 2026-11-20 on cut 1; plan in video-itchio-trailer-v2 under the new communication > video branch (commit 2f27c4eb). Open, not blocking: Suno music licence/placeholder; UPGRADE caption over card text.
 
 ## Questions
 Decided 2026-11-20 (owner "Pour le 5, tu peux commencer à faire une branche communication puis vidéo. Chaque fois tu expliqueras le plan de la vidéo. Seulement ça sera commit (owner 2026-11-20; Q1-Q4 and Q6-Q8 not mentioned: defaults kept)"): every default below is accepted; values provisional, owner 2026-11-20.
