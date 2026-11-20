@@ -3,7 +3,7 @@ id: task-565-05-doc
 description: "Doc: sys and bp nodes of the elite shell, arm and timing"
 parent: task-565-elite-shooter-lob-shot
 kind: task
-status: todo
+status: in-progress
 ---
 # Elite shooter: visible lob shot timed to the circle: doc
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-20T12:21:50Z
 - waiting_for: none
 - result: open
 
