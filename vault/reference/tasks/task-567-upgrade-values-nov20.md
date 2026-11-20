@@ -3,7 +3,7 @@ id: task-567-upgrade-values-nov20
 description: "Global task: Targeted damage and reload purple 40 % yellow 60 %, move speed 3/5/8/12/16, luck -/2/5/10/15, level-up yellow about 2 % per offer."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Upgrades: targeted damage and reload, move speed, luck, yellow level-up chance
 
@@ -28,7 +28,7 @@ ok pour le reste" = the plan and the defaults of Q1, Q2 accepted.
 ok pour le reste")
 - milestone: M2
 - next_step: task-567-01-cpp-values
-- started: open
+- started: 2026-11-20T14:34:14Z
 - waiting_for: none
 - result: open
 

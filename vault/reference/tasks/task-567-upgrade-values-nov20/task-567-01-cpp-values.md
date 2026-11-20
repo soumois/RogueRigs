@@ -3,7 +3,7 @@ id: task-567-01-cpp-values
 description: "Cpp: new card values, no grey luck card, level-up yellow weight"
 parent: task-567-upgrade-values-nov20
 kind: task
-status: todo
+status: in-progress
 ---
 # Upgrades: targeted damage and reload, move speed, luck, yellow level-up chance: cpp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-20T14:34:14Z
 - waiting_for: none
 - result: open
 
