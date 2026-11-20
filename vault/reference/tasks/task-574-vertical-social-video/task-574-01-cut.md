@@ -3,7 +3,7 @@ id: task-574-01-cut
 description: "Cpp: Cut and render the vertical 9:16 video from the run, reusing the trailer cut list and tooling, first cut shown to the owner"
 parent: task-574-vertical-social-video
 kind: task
-status: todo
+status: in-progress
 ---
 # Vertical Instagram / TikTok video cut from the same run: cpp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-20T20:16:06Z
 - waiting_for: none
 - result: open
 

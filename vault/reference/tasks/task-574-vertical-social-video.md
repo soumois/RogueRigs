@@ -3,7 +3,7 @@ id: task-574-vertical-social-video
 description: "Global task: separate 9:16 Instagram and TikTok video from the 2026-11-20 run, not a crop of the itch.io trailer; method in the trailer node."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Vertical Instagram / TikTok video cut from the same run
 
@@ -16,7 +16,7 @@ status: todo
 - confirmed_by_owner: yes (2026-11-20, "Pour le 5, tu peux commencer à faire une branche communication puis vidéo. Chaque fois tu expliqueras le plan de la vidéo. Seulement ça sera commit (owner 2026-11-20; Q1-Q4 and Q6-Q8 not mentioned: defaults kept)")
 - milestone: M2
 - next_step: task-574-01-cut
-- started: open
+- started: 2026-11-20T20:16:06Z
 - waiting_for: none
 - result: open
 
