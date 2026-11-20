@@ -3,7 +3,7 @@ id: task-575-regarde-nombre-monstre-aussi
 description: "Global task: Réglage (no planner): Regarde le nombre de monstre aussi, tu peux comparer avec la vidéo de ma run de ..."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Réglage: Regarde le nombre de monstre aussi, tu peux comparer avec la vidéo de ma run de ...
 
@@ -16,7 +16,7 @@ status: todo
 - confirmed_by_owner: yes (2026-11-20, the request itself, réglage family)
 - milestone: M2
 - next_step: task-575-01-regarde-nombre-monstre-aussi
-- started: open
+- started: 2026-11-20T19:31:07Z
 - waiting_for: none
 - result: open
 
