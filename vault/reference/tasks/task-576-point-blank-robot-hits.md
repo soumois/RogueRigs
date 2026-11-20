@@ -3,7 +3,7 @@ id: task-576-point-blank-robot-hits
 description: "Global task: Burst rifle shots miss robots touching the miner; a point-blank test, then the fix it shows, shot look unchanged."
 parent: tasks-to-do-index
 kind: task
-status: in-progress
+status: wait-answers
 ---
 # Burst rifle shots must hit robots very close to the miner
 
@@ -17,7 +17,7 @@ status: in-progress
 - milestone: M2
 - next_step: task-576-02-point-blank-fix
 - started: 2026-11-20T19:33:34Z
-- waiting_for: none
+- waiting_for: owner decision: the three suspects cause no miss (720/720 hits when the aim points at the robot); the misses come from the mouse aim: a cursor on a close robot body is projected on the floor beyond it (camera 50 deg), aim 10-98 deg off, up to 180 deg for a heavy below the miner on screen (131/192 chaser, 120/192 heavy hits). Fix options: (a) default, cursor over a robot = aim at that robot centre (trace under the cursor on the robot hit capsules), floor plane otherwise; (b) raise the mouse aim plane to the shot height (simple value, helps the heavy, the chaser error flips toward the camera); (c) change nothing and close the task. Shot look unchanged in (a) and (b).
 - executor_tokens: input 124, cache write 219368, cache read 8451169, output 46032
 - executor_usage: runs 1, turns 59, context start 16k peak 232k, resumes 3, 13 min, units 1.35 M, USD 3.71
 - planning_tokens: none (no planner run attributed)
