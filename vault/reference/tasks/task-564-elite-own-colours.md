@@ -3,7 +3,7 @@ id: task-564-elite-own-colours
 description: "Global task: Each elite gets a main colour different from its base robot and from the other elite, picked by the owner at a preview."
 parent: tasks-to-do-index
 kind: task
-status: in-progress
+status: wait-answers
 ---
 # Elites: own main colour each
 
@@ -29,7 +29,7 @@ ok pour le reste")
 - milestone: M2
 - next_step: task-564-01-preview
 - started: 2026-11-20T11:30:20Z
-- waiting_for: none
+- waiting_for: owner go on Saved/Captures/t564_01_preview2/ep_01.png: one colour per elite (heavy H1 gunmetal+gold stripes, H2 bordeaux, H3 anthracite; shooter S1 copper, S2 carmine, S3 gunmetal) and whether elite heavy eyes go back to red
 - result: open
 
 ## Questions

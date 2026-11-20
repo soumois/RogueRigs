@@ -3,7 +3,7 @@ id: task-564-01-preview
 description: "Bp: colour candidates on both elites in game, one capture, owner go"
 parent: task-564-elite-own-colours
 kind: task
-status: in-progress
+status: wait-answers
 ---
 # Elites: own main colour each: bp
 
@@ -21,7 +21,7 @@ status: in-progress
 - runs: open
 - milestone: M2
 - started: 2026-11-20T11:30:20Z
-- waiting_for: none
+- waiting_for: owner go on Saved/Captures/t564_01_preview2/ep_01.png: one colour per elite (heavy H1 gunmetal+gold stripes, H2 bordeaux, H3 anthracite; shooter S1 copper, S2 carmine, S3 gunmetal) and whether elite heavy eyes go back to red
 - result: open
 
 ## Relations
