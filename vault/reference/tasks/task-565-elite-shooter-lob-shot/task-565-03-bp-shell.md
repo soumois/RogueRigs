@@ -3,7 +3,7 @@ id: task-565-03-bp-shell
 description: "Bp: elite shell 1.5 x size and trail twice as long"
 parent: task-565-elite-shooter-lob-shot
 kind: task
-status: todo
+status: in-progress
 ---
 # Elite shooter: visible lob shot timed to the circle: bp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-20T12:12:21Z
 - waiting_for: none
 - result: open
 
