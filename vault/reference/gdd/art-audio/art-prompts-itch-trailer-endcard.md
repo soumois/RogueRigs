@@ -23,3 +23,4 @@ Run 20261114-003551 (1 variant, 6 credits). The prompt is in `prompts/02-correct
 - [[art-prompts]] — parent: method and locked phrases.
 - [[art-prompts-loading-screen]] — the image this one replaces on the trailer end card.
 - [[kie-image-workflow]] — the generation tool.
+- [[video-itchio-trailer-v2]] — the trailer v2 that uses this end card: its plan and render method.
