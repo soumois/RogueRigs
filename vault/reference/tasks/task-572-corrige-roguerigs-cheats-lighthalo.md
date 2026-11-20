@@ -1,9 +1,9 @@
 ---
 id: task-572-corrige-roguerigs-cheats-lighthalo
 description: "Global task: Réglage (no planner): Corrige RogueRigs.Cheats.LightHalo : le test doit compter seulement la lumière de halo ajoutée par le cheat, ..."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Réglage: Corrige RogueRigs.Cheats.LightHalo : le test doit compter seulement la lumière de halo ajoutée par le cheat, ...
 
@@ -15,15 +15,19 @@ status: in-progress
 - family: reglage
 - confirmed_by_owner: yes (2026-11-20, the request itself, réglage family)
 - milestone: M2
-- next_step: task-572-01-corrige-roguerigs-cheats-lighthalo
+- next_step: none
 - started: 2026-11-20T17:39:30Z
 - waiting_for: none
-- result: open
+- executor_tokens: input 14, cache write 39734, cache read 180636, output 2088
+- executor_usage: runs 1, turns 7, context start 16k peak 40k, resumes 0, 2 min, units 0.08 M, USD 0.28
+- planning_tokens: none (no planner run attributed)
+- planning_usage: none
+- result: Done. Test only: RogueRigs.Cheats.LightHalo counts the miner point lights before the cheat (Blueprint FloorWallLight, task-425) and expects that count +1 while on and the same count after off. Build OK, RogueRigs.Cheats 3 passed 0 failed. No asset, no system, no gameplay code changed.
 
 ## Subtasks
 1. task-572-01-corrige-roguerigs-cheats-lighthalo (vault/reference/tasks/task-572-corrige-roguerigs-cheats-lighthalo/task-572-01-corrige-roguerigs-cheats-lighthalo.md) — executor: Apply the setting change of the request and check it at light size.
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-572-01-corrige-roguerigs-cheats-lighthalo]] — step 1, executor.
 - [[request-families]] — the family path this task follows.

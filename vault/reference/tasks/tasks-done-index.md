@@ -580,3 +580,4 @@ Archive: it exceeds the index size limits of [[_authoring]] on purpose (owner, 2
 - [[task-569-secondary-objectives-more-items]] — Owner met few secondary-objective items: fix any missing or unreachable items, and double the items per level. Status done.
 - [[task-570-duskite-vein-chaotic-shape]] — Duskite deposits of a vein stay grouped 2 x 2 entities but form a chaotic, irregular clump instead of a straight line. Status done.
 - [[task-571-corrige-deux-tests-qui]] — Réglage (no planner): Corrige les deux tests qui échouent : RogueRigs.RunFlow.EliteShooterKind (attend l'échelle 1,5, elle vaut 1,75 depuis task-564) ... Status done.
+- [[task-572-corrige-roguerigs-cheats-lighthalo]] — Réglage (no planner): Corrige RogueRigs.Cheats.LightHalo : le test doit compter seulement la lumière de halo ajoutée par le cheat, ... Status done.
