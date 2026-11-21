@@ -26,7 +26,7 @@ ARRBlackBox::ARRBlackBox()
 	Body->SetCanEverAffectNavigation(false);
 	// Actors cast no light shadow (task-472).
 	Body->SetCastShadow(false);
-	static ConstructorHelpers::FObjectFinder<UStaticMesh> WreckMesh(TEXT("/Game/RogueRigs/Art/BlackBoxWreck/SM_BlackBoxWreck.SM_BlackBoxWreck"));
+	static ConstructorHelpers::FObjectFinder<UStaticMesh> WreckMesh(TEXT("/Game/RogueRigs/Art/BlackBox/SM_BlackBoxPod.SM_BlackBoxPod"));
 	if (WreckMesh.Succeeded())
 	{
 		Body->SetStaticMesh(WreckMesh.Object);

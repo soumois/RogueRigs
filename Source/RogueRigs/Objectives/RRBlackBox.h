@@ -77,7 +77,7 @@ protected:
 	virtual void BeginPlay() override;
 	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 
-	/** Wreck mesh (SM_BlackBoxWreck, bottom-centre pivot), no collision. */
+	/** Pod mesh (SM_BlackBoxPod, the owner's Meshy mesh, task-577; bottom-centre pivot, 130 x 121 x 71 cm), no collision. */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Black Box")
 	TObjectPtr<UStaticMeshComponent> Body;
 
@@ -111,7 +111,7 @@ protected:
 
 	/** Height of the health bar above the floor top (above the wreck top). */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Black Box|Health Bar", meta = (ClampMin = "0", Units = "cm"))
-	float HealthBarHeight = 210.f;
+	float HealthBarHeight = 105.f;
 
 	/** Size of the health bar on screen, in slate units. */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Black Box|Health Bar")

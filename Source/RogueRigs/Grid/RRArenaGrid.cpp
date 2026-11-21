@@ -1049,7 +1049,8 @@ float ARRArenaGrid::GetCellBlockTopHeight(FIntPoint Cell) const
 		return BlockHeight;
 	}
 	const ERRCellType Type = Cells[GetCellIndex(Cell)];
-	return Type == ERRCellType::Barrel ? BarrelHeight : (Type == ERRCellType::ArmoredCrate ? ArmoredCrateHeight : BlockHeight);
+	return Type == ERRCellType::Barrel ? BarrelHeight : (Type == ERRCellType::ArmoredCrate ? ArmoredCrateHeight
+		: (Type == ERRCellType::BlackBox ? BlackBoxHeight : BlockHeight));
 }
 
 FTransform ARRArenaGrid::GetBlockInstanceTransform(FIntPoint Cell) const

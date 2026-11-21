@@ -6,7 +6,8 @@ Owner corrections 2026-11-21 (verbatim in vault black-box-mesh):
      the mirror of the -Y half (dark housing with a lens, the nozzle side), plane y = head centre, seam welded;
   2. the pink / magenta data slots (both sides, symmetric) go to their own material slot `chip` (blinks magenta in game): faces
      above CHIP_MIN_Z with a pink texel at a corner, an edge midpoint or the centre;
-  3. the lamp lenses (pink texels of the head, both sides after the mirror) go to their own slot `lamp` (blinks white in game).
+  3. the lamp lenses (pink texels of the head, both sides after the mirror) go to their own slot `lamp` (blinks white in game),
+     with the cap of the head (faces looking up in its top CAP_DEPTH cm) so the beacon reads from the top-down camera.
 Then: metres to centimetres, uniform scale so the larger horizontal side is --width cm (2 x 2 cells of 67 cm = 134), origin at
 the bottom centre, no rotation (the data slots face -X and +X, the nozzle -Y; the game camera looks along +X and sees the -X
 side). Export SM_BlackBoxPod.fbx (slots body, lamp, chip), T_BlackBoxPod_BaseColor.png (the Meshy texture, unchanged), report
@@ -34,6 +35,8 @@ WIDTH = float(opt["--width"])
 HEAD_MIN_Z = 44.0   # cm above the bottom (Meshy size): the lamp head, above its mount
 MERGE = 0.3         # cm: weld distance on the mirror seam
 CHIP_MIN_Z = 12.0   # cm: pink texels below (inside the hull bottom) stay on the body
+CAP_DEPTH = 2.5     # cm below the head top: the lamp cap
+CAP_NORMAL_Z = 0.6  # cap faces look up
 warnings = []
 
 # ---------- import, metres -> cm, bottom centre ----------
@@ -102,9 +105,17 @@ boundary = sum(1 for e in bm.edges if e.is_boundary)
 bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4])
 
 # ---------- slots: 0 body, 1 lamp (lens of the head), 2 chip (data slots) ----------
-lamp_faces = chip_faces = 0
+lamp_faces = chip_faces = cap_faces = 0
+head_top = max(v.co.z for v in bm.verts)
 for f in bm.faces:
     c = f.calc_center_median()
+    # task-577-05 capture: the side lenses are edge-on from the game camera, so the head cap (faces looking up near the top) also
+    # joins the lamp: the white beacon reads from above, the housing sides stay dark as the owner asked.
+    if c.z > head_top - CAP_DEPTH and f.normal.z > CAP_NORMAL_Z:
+        f.material_index = 1
+        lamp_faces += 1
+        cap_faces += 1
+        continue
     if not face_has_pink(f):
         continue
     if c.z > HEAD_MIN_Z:
@@ -152,7 +163,7 @@ rr.export_fbx(FBX, [ob])
 rep = rr.write_report(os.path.join(OUT, "SM_BlackBoxPod.report.json"), [ob], materials=["body", "lamp", "chip"], warnings=warnings,
                       tris_in=tris_in, scale=round(scale, 4), head_mirror_plane_y_cm=round(hy, 2), head_faces_replaced=n_target,
                       head_faces_mirrored=n_source, welded_verts=welded, open_boundary_edges_in=boundary_in, open_boundary_edges=boundary,
-                      lamp_slot_faces=lamp_faces, chip_slot_faces=chip_faces, texture=os.path.basename(TEX), texture_size=[W, H],
+                      lamp_slot_faces=lamp_faces, lamp_cap_faces=cap_faces, chip_slot_faces=chip_faces, texture=os.path.basename(TEX), texture_size=[W, H],
                       unreal_dimensions_cm=dims_cm)
 print("BLACKBOXMESH", json.dumps(rep))
 

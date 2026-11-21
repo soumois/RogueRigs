@@ -1721,6 +1721,10 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grid|Armored Crates")
 	TSubclassOf<ARRArmoredCrate> ArmoredCrateClass;
 
+	/** Collision top of a black box cell (task-577: the owner's pod mesh is 71 cm high; above the weapons' ShotHeight 50 so shots stop on it). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grid|Black Boxes", meta = (ClampMin = "1.0", Units = "cm"))
+	float BlackBoxHeight = 90.f;
+
 	/** Display actor spawned per black box in game worlds (BP_BlackBox in the arena grid Blueprint); null = no display. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grid|Black Boxes")
 	TSubclassOf<ARRBlackBox> BlackBoxClass;
@@ -2037,7 +2041,7 @@ protected:
 
 	/** Height above the floor top of a black box's damage numbers (above the wreck top). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grid|Black Boxes", meta = (ClampMin = "0", Units = "cm"))
-	float BlackBoxDamageNumberHeight = 230.f;
+	float BlackBoxDamageNumberHeight = 130.f;
 
 	/** Special barrels of the last build, id = index (task-559). */
 	UPROPERTY(VisibleInstanceOnly, Transient, Category = "Grid|State")

@@ -24,7 +24,8 @@
   "welded_verts": 49,
   "open_boundary_edges_in": 719,
   "open_boundary_edges": 737,
-  "lamp_slot_faces": 30,
+  "lamp_slot_faces": 68,
+  "lamp_cap_faces": 38,
   "chip_slot_faces": 38,
   "texture": "T_BlackBoxPod_BaseColor.png",
   "texture_size": [
