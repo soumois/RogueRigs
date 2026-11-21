@@ -25,7 +25,8 @@ GPT Image 2 on Kie.ai through `Tools/art/kie_image.js`, 1:1, 1K, 6 credits per r
 ## Turnaround
 - Sheet (keep, candidate for Meshy): `Art/Source/special-barrel/20261121-152344-special-barrel-1.png`, image-to-image from C, prompt `08-turnaround-c-cell-pack.txt`, 16:9, 6 credits.
 - Critic: fail A17, the three views disagree: the middle (side) view is narrower than the front (about 385 px against 560 px), slightly turned, with one centred strap and a horizontal band absent from the other views; the back view lacks the two conduits; the pallet feet may be uneven. Style, colours, sign and white lamp pass; front and back are usable as Meshy front and back inputs apart from the conduits.
-- Correction `09-turnaround-c-cell-pack-fix.txt` (orthographic views, side as wide as the front, two straps over the top, conduits in all views, three even feet; refs C and the sheet) was refused by the provider content filter (run `20261121-152612`, log in `Saved/Scratch/special-barrel/`). Rewording it to pass that filter was not attempted further. Open: the owner decides whether this sheet is enough for his Meshy run or how to get a consistent one.
+- Correction `09-turnaround-c-cell-pack-fix.txt` (orthographic views, side as wide as the front, two straps over the top, conduits in all views, three even feet; refs C and the sheet) was refused by the provider content filter (run `20261121-152612`, log in `Saved/Scratch/special-barrel/`). Rewording it to pass that filter was not attempted further.
+- Owner go (2026-11-21): he used this sheet as it was for his Meshy generation; his mesh is `Art/Source/special-barrel/Meshy_AI_Explosive_Cargo_Crate_20261121_texture_fbx.zip`, integration in [[special-barrel-mesh]].
 
 ## Relations
 - [[art-prompts]] — parent: prompt method and chains.
