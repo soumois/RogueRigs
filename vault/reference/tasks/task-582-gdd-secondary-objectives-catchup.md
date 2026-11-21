@@ -1,9 +1,9 @@
 ---
 id: task-582-gdd-secondary-objectives-catchup
 description: "Global task: GDD update only: objective-variants and color-code brought in line with the built black box and special barrel rules and looks, rare ore colour."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # GDD catch-up: secondary objectives as built (black box, special barrel, rare ore look)
 
@@ -15,14 +15,18 @@ status: in-progress
 - family: comportement
 - confirmed_by_owner: yes (2026-11-21, "Oui, lance-la")
 - milestone: M2
-- next_step: task-582-01-gdd-catchup-check
+- next_step: none
 - started: 2026-11-21T17:41:03Z
 - waiting_for: none
-- result: open
+- executor_tokens: input 28, cache write 59123, cache read 554832, output 4589
+- executor_usage: runs 1, turns 14, context start 16k peak 59k, resumes 0, 1 min, units 0.15 M, USD 0.50
+- planning_tokens: none (no planner run attributed)
+- planning_usage: none
+- result: Done. Checked against code (RRArenaGridBlackBoxes.cpp, RRArenaGridSpecialBarrels.cpp, RRArenaGrid.h), SecondaryObjectives.csv, bp-black-box, special-barrel-mesh, art-prompts-black-box/special-barrel. Match: FreeCells column exists (BlackBoxes 3, SpecialBarrels 2); one barrel cell, crate x2 centred so half-cell overhang; special barrel lamp MI_SpecialBarrel_Lamp blinks orange on its own slot; black box lamp lens and cap MI_ObjectiveBeacon white, data slots MI_BlackBoxPod_Chip magenta; proposals A (pod) and C (cell pack); rules 150 health, 16/6, 8/3; color-code rows consistent. Mismatches for the planner (gdd not edited): M1 SpecialBarrelScale is not a SecondaryObjectives.csv value but a grid property of ARRArenaGrid / BP_ArenaGrid (default 2); M2 spawn distance: build excludes Chebyshev <= 12 (BlackBoxSpawnClearCells, SpecialBarrelSpawnClearCells, grid properties), so the nearest is 13 cells, gdd says at least 12; M3 'reachable from the spawn': build places walkable spots first and falls back to sealed pockets when too few; M4 black box white lamp and magenta slots are recorded in bp-black-box as main-session defaults while the owner was away, gdd attributes them to the owner 2026-11-21. Relations: sys-objectives-black-boxes and sys-objectives-special-barrels already link objective-variants, no edit needed.
 
 ## Subtasks
 1. task-582-01-gdd-catchup-check (vault/reference/tasks/task-582-gdd-secondary-objectives-catchup/task-582-01-gdd-catchup-check.md) — doc: the updated gdd lines checked against what is built; sys and bp nodes of the black box and special barrel link objective-variants
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-582-01-gdd-catchup-check]] — step 1, doc.
