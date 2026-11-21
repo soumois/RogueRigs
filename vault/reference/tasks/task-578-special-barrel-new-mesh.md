@@ -3,7 +3,7 @@ id: task-578-special-barrel-new-mesh
 description: "Global task: Special barrels secondary objective keeps its rules but gets a new silhouette that does not read as the normal barrel: proposals, owner Meshy mesh, integration."
 parent: tasks-to-do-index
 kind: task
-status: in-progress
+status: wait-answers
 ---
 # Special barrel: new explosive object mesh, rules unchanged
 
@@ -17,7 +17,7 @@ status: in-progress
 - milestone: M2
 - next_step: task-578-01-special-barrel-look-proposals
 - started: 2026-11-21T02:35:13Z
-- waiting_for: none
+- waiting_for: owner pick among A gas cluster, B fuel cell, C cell pack, D sphere tank (sheet Saved/Scratch/special-barrel/task-578-01-proposals-sheet.png); then turnaround of the pick, then his Meshy export in Art/Source/special-barrel/
 - result: open
 
 ## Questions

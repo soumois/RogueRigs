@@ -63,6 +63,7 @@ art-prompts-shield  reference/gdd/art-audio/art-prompts-shield.md
 art-prompts-shop-screen  reference/gdd/art-audio/art-prompts-shop-screen.md
 art-prompts-shop-screen-mockup  reference/gdd/art-audio/art-prompts-shop-screen-mockup.md
 art-prompts-space-background  reference/gdd/art-audio/art-prompts-space-background.md
+art-prompts-special-barrel  reference/gdd/art-audio/art-prompts-special-barrel.md
 art-prompts-turret  reference/gdd/art-audio/art-prompts-turret.md
 art-prompts-xp-core  reference/gdd/art-audio/art-prompts-xp-core.md
 art-style-guide  reference/gdd/art-audio/art-style-guide.md

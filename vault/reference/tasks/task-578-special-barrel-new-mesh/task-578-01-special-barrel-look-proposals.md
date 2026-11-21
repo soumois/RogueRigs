@@ -3,7 +3,7 @@ id: task-578-01-special-barrel-look-proposals
 description: "Art: four non-barrel explosive object proposals, owner pick, turnaround for his Meshy generation"
 parent: task-578-special-barrel-new-mesh
 kind: task
-status: in-progress
+status: wait-answers
 ---
 # Special barrel: new explosive object mesh, rules unchanged: art
 
@@ -21,7 +21,7 @@ status: in-progress
 - runs: open
 - milestone: M2
 - started: 2026-11-21T02:35:13Z
-- waiting_for: none
+- waiting_for: owner pick among A gas cluster, B fuel cell, C cell pack, D sphere tank (sheet Saved/Scratch/special-barrel/task-578-01-proposals-sheet.png); then turnaround of the pick, then his Meshy export in Art/Source/special-barrel/
 - result: open
 
 ## Relations
