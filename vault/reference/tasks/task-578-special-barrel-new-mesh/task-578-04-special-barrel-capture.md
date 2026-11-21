@@ -3,7 +3,7 @@ id: task-578-04-special-barrel-capture
 description: "Capture: game captures of the new explosive object beside a normal barrel and during its fuse"
 parent: task-578-special-barrel-new-mesh
 kind: task
-status: todo
+status: in-progress
 ---
 # Special barrel: new explosive object mesh, rules unchanged: capture
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-21T16:41:15Z
 - waiting_for: none
 - result: open
 

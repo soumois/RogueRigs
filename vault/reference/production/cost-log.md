@@ -1456,6 +1456,7 @@ kind: note
 | [[task-579-01-rare-ore-objective-logic]] | opus | 1 | 0k | 0k | 0k | 0k | 0.00 | 0 | 0 |
 | [[task-578-01-special-barrel-look-proposals]] | opus | 3 | 0k | 59k | 110k | 12k | 0.14 | 7 | 1 |
 | [[task-578-02-special-barrel-mesh-import]] | opus | 1 | 0k | 0k | 0k | 0k | 0.00 | 0 | 0 |
+| [[task-578-03-special-barrel-mesh-wire]] | opus | 1 | 0k | 0k | 0k | 0k | 0.00 | 0 | 0 |
 
 ## Totals
 Rebuilt by `record-cost.js` at each closing; do not edit. USD is the API list price of each model (`prices` in `vault/scripts/cost-rates.json`, the API equivalent on a subscription); units are the legacy input-token equivalents that `token_ceiling` and the executor budgets are written in. Subtask rows are rounded to k; the lines below them come from the usage snapshot (exact).
@@ -1467,7 +1468,7 @@ Rebuilt by `record-cost.js` at each closing; do not edit. USD is the API list pr
 | model none | — | 0.00 | 0k | 0.00 M | 0.00 M | 0k |
 | model opus | — | 211.53 | 0k | 47.57 M | 1050.64 M | 9405k |
 | model sonnet | — | 168.42 | 0k | 41.39 M | 817.20 M | 7004k |
-| Executors and legacy orchestrators that ran a task (pilot) | 619.84 | 239.29 | 25k | 40.05 M | 1494.11 M | 7959k |
+| Executors and legacy orchestrators that ran a task (pilot) | 621.07 | 239.83 | 25k | 40.07 M | 1498.76 M | 7968k |
 | Planning runs (planners and legacy planning passes) | 176.21 | 53.22 | 6k | 16.01 M | 183.34 M | 2974k |
 | Agents without a subtask id (other) | 42.67 | 17.19 | 2k | 3.12 M | 104.59 M | 567k |
 | Main sessions (all of them, also chat outside tasks) | 1083.41 | 321.52 | 85k | 66.72 M | 1958.80 M | 8432k |
