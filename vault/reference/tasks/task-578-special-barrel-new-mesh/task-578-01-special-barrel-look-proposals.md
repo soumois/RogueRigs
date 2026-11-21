@@ -3,7 +3,7 @@ id: task-578-01-special-barrel-look-proposals
 description: "Art: four non-barrel explosive object proposals, owner pick, turnaround for his Meshy generation"
 parent: task-578-special-barrel-new-mesh
 kind: task
-status: todo
+status: in-progress
 ---
 # Special barrel: new explosive object mesh, rules unchanged: art
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-21T02:35:13Z
 - waiting_for: none
 - result: open
 

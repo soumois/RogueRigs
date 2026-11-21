@@ -3,7 +3,7 @@ id: task-578-special-barrel-new-mesh
 description: "Global task: Special barrels secondary objective keeps its rules but gets a new silhouette that does not read as the normal barrel: proposals, owner Meshy mesh, integration."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Special barrel: new explosive object mesh, rules unchanged
 
@@ -16,7 +16,7 @@ status: todo
 - confirmed_by_owner: yes (2026-11-21, "ok")
 - milestone: M2
 - next_step: task-578-01-special-barrel-look-proposals
-- started: open
+- started: 2026-11-21T02:35:13Z
 - waiting_for: none
 - result: open
 
