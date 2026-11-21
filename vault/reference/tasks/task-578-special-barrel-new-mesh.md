@@ -1,9 +1,9 @@
 ---
 id: task-578-special-barrel-new-mesh
 description: "Global task: Special barrels secondary objective keeps its rules but gets a new silhouette that does not read as the normal barrel: proposals, owner Meshy mesh, integration."
-parent: tasks-done-index
+parent: tasks-to-do-index
 kind: task
-status: done
+status: in-progress
 ---
 # Special barrel: new explosive object mesh, rules unchanged
 
@@ -15,8 +15,8 @@ status: done
 - family: gros
 - confirmed_by_owner: yes (2026-11-21, "ok")
 - milestone: M2
-- next_step: none
-- started: 2026-11-21T17:04:43Z
+- next_step: task-578-07-special-barrel-open-floor
+- started: 2026-11-21T17:13:47Z
 - waiting_for: none
 - executor_tokens: input 376, cache write 816156, cache read 34179236, output 125022
 - executor_usage: runs 1, turns 176, context start 17k peak 331k, resumes 7, 876 min, units 5.06 M, USD 13.42
@@ -35,12 +35,14 @@ Decided 2026-11-21 (owner "ok"): every default below is accepted; values provisi
 4. task-578-04-special-barrel-capture (vault/reference/tasks/task-578-special-barrel-new-mesh/task-578-04-special-barrel-capture.md) — capture: game captures of the new explosive object beside a normal barrel and during its fuse
 5. task-578-05-special-barrel-doc (vault/reference/tasks/task-578-special-barrel-new-mesh/task-578-05-special-barrel-doc.md) — doc: bp and asset nodes of the special barrel updated
 6. task-578-06-special-barrel-scale-up (vault/reference/tasks/task-578-special-barrel-new-mesh/task-578-06-special-barrel-scale-up.md) — cpp: follow-up after the owner saw the captures (2026-11-21, "Tu peux le faire 2 fois plus gros, il faut qu'il ressorte"): crate x2, collision and free space with it
+7. task-578-07-special-barrel-open-floor (vault/reference/tasks/task-578-special-barrel-new-mesh/task-578-07-special-barrel-open-floor.md) — cpp: follow-up after the owner played (2026-11-21, "Il y a encore, des cas ou c'est dans le mur"): special barrels on open floor, none in or against a wall
 
 ## Relations
-- [[tasks-done-index]] — parent index.
+- [[tasks-to-do-index]] — parent index.
 - [[task-578-01-special-barrel-look-proposals]] — step 1, art.
 - [[task-578-02-special-barrel-mesh-import]] — step 2, 3d.
 - [[task-578-03-special-barrel-mesh-wire]] — step 3, bp.
 - [[task-578-04-special-barrel-capture]] — step 4, capture.
 - [[task-578-05-special-barrel-doc]] — step 5, doc.
 - [[task-578-06-special-barrel-scale-up]] — step 6, cpp follow-up: crate twice as big.
+- [[task-578-07-special-barrel-open-floor]] — step 7, cpp follow-up: open floor placement.
