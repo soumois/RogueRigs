@@ -1,9 +1,9 @@
 ---
 id: task-574-vertical-social-video
 description: "Global task: separate 9:16 Instagram and TikTok video from the 2026-11-20 run, not a crop of the itch.io trailer; method in the trailer node."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Vertical Instagram / TikTok video cut from the same run
 
@@ -15,14 +15,14 @@ status: in-progress
 - family: gros
 - confirmed_by_owner: yes (2026-11-20, "Pour le 5, tu peux commencer à faire une branche communication puis vidéo. Chaque fois tu expliqueras le plan de la vidéo. Seulement ça sera commit (owner 2026-11-20; Q1-Q4 and Q6-Q8 not mentioned: defaults kept)")
 - milestone: M2
-- next_step: task-574-02-doc
+- next_step: none
 - started: 2026-11-21T01:23:44Z
 - waiting_for: none
-- executor_tokens: input 80, cache write 184698, cache read 2177671, output 25463
-- executor_usage: runs 1, turns 34, context start 17k peak 100k, resumes 6, 308 min, units 0.58 M, USD 1.87
+- executor_tokens: input 88, cache write 189008, cache read 2585298, output 28662
+- executor_usage: runs 1, turns 38, context start 17k peak 105k, resumes 6, 308 min, units 0.64 M, USD 2.04
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: open
+- result: Done. Node video-vertical-social-v1 under video-index (source, shot list with run timestamps, reframing, safe zone, texts, music, 9:16 end card, render method, final path, open points); video-index child and video-itchio-trailer-v2 relation added; lint clean; commit 02ccf71c holds only vault nodes.
 
 ## Questions
 Decided 2026-11-20 (owner "Pour le 5, tu peux commencer à faire une branche communication puis vidéo. Chaque fois tu expliqueras le plan de la vidéo. Seulement ça sera commit (owner 2026-11-20; Q1-Q4 and Q6-Q8 not mentioned: defaults kept)"): every default below is accepted; values provisional, owner 2026-11-20.
@@ -33,6 +33,6 @@ Decided 2026-11-20 (owner "Pour le 5, tu peux commencer à faire une branche com
 2. task-574-02-doc (vault/reference/tasks/task-574-vertical-social-video/task-574-02-doc.md) — doc: Add the vertical video to the trailer vault node: cut list, reframing, safe zone, end card, render command
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-574-01-cut]] — step 1, cpp.
 - [[task-574-02-doc]] — step 2, doc.
