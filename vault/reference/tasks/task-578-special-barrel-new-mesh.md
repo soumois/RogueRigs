@@ -15,11 +15,11 @@ status: in-progress
 - family: gros
 - confirmed_by_owner: yes (2026-11-21, "ok")
 - milestone: M2
-- next_step: task-578-04-special-barrel-capture
+- next_step: task-578-05-special-barrel-doc
 - started: 2026-11-21T16:19:38Z
 - waiting_for: none
-- executor_tokens: input 278, cache write 480622, cache read 20592400, output 96571
-- executor_usage: runs 1, turns 130, context start 17k peak 271k, resumes 4, 846 min, units 3.14 M, USD 8.45
+- executor_tokens: input 294, cache write 489113, cache read 22510528, output 98940
+- executor_usage: runs 1, turns 137, context start 17k peak 279k, resumes 5, 847 min, units 3.36 M, USD 8.93
 - planning_tokens: input 7, cache write 18874, cache read 155568, output 7714
 - planning_usage: ab66ba74 "Plan secondary objectives rework" 1/3 (tasks 577, 578, 579), units 0.08 M, USD 0.28
 - result: open
