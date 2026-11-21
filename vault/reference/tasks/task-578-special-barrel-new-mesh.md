@@ -1,9 +1,9 @@
 ---
 id: task-578-special-barrel-new-mesh
 description: "Global task: Special barrels secondary objective keeps its rules but gets a new silhouette that does not read as the normal barrel: proposals, owner Meshy mesh, integration."
-parent: tasks-done-index
+parent: tasks-to-do-index
 kind: task
-status: done
+status: in-progress
 ---
 # Special barrel: new explosive object mesh, rules unchanged
 
@@ -15,8 +15,8 @@ status: done
 - family: gros
 - confirmed_by_owner: yes (2026-11-21, "ok")
 - milestone: M2
-- next_step: none
-- started: 2026-11-21T16:19:38Z
+- next_step: task-578-06-special-barrel-scale-up
+- started: 2026-11-21T17:04:43Z
 - waiting_for: none
 - executor_tokens: input 302, cache write 495045, cache read 23632747, output 102208
 - executor_usage: runs 1, turns 141, context start 17k peak 285k, resumes 5, 848 min, units 3.49 M, USD 9.25
@@ -34,11 +34,13 @@ Decided 2026-11-21 (owner "ok"): every default below is accepted; values provisi
 3. task-578-03-special-barrel-mesh-wire (vault/reference/tasks/task-578-special-barrel-new-mesh/task-578-03-special-barrel-mesh-wire.md) — bp: special barrel uses the new mesh with fuse shake, blink, explosion and beacon working
 4. task-578-04-special-barrel-capture (vault/reference/tasks/task-578-special-barrel-new-mesh/task-578-04-special-barrel-capture.md) — capture: game captures of the new explosive object beside a normal barrel and during its fuse
 5. task-578-05-special-barrel-doc (vault/reference/tasks/task-578-special-barrel-new-mesh/task-578-05-special-barrel-doc.md) — doc: bp and asset nodes of the special barrel updated
+6. task-578-06-special-barrel-scale-up (vault/reference/tasks/task-578-special-barrel-new-mesh/task-578-06-special-barrel-scale-up.md) — cpp: follow-up after the owner saw the captures (2026-11-21, "Tu peux le faire 2 fois plus gros, il faut qu'il ressorte"): crate x2, collision and free space with it
 
 ## Relations
-- [[tasks-done-index]] — parent index.
+- [[tasks-to-do-index]] — parent index.
 - [[task-578-01-special-barrel-look-proposals]] — step 1, art.
 - [[task-578-02-special-barrel-mesh-import]] — step 2, 3d.
 - [[task-578-03-special-barrel-mesh-wire]] — step 3, bp.
 - [[task-578-04-special-barrel-capture]] — step 4, capture.
 - [[task-578-05-special-barrel-doc]] — step 5, doc.
+- [[task-578-06-special-barrel-scale-up]] — step 6, cpp follow-up: crate twice as big.
