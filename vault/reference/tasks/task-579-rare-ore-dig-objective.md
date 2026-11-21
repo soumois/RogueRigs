@@ -16,8 +16,8 @@ status: wait-answers
 - confirmed_by_owner: yes (2026-11-21, "ok")
 - milestone: M2
 - next_step: task-579-02-rare-ore-look-proposals
-- started: 2026-11-21T02:47:16Z
-- waiting_for: owner pick among the rare ore proposals A, A2, B, C, D (sheet Saved/Scratch/rare-ore/task-579-02-proposals-sheet.png, node art-prompts-rare-ore); then the turnarounds, then his Meshy vein and shard meshes in Art/Source/rare-ore/
+- started: 2026-11-21T14:23:41Z
+- waiting_for: owner go on the rare ore turnarounds (Art/Source/rare-ore/20261121-152748-rare-ore-1.png vein, 20261121-152854-rare-ore-1.png shard; sheet Saved/Scratch/rare-ore/task-579-02-turnarounds-sheet.png), then his Meshy vein and shard exports in Art/Source/rare-ore/
 - executor_tokens: input 140, cache write 235479, cache read 11596968, output 56466
 - executor_usage: runs 1, turns 70, context start 17k peak 248k, resumes 0, 15 min, units 1.74 M, USD 4.63
 - planning_tokens: input 7, cache write 18874, cache read 155568, output 7714

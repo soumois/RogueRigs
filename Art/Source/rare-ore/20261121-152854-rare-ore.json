@@ -1,0 +1,27 @@
+{
+  "run_id": "20261121-152854-rare-ore",
+  "asset": "rare-ore",
+  "model": "gpt-image-2-image-to-image",
+  "aspect_ratio": "16:9",
+  "resolution": "1K",
+  "variants": 1,
+  "prompt_file": "Art/Source/rare-ore/prompts/09-turnaround-shard-fix.txt",
+  "prompt": "Keep this exact image: same three views of the same emerald tablet, same shapes, same outlines, same facets, same white background, same light, same scale.\nOnly change the colour of the top: give the shard a bright pale mint-white glowing core showing through its top facets; the facets around the centre of the top much lighter and glowing, fading to the darker deep emerald green at the outer edges and the bottom; the same glow in all three views.\nNo text, no letters, no labels, no UI.",
+  "refs": [
+    "Art/Source/rare-ore/20261121-152500-rare-ore-1.png"
+  ],
+  "tasks": [
+    {
+      "task_id": "ff2e24174a5788253d3dd72db15c9c3d",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000ee8881fdac0fe77e438eac42.png"
+      ]
+    }
+  ],
+  "files": [
+    "Art/Source/rare-ore/20261121-152854-rare-ore-1.png"
+  ]
+}

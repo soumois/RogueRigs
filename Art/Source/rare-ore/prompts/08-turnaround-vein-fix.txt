@@ -1,0 +1,3 @@
+Keep this exact image: same three views, same rock block, same emerald seam in the front view (left) and the back view (right), same white background, same light, same camera angle, same scale.
+Only change the middle side view: draw the same block at exactly the same width as the front and back views (a cube, not a thin slab); its side face is plain dark violet faceted rock with no emerald band on it; the emerald seam shows only as the green strip on the top surface seen from the side, plus a small green corner at the lower front edge where the front seam reaches the bottom.
+No text, no letters, no labels, no UI.

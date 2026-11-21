@@ -20,9 +20,9 @@ status: wait-answers
 - usage: open
 - runs: open
 - milestone: M2
-- started: 2026-11-21T03:02:42Z
-- waiting_for: owner pick among the rare ore proposals A, A2, B, C, D (sheet Saved/Scratch/rare-ore/task-579-02-proposals-sheet.png, node art-prompts-rare-ore); then the turnarounds, then his Meshy vein and shard meshes in Art/Source/rare-ore/
-- result: open
+- started: 2026-11-21T14:23:41Z
+- waiting_for: owner go on the rare ore turnarounds (Art/Source/rare-ore/20261121-152748-rare-ore-1.png vein, 20261121-152854-rare-ore-1.png shard; sheet Saved/Scratch/rare-ore/task-579-02-turnarounds-sheet.png), then his Meshy vein and shard exports in Art/Source/rare-ore/
+- result: Owner pick 2026-11-21: C emerald seam (green kept knowing the critic fail on the Shooter and player shot green family, a deviation he chose; ore set into the rock and readable from above). A, A2, B, D moved to Saved/Scratch/rare-ore/. Colour written in color-code. Turnarounds: shard pass after one correction; vein fail A17 minor twice (stray emerald patch at the lower-left of the side view; front and back clean, usable alone in Meshy), owner decides. Prompts 06-09 and node art-prompts-rare-ore.
 
 ## Relations
 - [[task-579-rare-ore-dig-objective]] — parent global task.

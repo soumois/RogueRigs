@@ -1,0 +1,5 @@
+Same art style as the attached image (Image 1, the chosen rare ore proposal C, emerald seam). Make a 3D source turnaround sheet of its right object only, the shard: one flat, thick, faceted deep emerald green crystal tablet, the loose piece the vein drops.
+Layout: three views of the same object side by side on a plain pure white background, same size, same scale, each centred in its third with a margin, even neutral lighting, no shadows, no ground plane: left the front view, middle the side view (90 degrees), right the back view (180 degrees). Camera at the height of the object centre, orthographic look.
+The shard: a chunky emerald tablet about twice as wide as it is thick, an irregular outline with a few large flat facets, a flat bottom face to rest on the floor, a slightly domed faceted top; deep emerald green with a brighter, lighter green glowing centre so it reads well from above on a dark floor. No rock attached.
+Style: stylized flat-shaded low-poly game asset, large flat facets clearly visible, no smoothing.
+No text, no letters, no labels, no UI, no captions, no arrows.

@@ -1,0 +1,27 @@
+{
+  "run_id": "20261121-152748-rare-ore",
+  "asset": "rare-ore",
+  "model": "gpt-image-2-image-to-image",
+  "aspect_ratio": "16:9",
+  "resolution": "1K",
+  "variants": 1,
+  "prompt_file": "Art/Source/rare-ore/prompts/08-turnaround-vein-fix.txt",
+  "prompt": "Keep this exact image: same three views, same rock block, same emerald seam in the front view (left) and the back view (right), same white background, same light, same camera angle, same scale.\nOnly change the middle side view: draw the same block at exactly the same width as the front and back views (a cube, not a thin slab); its side face is plain dark violet faceted rock with no emerald band on it; the emerald seam shows only as the green strip on the top surface seen from the side, plus a small green corner at the lower front edge where the front seam reaches the bottom.\nNo text, no letters, no labels, no UI.",
+  "refs": [
+    "Art/Source/rare-ore/20261121-152354-rare-ore-1.png"
+  ],
+  "tasks": [
+    {
+      "task_id": "b15dae8d1e58ee36c67c925d5b6a5b63",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000a90481fd8bb6d3b721ee4fe7.png"
+      ]
+    }
+  ],
+  "files": [
+    "Art/Source/rare-ore/20261121-152748-rare-ore-1.png"
+  ]
+}
