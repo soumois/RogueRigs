@@ -3,7 +3,7 @@ id: task-580-density-outside-hordes
 description: "Global task: level 1 robots spawn further off screen, less ahead, with longer pauses, so the miner reaches the zone between hordes."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Moins de robots collés au mineur entre les hordes
 
@@ -16,7 +16,7 @@ status: todo
 - confirmed_by_owner: yes (2026-11-21, "ok")
 - milestone: M2
 - next_step: task-580-01-spawn-density-values
-- started: open
+- started: 2026-11-21T01:45:24Z
 - waiting_for: none
 - result: open
 

@@ -3,7 +3,7 @@ id: task-580-01-spawn-density-values
 description: "Cpp: baseline measure, then the decided spawn band, heading split, front detour filter and level 1 pauses in effect; last-level profile frozen."
 parent: task-580-density-outside-hordes
 kind: task
-status: todo
+status: in-progress
 ---
 # Moins de robots collés au mineur entre les hordes: cpp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-21T01:45:24Z
 - waiting_for: none
 - result: open
 
