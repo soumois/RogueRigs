@@ -3,7 +3,7 @@ id: task-577-04-black-box-mesh-import
 description: "3d: owner Meshy mesh of the black box cleaned and imported"
 parent: task-577-black-box-shootable
 kind: task
-status: todo
+status: in-progress
 ---
 # Black box destroyed by shots, readable damage, more space, new look: 3d
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-21T16:50:51Z
 - waiting_for: none
 - result: open
 

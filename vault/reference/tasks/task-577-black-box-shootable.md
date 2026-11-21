@@ -3,7 +3,7 @@ id: task-577-black-box-shootable
 description: "Global task: Black box secondary objective: 150 health destroyed by shots, clear hit feedback, free space around it, new look from proposals and the owner's Meshy mesh."
 parent: tasks-to-do-index
 kind: task
-status: wait-answers
+status: in-progress
 ---
 # Black box destroyed by shots, readable damage, more space, new look
 
@@ -15,11 +15,11 @@ status: wait-answers
 - family: gros
 - confirmed_by_owner: yes (2026-11-21, "ok")
 - milestone: M2
-- next_step: task-577-03-black-box-look-proposals
-- started: 2026-11-21T14:23:36Z
-- waiting_for: owner go on the black box turnaround Art/Source/black-box/20261121-152550-black-box-1.png for his Meshy generation (critic: side profile fixed; small fails he may accept or have corrected: top lamp lens faces front and side, views slightly from above, struts taller than proposal A); then his Meshy export in Art/Source/black-box/.
-- executor_tokens: input 270, cache write 422466, cache read 21495558, output 117437
-- executor_usage: runs 2, turns 135, context start 16k peak 272k, resumes 0, 29 min, units 3.27 M, USD 8.76
+- next_step: task-577-04-black-box-mesh-import
+- started: 2026-11-21T16:44:14Z
+- waiting_for: none
+- executor_tokens: input 424, cache write 1180459, cache read 45900954, output 165490
+- executor_usage: runs 2, turns 209, context start 16k peak 398k, resumes 2, 891 min, units 6.89 M, USD 18.39
 - planning_tokens: input 7, cache write 18874, cache read 155568, output 7714
 - planning_usage: ab66ba74 "Plan secondary objectives rework" 1/3 (tasks 577, 578, 579), units 0.08 M, USD 0.28
 - result: open
