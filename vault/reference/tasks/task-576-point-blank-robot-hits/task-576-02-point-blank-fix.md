@@ -3,7 +3,7 @@ id: task-576-02-point-blank-fix
 description: "Cpp: mouse aim at the robot under the cursor (option A) and aim assist raised, with a point-blank cursor test"
 parent: task-576-point-blank-robot-hits
 kind: task
-status: wait-answers
+status: todo
 ---
 # Burst rifle shots must hit robots very close to the miner: cpp
 
@@ -21,7 +21,7 @@ status: wait-answers
 - runs: open
 - milestone: M2
 - started: 2026-11-20T19:46:33Z
-- waiting_for: Owner answers to Q5-Q8 (aim assist value for "un peu" and option A details; defaults accepted with "ok").
+- waiting_for: none
 - result: open
 
 ## Relations
