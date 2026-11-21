@@ -1,4 +1,4 @@
-// Rogue Rigs - point-blank automation test (RogueRigs.Weapons.PointBlank, task-576): burst rifle shots of BP_Miner at a still BP_ChaserV2 or BP_Heavy in contact with the miner or up to 100 uu away, on the aim line and offset to each side by up to the robot half-width, with the aim assist off, on, and on with a far decoy robot.
+// Rogue Rigs - point-blank automation test (RogueRigs.Weapons.PointBlank, task-576): burst rifle shots of BP_Miner at a still BP_ChaserV2 or BP_Heavy in contact with the miner or up to 100 uu away, on the aim line and offset to each side by up to the robot half-width, with the aim assist off, on, and on with a far decoy robot; then with the mouse cursor on the robot body all around the miner (mouse aim on a robot, task-576-02), and on bare floor.
 
 #include "CoreMinimal.h"
 #include "Misc/AutomationTest.h"
@@ -44,7 +44,7 @@ namespace RRPointBlankTests
 	constexpr int32 ShotsPerCase = ManualShots + TickShots;
 	constexpr int32 FlightFrames = 6;
 
-	/** Decoy robot of the third mode: this far along the aim and this many degrees off it (inside the 5 degree assist cone). */
+	/** Decoy robot of the third mode: this far along the aim and this many degrees off it (inside the assist cone, 8 degrees since task-576). */
 	constexpr float DecoyDistance = 600.f;
 	constexpr float DecoyAngleDeg = 3.f;
 
@@ -328,20 +328,23 @@ bool FRRWeaponPointBlankTest::RunTest(const FString& Parameters)
 			}
 		}
 
-		// Cursor on the robot (measure, not asserted: outside the A2 cases, task-576-01). Mouse aim as in ARRMiner::UpdateMouseAim: the
-		// camera ray through the robot body centre (hit capsule centre) meets the aim plane MouseAimPlaneHeight above the miner's feet;
-		// the aim is the miner axis to that point. Robots all around the miner (bearings from the camera's up-screen direction).
+		// Cursor on the robot (task-576-02, A3, option A): the camera ray through a point of the robot body (its hit capsule centre, and
+		// half its radius to each side on screen) goes through ARRMiner::ApplyMouseAimRay, as UpdateMouseAim does in play; the aim must
+		// point at the robot centre and every shot hit. Robots all around the miner (bearings from the camera's up-screen direction,
+		// 180 = below the miner on screen), contact to 100 uu. The floor point stays the mouse aim point (turret placement, Q8).
 		{
 			FWeaponAccess::AimAssistDegOf(Rifle) = CsvAssistDeg;
 			Decoy->SetActorLocation(DecoyParked, false, nullptr, ETeleportType::TeleportPhysics);
 			const UCameraComponent* Camera = Miner->FindComponentByClass<UCameraComponent>();
-			const FFloatProperty* PlaneProperty = FindFProperty<FFloatProperty>(ARRMiner::StaticClass(), TEXT("MouseAimPlaneHeight"));
-			if (!TestNotNull(TEXT("miner camera"), Camera) || !TestNotNull(TEXT("MouseAimPlaneHeight property"), PlaneProperty))
+			if (!TestNotNull(TEXT("miner camera"), Camera))
 			{
 				return false;
 			}
-			const double PlaneZ = Miner->GetActorLocation().Z - Miner->GetCapsuleComponent()->GetScaledCapsuleHalfHeight() + PlaneProperty->GetPropertyValue_InContainer(Miner);
 			const FVector ScreenUp = Camera->GetForwardVector().GetSafeNormal2D();
+			const FVector ScreenRight = Camera->GetRightVector().GetSafeNormal2D();
+			const float CursorSideFractions[] = { -0.5f, 0.f, 0.5f };
+			const double MinerFeetZ = Miner->GetActorLocation().Z - Miner->GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
+			Miner->UseMouseAim();
 			int32 CursorHits = 0;
 			int32 CursorShots = 0;
 			for (const float Gap : Gaps)
@@ -350,28 +353,65 @@ bool FRRWeaponPointBlankTest::RunTest(const FString& Parameters)
 				{
 					const FVector Direction = ScreenUp.RotateAngleAxis(Bearing, FVector::UpVector);
 					PlaceRobot(Robot, MinerAxis + Direction * (MinerRadius + RootRadius + Gap), FloorZ);
-					const FVector BodyCentre = Robot->GetHitCapsule()->GetComponentLocation();
-					const FVector CameraLocation = Camera->GetComponentLocation();
-					const FVector Ray = BodyCentre - CameraLocation;
-					const FVector AimPoint = FMath::RayPlaneIntersection(CameraLocation, Ray, FPlane(FVector(0.0, 0.0, PlaneZ), FVector::UpVector));
-					const FVector CursorAim = (AimPoint - Miner->GetActorLocation()).GetSafeNormal2D();
-					Miner->SetDebugAimOverride(CursorAim.Rotation().Yaw);
 					TestWorld.Tick();
-					const float AimError = FMath::RadiansToDegrees(FMath::Acos(FMath::Clamp(FVector::DotProduct(CursorAim, Direction), -1.0, 1.0)));
-					if (!FireCaseShots())
+					for (const float Fraction : CursorSideFractions)
 					{
-						return false;
+						const FVector CursorPoint = Robot->GetHitCapsule()->GetComponentLocation() + ScreenRight * (Fraction * HitRadius);
+						const FVector CameraLocation = Camera->GetComponentLocation();
+						const FString Case = FString::Printf(TEXT("cursor on the %s (%+.1f half-width on screen), bearing %3d deg from screen up, gap %3.0f"), Type.Name, Fraction, Bearing, Gap);
+						if (!TestTrue(Case + TEXT(": cursor ray meets the aim plane"), Miner->ApplyMouseAimRay(CameraLocation, (CursorPoint - CameraLocation).GetSafeNormal())))
+						{
+							continue;
+						}
+						TestTrue(Case + TEXT(": the robot under the cursor is aimed at"), Miner->GetMouseAimRobot() == Robot);
+						const float AimError = FMath::RadiansToDegrees(FMath::Acos(FMath::Clamp(FVector::DotProduct(Miner->GetAimDirection(), Direction), -1.0, 1.0)));
+						TestTrue(Case + TEXT(": aim at the robot centre"), AimError < 0.5f);
+						// The floor point under the cursor (feet plane, MouseAimPlaneHeight 0 on BP_Miner) stays the mouse aim point.
+						const FVector RayFloor = FMath::RayPlaneIntersection(CameraLocation, CursorPoint - CameraLocation, FPlane(FVector(0.0, 0.0, MinerFeetZ), FVector::UpVector));
+						FVector FloorPoint;
+						TestTrue(Case + TEXT(": the mouse aim point stays the floor point under the cursor"),
+							Miner->GetMouseAimPoint(FloorPoint) && FVector::Dist(FloorPoint, RayFloor) < 2.0);
+						TestWorld.Tick();
+						if (!FireCaseShots())
+						{
+							return false;
+						}
+						CursorHits += RobotHitCount;
+						CursorShots += ShotsPerCase;
+						const FString Line = FString::Printf(TEXT("%s: %d/%d hits, aim %.1f deg off the robot"), *Case, RobotHitCount, ShotsPerCase, AimError);
+						if (RobotHitCount < ShotsPerCase)
+						{
+							AddError(TEXT("CURSOR MISS ") + Line);
+						}
+						else
+						{
+							AddInfo(Line);
+						}
 					}
-					CursorHits += RobotHitCount;
-					CursorShots += ShotsPerCase;
-					AddInfo(FString::Printf(TEXT("%scursor on the %s, bearing %3d deg from screen up, gap %3.0f: %d/%d hits; cursor ground point %.0f uu from the miner, aim %.0f deg off the robot"),
-						RobotHitCount < ShotsPerCase ? TEXT("CURSOR MISS ") : TEXT(""), Type.Name, Bearing, Gap, RobotHitCount, ShotsPerCase,
-						FVector::Dist2D(AimPoint, Miner->GetActorLocation()), AimError));
 				}
 			}
-			Miner->ClearDebugAimOverride();
-			Miner->ApplyStickAimInput(AimNorthStick);
 			AddInfo(FString::Printf(TEXT("summary cursor on the %s: %d/%d hits"), Type.Name, CursorHits, CursorShots));
+
+			// Cursor on bare floor (robot parked away): the aim points at the floor point under the cursor, unchanged.
+			Robot->SetActorLocation(MinerAxis + FVector(0.f, 0.f, 20000.f), false, nullptr, ETeleportType::TeleportPhysics);
+			TestWorld.Tick();
+			for (int32 Bearing = 0; Bearing < 360; Bearing += 90)
+			{
+				const FVector FloorTarget = FVector(MinerAxis.X, MinerAxis.Y, MinerFeetZ) + ScreenUp.RotateAngleAxis(Bearing, FVector::UpVector) * 300.f;
+				const FVector CameraLocation = Camera->GetComponentLocation();
+				Miner->ApplyMouseAimRay(CameraLocation, (FloorTarget - CameraLocation).GetSafeNormal());
+				FVector FloorPoint;
+				const bool bPoint = Miner->GetMouseAimPoint(FloorPoint);
+				const FString Case = FString::Printf(TEXT("cursor on the floor, bearing %d"), Bearing);
+				TestNull(Case + TEXT(": no robot aimed at"), Miner->GetMouseAimRobot());
+				TestTrue(Case + TEXT(": aim point at the floor point"), bPoint && FVector::Dist2D(FloorPoint, FloorTarget) < 1.0);
+				TestTrue(Case + TEXT(": aim toward the floor point"), FVector::DotProduct(Miner->GetAimDirection(), (FloorTarget - Miner->GetActorLocation()).GetSafeNormal2D()) > 0.9999);
+			}
+
+			// Stick aim (Q6): back to the stick, no robot under the cursor kept.
+			Miner->ApplyStickAimInput(AimNorthStick);
+			TestTrue(TEXT("stick aim: no mouse aim robot"), Miner->GetMouseAimRobot() == nullptr);
+			TestTrue(TEXT("stick aim: aim along the stick"), FVector::DotProduct(Miner->GetAimDirection(), Aim) > 0.9999);
 		}
 		Robot->GetHealthSet()->OnDamageReceived.Remove(RobotHandle);
 		Decoy->GetHealthSet()->OnDamageReceived.Remove(DecoyHandle);

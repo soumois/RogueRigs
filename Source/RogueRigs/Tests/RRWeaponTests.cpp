@@ -1855,7 +1855,7 @@ bool FRRWeaponAimAssistTest::RunTest(const FString& Parameters)
 	// task-463: data value per weapon, only the burst rifle assisted.
 	const FRRWeaponStatsRow RifleRow = ReadRifleRow(*this);
 	TestTrue(TEXT("BurstRifle AimAssistDeg above 0"), RifleRow.AimAssistDeg > 0.f);
-	TestTrue(TEXT("BurstRifle AimAssistDeg at most 5 (Q40)"), RifleRow.AimAssistDeg <= 5.f + KINDA_SMALL_NUMBER);
+	TestTrue(TEXT("BurstRifle AimAssistDeg at most 8 (task-576 Q5)"), RifleRow.AimAssistDeg <= 8.f + KINDA_SMALL_NUMBER);
 	TestEqual(TEXT("Shotgun AimAssistDeg 0"), RRTestStats::WeaponRow(*this, RRTestStats::ShotgunRow).AimAssistDeg, 0.f);
 	TestEqual(TEXT("TurretLauncher AimAssistDeg 0"), RRTestStats::WeaponRow(*this, RRTestStats::TurretLauncherRow).AimAssistDeg, 0.f);
 

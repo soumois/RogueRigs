@@ -122,6 +122,18 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Miner|Input")
 	void UseMouseAim();
 
+	/**
+	 * Mouse aim from one cursor ray (camera origin and direction, as DeprojectMousePositionToWorld gives them; called by
+	 * UpdateMouseAim each tick, and by tests). The floor point is where the ray meets the aim plane (MouseAimPlaneHeight above the
+	 * feet): it stays the mouse aim point (GetMouseAimPoint, turret placement). Mouse aim on a robot (task-576, owner option A): when
+	 * the ray crosses a living robot (any ARREnemy: chaser, kamikaze, shooter, heavy; never barrels or blocks), the aim points at the
+	 * centre of the first one along the ray; else at the floor point. False (aim kept) when the ray never meets the plane.
+	 */
+	bool ApplyMouseAimRay(const FVector& RayOrigin, const FVector& RayDirection);
+
+	/** Robot under the cursor at the last mouse aim (the one aimed at), or null (floor aim, stick aim). */
+	const class ARREnemy* GetMouseAimRobot() const { return MouseAimRobot.Get(); }
+
 	/** Current aim direction in world space (unit vector, Z = 0). Facing direction until the first aim input. */
 	UFUNCTION(BlueprintPure, Category = "Miner|Aim")
 	FVector GetAimDirection() const { return AimDirection; }
@@ -339,7 +351,7 @@ protected:
 	 */
 	void SpawnStartingWeapons();
 
-	/** Projects the mouse cursor on the floor plane and aims at the hit point. Keeps the last aim if it misses. */
+	/** Deprojects the mouse cursor and aims through ApplyMouseAimRay. Keeps the last aim if the ray misses the plane. */
 	void UpdateMouseAim();
 
 	/** Stores the first ARRArenaGrid of the world in ArenaGrid (logs a warning when there is none). */
@@ -547,6 +559,9 @@ protected:
 
 	/** True once the cursor ray hit the mouse aim plane. */
 	bool bHasMouseAimPoint = false;
+
+	/** Robot the last cursor ray crossed first (task-576), aimed at instead of the floor point; null otherwise. */
+	TWeakObjectPtr<const class ARREnemy> MouseAimRobot;
 
 	/** True while rr.Debug.Aim fixes the aim to DebugAimDirection (visual checks only; false in normal play). */
 	bool bDebugAimOverride = false;

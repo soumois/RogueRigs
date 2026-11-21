@@ -10,6 +10,7 @@
 #include "Camera/RRHitCameraShake.h"
 #include "Damage/RRGE_IFrames.h"
 #include "Drone/RRDrone.h"
+#include "Enemies/RREnemy.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "Components/CapsuleComponent.h"
@@ -634,6 +635,7 @@ void ARRMiner::ApplyStickAimInput(const FVector2D& Input)
 	}
 
 	bUsingMouseAim = false;
+	MouseAimRobot.Reset();
 	AimDirection = ScreenInputToWorld(Input).GetSafeNormal2D(UE_SMALL_NUMBER, AimDirection);
 }
 
@@ -656,7 +658,11 @@ void ARRMiner::UpdateMouseAim()
 	{
 		return;
 	}
+	ApplyMouseAimRay(RayOrigin, RayDirection);
+}
 
+bool ARRMiner::ApplyMouseAimRay(const FVector& RayOrigin, const FVector& RayDirection)
+{
 	// Horizontal plane at the miner's feet (+ offset).
 	const FVector Feet = GetActorLocation() - FVector(0.f, 0.f, GetCapsuleComponent()->GetScaledCapsuleHalfHeight());
 	const float PlaneZ = Feet.Z + MouseAimPlaneHeight;
@@ -664,14 +670,37 @@ void ARRMiner::UpdateMouseAim()
 	// A ray parallel to or pointing away from the plane never reaches it.
 	if (FMath::IsNearlyZero(RayDirection.Z) || (PlaneZ - RayOrigin.Z) / RayDirection.Z <= 0.f)
 	{
-		return;
+		return false;
 	}
 
 	const FVector AimPoint = FMath::RayPlaneIntersection(RayOrigin, RayDirection, FPlane(FVector(0.f, 0.f, PlaneZ), FVector::UpVector));
 	MouseAimPoint = AimPoint;
 	bHasMouseAimPoint = true;
-	const FVector ToAim = AimPoint - GetActorLocation();
-	AimDirection = ToAim.GetSafeNormal2D(UE_SMALL_NUMBER, AimDirection);
+
+	// Mouse aim on a robot (task-576, option A): the first living robot the cursor ray crosses, up to the floor point, is aimed at
+	// its centre; a cursor on a close robot otherwise lands on the floor beyond it, off its side. Pawn object query: robot hit and
+	// root capsules (the miner, its weapons and dead or pooled robots are skipped).
+	MouseAimRobot.Reset();
+	if (const UWorld* World = GetWorld())
+	{
+		FCollisionQueryParams Params(SCENE_QUERY_STAT(RRMouseAimRobot), /*bTraceComplex*/ false, this);
+		TArray<FHitResult> Hits;
+		World->LineTraceMultiByObjectType(Hits, RayOrigin, AimPoint, FCollisionObjectQueryParams(ECC_Pawn), Params);
+		Hits.Sort([](const FHitResult& A, const FHitResult& B) { return A.Distance < B.Distance; });
+		for (const FHitResult& Hit : Hits)
+		{
+			const ARREnemy* Robot = Cast<ARREnemy>(Hit.GetActor());
+			if (Robot && !Robot->IsDead() && !Robot->IsHidden() && !Robot->IsActorBeingDestroyed())
+			{
+				MouseAimRobot = Robot;
+				break;
+			}
+		}
+	}
+
+	const FVector Target = MouseAimRobot.IsValid() ? MouseAimRobot->GetActorLocation() : AimPoint;
+	AimDirection = (Target - GetActorLocation()).GetSafeNormal2D(UE_SMALL_NUMBER, AimDirection);
+	return true;
 }
 
 void ARRMiner::Tick(float DeltaSeconds)
