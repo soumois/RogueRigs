@@ -1,9 +1,9 @@
 ---
 id: task-580-density-outside-hordes
 description: "Global task: level 1 robots spawn further off screen, less ahead, with longer pauses, so the miner reaches the zone between hordes."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Moins de robots collés au mineur entre les hordes
 
@@ -15,14 +15,14 @@ status: in-progress
 - family: comportement
 - confirmed_by_owner: yes (2026-11-21, "ok")
 - milestone: M2
-- next_step: task-580-03-density-doc
+- next_step: none
 - started: 2026-11-21T01:45:24Z
 - waiting_for: none
-- executor_tokens: input 110, cache write 135514, cache read 5407362, output 33630
-- executor_usage: runs 1, turns 53, context start 16k peak 148k, resumes 1, 17 min, units 0.88 M, USD 2.43
+- executor_tokens: input 120, cache write 141207, cache read 6158406, output 37082
+- executor_usage: runs 1, turns 58, context start 16k peak 154k, resumes 1, 17 min, units 0.98 M, USD 2.68
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: open
+- result: Done. Commit 0cbd3073: sys-spawner (band 400-900 uu, split 45 / 40 / 15, detour ratio in every sector, rr.Spawner.LogBand, rr.Pacing.NearRadius and the 9.08 -> 6.17 measure), sys-spawner-cells-heading (front detour exemption removed 2026-11-20, new measured split), sys-spawner-director-defaults (Flow 10 -> 7.5 s, no lone robot after the first pack, values apply on every level, MakeLastLevel frozen). bp-enemy-spawner unchanged: no Blueprint or map value changed. Lint clean. Executor run over the light budget (see 01, 02).
 
 ## Questions
 Decided 2026-11-21 (owner "ok"): the defaults of Q2, Q6 are accepted; values provisional, owner 2026-11-21.
@@ -39,7 +39,7 @@ Decided 2026-11-21 (owner "ok"): the defaults of Q2, Q6 are accepted; values pro
 3. task-580-03-density-doc (vault/reference/tasks/task-580-density-outside-hordes/task-580-03-density-doc.md) — doc: Update the spawner docs with the new values and the front detour filter rule.
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-580-01-spawn-density-values]] — step 1, cpp.
 - [[task-580-02-density-capture]] — step 2, capture.
 - [[task-580-03-density-doc]] — step 3, doc.
