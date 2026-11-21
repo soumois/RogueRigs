@@ -1,9 +1,9 @@
 ---
 id: task-578-special-barrel-new-mesh
 description: "Global task: Special barrels secondary objective keeps its rules but gets a new silhouette that does not read as the normal barrel: proposals, owner Meshy mesh, integration."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Special barrel: new explosive object mesh, rules unchanged
 
@@ -15,14 +15,14 @@ status: in-progress
 - family: gros
 - confirmed_by_owner: yes (2026-11-21, "ok")
 - milestone: M2
-- next_step: task-578-05-special-barrel-doc
+- next_step: none
 - started: 2026-11-21T16:19:38Z
 - waiting_for: none
-- executor_tokens: input 294, cache write 489113, cache read 22510528, output 98940
-- executor_usage: runs 1, turns 137, context start 17k peak 279k, resumes 5, 847 min, units 3.36 M, USD 8.93
+- executor_tokens: input 302, cache write 495045, cache read 23632747, output 102208
+- executor_usage: runs 1, turns 141, context start 17k peak 285k, resumes 5, 848 min, units 3.49 M, USD 9.25
 - planning_tokens: input 7, cache write 18874, cache read 155568, output 7714
 - planning_usage: ab66ba74 "Plan secondary objectives rework" 1/3 (tasks 577, 578, 579), units 0.08 M, USD 0.28
-- result: open
+- result: Done. c56dbdc3: bp-arena-grid (SpecialBarrelMesh default), sys-objectives-special-barrels (mesh swap, fuse data, orange lamp, FreeCells clearing), barrel-asset (marker replaced) and special-barrel-mesh (lamp x 4, in-game frames) state the build; lint clean. Not edited (gdd, not the executor's): objective-variants still says every secondary item carries the same blinking white beacon and does not cite the FreeCells space; the owner's orange lamp and the free space need that gdd update.
 
 ## Questions
 Decided 2026-11-21 (owner "ok"): every default below is accepted; values provisional, owner 2026-11-21.
@@ -36,7 +36,7 @@ Decided 2026-11-21 (owner "ok"): every default below is accepted; values provisi
 5. task-578-05-special-barrel-doc (vault/reference/tasks/task-578-special-barrel-new-mesh/task-578-05-special-barrel-doc.md) — doc: bp and asset nodes of the special barrel updated
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-578-01-special-barrel-look-proposals]] — step 1, art.
 - [[task-578-02-special-barrel-mesh-import]] — step 2, 3d.
 - [[task-578-03-special-barrel-mesh-wire]] — step 3, bp.
