@@ -3,7 +3,7 @@ id: task-579-02-rare-ore-look-proposals
 description: "Art: four rare vein and shard look proposals, owner pick, turnaround sheets for his Meshy generation"
 parent: task-579-rare-ore-dig-objective
 kind: task
-status: todo
+status: in-progress
 ---
 # New secondary objective: rare ore veins dug and picked up: art
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-21T03:02:42Z
 - waiting_for: none
 - result: open
 
