@@ -3,7 +3,7 @@ id: task-577-07-black-box-doc
 description: "Doc: sys and bp nodes of the black box updated"
 parent: task-577-black-box-shootable
 kind: task
-status: todo
+status: in-progress
 ---
 # Black box destroyed by shots, readable damage, more space, new look: doc
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-21T17:02:10Z
 - waiting_for: none
 - result: open
 
