@@ -20,6 +20,8 @@ First level too hard (owner 2026-10-07, provisional): about 15 % fewer robots: l
 
 Level 1 pressure (owner 2026-10-07, provisional; the earlier values become the last-level profile): at most 80 robots alive (was 150); wave interval ends at 5.5 s (was 4.1); waves of 2–3 packs still from 1:30, but the packs of one wave spawn at least 120° apart around the miner.
 
+Density outside hordes (owner 2026-11-20 run, second life: reaching the objective zone was hard even between hordes, compared with his Deep Rock Survivor run where packs come from further with calm moments between; provisional): level 1 spawn band 400–900 uu beyond the view (was 100–500), heading split 45 / 40 / 15 (was 55 / 35 / 10), the detour filter now applies in front too (ends the 2026-10-07 digging exception: robots no longer wait beyond the rock the miner digs toward), waves every 10 → 7.5 s (was 7.1 → 5.5), at most one lone robot every 4 s after the first pack (was 2.35 s); hordes, pack sizes, the 80 cap and the last-level profile unchanged. The crowd the owner met at 5:40-6:10 of that run, during the console objective, was a horde (banner kv_horde_incoming_01), outside this change.
+
 ## Relations
 - [[enemies-index]] — parent hub: summary and verdict.
 
