@@ -1,0 +1,8 @@
+Image 1 is the object, Image 2 is a first turnaround sheet of it. Keep the exact object and the exact look of both: same orange cell blocks with recessed panels, same dark gunmetal straps with big bolts, same square steel pallet, same boxy grey control unit with its short antenna stub, small round milky white dome lamp and two thick bent conduits, same yellow warning triangle with black border and black burst, same colours, same flat-shaded low-poly style, plain white background, even neutral lighting, no shadows, no effects, no text, no labels, no UI.
+Only fix the consistency of the three views of Image 2, so a 3D generator can use them:
+- One row, three views of the same object at the same scale and the same camera height: front view, side view exactly 90 degrees from the front, back view. Orthographic, no rotation, no perspective step.
+- Square footprint: the object is a cube-like stack of two by two by two cell blocks, so every view shows exactly two columns and two rows of blocks and the side view is exactly as wide as the front view.
+- Exactly two parallel straps run over the top and down the front and back faces; the front and back views each show these two vertical straps; the side view shows no strap down the middle of its face, only the strap edges at the top.
+- The control unit sits on top in the middle; the two bent conduits go from its right side down onto the top blocks in the front view, show from the side in the side view, and show on the left of the unit in the back view.
+- The pallet has three evenly spaced feet, identical in the front and back views.
+- The warning triangle stays on one block of the side face only, as in Image 2.

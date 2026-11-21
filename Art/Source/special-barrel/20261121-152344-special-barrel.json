@@ -1,0 +1,27 @@
+{
+  "run_id": "20261121-152344-special-barrel",
+  "asset": "special-barrel",
+  "model": "gpt-image-2-image-to-image",
+  "aspect_ratio": "16:9",
+  "resolution": "1K",
+  "variants": 1,
+  "prompt_file": "Art/Source/special-barrel/prompts/08-turnaround-c-cell-pack.txt",
+  "prompt": "Keep this exact object from the attached image: the same stacked orange power cell pack, same blocks, same two dark gunmetal straps with big bolts, same square steel pallet, same boxy grey control unit on top with its short antenna stub, small round white beacon lamp and two thick rigid conduits, same yellow warning triangle with black border and black burst, same orange and gunmetal colours, same proportions.\nMake a turnaround sheet for 3D modeling of this object: front view, side view (exact 90 degrees) and back view, side by side in one row, all three at the same size, same scale, same camera height (slightly above, about 15 degrees down) and same framing, each subject centred in its third with a margin, no ground.\nStyle: stylized flat-shaded low-poly game asset, chunky blocky volumes with large flat facets, facets clearly visible, no smoothing, clean hard-surface look. Rigid parts only.\nBackground and light: plain white background, even neutral lighting, no shadows, no effects, no glow halo, no text, no labels, no UI.",
+  "refs": [
+    "Art/Source/special-barrel/20261121-034229-special-barrel-1.png"
+  ],
+  "tasks": [
+    {
+      "task_id": "45c4e8ed4ebf9605efb5948ea6a25c03",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000ce50822f8d0f49403a0b57b5.png"
+      ]
+    }
+  ],
+  "files": [
+    "Art/Source/special-barrel/20261121-152344-special-barrel-1.png"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "run_id": "20261121-034229-special-barrel",
+  "asset": "special-barrel",
+  "model": "gpt-image-2-text-to-image",
+  "aspect_ratio": "1:1",
+  "resolution": "1K",
+  "variants": 1,
+  "prompt_file": "Art/Source/special-barrel/prompts/05-proposal-c-cell-pack.txt",
+  "prompt": "Concept proposal for a game prop: an explosive objective object of a top-down roguelite shooter, set on a mining planet. The player shoots it (it takes two rifle shots), then it shakes and blinks for 1.5 seconds and explodes in a big orange blast. It must never look like a barrel: no cylinder drum, no barrel with rings and a lid.\nView: one object alone, three-quarter top view from a steep camera (about 60 degrees down), plain light grey background, centred with a margin, no ground plane, no other objects.\nStyle: stylized flat-shaded low-poly game asset, chunky blocky volumes with large flat facets, facets clearly visible, no smoothing, clean hard-surface industrial look. Rigid mechanical parts only: plates, frames, bolts, rivets, valves, no cloth, no rope, no organic forms. Strong directional light with lifted shadows so everything stays readable.\nFootprint and size: it fills one square floor cell, about as wide as it is deep, about as tall as it is wide, so its silhouette reads clearly from a near-vertical top-down camera, and that silhouette seen from above is clearly not a single circle.\nColours: the dominant colour is a bright industrial orange (orange means \"explodes\" in this game), on most of the visible surfaces, with dark gunmetal grey frame parts and bolts as secondary colour. One small yellow warning triangle sign with a black border and a black burst symbol. On its top sits one small round white beacon lamp on a short mount, glowing pure white. No blue, no green, no violet, no red, no teal, no magenta, no yellow and black hazard stripes.\nNo text, no letters, no logo, no UI, no captions, no fire, no smoke, no sparks.\nDesign C, mining charge pack: a stack of chunky rectangular orange demolition charge blocks, two layers of two, clamped together by two dark gunmetal steel straps with big bolts, sitting on a small square steel pallet, a boxy grey detonator unit on top with a short antenna stub and two thick rigid conduits plugged into the blocks; seen from above, a square of four blocks crossed by two straps.\nDesign C, stacked power cell pack: a stack of chunky rectangular orange industrial cell blocks, two layers of two, clamped together by two dark gunmetal steel straps with big bolts, sitting on a small square steel pallet, a boxy grey control unit on top with a short antenna stub and two thick rigid conduits plugged into the blocks; seen from above, a square of four blocks crossed by two straps.",
+  "refs": [],
+  "tasks": [
+    {
+      "task_id": "4bcd290ffe449c9b2cbc2dc29996c234",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000c55481f5a011a0431e04eb10.png"
+      ]
+    }
+  ],
+  "files": [
+    "Art/Source/special-barrel/20261121-034229-special-barrel-1.png"
+  ]
+}

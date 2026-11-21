@@ -16,8 +16,8 @@ status: wait-answers
 - confirmed_by_owner: yes (2026-11-21, "ok")
 - milestone: M2
 - next_step: task-578-01-special-barrel-look-proposals
-- started: 2026-11-21T02:35:13Z
-- waiting_for: owner pick among A gas cluster, B fuel cell, C cell pack, D sphere tank (sheet Saved/Scratch/special-barrel/task-578-01-proposals-sheet.png); then turnaround of the pick, then his Meshy export in Art/Source/special-barrel/
+- started: 2026-11-21T14:23:37Z
+- waiting_for: owner decision on the C turnaround Art/Source/special-barrel/20261121-152344-special-barrel-1.png (critic fail A17: side view narrower, straps and conduits inconsistent; correction refused by the provider content filter): use it for Meshy as is, or say how to get a consistent sheet; then his Meshy export in Art/Source/special-barrel/
 - result: open
 
 ## Questions
