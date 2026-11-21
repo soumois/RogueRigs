@@ -3,7 +3,7 @@ id: task-577-05-black-box-mesh-wire
 description: "Bp: black box actor uses the new mesh with hit flash, health bar, break-apart and beacon working on it"
 parent: task-577-black-box-shootable
 kind: task
-status: todo
+status: in-progress
 ---
 # Black box destroyed by shots, readable damage, more space, new look: bp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-21T16:51:10Z
 - waiting_for: none
 - result: open
 
