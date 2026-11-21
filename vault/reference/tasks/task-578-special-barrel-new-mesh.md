@@ -1,9 +1,9 @@
 ---
 id: task-578-special-barrel-new-mesh
 description: "Global task: Special barrels secondary objective keeps its rules but gets a new silhouette that does not read as the normal barrel: proposals, owner Meshy mesh, integration."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Special barrel: new explosive object mesh, rules unchanged
 
@@ -15,14 +15,14 @@ status: in-progress
 - family: gros
 - confirmed_by_owner: yes (2026-11-21, "ok")
 - milestone: M2
-- next_step: task-578-06-special-barrel-scale-up
+- next_step: none
 - started: 2026-11-21T17:04:43Z
 - waiting_for: none
-- executor_tokens: input 302, cache write 495045, cache read 23632747, output 102208
-- executor_usage: runs 1, turns 141, context start 17k peak 285k, resumes 5, 848 min, units 3.49 M, USD 9.25
+- executor_tokens: input 376, cache write 816156, cache read 34179236, output 125022
+- executor_usage: runs 1, turns 176, context start 17k peak 331k, resumes 7, 876 min, units 5.06 M, USD 13.42
 - planning_tokens: input 7, cache write 18874, cache read 155568, output 7714
 - planning_usage: ab66ba74 "Plan secondary objectives rework" 1/3 (tasks 577, 578, 579), units 0.08 M, USD 0.28
-- result: A1 four non-barrel proposals, owner picked C (cell pack); A2 his Meshy mesh, corrected per his four points, replaces the special barrel in game (SM_SpecialBarrel via grid SpecialBarrelMesh); A3 seen next to a normal barrel at the game camera (Saved/Captures/t578_04scan/c1_crop-s6.png); A4 rules unchanged (barrel cell, health, 1.5 s fuse, danger circle, blink on the new mesh, 16 per level, 6 to destroy, counter 0/6 -> 1/6; shake by the same code path, not seen on stills); A5 C1..C3 seen (Saved/Captures/t578_04/). Owner additions: lamp on its own slot blinking orange (strength 4); wall special barrels get FreeCells 1 ring of rock carved to floor (provisional, owner away). GDD objective-variants not updated (white beacon wording, free space): to the planner. Budget overrun: about 141 turns / 3.5 M units against 90 / 1.5 M (standard): proposals with two provider refusals, a resume for the pick, the turnaround, a resume for the Meshy mesh with four geometry and texture corrections, C++ mesh swap and free-space placement, 5 -game runs.
+- result: Done. 4e72d010. Owner 2026-11-21 'Tu peux le faire 2 fois plus gros, il faut qu'il ressorte'; defaults relayed while he is away, provisional: grid SpecialBarrelScale 2 (crate about 134 x 128 x 174 uu, centred on its one grid cell, overhanging half a cell into each neighbour), collision instance and blob shadow scaled with it, FreeCells 2 for wall barrels (one free ring beyond the overhang). The logical grid cell stays one barrel cell (a real 2 x 2 footprint would split health, fuse and explosion over 4 barrel cells). Buried rock-mass barrels: the crate top rises just above the rim of their rock pit; a height cap was tried and reverted (it shrank them back below x2). Seen: x1 against x2 next to a normal barrel Saved/Captures/t578_06scan/c1_compare.png; fuse, danger circle, white blink, explosion Saved/Captures/t578_06/zoom.png; counter 0/6 -> 1/6 Saved/Captures/t578_06/c3_counter.png; pit Saved/Captures/t578_06b/pit.png. Build OK; SpecialBarrel 2/2, LayoutLoader 3/3. 4 launches: one froze on the game pause menu (window focus) and was rerun; Windows kept the old lowercase name cr_00.png, copied in by hand. Risk not checked: robots path through the overhang cells (grid floor) and may push against the larger collision.
 
 ## Questions
 Decided 2026-11-21 (owner "ok"): every default below is accepted; values provisional, owner 2026-11-21.
@@ -37,7 +37,7 @@ Decided 2026-11-21 (owner "ok"): every default below is accepted; values provisi
 6. task-578-06-special-barrel-scale-up (vault/reference/tasks/task-578-special-barrel-new-mesh/task-578-06-special-barrel-scale-up.md) — cpp: follow-up after the owner saw the captures (2026-11-21, "Tu peux le faire 2 fois plus gros, il faut qu'il ressorte"): crate x2, collision and free space with it
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-578-01-special-barrel-look-proposals]] — step 1, art.
 - [[task-578-02-special-barrel-mesh-import]] — step 2, 3d.
 - [[task-578-03-special-barrel-mesh-wire]] — step 3, bp.
