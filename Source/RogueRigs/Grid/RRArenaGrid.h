@@ -370,7 +370,10 @@ struct FRRGridSpecialBarrel
 	bool bDestroyed = false;
 };
 
-/** One black box of the grid (task-558): four BlackBox cells from MinCell to MinCell + (1, 1), a Rig wreck buried in rock. */
+/**
+ * One black box of the grid (task-558, rules of task-577): four BlackBox cells from MinCell to MinCell + (1, 1), a Rig wreck with
+ * its own health (SecondaryObjectives.csv BlackBoxes Health), lowered by shots and explosions.
+ */
 USTRUCT(BlueprintType)
 struct FRRGridBlackBox
 {
@@ -384,7 +387,15 @@ struct FRRGridBlackBox
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Black Box")
 	int32 BurialDepth = 0;
 
-	/** True once dug out or freed by an explosion (its cells are Floor, its data chip popped). */
+	/** Health left (task-577): starts at MaxHealth, lowered by DamageBlackBox; the box breaks apart at 0. */
+	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Black Box")
+	float Health = 0.f;
+
+	/** Health at placement (the row Health, 150). */
+	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Black Box")
+	float MaxHealth = 0.f;
+
+	/** True once destroyed (health 0, or removed by the extractor): its cells are Floor, its data chip popped. */
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Black Box")
 	bool bOpened = false;
 };
@@ -549,7 +560,7 @@ public:
 	/** Display actor of crate CrateId (game worlds), or null. */
 	ARRArmoredCrate* GetArmoredCrateActor(int32 CrateId) const;
 
-	/** True for a block the drone may dig: every block but an armored crate cell (task-557). */
+	/** True for a block the drone may dig: every block but an armored crate cell (task-557) and a black box cell (task-577). */
 	UFUNCTION(BlueprintPure, Category = "Grid")
 	bool IsDiggableCell(FIntPoint Cell) const;
 
@@ -567,7 +578,7 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Grid|Black Boxes")
 	int32 GetBlackBoxCount() const { return BlackBoxes.Num(); }
 
-	/** Black boxes opened since the last build. */
+	/** Black boxes destroyed since the last build. */
 	UFUNCTION(BlueprintPure, Category = "Grid|Black Boxes")
 	int32 GetOpenedBlackBoxCount() const;
 
@@ -583,6 +594,20 @@ public:
 
 	/** Data chip pickup class the black boxes pop (BP_PickupXPBig by default). */
 	TSubclassOf<ARRPickup> GetBlackBoxChipClass() const { return BlackBoxChipClass; }
+
+	/**
+	 * Damage to black box BlackBoxId (task-577): lowers its health, shows the hit (damage number above it, ARRBlackBox::NotifyDamaged:
+	 * white flash and health bar) and destroys it at 0 (DestroyBlackBox: it breaks apart, counts, pops its data chip). Returns true
+	 * when this call destroyed it; false for a bad id, a destroyed box or Damage <= 0.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "Grid|Black Boxes")
+	bool DamageBlackBox(int32 BlackBoxId, float Damage, ERRTerrainDamageSource Source);
+
+	/**
+	 * Explosion damage to the black boxes (task-577, called by URRExplosionSubsystem::Explode with the row Damage): every standing
+	 * black box with a cell centre within Radius (2D) of Center takes Damage once. Returns the number of boxes hit.
+	 */
+	int32 DamageBlackBoxesInRadius(FVector Center, float Radius, float Damage, ERRTerrainDamageSource Source);
 
 	// --- Special barrels (task-559, objective-variants; implementation in RRArenaGridSpecialBarrels.cpp) ---
 
@@ -705,10 +730,10 @@ public:
 	FIntPoint GetCellFromHit(const FHitResult& Hit) const;
 
 	/**
-	 * Applies Damage from a projectile to the block in Cell. Only barrels take shot damage (shots never break other
-	 * blocks): it lowers the barrel's shot health and destroys the cell (DestroyCell, source Shot) at 0, which queues its
-	 * explosion (after the barrel fuse). Returns true when this call brought the barrel to 0 (fuse lit or destroyed); a
-	 * fusing barrel ignores shots.
+	 * Applies Damage from a projectile to the block in Cell. Only barrels and black boxes take shot damage (shots never break
+	 * other blocks): a barrel's shot health drops and the cell is destroyed (DestroyCell, source Shot) at 0, which queues its
+	 * explosion (after the barrel fuse); a black box cell passes the damage to its box (DamageBlackBox, task-577). Returns true
+	 * when this call brought the barrel or the black box to 0; a fusing barrel ignores shots.
 	 */
 	UFUNCTION(BlueprintCallable, Category = "Grid|Destruction")
 	bool ApplyShotDamage(FIntPoint Cell, float Damage);
@@ -1637,10 +1662,6 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grid|Armored Crates")
 	TSubclassOf<ARRArmoredCrate> ArmoredCrateClass;
 
-	/** Dig time of a black box in dig-seconds at mining speed 1, its 4 cells dug as one like an ore deposit (task-558: 2 s, as OreHealth). */
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grid|Black Boxes", meta = (ClampMin = "0.01"))
-	float BlackBoxHealth = 2.f;
-
 	/** Display actor spawned per black box in game worlds (BP_BlackBox in the arena grid Blueprint); null = no display. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grid|Black Boxes")
 	TSubclassOf<ARRBlackBox> BlackBoxClass;
@@ -1909,8 +1930,20 @@ protected:
 	/** Destroys the black box display actors. */
 	void DestroyBlackBoxActors();
 
-	/** Opens black box BlackBoxId with Source: its 4 cells become floor, its data chip pops, the actor opens (the chip pickup counts). */
-	bool OpenBlackBox(int32 BlackBoxId, ERRTerrainDamageSource Source);
+	/**
+	 * Destroys black box BlackBoxId with Source (task-577): its 4 cells become floor, it breaks apart (Rig teal debris through
+	 * URRExplosionSubsystem::PlayBlockDebris, the actor's Break), its data chip pops as a reward, and the destruction counts on the
+	 * secondary objective (not when the extractor removes it).
+	 */
+	bool DestroyBlackBox(int32 BlackBoxId, ERRTerrainDamageSource Source);
+
+	/** Debris particles per cell when a black box breaks apart (4 cells; the block debris effect caps the total). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grid|Black Boxes", meta = (ClampMin = "1"))
+	int32 BlackBoxDebrisPerCell = 8;
+
+	/** Height above the floor top of a black box's damage numbers (above the wreck top). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grid|Black Boxes", meta = (ClampMin = "0", Units = "cm"))
+	float BlackBoxDamageNumberHeight = 230.f;
 
 	/** Special barrels of the last build, id = index (task-559). */
 	UPROPERTY(VisibleInstanceOnly, Transient, Category = "Grid|State")

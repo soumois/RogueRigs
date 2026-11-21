@@ -62,7 +62,7 @@ ARRArmoredCrate* ARRArenaGrid::GetArmoredCrateActor(int32 CrateId) const
 bool ARRArenaGrid::IsDiggableCell(FIntPoint Cell) const
 {
 	const ERRCellType Type = GetCellType(Cell);
-	return IsBlockType(Type) && Type != ERRCellType::ArmoredCrate;
+	return IsBlockType(Type) && Type != ERRCellType::ArmoredCrate && Type != ERRCellType::BlackBox;
 }
 
 void ARRArenaGrid::PlaceArmoredCrates()

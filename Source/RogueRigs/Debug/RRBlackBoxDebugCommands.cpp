@@ -1,10 +1,8 @@
 // Rogue Rigs - black box console commands for captures (debug only, compiled out of shipping, task-558): rr.SecondaryObjective.Force
 // chooses the secondary objective of the next grid builds, rr.BlackBox.List logs the black boxes, rr.BlackBox.Goto <id> moves the
-// miner to the floor nearest to a black box, rr.BlackBox.Reach <id> clears a corridor through the rock to it and puts the miner
-// against it so the drone digs it out.
+// miner to the floor nearest to a black box, rr.BlackBox.Damage <id> [amount] deals shot damage to it (task-577).
 
 #include "CoreMinimal.h"
-#include "Components/CapsuleComponent.h"
 #include "Debug/RRCheats.h"
 #include "Engine/World.h"
 #include "Grid/RRArenaGrid.h"
@@ -75,7 +73,7 @@ namespace RRBlackBoxCommands
 
 	FAutoConsoleCommandWithWorldAndArgs ListCommand(
 		TEXT("rr.BlackBox.List"),
-		TEXT("rr.BlackBox.List: logs every black box of the level (id, cells, centre, burial depth, opened) and the secondary objective counter."),
+		TEXT("rr.BlackBox.List: logs every black box of the level (id, cells, centre, health, destroyed) and the secondary objective counter."),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 		{
 			const ARRArenaGrid* Grid = RRCheats::FindCheatGrid(World);
@@ -88,8 +86,8 @@ namespace RRBlackBoxCommands
 			{
 				const FRRGridBlackBox* BlackBox = Grid->GetBlackBox(Id);
 				const FVector Center = Grid->GetBlackBoxCenter(Id);
-				UE_LOG(LogRogueRigs, Log, TEXT("rr.BlackBox.List: black box %d cells (%d, %d) centre (%.0f, %.0f) burial depth %d, %s."), Id, BlackBox->MinCell.X,
-					BlackBox->MinCell.Y, Center.X, Center.Y, BlackBox->BurialDepth, BlackBox->bOpened ? TEXT("opened") : TEXT("buried"));
+				UE_LOG(LogRogueRigs, Log, TEXT("rr.BlackBox.List: black box %d cells (%d, %d) centre (%.0f, %.0f) health %.0f / %.0f, %s."), Id, BlackBox->MinCell.X,
+					BlackBox->MinCell.Y, Center.X, Center.Y, BlackBox->Health, BlackBox->MaxHealth, BlackBox->bOpened ? TEXT("destroyed") : TEXT("standing"));
 			}
 			if (const URRSecondaryObjectiveSubsystem* Objective = World->GetSubsystem<URRSecondaryObjectiveSubsystem>())
 			{
@@ -122,36 +120,23 @@ namespace RRBlackBoxCommands
 		}),
 		ECVF_Cheat);
 
-	FAutoConsoleCommandWithWorldAndArgs ReachCommand(
-		TEXT("rr.BlackBox.Reach"),
-		TEXT("rr.BlackBox.Reach <id>: destroys the rock of the shortest straight corridor (2 cells wide) from black box <id> to open floor and puts the player miner against it, so the drone digs it out."),
+	FAutoConsoleCommandWithWorldAndArgs DamageCommand(
+		TEXT("rr.BlackBox.Damage"),
+		TEXT("rr.BlackBox.Damage <id> [amount=25]: deals <amount> shot damage to black box <id> (task-577: damage number, white flash, health bar; destroyed at 0)."),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 		{
 			ARRArenaGrid* Grid = RRCheats::FindCheatGrid(World);
-			ARRMiner* Miner = RRCheats::FindPlayerMiner(World);
 			const int32 Id = Args.Num() > 0 ? FCString::Atoi(*Args[0]) : 0;
-			FIntPoint Direction;
-			TArray<FIntPoint> Cells;
-			if (!Grid || !Miner || !FindCorridor(Grid, Id, Direction, Cells))
+			const float Amount = Args.Num() > 1 ? FCString::Atof(*Args[1]) : 25.f;
+			const FRRGridBlackBox* BlackBox = Grid ? Grid->GetBlackBox(Id) : nullptr;
+			if (!BlackBox || BlackBox->bOpened)
 			{
-				UE_LOG(LogRogueRigs, Warning, TEXT("rr.BlackBox.Reach: refused (no grid, no miner, no black box %d or no way out)."), Id);
+				UE_LOG(LogRogueRigs, Warning, TEXT("rr.BlackBox.Damage: refused (no grid, no black box %d or already destroyed)."), Id);
 				return;
 			}
-			for (const FIntPoint& Cell : Cells)
-			{
-				Grid->DestroyCell(Cell, ERRTerrainDamageSource::Drone);
-			}
-			// Miner in the first corridor cell, between its two lanes, the capsule touching the wreck face.
-			const FIntPoint Min = Grid->GetBlackBox(Id)->MinCell;
-			const FVector Center = Grid->GetBlackBoxCenter(Id);
-			const double Half = Grid->GetCellSize();
-			const double Radius = Miner->GetCapsuleComponent() ? Miner->GetCapsuleComponent()->GetScaledCapsuleRadius() : 30.0;
-			const FVector Dir(Direction.X, Direction.Y, 0.0);
-			const FVector Destination = Center + Dir * (Half + Radius + 1.0);
-			Miner->SetActorLocation(FVector(Destination.X, Destination.Y, Miner->GetActorLocation().Z), false, nullptr, ETeleportType::TeleportPhysics);
-			Miner->SetActorRotation(FRotator(0.f, (-Dir).Rotation().Yaw, 0.f));
-			UE_LOG(LogRogueRigs, Log, TEXT("rr.BlackBox.Reach: %d rock cell(s) cleared toward (%d, %d), miner against black box %d at (%d, %d)."), Cells.Num(),
-				Direction.X, Direction.Y, Id, Min.X, Min.Y);
+			const bool bDestroyed = Grid->DamageBlackBox(Id, Amount, ERRTerrainDamageSource::Shot);
+			UE_LOG(LogRogueRigs, Log, TEXT("rr.BlackBox.Damage: black box %d took %.0f, health %.0f / %.0f%s."), Id, Amount, Grid->GetBlackBox(Id)->Health,
+				Grid->GetBlackBox(Id)->MaxHealth, bDestroyed ? TEXT(", destroyed") : TEXT(""));
 		}),
 		ECVF_Cheat);
 }

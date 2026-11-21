@@ -1,12 +1,14 @@
-// Rogue Rigs - arena grid, black boxes (task-558, objective-variants): the level's secondary objective choice, placement deep in
-// rock at build, display actors, opening by dig or explosion and the data chip.
+// Rogue Rigs - arena grid, black boxes (task-558, rules of task-577, objective-variants): the level's secondary objective choice,
+// placement at build, display actors, health lowered by shots and explosions, destruction (count, debris, data chip).
 
 #include "Grid/RRArenaGrid.h"
 
 #include "Grid/RRGridItemPlacement.h"
 #include "RogueRigs.h"
 #include "Engine/GameInstance.h"
+#include "Damage/RRDamageNumberSubsystem.h"
 #include "Engine/World.h"
+#include "Explosions/RRExplosionSubsystem.h"
 #include "HAL/IConsoleManager.h"
 #include "Misc/CommandLine.h"
 #include "Misc/Crc.h"
@@ -197,6 +199,8 @@ void ARRArenaGrid::PlaceBlackBoxes()
 				FRRGridBlackBox& BlackBox = BlackBoxes.AddDefaulted_GetRef();
 				BlackBox.MinCell = Candidate.MinCell;
 				BlackBox.BurialDepth = Candidate.Depth;
+				BlackBox.MaxHealth = FMath::Max(Row.Health, 1.f);
+				BlackBox.Health = BlackBox.MaxHealth;
 				for (int32 DY = 0; DY < 2; ++DY)
 				{
 					for (int32 DX = 0; DX < 2; ++DX)
@@ -261,16 +265,78 @@ void ARRArenaGrid::DestroyBlackBoxActors()
 	BlackBoxActors.Reset();
 }
 
-bool ARRArenaGrid::OpenBlackBox(int32 BlackBoxId, ERRTerrainDamageSource Source)
+bool ARRArenaGrid::DamageBlackBox(int32 BlackBoxId, float Damage, ERRTerrainDamageSource Source)
+{
+	if (Damage <= 0.f || !BlackBoxes.IsValidIndex(BlackBoxId) || BlackBoxes[BlackBoxId].bOpened)
+	{
+		return false;
+	}
+	FRRGridBlackBox& BlackBox = BlackBoxes[BlackBoxId];
+	const float Applied = FMath::Min(Damage, BlackBox.Health);
+	BlackBox.Health -= Applied;
+	const bool bDestroyed = BlackBox.Health <= UE_KINDA_SMALL_NUMBER;
+	UE_LOG(LogRogueRigs, Verbose, TEXT("ARRArenaGrid: black box %d hit by %s for %.1f, health %.1f / %.1f."), BlackBoxId, *UEnum::GetValueAsString(Source), Damage,
+		BlackBox.Health, BlackBox.MaxHealth);
+
+	// Every hit shows (damage-numbers): the number of the hit above the wreck, as on the robots; the actor flashes and shows its bar.
+	ARRBlackBox* Actor = GetBlackBoxActor(BlackBoxId);
+	if (UWorld* World = GetWorld())
+	{
+		if (URRDamageNumberSubsystem* Numbers = World->GetSubsystem<URRDamageNumberSubsystem>())
+		{
+			Numbers->AddHit(Actor, Damage, false, GetBlackBoxCenter(BlackBoxId) + GetActorUpVector() * BlackBoxDamageNumberHeight);
+		}
+	}
+	if (Actor)
+	{
+		Actor->NotifyDamaged(Damage, FMath::Max(BlackBox.Health, 0.f), BlackBox.MaxHealth);
+	}
+	return bDestroyed && DestroyBlackBox(BlackBoxId, Source);
+}
+
+int32 ARRArenaGrid::DamageBlackBoxesInRadius(FVector Center, float Radius, float Damage, ERRTerrainDamageSource Source)
+{
+	if (Damage <= 0.f || Radius < 0.f)
+	{
+		return 0;
+	}
+	const float RadiusSquared = FMath::Square(Radius);
+	int32 Hit = 0;
+	for (int32 BlackBoxId = 0; BlackBoxId < BlackBoxes.Num(); ++BlackBoxId)
+	{
+		if (BlackBoxes[BlackBoxId].bOpened)
+		{
+			continue;
+		}
+		// Same reach as the terrain: a cell centre of the 2 x 2 within the 2D radius; the box takes the damage once.
+		const FIntPoint Min = BlackBoxes[BlackBoxId].MinCell;
+		bool bInside = false;
+		for (int32 Index = 0; Index < 4 && !bInside; ++Index)
+		{
+			const FIntPoint Cell = Min + FIntPoint(Index % 2, Index / 2);
+			bInside = FVector::DistSquared2D(GetCellCenter(Cell.X, Cell.Y), Center) <= RadiusSquared;
+		}
+		if (bInside)
+		{
+			++Hit;
+			DamageBlackBox(BlackBoxId, Damage, Source);
+		}
+	}
+	return Hit;
+}
+
+bool ARRArenaGrid::DestroyBlackBox(int32 BlackBoxId, ERRTerrainDamageSource Source)
 {
 	if (!BlackBoxes.IsValidIndex(BlackBoxId) || BlackBoxes[BlackBoxId].bOpened)
 	{
 		return false;
 	}
 	BlackBoxes[BlackBoxId].bOpened = true;
+	BlackBoxes[BlackBoxId].Health = 0.f;
 	const FIntPoint Min = BlackBoxes[BlackBoxId].MinCell;
 
 	// The 4 cells become floor (OnCellDestroyed per cell: flow field, minimap, run log, rock pieces around).
+	TArray<FRRExplosionBrokenBlock> Broken;
 	for (int32 DY = 0; DY < 2; ++DY)
 	{
 		for (int32 DX = 0; DX < 2; ++DX)
@@ -282,19 +348,27 @@ bool ARRArenaGrid::OpenBlackBox(int32 BlackBoxId, ERRTerrainDamageSource Source)
 			}
 			CellBlackBoxId[GetCellIndex(Cell)] = INDEX_NONE;
 			DestroySingleCell(Cell, Source);
+			Broken.Add({ Cell, ERRCellType::BlackBox });
 		}
 	}
 
-	// One data chip (the big XP chip) whose pickup counts for the objective; under the extractor it appears at rest.
+	UWorld* World = GetWorld();
+	// It breaks apart without exploding (no damage): Rig teal pieces thrown from its centre (the block debris effect).
+	if (URRExplosionSubsystem* Explosions = World && World->IsGameWorld() ? World->GetSubsystem<URRExplosionSubsystem>() : nullptr)
+	{
+		Explosions->PlayBlockDebris(GetBlackBoxCenter(BlackBoxId), *this, Broken, BlackBoxDebrisPerCell);
+	}
+
+	// One data chip (the big XP chip) as a reward, not counted itself; under the extractor it appears at rest.
 	FRRSecondaryObjectiveRow Row;
 	const float ChipXP = URRSecondaryObjectiveSubsystem::GetRow(ERRSecondaryObjectiveType::BlackBoxes, Row) ? FMath::Max(Row.ChipXP, 0.f) : 0.f;
 	bool bChipRequested = false;
-	if (UWorld* World = GetWorld(); World && BlackBoxChipClass)
+	if (World && BlackBoxChipClass)
 	{
 		if (URRPickupSubsystem* Pickups = World->GetSubsystem<URRPickupSubsystem>())
 		{
 			const FVector Location = GetBlackBoxCenter(BlackBoxId) + GetActorUpVector() * BlackBoxChipHeight;
-			Pickups->RequestObjectiveXPChip(BlackBoxChipClass, Location, ChipXP, static_cast<uint8>(ERRSecondaryObjectiveType::BlackBoxes),
+			Pickups->RequestObjectiveXPChip(BlackBoxChipClass, Location, ChipXP, static_cast<uint8>(ERRSecondaryObjectiveType::None),
 				Source == ERRTerrainDamageSource::Extractor);
 			bChipRequested = true;
 		}
@@ -302,9 +376,20 @@ bool ARRArenaGrid::OpenBlackBox(int32 BlackBoxId, ERRTerrainDamageSource Source)
 
 	if (ARRBlackBox* Actor = GetBlackBoxActor(BlackBoxId))
 	{
-		Actor->Open();
+		Actor->Break();
 	}
-	UE_LOG(LogRogueRigs, Log, TEXT("ARRArenaGrid: black box %d at (%d, %d) opened by %s, data chip %s (%.0f XP) (%d/%d opened)."), BlackBoxId, Min.X, Min.Y,
-		*UEnum::GetValueAsString(Source), bChipRequested ? TEXT("popped") : TEXT("not popped"), ChipXP, GetOpenedBlackBoxCount(), BlackBoxes.Num());
+
+	// The destruction counts (objective-variants, task-577); the extractor removing it at the landing does not.
+	const bool bCounts = Source != ERRTerrainDamageSource::Extractor;
+	UE_LOG(LogRogueRigs, Log, TEXT("ARRArenaGrid: black box %d at (%d, %d) destroyed by %s%s, data chip %s (%.0f XP) (%d/%d destroyed)."), BlackBoxId, Min.X, Min.Y,
+		*UEnum::GetValueAsString(Source), bCounts ? TEXT("") : TEXT(", not counted"), bChipRequested ? TEXT("popped") : TEXT("not popped"), ChipXP,
+		GetOpenedBlackBoxCount(), BlackBoxes.Num());
+	if (bCounts && World)
+	{
+		if (URRSecondaryObjectiveSubsystem* Objective = World->GetSubsystem<URRSecondaryObjectiveSubsystem>())
+		{
+			Objective->ReportItemDone(ERRSecondaryObjectiveType::BlackBoxes);
+		}
+	}
 	return true;
 }

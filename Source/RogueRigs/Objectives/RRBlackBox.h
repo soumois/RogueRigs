@@ -1,5 +1,5 @@
-// Rogue Rigs - black box wreck display actor (task-558): the 2 x 2 Rig wreck mesh buried in rock over the grid black box cells,
-// removed when the black box opens.
+// Rogue Rigs - black box wreck display actor (task-558, rules of task-577): the 2 x 2 Rig wreck mesh over the grid black box
+// cells, its hit feedback (white flash, small health bar) and its break-apart when destroyed.
 
 #pragma once
 
@@ -7,13 +7,20 @@
 #include "GameFramework/Actor.h"
 #include "RRBlackBox.generated.h"
 
+class UMaterialInstanceDynamic;
 class UStaticMeshComponent;
+class UWidgetComponent;
 
 /**
- * Display of one black box (objective-variants, task-558): a Rig wreck buried in a rock mass, its top showing above the rock
- * top. The black box itself is four BlackBox cells of ARRArenaGrid (collision, dig, opening); the grid spawns one of these per
- * black box at build, on the floor top at the centre of the 2 x 2 cells, and calls Open when the drone digs it out or an
- * explosion frees it (the grid pops the data chip). No collision of its own, no tick, no blob shadow (it stands inside rock).
+ * Display of one black box (objective-variants, task-577): a Rig wreck the player destroys with shots and explosions. The black
+ * box itself is four BlackBox cells of ARRArenaGrid (collision, health, destruction); the grid spawns one of these per black box at
+ * build, on the floor top at the centre of the 2 x 2 cells, calls NotifyDamaged on every hit (the grid shows the damage number) and
+ * Break when its health reaches 0 (the grid plays the debris, pops the data chip and counts). No collision of its own, no blob shadow.
+ * Hit flash: every Body material slot gets a dynamic instance at the first hit; for FlashSeconds the vector parameter
+ * FlashColorParameter is set to FlashColor and the scalar FlashStrengthParameter to FlashStrength (M_ArmoredCrate EmissiveColor /
+ * EmissiveStrength), then each slot's own values come back. A slot material without those parameters does not flash.
+ * Health bar: HealthBar, a screen-space widget component (URRWorldHealthBarWidget, no asset) HealthBarHeight above the floor top,
+ * hidden until the first hit, then showing health / max health.
  * Look in the Blueprint subclass (BP_BlackBox): mesh materials, the blinking white beacon of secondary objective items.
  */
 UCLASS(Blueprintable)
@@ -30,30 +37,106 @@ public:
 
 	void SetBlackBoxId(int32 InBlackBoxId) { BlackBoxId = InBlackBoxId; }
 
-	/** True once Open ran. */
+	/** True once Break ran. */
 	UFUNCTION(BlueprintPure, Category = "Black Box")
-	bool IsOpened() const { return bOpened; }
+	bool IsBroken() const { return bBroken; }
 
 	/**
-	 * Called by the grid when the black box opened (dug out or freed by an explosion; the data chip pops from the grid). Native:
-	 * hides the actor and destroys it after DestroyDelay. A Blueprint override may play an effect first and must call the parent.
+	 * Called by the grid on every hit (task-577) with the health left after it. Native: starts the white flash, shows the health
+	 * bar and sets its fraction. A Blueprint override may add an effect and must call the parent.
 	 */
 	UFUNCTION(BlueprintNativeEvent, Category = "Black Box")
-	void Open();
+	void NotifyDamaged(float Damage, float HealthLeft, float MaxHealth);
+
+	/**
+	 * Called by the grid when the black box is destroyed (health 0, or the extractor; the grid plays the debris and pops the data
+	 * chip). Native: hides the actor and its bar and destroys it after DestroyDelay. A Blueprint override may play an effect first
+	 * and must call the parent.
+	 */
+	UFUNCTION(BlueprintNativeEvent, Category = "Black Box")
+	void Break();
+
+	/** True while the hit flash shows. */
+	bool IsFlashing() const { return bFlashing; }
+
+	/** Health bar fraction shown (1 before any hit). */
+	float GetHealthBarFraction() const { return HealthBarFraction; }
+
+	/** True once the health bar was shown (after the first hit, until Break). */
+	bool IsHealthBarShown() const { return bHealthBarShown && !bBroken; }
+
+	/** Ends the hit flash now (the timer does it after FlashSeconds; tests). */
+	void EndFlash();
 
 	UStaticMeshComponent* GetBody() const { return Body; }
+	UWidgetComponent* GetHealthBar() const { return HealthBar; }
 
 protected:
-	virtual void Open_Implementation();
+	virtual void NotifyDamaged_Implementation(float Damage, float HealthLeft, float MaxHealth);
+	virtual void Break_Implementation();
+	virtual void BeginPlay() override;
+	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 
-	/** Wreck mesh (SM_BlackBoxWreck, bottom-centre pivot, 196 cm high: its top shows above the 153 cm rock top), no collision. */
+	/** Wreck mesh (SM_BlackBoxWreck, bottom-centre pivot), no collision. */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Black Box")
 	TObjectPtr<UStaticMeshComponent> Body;
 
-	/** Seconds the hidden actor lives after Open (lets a Blueprint effect finish). */
+	/** Small health bar above the wreck (screen space), hidden until the first hit. */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Black Box")
+	TObjectPtr<UWidgetComponent> HealthBar;
+
+	/** Seconds the hidden actor lives after Break (lets a Blueprint effect finish). */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Black Box", meta = (ClampMin = "0"))
 	float DestroyDelay = 2.f;
 
+	/** Seconds the white hit flash lasts after each hit. */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Black Box|Hit Flash", meta = (ClampMin = "0.01", Units = "s"))
+	float FlashSeconds = 0.08f;
+
+	/** Emissive colour of the flash. */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Black Box|Hit Flash")
+	FLinearColor FlashColor = FLinearColor::White;
+
+	/** Emissive strength of the flash. */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Black Box|Hit Flash", meta = (ClampMin = "0"))
+	float FlashStrength = 4.f;
+
+	/** Vector parameter of the slot materials set to FlashColor during the flash. */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Black Box|Hit Flash")
+	FName FlashColorParameter = TEXT("EmissiveColor");
+
+	/** Scalar parameter of the slot materials set to FlashStrength during the flash. */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Black Box|Hit Flash")
+	FName FlashStrengthParameter = TEXT("EmissiveStrength");
+
+	/** Height of the health bar above the floor top (above the wreck top). */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Black Box|Health Bar", meta = (ClampMin = "0", Units = "cm"))
+	float HealthBarHeight = 210.f;
+
+	/** Size of the health bar on screen, in slate units. */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Black Box|Health Bar")
+	FVector2D HealthBarSize = FVector2D(72.0, 10.0);
+
 	int32 BlackBoxId = INDEX_NONE;
-	bool bOpened = false;
+	bool bBroken = false;
+
+private:
+	/** Creates the per-slot dynamic instances and records their own flash parameter values (once). */
+	void EnsureFlashMaterials();
+	void SetFlash(bool bOn);
+
+	struct FFlashSlot
+	{
+		TWeakObjectPtr<UMaterialInstanceDynamic> Material;
+		FLinearColor Color = FLinearColor::Black;
+		float Strength = 0.f;
+		bool bHasColor = false;
+		bool bHasStrength = false;
+	};
+	TArray<FFlashSlot> FlashSlots;
+	bool bFlashMaterialsReady = false;
+	bool bFlashing = false;
+	float HealthBarFraction = 1.f;
+	bool bHealthBarShown = false;
+	FTimerHandle FlashTimer;
 };

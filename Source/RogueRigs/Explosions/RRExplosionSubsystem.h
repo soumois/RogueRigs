@@ -38,7 +38,7 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FRROnExplosionSignature, FVector, C
  * The single path of every explosion (sys-explosions). QueueExplosion never explodes in the caller's call stack: it adds
  * the explosion to a FIFO queue resolved in Tick, one explosion (link) per tick at most, and at least ChainDelay seconds
  * (world time) after the previous one. Each source object explodes once: a source already queued or exploded is refused.
- * An explosion, in order: destroys every block whose cell center is within the 2D radius (grid QueueDestroyCellsInRadius,
+ * An explosion, in order: damages the black boxes in its radius by the row Damage (grid DamageBlackBoxesInRadius, task-577); destroys every block whose cell center is within the 2D radius (grid QueueDestroyCellsInRadius,
  * source from the row: barrels at once, the other blocks nearest first under the grid's per-frame budget, task-121-01); applies URRGE_DamageExplosion once to every actor whose ASC owns a URRHealthAttributeSet and whose
  * location is within the 2D radius (the row's MinerDamage to an ARRMiner, its Damage to any other character, task-294-01);
  * spawns the row's FX class; plays ExplosionShakeClass at the centre (task-418-01: URRCameraShakeLibrary::PlayCameraShakeAtLocation,
@@ -145,6 +145,13 @@ public:
 
 	/** Particles per broken block while the total stays under WallDebrisMaxParticles. */
 	int32 GetWallDebrisParticlesPerBlock() const { return WallDebrisParticlesPerBlock; }
+
+	/**
+	 * One block debris effect at Center for Blocks (task-577): the wall debris effect, its particles thrown away from Center, at most
+	 * WallDebrisMaxParticles, ParticlesPerBlock per block (<= 0 = WallDebrisParticlesPerBlock). Used by explosions and by a black box
+	 * breaking apart. Nothing when Blocks is empty, without a system or when the pool is full.
+	 */
+	void PlayBlockDebris(const FVector& Center, const ARRArenaGrid& CurrentGrid, const TArray<FRRExplosionBrokenBlock>& Blocks, int32 ParticlesPerBlock = 0);
 
 	/** The last wall debris request sent to the effect in this world (tests, debug). */
 	const FRRWallDebrisRequest& GetLastWallDebrisRequest() const { return LastWallDebrisRequest; }

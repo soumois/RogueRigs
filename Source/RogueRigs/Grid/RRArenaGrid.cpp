@@ -955,8 +955,8 @@ float ARRArenaGrid::GetBlockMaxHealth(ERRCellType Type) const
 	case ERRCellType::Barrel:     return BarrelHealth;
 	// Armored crates take no terrain damage (ApplyTerrainDamage refuses them); 1 marks a standing block.
 	case ERRCellType::ArmoredCrate: return 1.f;
-	// Black boxes (task-558): dug like an ore deposit, the 4 cells as one.
-	case ERRCellType::BlackBox:   return BlackBoxHealth;
+	// Black boxes (task-577): their health is per box (FRRGridBlackBox::Health); 1 marks a standing block.
+	case ERRCellType::BlackBox:   return 1.f;
 	default:                      return 0.f;
 	}
 }
@@ -2393,25 +2393,6 @@ int32 ARRArenaGrid::GetDepositCells(FIntPoint Cell, TArray<FIntPoint>& OutCells)
 	{
 		return 0;
 	}
-	// A black box (task-558) is dug as one, like a deposit: its standing cells, Cell first.
-	const int32 BlackBoxId = GetBlackBoxId(Cell);
-	if (BlackBoxId != INDEX_NONE)
-	{
-		OutCells.Add(Cell);
-		const FIntPoint Min = BlackBoxes[BlackBoxId].MinCell;
-		for (int32 DY = 0; DY < 2; ++DY)
-		{
-			for (int32 DX = 0; DX < 2; ++DX)
-			{
-				const FIntPoint Member = Min + FIntPoint(DX, DY);
-				if (Member != Cell && GetBlackBoxId(Member) == BlackBoxId)
-				{
-					OutCells.Add(Member);
-				}
-			}
-		}
-		return OutCells.Num();
-	}
 	const int32 DepositId = GetDepositId(Cell);
 	if (DepositId == INDEX_NONE)
 	{
@@ -2559,9 +2540,10 @@ float ARRArenaGrid::GetCellHealth(FIntPoint Cell) const
 bool ARRArenaGrid::ApplyTerrainDamage(FIntPoint Cell, float Amount, ERRTerrainDamageSource Source)
 {
 	// A fusing barrel ignores every damage until it explodes.
-	// An armored crate (task-557) takes no terrain damage: only an explosion opens it (DestroyCell).
+	// An armored crate (task-557) takes no terrain damage: only an explosion opens it (DestroyCell). A black box (task-577) has its
+	// own health, lowered by shots and explosions (DamageBlackBox): the drone no longer digs it.
 	if (Amount <= 0.f || !IsBlockCell(Cell) || !CellHealth.IsValidIndex(GetCellIndex(Cell)) || BarrelFuses.Contains(Cell)
-		|| GetCellType(Cell) == ERRCellType::ArmoredCrate)
+		|| GetCellType(Cell) == ERRCellType::ArmoredCrate || GetCellType(Cell) == ERRCellType::BlackBox)
 	{
 		return false;
 	}
@@ -2699,10 +2681,10 @@ bool ARRArenaGrid::DestroyCell(FIntPoint Cell, ERRTerrainDamageSource Source)
 	{
 		return BreaksDepositWhole(Source) && OpenArmoredCrate(GetArmoredCrateId(Cell), Source);
 	}
-	// Black box (task-558): any destruction (the drone dig at 0, an explosion, the extractor) opens it whole.
+	// Black box (task-577): destroyed by its own health (DamageBlackBox: shots, explosions); here only the extractor removes it whole.
 	if (GetCellType(Cell) == ERRCellType::BlackBox)
 	{
-		return OpenBlackBox(GetBlackBoxId(Cell), Source);
+		return Source == ERRTerrainDamageSource::Extractor && DestroyBlackBox(GetBlackBoxId(Cell), Source);
 	}
 
 	TArray<FIntPoint> DepositCells;
@@ -2836,7 +2818,7 @@ bool ARRArenaGrid::DestroySingleCell(FIntPoint Cell, ERRTerrainDamageSource Sour
 	else
 	{
 		// Outside a deposit: one bundle per broken block whatever the source (start zone included: no protection, ore-blocks).
-		// An armored crate or black box cell drops nothing itself: OpenArmoredCrate pops the crate's Duskite, OpenBlackBox the data chip.
+		// An armored crate or black box cell drops nothing itself: OpenArmoredCrate pops the crate's Duskite, DestroyBlackBox the data chip.
 		if (Type != ERRCellType::ArmoredCrate && Type != ERRCellType::BlackBox)
 		{
 			SpawnPickups(Cell, Type, DestroyDropCount, ChunkValue, HealValue, bExtractor);
@@ -2941,6 +2923,11 @@ FIntPoint ARRArenaGrid::GetCellFromHit(const FHitResult& Hit) const
 
 bool ARRArenaGrid::ApplyShotDamage(FIntPoint Cell, float Damage)
 {
+	// Black box (task-577): the shot lowers the health of the whole box.
+	if (GetCellType(Cell) == ERRCellType::BlackBox)
+	{
+		return DamageBlackBox(GetBlackBoxId(Cell), Damage, ERRTerrainDamageSource::Shot);
+	}
 	if (Damage <= 0.f || GetCellType(Cell) != ERRCellType::Barrel || !CellShotHealth.IsValidIndex(GetCellIndex(Cell)) || BarrelFuses.Contains(Cell))
 	{
 		return false;
@@ -3351,6 +3338,11 @@ int32 ARRArenaGrid::QueueDestroyCellsInRadius(FVector Center, float Radius, ERRT
 		if (GetCellType(Cell) == ERRCellType::Barrel)
 		{
 			Barrels.Add(Cell);
+			continue;
+		}
+		// Black boxes take the explosion's damage instead (DamageBlackBoxesInRadius, task-577): never queued, no wall debris.
+		if (GetCellType(Cell) == ERRCellType::BlackBox)
+		{
 			continue;
 		}
 		if (OutBrokenBlocks)

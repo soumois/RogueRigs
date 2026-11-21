@@ -31,9 +31,9 @@ enum class ERRCellType : uint8
 	 */
 	ArmoredCrate,
 	/**
-	 * One cell of a 2 x 2 black box (task-558, objective-variants): a Rig wreck placed at build on layout rock deep inside a rock
-	 * mass, never in a layout file. The drone digs it like a deposit (its 4 cells as one, BlackBoxHealth); any destruction opens
-	 * the whole black box and pops its data chip.
+	 * One cell of a 2 x 2 black box (task-558, rules of task-577, objective-variants): a Rig wreck placed at build, never in a
+	 * layout file. The drone does not dig it; shots and explosions lower the health of the whole box (ARRArenaGrid::DamageBlackBox)
+	 * and at 0 it breaks apart, counts and pops its data chip.
 	 */
 	BlackBox
 };

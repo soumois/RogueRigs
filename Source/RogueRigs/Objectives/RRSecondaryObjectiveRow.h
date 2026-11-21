@@ -50,4 +50,8 @@ struct ROGUERIGS_API FRRSecondaryObjectiveRow : public FTableRowBase
 	/** Black boxes (task-558): rock cells all around the 2 x 2 wreck at placement, so it lies at least this deep inside a rock mass (3). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Secondary Objective", meta = (ClampMin = "0"))
 	int32 BurialDepth = 0;
+
+	/** Black boxes (task-577): health of one black box, lowered by shots and explosions; it breaks apart at 0 (150, owner 2026-11-20). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Secondary Objective", meta = (ClampMin = "0"))
+	float Health = 0.f;
 };

@@ -1,5 +1,6 @@
-// Rogue Rigs - automation tests of the black boxes (task-558): placement deep in rock on the 4 level layouts, the 2 s dig of the
-// 4 cells as one, explosion freeing, the data chip (big XP chip, row ChipXP) and the counter on its pickup.
+// Rogue Rigs - automation tests of the black boxes (task-558, rules of task-577): placement on the 4 level layouts, health lowered
+// by shots and explosions (row Health), hit feedback (damage number, flash, health bar), destruction that counts, the data chip
+// (big XP chip, row ChipXP) as a reward, no drone dig.
 
 #include "Misc/AutomationTest.h"
 
@@ -9,6 +10,7 @@
 #include "EngineUtils.h"
 #include "GameFramework/PlayerController.h"
 #include "Grid/RRArenaGrid.h"
+#include "Damage/RRDamageNumberSubsystem.h"
 #include "Objectives/RRBlackBox.h"
 #include "Objectives/RRSecondaryObjectiveSubsystem.h"
 #include "Pickups/RRPickup.h"
@@ -56,18 +58,38 @@ namespace RRBlackBoxTests
 		return Type == ERRCellType::Rock || Type == ERRCellType::Ore || Type == ERRCellType::HealOre || Type == ERRCellType::SpecialOre;
 	}
 
-	/** Live data chips of the black boxes (pickups counting for BlackBoxes). */
-	TArray<ARRPickup*> FindChips(UWorld* World)
+	/** Live data chips of the black boxes: big XP chips of the grid's chip class carrying the row ChipXP (a reward, never counted itself). */
+	TArray<ARRPickup*> FindChips(UWorld* World, const ARRArenaGrid* Grid, float ChipXP)
 	{
 		TArray<ARRPickup*> Chips;
 		for (TActorIterator<ARRPickup> It(World); It; ++It)
 		{
-			if (!URRActorPoolSubsystem::IsPooledIdle(*It) && It->GetSecondaryObjectiveItem() == static_cast<uint8>(ERRSecondaryObjectiveType::BlackBoxes))
+			if (!URRActorPoolSubsystem::IsPooledIdle(*It) && It->GetClass() == Grid->GetBlackBoxChipClass() && FMath::IsNearlyEqual(It->GetXPAmount(), ChipXP))
 			{
 				Chips.Add(*It);
 			}
 		}
 		return Chips;
+	}
+
+	bool IsStanding(const ARRArenaGrid* Grid, FIntPoint Min)
+	{
+		bool bStanding = true;
+		for (int32 Index = 0; Index < 4; ++Index)
+		{
+			bStanding &= Grid->GetCellType(Min + FIntPoint(Index % 2, Index / 2)) == ERRCellType::BlackBox;
+		}
+		return bStanding;
+	}
+
+	bool IsFloor(const ARRArenaGrid* Grid, FIntPoint Min)
+	{
+		bool bFloor = true;
+		for (int32 Index = 0; Index < 4; ++Index)
+		{
+			bFloor &= Grid->GetCellType(Min + FIntPoint(Index % 2, Index / 2)) == ERRCellType::Floor;
+		}
+		return bFloor;
 	}
 }
 
@@ -136,7 +158,8 @@ bool FRRBlackBoxPlacementTest::RunTest(const FString& Parameters)
 			}
 			TestTrue(*FString::Printf(TEXT("%s black box %d: 2 x 2 black box cells"), Layout, Id), bCells);
 			TestTrue(*FString::Printf(TEXT("%s black box %d: at least %d cells of rock all around (depth %d)"), Layout, Id, Row.BurialDepth, Depth), bBuried && Depth >= Row.BurialDepth);
-			TestTrue(*FString::Printf(TEXT("%s black box %d: the drone can dig it"), Layout, Id), Grid->IsDiggableCell(Min));
+			TestFalse(*FString::Printf(TEXT("%s black box %d: the drone does not dig it"), Layout, Id), Grid->IsDiggableCell(Min));
+			TestEqual(*FString::Printf(TEXT("%s black box %d: health (row Health)"), Layout, Id), Grid->GetBlackBox(Id)->Health, Row.Health);
 			TestNotNull(*FString::Printf(TEXT("%s black box %d: display actor"), Layout, Id), Grid->GetBlackBoxActor(Id));
 			Report += FString::Printf(TEXT(" (%d, %d) depth %d;"), Min.X, Min.Y, Depth);
 		}
@@ -165,10 +188,10 @@ bool FRRBlackBoxPlacementTest::RunTest(const FString& Parameters)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRRBlackBoxDigTest, "RogueRigs.BlackBox.Dig",
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRRBlackBoxShotsTest, "RogueRigs.BlackBox.Shots",
 	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FRRBlackBoxDigTest::RunTest(const FString& Parameters)
+bool FRRBlackBoxShotsTest::RunTest(const FString& Parameters)
 {
 	using namespace RRBlackBoxTests;
 
@@ -177,72 +200,80 @@ bool FRRBlackBoxDigTest::RunTest(const FString& Parameters)
 	ARRArenaGrid* Grid = SpawnLevelGrid(*this, TestWorld, FineLayoutName);
 	URRSecondaryObjectiveSubsystem* Objective = TestWorld.Get()->GetSubsystem<URRSecondaryObjectiveSubsystem>();
 	if (!Grid || !TestNotNull(TEXT("objective"), Objective) || !URRSecondaryObjectiveSubsystem::GetRow(ERRSecondaryObjectiveType::BlackBoxes, Row)
-		|| !TestTrue(TEXT("black boxes placed"), Grid->GetBlackBoxCount() >= Row.TargetCount))
+		|| !TestTrue(TEXT("black boxes placed"), Grid->GetBlackBoxCount() >= Row.TargetCount) || !TestEqual(TEXT("row Health"), Row.Health, 150.f))
 	{
 		return false;
 	}
 	const FIntPoint Min = Grid->GetBlackBox(0)->MinCell;
-
-	// The drone expands a dug cell to the whole black box (as a deposit): 4 cells.
-	TArray<FIntPoint> Targets;
-	TestEqual(TEXT("dig targets: the 4 cells"), Grid->GetDepositCells(Min + FIntPoint(1, 0), Targets), 4);
-	TestFalse(TEXT("shots do not damage it"), Grid->ApplyShotDamage(Min, 100.f));
-
-	// Dig frame by frame as the drone does (every target takes DeltaSeconds per tick at mining speed 1).
-	int32 Frames = 0;
-	while (!Grid->GetBlackBox(0)->bOpened && Frames < 600)
+	ARRBlackBox* Actor = Grid->GetBlackBoxActor(0);
+	if (!TestNotNull(TEXT("display actor"), Actor))
 	{
-		++Frames;
-		Grid->GetDepositCells(Min, Targets);
-		for (const FIntPoint& Cell : Targets)
-		{
-			Grid->ApplyTerrainDamage(Cell, FrameSeconds, ERRTerrainDamageSource::Drone);
-		}
+		return false;
 	}
-	const int32 Expected = FMath::RoundToInt32(FGridAccess::BlackBoxHealthOf(Grid) / FrameSeconds);
-	TestTrue(*FString::Printf(TEXT("dug out in %d frames (expected %d +- 1, %.1f s)"), Frames, Expected, FGridAccess::BlackBoxHealthOf(Grid)), FMath::Abs(Frames - Expected) <= 1);
-	for (int32 DY = 0; DY < 2; ++DY)
+	TestFalse(TEXT("no health bar before the first hit"), Actor->IsHealthBarShown());
+
+	// The drone no longer digs it: no dig target, no terrain damage.
+	TestFalse(TEXT("not diggable"), Grid->IsDiggableCell(Min));
+	TestFalse(TEXT("drone damage refused"), Grid->ApplyTerrainDamage(Min, 100.f, ERRTerrainDamageSource::Drone));
+	TestFalse(TEXT("drone destruction refused"), Grid->DestroyCell(Min, ERRTerrainDamageSource::Drone));
+	TestEqual(TEXT("health untouched by the drone"), Grid->GetBlackBox(0)->Health, Row.Health);
+
+	// A shot on any of its cells lowers the health of the whole box and shows the hit.
+	URRDamageNumberSubsystem* Numbers = TestWorld.Get()->GetSubsystem<URRDamageNumberSubsystem>();
+	const int32 NumbersBefore = Numbers ? Numbers->GetPendingCount() + Numbers->GetTotalPushedCount() : 0;
+	TestFalse(TEXT("first shot does not destroy it"), Grid->ApplyShotDamage(Min + FIntPoint(1, 1), 25.f));
+	TestEqual(TEXT("health 150 - 25"), Grid->GetBlackBox(0)->Health, Row.Health - 25.f);
+	TestTrue(TEXT("white flash on"), Actor->IsFlashing());
+	TestTrue(TEXT("health bar shown after the first hit"), Actor->IsHealthBarShown());
+	TestEqual(TEXT("health bar fraction"), Actor->GetHealthBarFraction(), (Row.Health - 25.f) / Row.Health);
+	if (Numbers && Numbers->AreNumbersShown())
 	{
-		for (int32 DX = 0; DX < 2; ++DX)
-		{
-			TestEqual(TEXT("black box cell is floor"), Grid->GetCellType(Min + FIntPoint(DX, DY)), ERRCellType::Floor);
-		}
+		TestEqual(TEXT("one damage number per hit"), Numbers->GetPendingCount() + Numbers->GetTotalPushedCount(), NumbersBefore + 1);
 	}
-	const ARRBlackBox* Actor = Grid->GetBlackBoxActor(0);
-	TestTrue(TEXT("display actor opened"), !Actor || Actor->IsOpened());
-	TestEqual(TEXT("counter 0 until the chip is picked up"), Objective->GetCount(), 0);
+	Actor->EndFlash();
+	TestFalse(TEXT("flash ends"), Actor->IsFlashing());
+
+	// Shots until 0: it breaks apart at once and counts, without waiting for the chip.
+	int32 Shots = 1;
+	bool bDestroyed = false;
+	while (!bDestroyed && Shots < 100)
+	{
+		++Shots;
+		bDestroyed = Grid->ApplyShotDamage(Min, 25.f);
+	}
+	TestEqual(TEXT("destroyed by the 6th shot of 25"), Shots, 6);
+	TestTrue(TEXT("destroyed"), Grid->GetBlackBox(0)->bOpened);
+	TestTrue(TEXT("its 4 cells are floor"), IsFloor(Grid, Min));
+	TestTrue(TEXT("display actor broken"), Actor->IsBroken());
+	TestFalse(TEXT("health bar hidden once broken"), Actor->IsHealthBarShown());
+	TestEqual(TEXT("counter 1 at the destruction"), Objective->GetCount(), 1);
+	TestFalse(TEXT("a destroyed black box takes no more shots"), Grid->ApplyShotDamage(Min, 25.f));
+	TestFalse(TEXT("nor explosions"), Grid->DamageBlackBox(0, 40.f, ERRTerrainDamageSource::Kamikaze));
 	for (int32 Frame = 0; Frame < 10; ++Frame)
 	{
 		TestWorld.Tick();
 	}
-	TArray<ARRPickup*> Chips = FindChips(TestWorld.Get());
+	TArray<ARRPickup*> Chips = FindChips(TestWorld.Get(), Grid, Row.ChipXP);
 	if (!TestEqual(TEXT("one data chip popped"), Chips.Num(), 1))
 	{
 		return false;
 	}
 	TestEqual(TEXT("data chip is an XP pickup"), Chips[0]->GetPickupType(), ERRPickupType::XP);
-	TestEqual(TEXT("data chip XP (row ChipXP)"), Chips[0]->GetXPAmount(), Row.ChipXP);
-	TestTrue(TEXT("data chip is the big XP chip class"), Chips[0]->GetClass() == Grid->GetBlackBoxChipClass());
-	TestFalse(TEXT("an opened black box does not open twice"), Grid->DestroyCell(Min, ERRTerrainDamageSource::Kamikaze));
+	TestEqual(TEXT("the chip does not count itself"), Chips[0]->GetSecondaryObjectiveItem(), static_cast<uint8>(0));
 
-	// The miner picks it up: the counter goes up.
+	// Picking the chip up gives its XP and leaves the counter at 1.
 	ARRMiner* Miner = SpawnMiner(*this, TestWorld, Grid, Min);
-	if (!TestNotNull(TEXT("miner"), Miner))
+	if (!TestNotNull(TEXT("miner"), Miner) || !RRTestHarness::PossessWithPlayerController(*this, TestWorld, Miner))
 	{
 		return false;
 	}
-	// Pickups find the miner as the player 0 pawn: a player controller (no local player) possesses it.
-	if (!RRTestHarness::PossessWithPlayerController(*this, TestWorld, Miner))
-	{
-		return false;
-	}
-	for (int32 Frame = 0; Frame < 360 && Objective->GetCount() == 0; ++Frame)
+	for (int32 Frame = 0; Frame < 360 && FindChips(TestWorld.Get(), Grid, Row.ChipXP).Num() > 0; ++Frame)
 	{
 		TestWorld.Tick();
 	}
-	TestEqual(TEXT("counter 1 after the pickup"), Objective->GetCount(), 1);
-	TestEqual(TEXT("no chip left"), FindChips(TestWorld.Get()).Num(), 0);
-	AddInfo(FString::Printf(TEXT("black box (%d, %d) dug out in %d frames, chip %.0f XP, counter '%s'"), Min.X, Min.Y, Frames, Row.ChipXP,
+	TestEqual(TEXT("chip picked up"), FindChips(TestWorld.Get(), Grid, Row.ChipXP).Num(), 0);
+	TestEqual(TEXT("counter still 1 after the pickup"), Objective->GetCount(), 1);
+	AddInfo(FString::Printf(TEXT("black box (%d, %d) destroyed by %d shots of 25, chip %.0f XP, counter '%s'"), Min.X, Min.Y, Shots, Row.ChipXP,
 		*Objective->GetCounterText().ToString()));
 	return true;
 }
@@ -254,25 +285,43 @@ bool FRRBlackBoxExplosionTest::RunTest(const FString& Parameters)
 {
 	using namespace RRBlackBoxTests;
 
+	FRRSecondaryObjectiveRow Row;
 	FTestWorld TestWorld;
 	ARRArenaGrid* Grid = SpawnLevelGrid(*this, TestWorld, FineLayoutName);
-	if (!Grid || !TestTrue(TEXT("black boxes placed"), Grid->GetBlackBoxCount() >= 2))
+	URRSecondaryObjectiveSubsystem* Objective = TestWorld.Get()->GetSubsystem<URRSecondaryObjectiveSubsystem>();
+	if (!Grid || !TestNotNull(TEXT("objective"), Objective) || !URRSecondaryObjectiveSubsystem::GetRow(ERRSecondaryObjectiveType::BlackBoxes, Row)
+		|| !TestTrue(TEXT("black boxes placed"), Grid->GetBlackBoxCount() >= 2))
 	{
 		return false;
 	}
-	// An explosion whose radius reaches one cell frees the whole black box; a kamikaze frees the second.
+	// The terrain pass of an explosion leaves the black box standing: it takes the explosion's damage instead.
 	const FIntPoint Min = Grid->GetBlackBox(0)->MinCell;
 	Grid->DestroyCellsInRadius(Grid->GetCellCenter(Min.X, Min.Y), 10.f, ERRTerrainDamageSource::Barrel);
-	TestTrue(TEXT("black box 0 freed by a barrel"), Grid->GetBlackBox(0)->bOpened);
-	TestEqual(TEXT("its 4 cells are floor"), Grid->GetCellType(Min + FIntPoint(1, 1)), ERRCellType::Floor);
-	Grid->DestroyCellsInRadius(Grid->GetBlackBoxCenter(1), 50.f, ERRTerrainDamageSource::Kamikaze);
-	TestTrue(TEXT("black box 1 freed by a kamikaze"), Grid->GetBlackBox(1)->bOpened);
+	TestTrue(TEXT("terrain pass: black box 0 still standing"), IsStanding(Grid, Min) && !Grid->GetBlackBox(0)->bOpened);
+	TestEqual(TEXT("one box in the radius"), Grid->DamageBlackBoxesInRadius(Grid->GetCellCenter(Min.X, Min.Y), 10.f, 40.f, ERRTerrainDamageSource::Barrel), 1);
+	TestEqual(TEXT("health 150 - 40"), Grid->GetBlackBox(0)->Health, Row.Health - 40.f);
+	TestEqual(TEXT("black box 1 untouched"), Grid->GetBlackBox(1)->Health, Row.Health);
+	int32 Explosions = 1;
+	while (!Grid->GetBlackBox(0)->bOpened && Explosions < 20)
+	{
+		++Explosions;
+		Grid->DamageBlackBoxesInRadius(Grid->GetBlackBoxCenter(0), 50.f, 40.f, ERRTerrainDamageSource::Kamikaze);
+	}
+	TestEqual(TEXT("destroyed by the 4th explosion of 40"), Explosions, 4);
+	TestTrue(TEXT("its 4 cells are floor"), IsFloor(Grid, Min));
+	TestEqual(TEXT("counter 1"), Objective->GetCount(), 1);
+
+	// The extractor removes a black box without counting it; its chip appears at rest.
+	const FIntPoint Second = Grid->GetBlackBox(1)->MinCell;
+	TestTrue(TEXT("extractor removes black box 1"), Grid->DestroyCell(Second, ERRTerrainDamageSource::Extractor));
+	TestTrue(TEXT("its cells are floor"), IsFloor(Grid, Second));
+	TestEqual(TEXT("extractor removal not counted"), Objective->GetCount(), 1);
 	for (int32 Frame = 0; Frame < 10; ++Frame)
 	{
 		TestWorld.Tick();
 	}
-	TestEqual(TEXT("one chip per black box"), FindChips(TestWorld.Get()).Num(), 2);
-	TestEqual(TEXT("opened count"), Grid->GetOpenedBlackBoxCount(), 2);
+	TestEqual(TEXT("one chip per black box"), FindChips(TestWorld.Get(), Grid, Row.ChipXP).Num(), 2);
+	TestEqual(TEXT("destroyed count"), Grid->GetOpenedBlackBoxCount(), 2);
 	return true;
 }
 

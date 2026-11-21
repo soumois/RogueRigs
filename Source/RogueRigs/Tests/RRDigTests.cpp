@@ -1937,7 +1937,9 @@ bool FRRDigFineGridDefaultsTest::RunTest(const FString& Parameters)
 		for (int32 DX = -Reach; DX <= Reach; ++DX)
 		{
 			const FIntPoint Cell(FineRockCell.X + DX, FineRockCell.Y + DY);
-			if (Grid->IsBlockCell(Cell) && FVector::Dist2D(Grid->GetCellCenter(Cell.X, Cell.Y), Center) <= Barrel.Radius)
+			// A black box (task-577) takes the explosion's damage instead of breaking with the terrain.
+			if (Grid->IsBlockCell(Cell) && Grid->GetCellType(Cell) != ERRCellType::BlackBox
+				&& FVector::Dist2D(Grid->GetCellCenter(Cell.X, Cell.Y), Center) <= Barrel.Radius)
 			{
 				Inside.Add(Cell);
 			}

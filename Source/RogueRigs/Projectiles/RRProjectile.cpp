@@ -368,8 +368,9 @@ void ARRProjectile::OnProjectileStop(const FHitResult& ImpactResult)
 			{
 				SpawnImpactSpark(Location);
 			}
-			// Barrels are grid cells without an ASC: the grid takes the carried damage as shot damage (other blocks ignore it).
-			if (bDamagesTerrain && Grid->GetCellType(Cell) == ERRCellType::Barrel)
+			// Barrels and black boxes (task-577) are grid cells without an ASC: the grid takes the carried damage as shot damage
+			// (other blocks ignore it).
+			if (bDamagesTerrain && (Grid->GetCellType(Cell) == ERRCellType::Barrel || Grid->GetCellType(Cell) == ERRCellType::BlackBox))
 			{
 				Grid->ApplyShotDamage(Cell, GetCarriedDamage());
 			}

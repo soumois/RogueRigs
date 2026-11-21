@@ -177,6 +177,8 @@ void URRExplosionSubsystem::Explode(const FPendingExplosion& Explosion)
 	TArray<FRRExplosionBrokenBlock> BrokenBlocks;
 	if (CurrentGrid)
 	{
+		// Black boxes (task-577) take the row Damage like a robot; the terrain pass below leaves their cells standing.
+		CurrentGrid->DamageBlackBoxesInRadius(Explosion.Center, Explosion.Stats.Radius, Explosion.Stats.Damage, Explosion.Stats.TerrainSource);
 		CurrentGrid->QueueDestroyCellsInRadius(Explosion.Center, Explosion.Stats.Radius, Explosion.Stats.TerrainSource, &BrokenBlocks);
 	}
 	DamageCharacters(Explosion);
@@ -309,17 +311,23 @@ void URRExplosionSubsystem::SpawnFX(const FPendingExplosion& Explosion)
 
 void URRExplosionSubsystem::PlayWallDebris(const FPendingExplosion& Explosion, const ARRArenaGrid& CurrentGrid, const TArray<FRRExplosionBrokenBlock>& Blocks)
 {
+	PlayBlockDebris(Explosion.Center, CurrentGrid, Blocks);
+}
+
+void URRExplosionSubsystem::PlayBlockDebris(const FVector& Center, const ARRArenaGrid& CurrentGrid, const TArray<FRRExplosionBrokenBlock>& Blocks, int32 ParticlesPerBlock)
+{
 	UWorld* World = GetWorld();
 	URRNiagaraPoolSubsystem* FXPool = World ? World->GetSubsystem<URRNiagaraPoolSubsystem>() : nullptr;
 	UNiagaraSystem* System = Blocks.IsEmpty() ? nullptr : ResolveWallDebrisSystem();
-	const int32 Count = int32(FMath::Min<int64>(WallDebrisMaxParticles, int64(Blocks.Num()) * WallDebrisParticlesPerBlock));
+	const int32 PerBlock = ParticlesPerBlock > 0 ? ParticlesPerBlock : WallDebrisParticlesPerBlock;
+	const int32 Count = int32(FMath::Min<int64>(WallDebrisMaxParticles, int64(Blocks.Num()) * PerBlock));
 	if (!FXPool || !System || Count <= 0)
 	{
 		return;
 	}
 
 	FRRWallDebrisRequest& Request = LastWallDebrisRequest;
-	Request.Center = Explosion.Center;
+	Request.Center = Center;
 	Request.Positions.Reset(Count);
 	Request.Colors.Reset(Count);
 	// Blocks are sorted nearest first: an even stride keeps debris from every distance when the maximum thins them.
@@ -334,7 +342,7 @@ void URRExplosionSubsystem::PlayWallDebris(const FPendingExplosion& Explosion, c
 	}
 
 	// Null = pool full: this link of the chain shows no debris.
-	FXPool->Spawn(System, Explosion.Center, FRotator::ZeroRotator, WallDebrisPoolSize, [&Request, Count](UNiagaraComponent& Component)
+	FXPool->Spawn(System, Center, FRotator::ZeroRotator, WallDebrisPoolSize, [&Request, Count](UNiagaraComponent& Component)
 	{
 		UNiagaraDataInterfaceArrayFunctionLibrary::SetNiagaraArrayPosition(&Component, WallDebrisPositionsParameter, Request.Positions);
 		UNiagaraDataInterfaceArrayFunctionLibrary::SetNiagaraArrayColor(&Component, WallDebrisColorsParameter, Request.Colors);
