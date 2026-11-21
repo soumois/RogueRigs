@@ -187,13 +187,14 @@ bool URRUpgradeComponent::GetUpgradeValue(ERRUpgradeStat Stat, ERRUpgradeRarity 
 	return true;
 }
 
-TArray<float> URRUpgradeComponent::GetTierWeights(float Luck, ERRUpgradeSource Source) const
+TArray<float> URRUpgradeComponent::GetTierWeights(float Luck, ERRUpgradeSource Source, ERRUpgradeRarity MinTier) const
 {
 	TArray<float> Weights;
 	Weights.SetNumZeroed(TierCount);
 	const int32 SourceIndex = FMath::Clamp(static_cast<int32>(Source), 0, SourceCount - 1);
 	double Total = 0.0;
-	for (int32 Rank = 0; Rank < TierCount; ++Rank)
+	// Tiers below MinTier keep weight 0 (offer beside a new-weapon card: grey and green removed before the luck effect).
+	for (int32 Rank = FMath::Clamp(static_cast<int32>(MinTier), 0, TierCount); Rank < TierCount; ++Rank)
 	{
 		const double Growth = FMath::Max(0.0, 1.0 + static_cast<double>(LuckFactors[Rank]) * Luck);
 		const double Weight = BaseWeights[SourceIndex][Rank] * FMath::Pow(Growth, static_cast<double>(Rank));
@@ -210,9 +211,9 @@ TArray<float> URRUpgradeComponent::GetTierWeights(float Luck, ERRUpgradeSource S
 	return Weights;
 }
 
-ERRUpgradeRarity URRUpgradeComponent::DrawTier(float Luck, ERRUpgradeSource Source)
+ERRUpgradeRarity URRUpgradeComponent::DrawTier(float Luck, ERRUpgradeSource Source, ERRUpgradeRarity MinTier)
 {
-	const TArray<float> Weights = GetTierWeights(Luck, Source);
+	const TArray<float> Weights = GetTierWeights(Luck, Source, MinTier);
 	float Roll = RandomStream.FRand();
 	for (int32 Rank = 0; Rank < TierCount; ++Rank)
 	{
@@ -377,7 +378,7 @@ TArray<URRUpgradeComponent::FChoice> URRUpgradeComponent::GatherChoices(const TA
 	return Choices;
 }
 
-TArray<FRRUpgradeCard> URRUpgradeComponent::DrawCards(TArray<FChoice> Choices, int32 CardCount, float Luck, ERRUpgradeSource Source)
+TArray<FRRUpgradeCard> URRUpgradeComponent::DrawCards(TArray<FChoice> Choices, int32 CardCount, float Luck, ERRUpgradeSource Source, ERRUpgradeRarity MinTier)
 {
 	TArray<FRRUpgradeCard> Cards;
 	while (Cards.Num() < CardCount && !Choices.IsEmpty())
@@ -404,7 +405,7 @@ TArray<FRRUpgradeCard> URRUpgradeComponent::DrawCards(TArray<FChoice> Choices, i
 
 		// MakeCard fails when the stat has no row at the drawn tier (Pierce below blue): the choice is dropped for this offer.
 		FRRUpgradeCard Card;
-		if (MakeCard(Choice.Stat, DrawTier(Luck, Source), Choice.Target, Choice.Weapon, Card))
+		if (MakeCard(Choice.Stat, DrawTier(Luck, Source, MinTier), Choice.Target, Choice.Weapon, Card))
 		{
 			Cards.Add(Card);
 		}
@@ -464,7 +465,12 @@ TArray<FRRUpgradeCard> URRUpgradeComponent::DrawOffer(int32 CardCount, float Luc
 		// Pool too small for fresh choices: allow the same (stat, target) again; a card may then differ only by tier.
 		Choices = GatherChoices({});
 	}
-	const TArray<FRRUpgradeCard> StatCards = DrawCards(MoveTemp(Choices), StatCount, Luck, Source);
+	// Beside a new-weapon card the stat cards draw WeaponOfferMinTier or higher at luck + WeaponOfferLuckBonus (task-581); the
+	// offer's stored luck and the miner's Luck stat are untouched, so a reroll without a weapon card draws as before.
+	const bool bWeaponOffer = !WeaponCards.IsEmpty();
+	const TArray<FRRUpgradeCard> StatCards = bWeaponOffer
+		? DrawCards(MoveTemp(Choices), StatCount, Luck + WeaponOfferLuckBonus, Source, WeaponOfferMinTier)
+		: DrawCards(MoveTemp(Choices), StatCount, Luck, Source);
 
 	TArray<FRRUpgradeCard> Cards;
 	int32 NextWeapon = 0;

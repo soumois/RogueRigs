@@ -33,6 +33,9 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FRROnUpgradeAppliedSignature, const 
  * (ARRMiner::GetAcquirableWeapons: not owned, fewer than MaxWeapons owned) up to MaxNewWeaponCardsPerOffer (2), weapons
  * picked uniformly; the other slots get stat cards. Other offers (other levels, OfferLevel 0) hold none and draw nothing for it. Picking a new-weapon card calls ARRMiner::AddWeapon (acquisition
  * replays the global upgrades), and the new weapon becomes a target of later stat cards. A reroll excludes the weapons offered.
+ * Weapon offer rarity (owner 2026-11-21, task-581): when a drawn offer (or reroll) holds at least one new-weapon card, its stat
+ * cards draw their tier at luck + WeaponOfferLuckBonus (7) with the tiers below WeaponOfferMinTier (Blue) weighted 0, so the
+ * upgrade beside a weapon is a real alternative; the miner's Luck stat is not touched and offers without a weapon card draw as before.
  * Application: an infinite runtime GE per (attribute, operation) with SetByCaller Data.UpgradeValue (AddBase: Value;
  * MultiplyAdditive: 1 + Value, so percentages add before multiplying). Player stats go to the owner's ASC (MaxHealth also
  * raises Health by Value), one-weapon cards to that weapon's ASC, all-weapons cards to every owned weapon ASC; picked cards
@@ -135,13 +138,24 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Upgrades")
 	bool GetUpgradeValue(ERRUpgradeStat Stat, ERRUpgradeRarity Tier, bool bTargeted, float& OutValue) const;
 
-	/** Normalized draw weight of each tier at Luck for Source, index = rank (all 0 when the rarity table failed to load). */
+	/**
+	 * Normalized draw weight of each tier at Luck for Source, index = rank; tiers below MinTier weigh 0 (all 0 when the rarity
+	 * table failed to load or no tier from MinTier has a weight).
+	 */
 	UFUNCTION(BlueprintPure, Category = "Upgrades")
-	TArray<float> GetTierWeights(float Luck, ERRUpgradeSource Source = ERRUpgradeSource::LevelUp) const;
+	TArray<float> GetTierWeights(float Luck, ERRUpgradeSource Source = ERRUpgradeSource::LevelUp, ERRUpgradeRarity MinTier = ERRUpgradeRarity::Grey) const;
 
-	/** Draws one tier with the luck-weighted odds of Source, from the component's random stream. */
+	/** Draws one tier with the luck-weighted odds of Source (tiers below MinTier excluded), from the component's random stream. */
 	UFUNCTION(BlueprintCallable, Category = "Upgrades")
-	ERRUpgradeRarity DrawTier(float Luck, ERRUpgradeSource Source = ERRUpgradeSource::LevelUp);
+	ERRUpgradeRarity DrawTier(float Luck, ERRUpgradeSource Source = ERRUpgradeSource::LevelUp, ERRUpgradeRarity MinTier = ERRUpgradeRarity::Grey);
+
+	/** Lowest tier of the stat cards of an offer holding a new-weapon card (WeaponOfferMinTier, Blue). */
+	UFUNCTION(BlueprintPure, Category = "Upgrades")
+	ERRUpgradeRarity GetWeaponOfferMinTier() const { return WeaponOfferMinTier; }
+
+	/** Luck added to the miner's luck for the tier draw of those stat cards only (WeaponOfferLuckBonus, 7). */
+	UFUNCTION(BlueprintPure, Category = "Upgrades")
+	float GetWeaponOfferLuckBonus() const { return WeaponOfferLuckBonus; }
 
 	/** Source of the current offer (reused by Reroll). */
 	UFUNCTION(BlueprintPure, Category = "Upgrades")
@@ -226,8 +240,8 @@ protected:
 	/** Records Picked, ends the current offer and broadcasts OnUpgradeApplied. */
 	void FinishPick(const FRRUpgradeCard& Picked);
 
-	/** Draws up to CardCount cards from Choices without replacement (each with its own tier drawn at Luck for Source). */
-	TArray<FRRUpgradeCard> DrawCards(TArray<FChoice> Choices, int32 CardCount, float Luck, ERRUpgradeSource Source);
+	/** Draws up to CardCount cards from Choices without replacement (each with its own tier drawn at Luck for Source, MinTier or above). */
+	TArray<FRRUpgradeCard> DrawCards(TArray<FChoice> Choices, int32 CardCount, float Luck, ERRUpgradeSource Source, ERRUpgradeRarity MinTier = ERRUpgradeRarity::Grey);
 
 	/** Applies one card's GE (and the Health raise for MaxHealth) on ASC. */
 	void ApplyCardToASC(const FRRUpgradeCard& Card, UAbilitySystemComponent& ASC);
@@ -267,6 +281,14 @@ protected:
 	/** New-weapon cards of such an offer when enough weapons remain (upgrades gdd: 2 when at least 2 remain, else 1; provisional). */
 	UPROPERTY(EditDefaultsOnly, Category = "Upgrades|New weapons", meta = (ClampMin = 0))
 	int32 MaxNewWeaponCardsPerOffer = 2;
+
+	/** Stat cards of an offer holding a new-weapon card are this tier or higher (owner 2026-11-21, task-581: Blue, provisional). */
+	UPROPERTY(EditDefaultsOnly, Category = "Upgrades|New weapons")
+	ERRUpgradeRarity WeaponOfferMinTier = ERRUpgradeRarity::Blue;
+
+	/** Luck added for the tier draw of those stat cards only (owner 2026-11-21, task-581: 7, provisional). */
+	UPROPERTY(EditDefaultsOnly, Category = "Upgrades|New weapons")
+	float WeaponOfferLuckBonus = 7.f;
 
 	/** Draw weight of each stat (CSV DrawWeight, read by LoadTables). */
 	TMap<ERRUpgradeStat, float> StatDrawWeights;

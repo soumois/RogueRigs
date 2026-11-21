@@ -1,4 +1,4 @@
-// Rogue Rigs - automation tests of the new-weapon cards (RogueRigs.Upgrades.WeaponCards*): native loadout and catalogue defaults, offer rule (only on levels 5, 10, 15...: 1 card, 2 when 2+ weapons remain), level-up queue, picking equips with global upgrade replay, reroll; and the stat draw weights (RogueRigs.Upgrades.StatDrawWeights).
+// Rogue Rigs - automation tests of the new-weapon cards (RogueRigs.Upgrades.WeaponCards*): native loadout and catalogue defaults, offer rule (only on levels 5, 10, 15...: 1 card, 2 when 2+ weapons remain), level-up queue, picking equips with global upgrade replay, reroll, rarity of the upgrades beside a weapon card (RogueRigs.Upgrades.WeaponOfferRarity); and the stat draw weights (RogueRigs.Upgrades.StatDrawWeights).
 
 #include "CoreMinimal.h"
 #include "Misc/AutomationTest.h"
@@ -542,6 +542,140 @@ bool FRRUpgradeStatDrawWeightsTest::RunTest(const FString& Parameters)
 		const float Ratio = Counts.FindRef(Stat) / FMath::Max(LightMean, 1.f);
 		TestTrue(*FString::Printf(TEXT("stat %d drawn about 3 x a light stat (%.2f)"), static_cast<int32>(Stat), Ratio), Ratio > 2.5f && Ratio < 3.5f);
 	}
+	return true;
+}
+
+namespace RRWeaponCardTests
+{
+	/** Stat-card counts by tier rank. */
+	struct FTierCounts
+	{
+		int32 ByRank[URRUpgradeComponent::TierCount] = {};
+
+		void Add(const TArray<FRRUpgradeCard>& Cards)
+		{
+			for (const FRRUpgradeCard& Card : Cards)
+			{
+				if (!Card.IsNewWeapon())
+				{
+					++ByRank[static_cast<int32>(Card.Tier)];
+				}
+			}
+		}
+		int32 Total() const { int32 Sum = 0; for (const int32 Count : ByRank) { Sum += Count; } return Sum; }
+		int32 GreyGreen() const { return ByRank[0] + ByRank[1]; }
+		/** Share of purple and yellow among the counted stat cards. */
+		float HighShare() const { return Total() > 0 ? static_cast<float>(ByRank[3] + ByRank[4]) / Total() : 0.f; }
+		FString ToString() const { return FString::Printf(TEXT("%d/%d/%d/%d/%d"), ByRank[0], ByRank[1], ByRank[2], ByRank[3], ByRank[4]); }
+	};
+
+	/** Purple + yellow share of a tier weight array. */
+	float HighWeight(const TArray<float>& Weights)
+	{
+		return Weights.Num() == URRUpgradeComponent::TierCount ? Weights[3] + Weights[4] : 0.f;
+	}
+
+	/** Current Luck attribute of Miner (-1 without one). */
+	float MinerLuck(const ARRMiner* Miner)
+	{
+		const UAbilitySystemComponent* ASC = Miner ? Miner->FindComponentByClass<UAbilitySystemComponent>() : nullptr;
+		return ASC && ASC->HasAttributeSetForAttribute(URRPlayerAttributeSet::GetLuckAttribute())
+			? ASC->GetNumericAttribute(URRPlayerAttributeSet::GetLuckAttribute()) : -1.f;
+	}
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRRWeaponOfferRarityTest, "RogueRigs.Upgrades.WeaponOfferRarity",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+
+bool FRRWeaponOfferRarityTest::RunTest(const FString& Parameters)
+{
+	FTestWorld TestWorld;
+	FCardSetup S;
+	if (!SpawnCardSetup(*this, TestWorld, S))
+	{
+		return false;
+	}
+	const ERRUpgradeRarity MinTier = S.Upgrades->GetWeaponOfferMinTier();
+	const float Bonus = S.Upgrades->GetWeaponOfferLuckBonus();
+	TestEqual(TEXT("default minimum tier beside a weapon card: blue"), MinTier, ERRUpgradeRarity::Blue);
+	TestEqual(TEXT("default luck bonus beside a weapon card: 7"), Bonus, 7.f);
+	const float LuckBefore = MinerLuck(S.Miner);
+
+	// Weights: grey and green at 0 from the blue minimum; purple + yellow share higher with the bonus than at the luck alone.
+	const TArray<float> RuleWeights = S.Upgrades->GetTierWeights(Bonus, ERRUpgradeSource::LevelUp, MinTier);
+	const TArray<float> NoBonusWeights = S.Upgrades->GetTierWeights(0.f, ERRUpgradeSource::LevelUp, MinTier);
+	TestTrue(TEXT("rule weights: grey and green 0"), RuleWeights.Num() == URRUpgradeComponent::TierCount && RuleWeights[0] == 0.f && RuleWeights[1] == 0.f);
+	TestTrue(TEXT("default weights unchanged: grey above 0"), S.Upgrades->GetTierWeights(0.f)[0] > 0.f);
+
+	// One weapon card per offer (2 acquirable), so 2 stat cards beside it; its reroll proposes the other weapon and keeps the rule.
+	FUpgradeAccess::MaxNewWeaponCardsPerOfferOf(S.Upgrades) = 1;
+	FTierCounts Beside;
+	FTierCounts RerollBeside;
+	int32 Bad = 0;
+	for (int32 Offer = 0; Offer < 1000; ++Offer)
+	{
+		const TArray<FRRUpgradeCard> Cards = S.Upgrades->BuildOffer(3, 0.f, WeaponLevel);
+		Bad += (Cards.Num() != 3 || CountWeaponCards(Cards) != 1) ? 1 : 0;
+		Beside.Add(Cards);
+		TArray<FRRUpgradeCard> Rerolled;
+		Bad += (!S.Upgrades->Reroll(Rerolled) || CountWeaponCards(Rerolled) != 1) ? 1 : 0;
+		RerollBeside.Add(Rerolled);
+	}
+	// Offers without a weapon card (level 4): the normal level-up rule.
+	FTierCounts Normal;
+	for (int32 Offer = 0; Offer < 1000; ++Offer)
+	{
+		Normal.Add(S.Upgrades->BuildOffer(3, 0.f, WeaponLevel - 1));
+	}
+	AddInfo(FString::Printf(TEXT("WEAPONOFFER beside a weapon %s (high %.3f), its rerolls %s (high %.3f), normal %s (high %.3f); expected high %.3f with bonus, %.3f without"),
+		*Beside.ToString(), Beside.HighShare(), *RerollBeside.ToString(), RerollBeside.HighShare(), *Normal.ToString(), Normal.HighShare(),
+		HighWeight(RuleWeights), HighWeight(NoBonusWeights)));
+	TestEqual(TEXT("1000 offers of 3 cards with one weapon card, rerolls with one weapon card"), Bad, 0);
+	TestEqual(TEXT("A1 no grey or green upgrade beside a weapon card"), Beside.GreyGreen(), 0);
+	TestEqual(TEXT("A4 no grey or green upgrade in a reroll that again holds a weapon card"), RerollBeside.GreyGreen(), 0);
+	TestEqual(TEXT("two stat cards per offer counted"), Beside.Total(), 2000);
+	TestTrue(TEXT("A2 purple + yellow share above the luck-alone share"), Beside.HighShare() > HighWeight(NoBonusWeights) + 0.06f);
+	TestTrue(TEXT("A2 purple + yellow share near the luck + 7 weights"), FMath::Abs(Beside.HighShare() - HighWeight(RuleWeights)) < 0.06f);
+	TestTrue(TEXT("A2 reroll share near the luck + 7 weights"), FMath::Abs(RerollBeside.HighShare() - HighWeight(RuleWeights)) < 0.06f);
+	TestTrue(TEXT("A5 offers without a weapon card keep grey and green"), Normal.GreyGreen() > Normal.Total() / 2);
+	TestTrue(TEXT("A5 offers without a weapon card: purple + yellow share of the plain table"),
+		FMath::Abs(Normal.HighShare() - HighWeight(S.Upgrades->GetTierWeights(0.f))) < 0.03f);
+
+	// Two weapon cards: the one stat card follows the rule.
+	FUpgradeAccess::MaxNewWeaponCardsPerOfferOf(S.Upgrades) = 2;
+	FTierCounts BesideTwo;
+	for (int32 Offer = 0; Offer < 300; ++Offer)
+	{
+		BesideTwo.Add(S.Upgrades->BuildOffer(3, 0.f, WeaponLevel));
+	}
+	TestEqual(TEXT("one stat card per two-weapon offer"), BesideTwo.Total(), 300);
+	TestEqual(TEXT("A1 no grey or green upgrade beside two weapon cards"), BesideTwo.GreyGreen(), 0);
+
+	// One weapon left: a reroll cannot offer it again, so it holds no weapon card and draws by the normal rule (A4).
+	S.Miner->AddWeapon(ARRShotgun::StaticClass());
+	StopAllWeapons(S.Miner);
+	FTierCounts RerollPlain;
+	int32 RerollWeapons = 0;
+	for (int32 Offer = 0; Offer < 300; ++Offer)
+	{
+		S.Upgrades->BuildOffer(3, 0.f, WeaponLevel);
+		TArray<FRRUpgradeCard> Rerolled;
+		S.Upgrades->Reroll(Rerolled);
+		RerollWeapons += CountWeaponCards(Rerolled);
+		RerollPlain.Add(Rerolled);
+	}
+	// Run shop beside a weapon level: no weapon card, its own table (green present).
+	FTierCounts Shop;
+	S.Upgrades->BuildOffer(3, 0.f, WeaponLevel);
+	for (int32 Offer = 0; Offer < 300; ++Offer)
+	{
+		Shop.Add(S.Upgrades->DrawStatCardsWithOwnerLuck(3, {}, ERRUpgradeSource::Shop));
+	}
+	AddInfo(FString::Printf(TEXT("WEAPONOFFER reroll without weapon %s, shop %s"), *RerollPlain.ToString(), *Shop.ToString()));
+	TestEqual(TEXT("A4 rerolls of a one-weapon offer hold no weapon card"), RerollWeapons, 0);
+	TestTrue(TEXT("A4 a reroll without a weapon card keeps grey and green"), RerollPlain.GreyGreen() > RerollPlain.Total() / 2);
+	TestTrue(TEXT("A5 shop cards keep their green tier"), Shop.ByRank[1] > 0);
+	TestEqual(TEXT("A3 the miner's luck stat is unchanged"), MinerLuck(S.Miner), LuckBefore);
 	return true;
 }
 
