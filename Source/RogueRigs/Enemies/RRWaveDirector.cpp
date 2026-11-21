@@ -100,7 +100,8 @@ FRRWaveDirectorConfig FRRWaveDirectorConfig::MakeDefault()
 	WideHeavies.Members = { Member(ARRHeavy::StaticClass(), 1, 1, /*bFront*/ true), Member(ARRChaser::StaticClass(), 8, 12), Behind(ARRShooter::StaticClass(), 0, 1) };
 
 	// Phases (no calm; task-045-01 eased the first level by about 15 %): from 1 s a lone chaser every 2.35 s; 15 s first pack
-	// from one side; from 21 s waves of 1-2 packs at least 120 degrees apart around the miner (task-046-01), the interval shrinking from 7.1 s to 5.5 s over 3 min 30 (task-046-01; 4.1 s before)
+	// from one side; from 21 s waves of 1-2 packs at least 120 degrees apart around the miner (task-046-01), the interval shrinking from 10 s to 7.5 s over 3 min 30 (owner 2026-11-20, task-580, provisional: longer
+	// pauses between groups; was 7.1 -> 5.5 s, task-046-01; 4.1 s before), no lone robot after the first pack
 	// (heavy packs at weight 4 of 100); from 60 s the chaser packs carry shield chasers; from 90 s waves of 2-3 bigger packs with the shooters. The later phases only change the mix or the sides: they keep the wave timer and the ramp.
 	FRRDirectorPhase& Isolated = Config.Phases.AddDefaulted_GetRef();
 	Isolated.Name = TEXT("Isolated");
@@ -116,8 +117,8 @@ FRRWaveDirectorConfig FRRWaveDirectorConfig::MakeDefault()
 	Flow.Name = TEXT("Flow");
 	Flow.StartTime = 21.f;
 	Flow.bWaveOnStart = true;
-	Flow.WaveIntervalStart = 7.1f;
-	Flow.WaveIntervalEnd = 5.5f;
+	Flow.WaveIntervalStart = 10.f;
+	Flow.WaveIntervalEnd = 7.5f;
 	Flow.WaveIntervalRampSeconds = 210.f;
 	Flow.SidesMin = 1;
 	Flow.SidesMax = 2;

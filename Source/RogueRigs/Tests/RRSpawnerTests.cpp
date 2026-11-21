@@ -26,9 +26,9 @@ namespace RRSpawnerTests
 	/** Miner cell on arena_m1_fine (open floor; fine cell of the legacy (40, 40)). The spawn band is counted in cells, so these tests run on the game grid. */
 	const FIntPoint MinerCell = FineCell(FIntPoint(40, 40));
 
-	/** Spawn band beyond the view edge, cell center (uu): SpawnBandMinDistance to SpawnBandMaxDistance (task-031-02). */
-	constexpr float BandMin = 100.f;
-	constexpr float BandMax = 500.f;
+	/** Spawn band beyond the view edge, cell center (uu): SpawnBandMinDistance to SpawnBandMaxDistance (task-031-02; 400-900 since task-580). */
+	constexpr float BandMin = 400.f;
+	constexpr float BandMax = 900.f;
 
 	/** Half extent (uu) of the fixed view rectangle centered on the miner. */
 	const FVector2D ViewHalfExtent(1600.f, 1000.f);
@@ -67,8 +67,8 @@ namespace RRSpawnerTests
 		Test.TestEqual(TEXT("default PackSizeMin 8"), FSpawnerAccess::PackSizeMinOf(Out.Spawner), 8);
 		Test.TestEqual(TEXT("default PackSizeMax 15"), FSpawnerAccess::PackSizeMaxOf(Out.Spawner), 15);
 		Test.TestEqual(TEXT("default LoneSpawnChance 0.1"), FSpawnerAccess::LoneSpawnChanceOf(Out.Spawner), 0.1f);
-		Test.TestEqual(TEXT("default SpawnBandMinDistance 100 uu"), FSpawnerAccess::BandMinOf(Out.Spawner), BandMin);
-		Test.TestEqual(TEXT("default SpawnBandMaxDistance 500 uu"), FSpawnerAccess::BandMaxOf(Out.Spawner), BandMax);
+		Test.TestEqual(TEXT("default SpawnBandMinDistance 400 uu"), FSpawnerAccess::BandMinOf(Out.Spawner), BandMin);
+		Test.TestEqual(TEXT("default SpawnBandMaxDistance 900 uu"), FSpawnerAccess::BandMaxOf(Out.Spawner), BandMax);
 		FSpawnerAccess::EnemyClassOf(Out.Spawner) = ARRChaser::StaticClass();
 		FSpawnerAccess::MaxAliveOf(Out.Spawner) = MaxAlive;
 		FSpawnerAccess::SpawnIntervalOf(Out.Spawner) = Interval;
@@ -611,9 +611,9 @@ bool FRRSpawnerHeadingSplitTest::RunTest(const FString& Parameters)
 	{
 		return false;
 	}
-	TestEqual(TEXT("default front weight 55"), FSpawnerAccess::FrontWeightOf(Setup.Spawner), 55.f);
-	TestEqual(TEXT("default side weight 35"), FSpawnerAccess::SideWeightOf(Setup.Spawner), 35.f);
-	TestEqual(TEXT("default back weight 10"), FSpawnerAccess::BackWeightOf(Setup.Spawner), 10.f);
+	TestEqual(TEXT("default front weight 45 (task-580)"), FSpawnerAccess::FrontWeightOf(Setup.Spawner), 45.f);
+	TestEqual(TEXT("default side weight 40 (task-580)"), FSpawnerAccess::SideWeightOf(Setup.Spawner), 40.f);
+	TestEqual(TEXT("default back weight 15 (task-580)"), FSpawnerAccess::BackWeightOf(Setup.Spawner), 15.f);
 	TestEqual(TEXT("default front half angle 45"), FSpawnerAccess::FrontHalfAngleOf(Setup.Spawner), 45.f);
 	TestEqual(TEXT("default back half angle 45"), FSpawnerAccess::BackHalfAngleOf(Setup.Spawner), 45.f);
 	Setup.Spawner->SeedRandomStream(31021);
@@ -634,9 +634,9 @@ bool FRRSpawnerHeadingSplitTest::RunTest(const FString& Parameters)
 	const FSpawnerSectorCounts Moving = SpawnerCountLoneSpawns(*this, Setup, LoneCount);
 	SpawnerLogCounts(*this, TEXT("lone robots, running north"), Moving);
 	TestEqual(TEXT("every lone spawn counted"), Moving.Total, LoneCount);
-	TestTrue(TEXT("running: front 55 % (50-60)"), FMath::Abs(Moving.SectorShare(0) - 0.55f) <= 0.05f);
-	TestTrue(TEXT("running: sides 35 % (30-40)"), FMath::Abs(Moving.SectorShare(1) - 0.35f) <= 0.05f);
-	TestTrue(TEXT("running: back 10 % (7-13)"), FMath::Abs(Moving.SectorShare(2) - 0.10f) <= 0.03f);
+	TestTrue(TEXT("running: front 45 % (40-50)"), FMath::Abs(Moving.SectorShare(0) - 0.45f) <= 0.05f);
+	TestTrue(TEXT("running: sides 40 % (35-45)"), FMath::Abs(Moving.SectorShare(1) - 0.40f) <= 0.05f);
+	TestTrue(TEXT("running: back 15 % (12-18)"), FMath::Abs(Moving.SectorShare(2) - 0.15f) <= 0.03f);
 
 	// Standing still: uniform over the cells.
 	Setup.Spawner->SetHeadingOverride(FVector2D::ZeroVector);
@@ -656,9 +656,9 @@ bool FRRSpawnerHeadingSplitTest::RunTest(const FString& Parameters)
 		Setup.Spawner->SetHeadingOverride(NorthHeading);
 		const FSpawnerSectorCounts MovingPacks = SpawnerCountPacks(*this, Setup, PackType, PackCount);
 		SpawnerLogCounts(*this, TEXT("packs, running north"), MovingPacks);
-		TestTrue(TEXT("packs running: front 55 % (45-65)"), FMath::Abs(MovingPacks.SectorShare(0) - 0.55f) <= 0.10f);
-		TestTrue(TEXT("packs running: sides 35 % (25-45)"), FMath::Abs(MovingPacks.SectorShare(1) - 0.35f) <= 0.10f);
-		TestTrue(TEXT("packs running: back 10 % (3-17)"), FMath::Abs(MovingPacks.SectorShare(2) - 0.10f) <= 0.07f);
+		TestTrue(TEXT("packs running: front 45 % (35-55)"), FMath::Abs(MovingPacks.SectorShare(0) - 0.45f) <= 0.10f);
+		TestTrue(TEXT("packs running: sides 40 % (30-50)"), FMath::Abs(MovingPacks.SectorShare(1) - 0.40f) <= 0.10f);
+		TestTrue(TEXT("packs running: back 15 % (8-22)"), FMath::Abs(MovingPacks.SectorShare(2) - 0.15f) <= 0.07f);
 		Setup.Spawner->SetHeadingOverride(FVector2D::ZeroVector);
 		const FSpawnerSectorCounts StillPacks = SpawnerCountPacks(*this, Setup, PackType, PackCount);
 		SpawnerLogCounts(*this, TEXT("packs, standing still"), StillPacks);
@@ -683,7 +683,7 @@ bool FRRSpawnerHeadingSplitTest::RunTest(const FString& Parameters)
 			++SectorSideCells[static_cast<int32>(Sector) - 1][static_cast<int32>(Side) - 1];
 		}
 	}
-	const float SectorWeights[3] = { 0.55f, 0.35f, 0.10f };
+	const float SectorWeights[3] = { 0.45f, 0.40f, 0.15f };
 	for (int32 Side = 0; Side < 4; ++Side)
 	{
 		float Expected = 0.f;
@@ -789,7 +789,7 @@ bool FRRSpawnerFirstContactTest::RunTest(const FString& Parameters)
 	double FirstContact = -1.0;
 	float SpawnDistance = 0.f;
 	const double Start = TestWorld.Get()->GetTimeSeconds();
-	for (int32 Frame = 0; Frame < 600 && FirstContact < 0.0; ++Frame)
+	for (int32 Frame = 0; Frame < 1200 && FirstContact < 0.0; ++Frame)
 	{
 		TestWorld.Tick();
 		for (ARREnemy* Robot : Setup.Spawner->GetAliveEnemies())
@@ -810,8 +810,8 @@ bool FRRSpawnerFirstContactTest::RunTest(const FString& Parameters)
 	AddInfo(FString::Printf(TEXT("still miner: first robot spawned at %.2f s, %.0f uu beyond the view edge; first robot on screen at %.2f s"),
 		FirstSpawn, SpawnDistance, FirstContact));
 	TestTrue(TEXT("first robot spawned at about 1 s"), FirstSpawn > 0.9 && FirstSpawn < 1.2);
-	TestTrue(TEXT("first robot within the 100-500 uu band"), SpawnDistance >= BandMin && SpawnDistance <= BandMax);
-	TestTrue(TEXT("first robot on screen within 4 s (target about 2 s)"), FirstContact > 0.0 && FirstContact <= 4.0);
+	TestTrue(TEXT("first robot within the 400-900 uu band"), SpawnDistance >= BandMin && SpawnDistance <= BandMax);
+	TestTrue(TEXT("first robot on screen within 8 s (band 400-900 uu since task-580; was about 2 s)"), FirstContact > 0.0 && FirstContact <= 8.0);
 	return true;
 }
 

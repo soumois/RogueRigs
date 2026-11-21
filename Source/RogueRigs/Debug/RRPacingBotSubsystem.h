@@ -106,8 +106,8 @@ protected:
 	/** The first spawner of the world (the one placed in the arena). */
 	ARREnemySpawner* FindSpawner() const;
 
-	/** Live robots and lying XP cubes now. */
-	void CountWorld(int32& OutRobots, int32& OutCubes) const;
+	/** Live robots and lying XP cubes now; OutNearRobots = live robots within NearRadius (2D) of NearOrigin. */
+	void CountWorld(int32& OutRobots, int32& OutCubes, const FVector2D& NearOrigin, float NearRadius, int32& OutNearRobots) const;
 
 	/** True while a run is active. */
 	bool bRunning = false;

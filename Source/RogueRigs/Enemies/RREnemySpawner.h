@@ -689,6 +689,12 @@ protected:
 	/** Adds a delivered robot to the alive list with a fresh recycling state; drops the pool requests already served. */
 	void TrackSpawnedEnemy(ARREnemy* Enemy);
 
+	/** With rr.Spawner.LogBand 1: logs the cell (spawn or relocation) and its distance beyond the view rectangle (task-580 band checks). */
+	void LogBandCell(const TCHAR* What, const FIntPoint& Cell, bool bHorde);
+
+	/** The settings line of rr.Spawner.LogBand was written. */
+	bool bBandSettingsLogged = false;
+
 	/** Drops pending entries whose request is no longer pending (delivered, cancelled, dropped by the pool). */
 	void PrunePending();
 
@@ -731,13 +737,13 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Spawner", meta = (ClampMin = 0))
 	int32 MaxAlive = 80;
 
-	/** Nearest a spawn cell center lies beyond the visible floor rectangle edge (box distance, uu; owner 2026-10-06, provisional). */
+	/** Nearest a spawn cell center lies beyond the visible floor rectangle edge (box distance, uu; 400, owner 2026-11-20, task-580, provisional; was 100). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Spawner|Band", meta = (ClampMin = 0, Units = "cm"))
-	float SpawnBandMinDistance = 100.f;
+	float SpawnBandMinDistance = 400.f;
 
-	/** Farthest a spawn cell center lies beyond the visible floor rectangle edge (box distance, uu; owner 2026-10-06, provisional). */
+	/** Farthest a spawn cell center lies beyond the visible floor rectangle edge (box distance, uu; 900, owner 2026-11-20, task-580, provisional; was 500). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Spawner|Band", meta = (ClampMin = 0, Units = "cm"))
-	float SpawnBandMaxDistance = 500.f;
+	float SpawnBandMaxDistance = 900.f;
 
 	/**
 	 * Fallback search limit (uu beyond the view edge): when the band holds no candidate (rock, arena edge), the nearest band of
@@ -749,8 +755,8 @@ protected:
 	/**
 	 * Longest walk accepted for a spawn cell, as a ratio of its straight distance to the miner (flow-field steps x cell size /
 	 * straight distance; open floor is about 0.7 to 1). Longer detours (behind rock) are used only when the band has no other
-	 * cell, so the first robot arrives quickly. Applies to side and back sector cells, and to every cell while the miner is
-	 * still; front sector cells are accepted whatever their detour (still reachable). 0 = no check.
+	 * cell, so the first robot arrives quickly. Applies to every sector, the front one included (owner 2026-11-20, task-580: no
+	 * more robots waiting behind the rock the miner digs toward; before, front cells were exempt while running). 0 = no check.
 	 */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Spawner|Band", meta = (ClampMin = 0))
 	float MaxPathDetourRatio = 1.5f;
@@ -763,17 +769,17 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Spawner|Heading", meta = (ClampMin = 0, Units = "CentimetersPerSecond"))
 	float HeadingMinSpeed = 150.f;
 
-	/** Relative weight of the front sector while running (55, owner 2026-10-06, provisional). */
+	/** Relative weight of the front sector while running (45, owner 2026-11-20, task-580, provisional; was 55). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Spawner|Heading", meta = (ClampMin = 0))
-	float FrontSectorWeight = 55.f;
+	float FrontSectorWeight = 45.f;
 
-	/** Relative weight of the two side sectors together while running (35, owner 2026-10-06, provisional). */
+	/** Relative weight of the two side sectors together while running (40, owner 2026-11-20, task-580, provisional; was 35). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Spawner|Heading", meta = (ClampMin = 0))
-	float SideSectorWeight = 35.f;
+	float SideSectorWeight = 40.f;
 
-	/** Relative weight of the back sector while running (10, owner 2026-10-06, provisional). */
+	/** Relative weight of the back sector while running (15, owner 2026-11-20, task-580, provisional; was 10). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Spawner|Heading", meta = (ClampMin = 0))
-	float BackSectorWeight = 10.f;
+	float BackSectorWeight = 15.f;
 
 	/** Half angle (degrees) of the front sector around the heading (45: NW to NE when running north). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Spawner|Heading", meta = (ClampMin = 0, ClampMax = 180, Units = "deg"))

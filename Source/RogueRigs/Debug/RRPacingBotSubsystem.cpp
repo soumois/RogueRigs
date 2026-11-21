@@ -32,6 +32,9 @@ namespace RRPacingBot
 	TAutoConsoleVariable<float> CVarStatusInterval(TEXT("rr.Pacing.StatusInterval"), 15.f,
 		TEXT("Pacing bot: seconds of run clock between two status lines."), ECVF_Cheat);
 
+	TAutoConsoleVariable<float> CVarNearRadius(TEXT("rr.Pacing.NearRadius"), 1500.f,
+		TEXT("Pacing bot: radius (uu, 2D) around the miner within which the status line counts the live robots (density checks, task-580)."), ECVF_Cheat);
+
 	TAutoConsoleVariable<float> CVarRunLookahead(TEXT("rr.Pacing.RunLookahead"), 200.f,
 		TEXT("Pacing bot, run profile: the miner turns when less open floor than this (uu) lies ahead."), ECVF_Cheat);
 
@@ -144,7 +147,8 @@ void URRPacingBotSubsystem::Tick(float DeltaTime)
 	{
 		int32 Robots = 0;
 		int32 Cubes = 0;
-		CountWorld(Robots, Cubes);
+		int32 UnusedNear = 0;
+		CountWorld(Robots, Cubes, FVector2D::ZeroVector, 0.f, UnusedNear);
 		for (int32 Reached = LastLevel + 1; Reached <= Level; ++Reached)
 		{
 			FRRPacingLevelTime& Entry = LevelTimes.AddDefaulted_GetRef();
@@ -180,11 +184,13 @@ void URRPacingBotSubsystem::Tick(float DeltaTime)
 		NextStatusSeconds = Now + FMath::Max(RRPacingBot::CVarStatusInterval.GetValueOnGameThread(), 1.f);
 		int32 Robots = 0;
 		int32 Cubes = 0;
-		CountWorld(Robots, Cubes);
+		int32 NearRobots = 0;
 		const FVector Location = Miner->GetActorLocation();
-		UE_LOG(LogRogueRigs, Log, TEXT("Pacing: status %.1f s, miner (%.0f, %.0f, %.0f), level %d, XP %.1f / %.1f, %d robots alive, %d XP cubes lying, heading (%.2f, %.2f), %d turns."),
-			Now, Location.X, Location.Y, Location.Z, Level, Miner->GetProgression()->GetXP(), Miner->GetProgression()->GetXPToNextLevel(), Robots, Cubes,
-			RunHeading.X, RunHeading.Y, RunTurns);
+		const float NearRadius = FMath::Max(RRPacingBot::CVarNearRadius.GetValueOnGameThread(), 0.f);
+		CountWorld(Robots, Cubes, FVector2D(Location), NearRadius, NearRobots);
+		UE_LOG(LogRogueRigs, Log, TEXT("Pacing: status %.1f s, miner (%.0f, %.0f, %.0f), level %d, XP %.1f / %.1f, %d robots alive, %d within %.0f uu, %d XP cubes lying, heading (%.2f, %.2f), %d turns."),
+			Now, Location.X, Location.Y, Location.Z, Level, Miner->GetProgression()->GetXP(), Miner->GetProgression()->GetXPToNextLevel(), Robots, NearRobots,
+			NearRadius, Cubes, RunHeading.X, RunHeading.Y, RunTurns);
 	}
 
 	AimAtNearestRobot(Miner);
@@ -337,13 +343,20 @@ bool URRPacingBotSubsystem::WalkToNearestCube(ARRMiner* Miner) const
 	return true;
 }
 
-void URRPacingBotSubsystem::CountWorld(int32& OutRobots, int32& OutCubes) const
+void URRPacingBotSubsystem::CountWorld(int32& OutRobots, int32& OutCubes, const FVector2D& NearOrigin, float NearRadius, int32& OutNearRobots) const
 {
 	OutRobots = 0;
 	OutCubes = 0;
+	OutNearRobots = 0;
+	const double NearRadiusSquared = static_cast<double>(NearRadius) * NearRadius;
 	for (TActorIterator<ARREnemy> It(GetWorld()); It; ++It)
 	{
-		OutRobots += It->IsDead() || URRActorPoolSubsystem::IsPooledIdle(*It) ? 0 : 1;
+		if (It->IsDead() || URRActorPoolSubsystem::IsPooledIdle(*It))
+		{
+			continue;
+		}
+		++OutRobots;
+		OutNearRobots += FVector2D::DistSquared(FVector2D(It->GetActorLocation()), NearOrigin) <= NearRadiusSquared ? 1 : 0;
 	}
 	for (TActorIterator<ARRPickup> It(GetWorld()); It; ++It)
 	{

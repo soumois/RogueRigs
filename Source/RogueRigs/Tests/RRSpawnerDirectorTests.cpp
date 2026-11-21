@@ -248,7 +248,7 @@ bool FRRSpawnerDirectorPhaseTimesTest::RunTest(const FString& Parameters)
 	}
 
 	// Waves: first pack at 15 s (one pack of 6-8 chasers), flow from 21 s: 1-2 packs per wave until 1:30, 2-3 after, the
-	// interval 7.1 s shrinking to 5.5 s over 210 s (task-046-01; 4.1 s since task-045-01).
+	// interval 10 s shrinking to 7.5 s over 210 s (task-580; 7.1 -> 5.5 s since task-046-01).
 	constexpr float FlowStart = 21.f;
 	constexpr float WideStart = 90.f;
 	if (!TestTrue(TEXT("waves"), Waves.Num() > 20))
@@ -257,8 +257,8 @@ bool FRRSpawnerDirectorPhaseTimesTest::RunTest(const FString& Parameters)
 	}
 	TestTrue(*FString::Printf(TEXT("first wave at 15 s (%.3f)"), Waves[0]), FMath::Abs(Waves[0] - 15.f) <= TimeTolerance);
 	TestTrue(*FString::Printf(TEXT("flow starts at 21 s (%.3f)"), Waves[1]), FMath::Abs(Waves[1] - FlowStart) <= TimeTolerance);
-	// 7.1 s at the flow start, already shrunk by the ramp when the timer fires (7.0 s).
-	TestTrue(*FString::Printf(TEXT("second flow wave about 7 s later (%.3f)"), Waves[2] - Waves[1]), FMath::Abs(Waves[2] - Waves[1] - 7.f) <= 0.1f);
+	// 10 s at the flow start, already shrunk by the ramp when the timer fires (about 9.9 s).
+	TestTrue(*FString::Printf(TEXT("second flow wave about 9.9 s later (%.3f)"), Waves[2] - Waves[1]), FMath::Abs(Waves[2] - Waves[1] - 9.9f) <= 0.1f);
 	TSet<int32> TypesSeen;
 	TSet<int32> PackCountsBeforeWide;
 	TSet<int32> PackCountsAfterWide;
@@ -321,11 +321,11 @@ bool FRRSpawnerDirectorPhaseTimesTest::RunTest(const FString& Parameters)
 		{
 			continue;
 		}
-		TestTrue(*FString::Printf(TEXT("gap at %.1f s within 5.5-7.1 s (%.2f)"), Waves[Index], Gap), Gap >= 5.5f - TimeTolerance && Gap <= 7.1f + TimeTolerance);
+		TestTrue(*FString::Printf(TEXT("gap at %.1f s within 7.5-10 s (%.2f)"), Waves[Index], Gap), Gap >= 7.5f - TimeTolerance && Gap <= 10.f + TimeTolerance);
 		TestTrue(*FString::Printf(TEXT("gap at %.1f s not longer than the previous"), Waves[Index]), Gap <= PreviousGap + TimeTolerance);
 		if (Waves[Index - 1] >= FlowStart + 210.f)
 		{
-			TestTrue(*FString::Printf(TEXT("gap after 3 min 30 of flow is 5.5 s (%.2f)"), Gap), FMath::Abs(Gap - 5.5f) <= TimeTolerance);
+			TestTrue(*FString::Printf(TEXT("gap after 3 min 30 of flow is 7.5 s (%.2f)"), Gap), FMath::Abs(Gap - 7.5f) <= TimeTolerance);
 		}
 		PreviousGap = Gap;
 	}
@@ -543,7 +543,7 @@ bool FRRSpawnerDirectorPackHomogeneityTest::RunTest(const FString& Parameters)
 			{
 				TestEqual(*FString::Printf(TEXT("%s: (%d, %d) on the pack side"), *Label, Cell.X, Cell.Y), DirectorSideOf(Setup, Cell), Pack.Side);
 				const float Distance = DirectorViewDistance(Setup, Cell);
-				TestTrue(*FString::Printf(TEXT("%s: (%d, %d) in the spawn band"), *Label, Cell.X, Cell.Y), Distance >= 100.f && Distance <= 500.f);
+				TestTrue(*FString::Printf(TEXT("%s: (%d, %d) in the spawn band"), *Label, Cell.X, Cell.Y), Distance >= 400.f && Distance <= 900.f);
 				TestFalse(*FString::Printf(TEXT("%s: (%d, %d) distinct"), *Label, Cell.X, Cell.Y), Cells.Contains(Cell));
 				Cells.Add(Cell);
 				Bounds.Include(Cell);

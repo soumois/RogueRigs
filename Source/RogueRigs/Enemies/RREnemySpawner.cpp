@@ -30,6 +30,9 @@ namespace RRSpawner
 	TAutoConsoleVariable<int32> CVarPoolPrewarm(TEXT("rr.Pool.Prewarm"), 1,
 		TEXT("0: spawners do not prewarm the robot and XP cube pools at level start (the test harness sets 0). 1: they do (default)."), ECVF_Default);
 
+	TAutoConsoleVariable<int32> CVarLogBand(TEXT("rr.Spawner.LogBand"), 0,
+		TEXT("1: log each spawn cell and relocation cell with its distance beyond the view rectangle (uu) and whether it is a horde robot (band checks, task-580). 0: off (default)."), ECVF_Cheat);
+
 	/** Shallowest downward slope (Z per horizontal unit) of a frustum corner ray, so rays above the horizon still hit the floor. */
 	constexpr float MinRaySlope = 0.05f;
 
@@ -314,16 +317,13 @@ void ARREnemySpawner::GetSpawnCandidates(TArray<FIntPoint>& OutCells)
 		const FVector Center = Grid->GetCellCenter(Cell.X, Cell.Y);
 		return GetDistanceToRectangle(View, FVector2D(Center.X, Center.Y));
 	};
-	// Cells whose walk to the miner is a long detour (path steps x cell size over the straight distance above MaxPathDetourRatio).
-	// While the miner runs, front sector cells are exempt: robots must also wait beyond the rock it digs toward.
+	// Cells whose walk to the miner is a long detour (path steps x cell size over the straight distance above MaxPathDetourRatio),
+	// in every sector (task-580: the front sector is no longer exempt, so no robots wait behind the rock the miner digs toward).
 	const AActor* Goal = FlowField->GetGoalActor();
-	FVector2D Heading;
-	FVector2D HeadingOrigin;
-	const bool bRunning = GetRunHeading(Heading) && GetHeadingOrigin(HeadingOrigin);
 	const FVector2D GoalLocation = Goal ? FVector2D(Goal->GetActorLocation()) : FVector2D::ZeroVector;
 	const float CellSize = Grid->GetCellSize();
 	TSet<FIntPoint> Detours;
-	FlowField->GatherReachableCells(OutCells, [this, Grid, Goal, &GoalLocation, CellSize, &CellDistance, MinDistance, SearchLimit, &Nearest, &Detours, bRunning, &Heading, &HeadingOrigin](FIntPoint Cell, int32 Steps)
+	FlowField->GatherReachableCells(OutCells, [this, Grid, Goal, &GoalLocation, CellSize, &CellDistance, MinDistance, SearchLimit, &Nearest, &Detours](FIntPoint Cell, int32 Steps)
 	{
 		const float Distance = CellDistance(Cell);
 		if (Distance < MinDistance || Distance > SearchLimit)
@@ -335,8 +335,7 @@ void ARREnemySpawner::GetSpawnCandidates(TArray<FIntPoint>& OutCells)
 		{
 			const FVector2D Center(Grid->GetCellCenter(Cell.X, Cell.Y));
 			const double Straight = FVector2D::Distance(Center, GoalLocation);
-			if (Steps * CellSize > Straight * MaxPathDetourRatio
-				&& (!bRunning || GetSectorOfPoint(HeadingOrigin, Heading, Center, FrontHalfAngle, BackHalfAngle) != ERRSpawnSector::Front))
+			if (Steps * CellSize > Straight * MaxPathDetourRatio)
 			{
 				Detours.Add(Cell);
 			}
@@ -577,6 +576,7 @@ bool ARREnemySpawner::SpawnEnemyOnCell(TSubclassOf<ARREnemy> SpawnClass, const F
 	}
 	const float HalfHeight = SpawnClass->GetDefaultObject<ARREnemy>()->GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
 	const FVector Location = Grid->GetCellCenter(Cell.X, Cell.Y) + FVector(0.f, 0.f, HalfHeight + SpawnFloorClearance);
+	LogBandCell(TEXT("spawn"), Cell, bSpawningHordeRobots);
 
 	URRActorPoolSubsystem* Pool = World->GetSubsystem<URRActorPoolSubsystem>();
 	if (!Pool)
@@ -633,6 +633,42 @@ bool ARREnemySpawner::SpawnEnemyOnCell(TSubclassOf<ARREnemy> SpawnClass, const F
 	}
 	OutEnemy = Delivered->Get();
 	return OutEnemy != nullptr;
+}
+
+void ARREnemySpawner::LogBandCell(const TCHAR* What, const FIntPoint& Cell, bool bHorde)
+{
+	if (RRSpawner::CVarLogBand.GetValueOnGameThread() == 0)
+	{
+		return;
+	}
+	const ARRArenaGrid* Grid = GetGrid();
+	FBox2D View;
+	if (!Grid || !GetViewRectangle(View))
+	{
+		return;
+	}
+	if (!bBandSettingsLogged)
+	{
+		// One read-back line of the values in effect on this placed spawner (task-580 acceptance A1).
+		bBandSettingsLogged = true;
+		const FRRDirectorPhase* Flow = DirectorConfig.Phases.FindByPredicate([](const FRRDirectorPhase& Phase) { return Phase.Name == TEXT("Flow"); });
+		float LoneAfterFirstPack = 0.f;
+		for (const FRRDirectorPhase& Phase : DirectorConfig.Phases)
+		{
+			if (Phase.Name != TEXT("Isolated") && Phase.SingleInterval > 0.f && LoneAfterFirstPack <= 0.f)
+			{
+				LoneAfterFirstPack = Phase.SingleInterval;
+			}
+		}
+		const bool bHasHorde = !DirectorConfig.Hordes.IsEmpty();
+		UE_LOG(LogRogueRigs, Log, TEXT("Spawner band: settings band %.0f-%.0f uu, split %.0f / %.0f / %.0f, detour ratio %.2f (every sector), MaxAlive %d, director %d, Flow waves %.2f -> %.2f s over %.0f s, lone robot interval after the first pack %.2f s (0 = none), hordes %d (%d-%d)."),
+			SpawnBandMinDistance, SpawnBandMaxDistance, FrontSectorWeight, SideSectorWeight, BackSectorWeight, MaxPathDetourRatio, MaxAlive,
+			DirectorConfig.bEnabled ? 1 : 0, Flow ? Flow->WaveIntervalStart : 0.f, Flow ? Flow->WaveIntervalEnd : 0.f, Flow ? Flow->WaveIntervalRampSeconds : 0.f,
+			LoneAfterFirstPack, DirectorConfig.Hordes.Num(), bHasHorde ? DirectorConfig.Hordes[0].SizeMin : 0, bHasHorde ? DirectorConfig.Hordes[0].SizeMax : 0);
+	}
+	const FVector Center = Grid->GetCellCenter(Cell.X, Cell.Y);
+	UE_LOG(LogRogueRigs, Log, TEXT("Spawner band: %s at %.1f s, cell (%d, %d), %.0f uu beyond the view, horde %d, band %.0f-%.0f."), What, GetRunTime(),
+		Cell.X, Cell.Y, GetDistanceToRectangle(View, FVector2D(Center.X, Center.Y)), bHorde ? 1 : 0, SpawnBandMinDistance, SpawnBandMaxDistance);
 }
 
 void ARREnemySpawner::TrackSpawnedEnemy(ARREnemy* Enemy)
@@ -776,6 +812,7 @@ void ARREnemySpawner::RecycleFarEnemies(float DeltaSeconds)
 		{
 			continue;
 		}
+		LogBandCell(TEXT("relocation"), Cell, /*bHorde*/ false);
 		Candidates.RemoveAt(CellIndex);
 		RecycleStates.Add(Enemy, FRecycleState());
 		++RecycledCount;
