@@ -15,11 +15,11 @@ status: in-progress
 - family: gros
 - confirmed_by_owner: yes (2026-11-21, "ok")
 - milestone: M2
-- next_step: task-577-02-black-box-free-space
+- next_step: task-577-03-black-box-look-proposals
 - started: 2026-11-21T02:03:35Z
 - waiting_for: none
-- executor_tokens: input 204, cache write 364812, cache read 13301600, output 93264
-- executor_usage: runs 2, turns 102, context start 16k peak 215k, resumes 0, 20 min, units 2.25 M, USD 6.35
+- executor_tokens: input 270, cache write 422466, cache read 21495558, output 117437
+- executor_usage: runs 2, turns 135, context start 16k peak 272k, resumes 0, 29 min, units 3.27 M, USD 8.76
 - planning_tokens: input 7, cache write 18874, cache read 155568, output 7714
 - planning_usage: ab66ba74 "Plan secondary objectives rework" 1/3 (tasks 577, 578, 579), units 0.08 M, USD 0.28
 - result: open

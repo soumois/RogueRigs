@@ -3,7 +3,7 @@ id: task-577-03-black-box-look-proposals
 description: "Art: four black box look proposals, owner pick, turnaround sheet for his Meshy generation"
 parent: task-577-black-box-shootable
 kind: task
-status: todo
+status: in-progress
 ---
 # Black box destroyed by shots, readable damage, more space, new look: art
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-21T02:28:39Z
 - waiting_for: none
 - result: open
 
