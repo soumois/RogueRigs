@@ -29,6 +29,7 @@ kind: doc
 - armored_crates (task-557-05): class default ArmoredCrateClass = BP_ArmoredCrate_C ([[bp-armored-crate]]); bPlaceArmoredCrates true and ArmoredCrateHeight 100 stay at the C++ defaults; the crate cells and their collision template are C++ ([[sys-objectives-secondary]]).
 - black_boxes (task-558-04): class default BlackBoxClass = BP_BlackBox_C ([[bp-black-box]]); BlackBoxChipClass stays at the C++ default BP_PickupXPBig, BlackBoxHealth 2 and BlackBoxChipHeight 60 at the C++ defaults; set headless by `Tools/unreal/setup_black_box.py` ([[sys-objectives-secondary]]).
 - special_barrels (task-559-02): class default SpecialBarrelMarkerMesh = /Game/RogueRigs/Art/SpecialBarrel/SM_SpecialBarrelMarker (band and mast beacon drawn over each special barrel with the barrel render transform, [[sys-objectives-special-barrels]], [[barrel-asset]]); set headless by `Tools/unreal/setup_special_barrel.py`, read back. Seen in -game: Saved/Captures/t559_04/c1_crop.png.
+- special_barrel_mesh (task-578-03): class default SpecialBarrelMesh = /Game/RogueRigs/Art/SpecialBarrel/SM_SpecialBarrel (the owner Meshy explosive crate drawn instead of the barrel; SpecialBarrelMarkerMesh stays set but is no longer drawn while SpecialBarrelMesh is set, [[special-barrel-mesh]]); set headless by `Tools/unreal/import_special_barrel_mesh.py`, read back. Seen in -game: Saved/Captures/t578_04/before_after.png.
 
 ## Relations
 - [[bp-black-box]] — the black box display it spawns through BlackBoxClass.

@@ -26,6 +26,7 @@ Uniform grey rim; geometric light-metal chips; tileable blob mask (cow spots); v
 ## Special barrel marker (task-559)
 - `Art/Meshes/special-barrel/SM_SpecialBarrelMarker.fbx` (Blender route, `Tools/art/blender/special_barrel_marker.py`, 256 triangles), built in SM_Barrel space so it takes the barrel render transform: a blue-white-blue band (z 102 to 122 cm, upper body, clear of the warning sign, 0.6 cm off the facets) and a white beacon on a mast at (-2, -21) on the lid (light top 222 cm, about 165 uu in game; mast added on owner choice 2026-11-14, "B : mât", so the light shows above the rock top). Slots band_blue, band_white, housing, beacon.
 - Unreal (`/Game/RogueRigs/Art/SpecialBarrel/`, `Tools/unreal/setup_special_barrel.py`): MI_SpecialBarrel_BandBlue (linear 0.014 / 0.078 / 0.69), BandWhite (0.80 / 0.80 / 0.78), Housing (0.06 / 0.065 / 0.075), instances of M_ArmoredCrate; beacon slot MI_ObjectiveBeacon (shared blinking white). Approved mockup: `Art/Source/special-barrel/20261114-215319-special-barrel-1.png`. Grid side: [[sys-objectives-special-barrels]].
+- Replaced in game since task-578 by the explosive crate SM_SpecialBarrel ([[special-barrel-mesh]]): the marker assets stay but are not drawn while the grid's SpecialBarrelMesh is set.
 
 ## Open
 An unused third UV channel from the importer; two MapCheck usage-flag warnings on the sticker and warning materials, not re-run. `vault/assets/barrel.png` is the validated source image but no longer matches the mesh.
@@ -42,3 +43,4 @@ An unused third UV channel from the importer; two MapCheck usage-flag warnings o
 - [[art-style-guide]] — the texture charter A1 and the text rule A14.
 - [[sys-objectives-special-barrels]] — where the special barrel marker is drawn.
 - [[color-code]] — barrel orange and the warning-sign exception.
+- [[special-barrel-mesh]] — the special barrel mesh that replaced the marker.
