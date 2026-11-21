@@ -3,7 +3,7 @@ id: task-577-black-box-shootable
 description: "Global task: Black box secondary objective: 150 health destroyed by shots, clear hit feedback, free space around it, new look from proposals and the owner's Meshy mesh."
 parent: tasks-to-do-index
 kind: task
-status: in-progress
+status: wait-answers
 ---
 # Black box destroyed by shots, readable damage, more space, new look
 
@@ -17,7 +17,7 @@ status: in-progress
 - milestone: M2
 - next_step: task-577-03-black-box-look-proposals
 - started: 2026-11-21T02:03:35Z
-- waiting_for: none
+- waiting_for: owner pick among four black box look proposals A pod, B walker, C sled, D station (sheet Saved/Scratch/black-box/proposals-sheet.png; images Art/Source/black-box/20261121-032923, -033027, -033130, -033234 -black-box-1.png, untracked until the pick: the pick is kept, the others go to Saved/Scratch/black-box/). Critic: A pass, D pass but may read as a turret or gun from the top, B fail (data slot violet, not magenta), C fail (dark strapped core dominates the top view and reads as the armored crate); a picked B or C gets that one correction before the turnaround. Then the owner generates the Meshy mesh from the turnaround and drops it in Art/Source/black-box/.
 - executor_tokens: input 270, cache write 422466, cache read 21495558, output 117437
 - executor_usage: runs 2, turns 135, context start 16k peak 272k, resumes 0, 29 min, units 3.27 M, USD 8.76
 - planning_tokens: input 7, cache write 18874, cache read 155568, output 7714

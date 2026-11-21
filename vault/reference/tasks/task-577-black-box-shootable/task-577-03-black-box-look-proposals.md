@@ -3,7 +3,7 @@ id: task-577-03-black-box-look-proposals
 description: "Art: four black box look proposals, owner pick, turnaround sheet for his Meshy generation"
 parent: task-577-black-box-shootable
 kind: task
-status: in-progress
+status: wait-answers
 ---
 # Black box destroyed by shots, readable damage, more space, new look: art
 
@@ -21,7 +21,7 @@ status: in-progress
 - runs: open
 - milestone: M2
 - started: 2026-11-21T02:28:39Z
-- waiting_for: none
+- waiting_for: owner pick among four black box look proposals A pod, B walker, C sled, D station (sheet Saved/Scratch/black-box/proposals-sheet.png; images Art/Source/black-box/20261121-032923, -033027, -033130, -033234 -black-box-1.png, untracked until the pick: the pick is kept, the others go to Saved/Scratch/black-box/). Critic: A pass, D pass but may read as a turret or gun from the top, B fail (data slot violet, not magenta), C fail (dark strapped core dominates the top view and reads as the armored crate); a picked B or C gets that one correction before the turnaround. Then the owner generates the Meshy mesh from the turnaround and drops it in Art/Source/black-box/.
 - result: open
 
 ## Relations
