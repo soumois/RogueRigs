@@ -24,11 +24,12 @@ Owner pick (2026-11-21, verbatim): "A pour la boîte". A is keep (`Art/Source/bl
 - First sheet, image-to-image from A, 16:9: `05-turnaround-a-pod.txt`, run `20261121-152344`. Critic fail: the middle view was a three-quarter view, not a 90 degree profile; body rounder than A. Kept in `Art/Source/black-box/` as the first step of the chain.
 - Correction (Image 1 = first sheet, Image 2 = A): `06-turnaround-side-fix.txt`, run `20261121-152550-black-box-1.png`, the sheet for Meshy: front, side profile (elongated capsule, nozzle at the back, one strut at each end), back. Critic: side profile pass, the three views describe one object; three small fails left for the owner to accept or correct: the top lamp lens faces both front and side (Meshy may muddle it; fix: a round white dome seen from front and sides), all views seen slightly from above (not level), struts taller and more upright than in A.
 - Credits: 36 (six runs).
-- Owner go on the sheet: open.
-- Meshy export: open, the owner drops it in `Art/Source/black-box/`.
+- Owner go on the sheet (2026-11-21, relayed): he generated the Meshy mesh from this sheet as it was, the lamp fix not asked.
+- Meshy export: `Art/Source/black-box/Meshy_AI_Rustbucket_Scout_Drone_20261121_texture_fbx.zip`; cleanup and import in [[black-box-mesh]].
 
 ## Relations
 - [[art-prompts]] — parent: prompt method and chains.
 - [[task-577-black-box-shootable]] — the task that asked for this look.
 - [[black-box-wreck-asset]] — the previous wreck it replaces.
+- [[black-box-mesh]] — the game mesh made from the owner's Meshy export.
 - [[objective-variants]] — the black box rules.

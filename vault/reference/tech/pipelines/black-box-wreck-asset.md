@@ -24,3 +24,4 @@ Look approved by the owner at the preview, 2026-11-14 ("Go"). Rules: [[objective
 - [[blender-asset-route]] — how the mesh is built.
 - [[armored-crate-asset]] — the first secondary objective item, same route.
 - [[task-558-black-boxes]] — the task that made it.
+- [[black-box-mesh]] — the owner's pod mesh that replaced it in game (task-577).
