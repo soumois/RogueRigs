@@ -3,7 +3,7 @@ id: task-576-point-blank-robot-hits
 description: "Global task: close robots missed because the mouse aim lands on the floor beyond them; aim at the robot under the cursor, aim assist raised a little."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Burst rifle shots must hit robots very close to the miner
 
@@ -16,7 +16,7 @@ status: todo
 - confirmed_by_owner: yes (2026-11-20, "ok")
 - milestone: M2
 - next_step: task-576-02-point-blank-fix
-- started: 2026-11-20T19:33:34Z
+- started: 2026-11-21T01:24:30Z
 - waiting_for: none
 - executor_tokens: input 124, cache write 219368, cache read 8451169, output 46032
 - executor_usage: runs 1, turns 59, context start 16k peak 232k, resumes 3, 13 min, units 1.35 M, USD 3.71
