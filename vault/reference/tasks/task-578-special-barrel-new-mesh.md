@@ -3,25 +3,25 @@ id: task-578-special-barrel-new-mesh
 description: "Global task: Special barrels secondary objective keeps its rules but gets a new silhouette that does not read as the normal barrel: proposals, owner Meshy mesh, integration."
 parent: tasks-to-do-index
 kind: task
-status: wait-answers
+status: todo
 ---
 # Special barrel: new explosive object mesh, rules unchanged
 
-- request: Owner words 2026-11-20, first message: "Genre je n'ai vu pratiquement aucun objectives secondaire et quand j'ai trouvé une boxe noire à détruire, il m'a fallu du temps pour comprendre qu'il fallait que j'améne un kamikaze pour la détruire, je n'ai pas aimé ). Le tonneau ok, mais il faudrait autre chose qu'un tonneau, meme avec quelques modifications dessus la shape est là même ça ne va pas ( et j'en ai croisé qu'un ) Il faudrait plutôt quelque chose qui se ramasse ou se creuse. La boxe, pour l'instant il faudrait juste pouvoir la détruire. ( lorsqu'elle prend des tirs, il faut qu'on comprenne qu'elle prends des dégats et puis elle se détruit ( environ 150 pv et il faut plus d'espace autour )". Second message: "ok pour les trois, tu peux laisser un équivalent tonneau explosif à détruire, mais il faut revoir le mesh. Tu peux utiliser l'api chatgpt que tu as accés pour faire des propositions visuels pour le tout et je passerais par Meshy pour les génerer pour ces tâches". Videos: C:\Users\soumo\Videos\2026-11-20 20-07-52.mp4 (his Rogue Rigs run), C:\Users\soumo\Videos\2026-11-13 21-49-05.mp4 (Deep Rock Survivor run, comparison). Relay observation: level 1 BLACK BOXES went 0/3 to 1/3 near 1:15 and never moved again; level 2 SPECIAL BARRELS stayed 0/6. This global covers the special barrel point ("tu peux laisser un équivalent tonneau explosif à détruire, mais il faut revoir le mesh"). Art pipeline (owner 2026-11-20): the crew makes the visual proposals with GPT Image 2 (the ChatGPT image API, agent-art); the owner picks one and generates the 3D mesh himself in Meshy; integration waits for his files.
+- request: Owner words 2026-11-20, first message: "Genre je n'ai vu pratiquement aucun objectives secondaire et quand j'ai trouvé une boxe noire à détruire, il m'a fallu du temps pour comprendre qu'il fallait que j'améne un kamikaze pour la détruire, je n'ai pas aimé ). Le tonneau ok, mais il faudrait autre chose qu'un tonneau, meme avec quelques modifications dessus la shape est là même ça ne va pas ( et j'en ai croisé qu'un ) Il faudrait plutôt quelque chose qui se ramasse ou se creuse. La boxe, pour l'instant il faudrait juste pouvoir la détruire. ( lorsqu'elle prend des tirs, il faut qu'on comprenne qu'elle prends des dégats et puis elle se détruit ( environ 150 pv et il faut plus d'espace autour )". Second message: "ok pour les trois, tu peux laisser un équivalent tonneau explosif à détruire, mais il faut revoir le mesh. Tu peux utiliser l'api chatgpt que tu as accés pour faire des propositions visuels pour le tout et je passerais par Meshy pour les génerer pour ces tâches". Videos: C:\Users\soumo\Videos\2026-11-20 20-07-52.mp4 (his Rogue Rigs run), C:\Users\soumo\Videos\2026-11-13 21-49-05.mp4 (Deep Rock Survivor run, comparison). Relay observation: level 1 BLACK BOXES went 0/3 to 1/3 near 1:15 and never moved again; level 2 SPECIAL BARRELS stayed 0/6. This global covers the special barrel point ("tu peux laisser un équivalent tonneau explosif à détruire, mais il faut revoir le mesh"). Art pipeline (owner 2026-11-20): the crew makes the visual proposals with GPT Image 2 (the ChatGPT image API, agent-art); the owner picks one and generates the 3D mesh himself in Meshy; integration waits for his files. Owner answer 2026-11-21 (relayed by the main session, verbatim): "ok" = the plan and the defaults of Q4 accepted.
 - goal: The special-barrel objective stays an explosive thing to destroy but looks clearly different from the normal barrel, using the owner's Meshy mesh.
 - acceptance: A1 four proposals of an explosive objective object whose silhouette is not a barrel were shown and the owner picked one; A2 the owner's Meshy mesh replaces the special barrel in game; A3 next to a normal barrel in one frame the two are told apart at the game camera; A4 rules unchanged: health 20, explodes 1.5 s after 0, danger circle, shake and blink fuse feedback work on the new mesh, 16 per level, 6 to destroy, the HUD counter rises on each destruction; A5 captures show C1..C3.
 - gdd_check: Read objective-variants, barrel, art-prompts. No conflict: look only, rules kept (owner rule: rules versus rendering). Main colour orange kept by default because orange means explodes (readability-rules); the HUD label SPECIAL BARRELS is kept unless the owner renames it (Q4). No open value. No code read.
 - verification_level: standard
 - family: gros
-- confirmed_by_owner: no (plan and questions handed back 2026-11-20)
+- confirmed_by_owner: yes (2026-11-21, "ok")
 - milestone: M2
 - next_step: task-578-01-special-barrel-look-proposals
 - started: open
-- waiting_for: Owner answer to Q4 (shape and colour of the new explosive object)
+- waiting_for: none
 - result: open
 
 ## Questions
-Asked 2026-11-20, each with a default; open until the owner answers.
+Decided 2026-11-21 (owner "ok"): every default below is accepted; values provisional, owner 2026-11-21.
 - Q4 Nouvel objet explosif. Défaut : mêmes règles (20 PV, explose 1,5 s après, 16 par niveau, 6 à détruire) ; couleur principale orange gardée (orange = explose) ; silhouette qui n'est pas un tonneau, 4 pistes proposées par exemple grappe de bonbonnes de gaz sous pression, cellule de carburant instable, pack de charges de minage, réservoir sphérique ; le nom HUD reste SPECIAL BARRELS sauf si tu veux le changer d'après l'objet choisi.
 
 ## Subtasks
