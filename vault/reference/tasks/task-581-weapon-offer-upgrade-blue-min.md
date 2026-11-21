@@ -3,7 +3,7 @@ id: task-581-weapon-offer-upgrade-blue-min
 description: "Global task: In an offer holding a new-weapon card, every upgrade card is at least blue and its rarity is drawn with luck +7, so weapon versus upgrade is a real choice."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Upgrades offered beside a new weapon are blue or higher, drawn with +7 luck
 
@@ -16,7 +16,7 @@ status: todo
 - confirmed_by_owner: yes (2026-11-21, "ok, tout par défaut")
 - milestone: M2
 - next_step: task-581-01-weapon-offer-rarity-rule
-- started: open
+- started: 2026-11-21T01:48:31Z
 - waiting_for: none
 - result: open
 

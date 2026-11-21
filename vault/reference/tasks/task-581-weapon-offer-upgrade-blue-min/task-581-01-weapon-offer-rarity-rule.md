@@ -3,7 +3,7 @@ id: task-581-01-weapon-offer-rarity-rule
 description: "Cpp: Upgrade cards in an offer holding a new-weapon card draw blue or higher with miner luck +7 for that draw; tests prove it."
 parent: task-581-weapon-offer-upgrade-blue-min
 kind: task
-status: todo
+status: in-progress
 ---
 # Upgrades offered beside a new weapon are blue or higher, drawn with +7 luck: cpp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-21T01:48:31Z
 - waiting_for: none
 - result: open
 
