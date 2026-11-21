@@ -1,4 +1,4 @@
-// Rogue Rigs - automation tests of the special barrels (task-559): placement in walls along paths and inside rock masses on the
+// Rogue Rigs - automation tests of the special barrels (task-559; task-578-07: on open floor): placement on the
 // 4 level layouts, barrel rules unchanged (shot health, 1.5 s fuse), every destruction counted (explosions included), not the extractor.
 
 #include "Misc/AutomationTest.h"
@@ -94,7 +94,9 @@ bool FRRSpecialBarrelPlacementTest::RunTest(const FString& Parameters)
 		TestEqual(*FString::Printf(TEXT("%s: %d special barrels"), Layout, Row.ItemCount), Grid->GetSpecialBarrelCount(), Row.ItemCount);
 		TestEqual(*FString::Printf(TEXT("%s: no armored crate"), Layout), Grid->GetArmoredCrateCount(), 0);
 		TestEqual(*FString::Printf(TEXT("%s: no black box"), Layout), Grid->GetBlackBoxCount(), 0);
-		int32 InWall = 0;
+		// Task-578-07: on open floor; the crate overhang and FreeCells rings beyond it are plain floor (nothing touches rock).
+		const int32 Rings = Grid->GetSpecialBarrelOverhangRings() + Row.FreeCells;
+		int32 TouchingRock = 0;
 		FString Report;
 		for (int32 Id = 0; Id < Grid->GetSpecialBarrelCount(); ++Id)
 		{
@@ -103,42 +105,36 @@ bool FRRSpecialBarrelPlacementTest::RunTest(const FString& Parameters)
 			TestEqual(*FString::Printf(TEXT("%s special barrel %d: a barrel cell"), Layout, Id), Grid->GetCellType(Cell), ERRCellType::Barrel);
 			TestEqual(*FString::Printf(TEXT("%s special barrel %d: id"), Layout, Id), Grid->GetSpecialBarrelId(Cell), Id);
 			TestNearlyEqual(*FString::Printf(TEXT("%s special barrel %d: barrel shot health"), Layout, Id), Grid->GetCellShotHealth(Cell), 20.f);
-			bool bFloorBeside = false;
-			bool bRockAround = true;
-			for (int32 DY = -1; DY <= 1; ++DY)
+			bool bOpen = true;
+			bool bRock = false;
+			for (int32 DY = -Rings; DY <= Rings; ++DY)
 			{
-				for (int32 DX = -1; DX <= 1; ++DX)
+				for (int32 DX = -Rings; DX <= Rings; ++DX)
 				{
-					const ERRCellType Type = Grid->GetCellType(Cell + FIntPoint(DX, DY));
 					if (DX == 0 && DY == 0)
 					{
 						continue;
 					}
-					bFloorBeside |= (DX == 0 || DY == 0) && Type == ERRCellType::Floor;
-					bRockAround &= IsRockMassType(Type);
+					const ERRCellType Type = Grid->GetCellType(Cell + FIntPoint(DX, DY));
+					bOpen &= Type == ERRCellType::Floor;
+					bRock |= IsRockMassType(Type);
 				}
 			}
-			if (SpecialBarrel->bInWall)
-			{
-				++InWall;
-				TestTrue(*FString::Printf(TEXT("%s special barrel %d: in a wall, floor beside it"), Layout, Id), bFloorBeside);
-			}
-			else
-			{
-				TestTrue(*FString::Printf(TEXT("%s special barrel %d: inside a rock mass (depth %d)"), Layout, Id, SpecialBarrel->BurialDepth),
-					bRockAround && SpecialBarrel->BurialDepth >= Row.BurialDepth);
-			}
-			TestNotNull(*FString::Printf(TEXT("%s special barrel %d: band and beacon marker"), Layout, Id), Grid->GetSpecialBarrelMarker(Id));
-			Report += FString::Printf(TEXT(" (%d, %d) %s;"), Cell.X, Cell.Y, SpecialBarrel->bInWall ? TEXT("wall") : *FString::Printf(TEXT("rock %d"), SpecialBarrel->BurialDepth));
+			TouchingRock += bRock ? 1 : 0;
+			TestTrue(*FString::Printf(TEXT("%s special barrel %d: %d rings of open floor around"), Layout, Id, Rings), bOpen);
+			TestTrue(*FString::Printf(TEXT("%s special barrel %d: free rings %d >= %d"), Layout, Id, SpecialBarrel->FreeCells, Row.FreeCells),
+				SpecialBarrel->FreeCells >= Row.FreeCells);
+			TestNotNull(*FString::Printf(TEXT("%s special barrel %d: crate visual"), Layout, Id), Grid->GetSpecialBarrelMarker(Id));
+			Report += FString::Printf(TEXT(" (%d, %d) free %d;"), Cell.X, Cell.Y, SpecialBarrel->FreeCells);
 		}
-		TestEqual(*FString::Printf(TEXT("%s: half in walls"), Layout), InWall, (Row.ItemCount + 1) / 2);
+		TestEqual(*FString::Printf(TEXT("%s: special barrels touching rock"), Layout), TouchingRock, 0);
 		const URRSecondaryObjectiveSubsystem* Objective = TestWorld.Get()->GetSubsystem<URRSecondaryObjectiveSubsystem>();
 		if (TestNotNull(TEXT("secondary objective subsystem"), Objective))
 		{
 			TestEqual(*FString::Printf(TEXT("%s: objective type"), Layout), Objective->GetType(), ERRSecondaryObjectiveType::SpecialBarrels);
 			TestEqual(*FString::Printf(TEXT("%s: counter text"), Layout), Objective->GetCounterText().ToString(), FString::Printf(TEXT("SPECIAL BARRELS 0/%d"), Row.TargetCount));
 		}
-		AddInfo(FString::Printf(TEXT("%s: %d special barrels, %d in walls:%s"), Layout, Grid->GetSpecialBarrelCount(), InWall, *Report));
+		AddInfo(FString::Printf(TEXT("%s: %d special barrels on open floor, %d touching rock:%s"), Layout, Grid->GetSpecialBarrelCount(), TouchingRock, *Report));
 
 		// Same layout and seed: same barrels; items off: none.
 		ARRArenaGrid* Same = SpawnLevelGrid(*this, TestWorld, Layout);

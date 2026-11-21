@@ -60,8 +60,8 @@ namespace RRSpecialBarrelCommands
 			for (int32 Id = 0; Id < Grid->GetSpecialBarrelCount(); ++Id)
 			{
 				const FRRGridSpecialBarrel* SpecialBarrel = Grid->GetSpecialBarrel(Id);
-				UE_LOG(LogRogueRigs, Log, TEXT("rr.SpecialBarrel.List: special barrel %d cell (%d, %d) %s, %s."), Id, SpecialBarrel->Cell.X, SpecialBarrel->Cell.Y,
-					SpecialBarrel->bInWall ? TEXT("in a wall") : *FString::Printf(TEXT("in rock, depth %d"), SpecialBarrel->BurialDepth),
+				UE_LOG(LogRogueRigs, Log, TEXT("rr.SpecialBarrel.List: special barrel %d cell (%d, %d) on open floor, %d free rings beyond the crate, %s."), Id,
+					SpecialBarrel->Cell.X, SpecialBarrel->Cell.Y, SpecialBarrel->FreeCells,
 					SpecialBarrel->bDestroyed ? TEXT("destroyed") : TEXT("standing"));
 			}
 			if (const URRSecondaryObjectiveSubsystem* Objective = World->GetSubsystem<URRSecondaryObjectiveSubsystem>())

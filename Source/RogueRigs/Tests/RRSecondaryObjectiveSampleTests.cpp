@@ -204,8 +204,29 @@ namespace RRSecondaryObjectiveSampleTests
 
 		// Out of reach: no walkable floor within 120 cells, or more rock to dig than the burial rule asks plus 2 cells.
 		// Crates and black boxes (task-577) stand on walkable floor; rare veins (task-579) touch it.
+		// Special barrels (task-578-07) stand on walkable open floor too.
 		const int32 FarLimit = (Type == ERRSecondaryObjectiveType::ArmoredCrates || Type == ERRSecondaryObjectiveType::BlackBoxes
-			|| Type == ERRSecondaryObjectiveType::RareOre ? 1 : FMath::Max(Row.BurialDepth, 1) + 1) + 2;
+			|| Type == ERRSecondaryObjectiveType::RareOre || Type == ERRSecondaryObjectiveType::SpecialBarrels ? 1 : FMath::Max(Row.BurialDepth, 1) + 1) + 2;
+		// Task-578-07: no special barrel crate inside or against rock (its overhang and FreeCells rings are plain floor).
+		if (Type == ERRSecondaryObjectiveType::SpecialBarrels)
+		{
+			const int32 Rings = Grid->GetSpecialBarrelOverhangRings() + Row.FreeCells;
+			int32 TouchingRock = 0;
+			for (const TPair<FIntPoint, int32>& Item : Items)
+			{
+				bool bOpen = true;
+				for (int32 DY = -Rings; DY <= Rings; ++DY)
+				{
+					for (int32 DX = -Rings; DX <= Rings; ++DX)
+					{
+						bOpen &= (DX == 0 && DY == 0) || Grid->GetCellType(Item.Key + FIntPoint(DX, DY)) == ERRCellType::Floor;
+					}
+				}
+				TouchingRock += bOpen ? 0 : 1;
+			}
+			UE_LOG(LogRogueRigs, Display, TEXT("RRSecondarySample run %d level %d %s special barrels not on open floor: %d"), RunSeed, Level, *Layout.Name, TouchingRock);
+			Test.TestEqual(*FString::Printf(TEXT("run %d level %d: special barrels not on open floor"), RunSeed, Level), TouchingRock, 0);
+		}
 		FString Spots;
 		for (const TPair<FIntPoint, int32>& Item : Items)
 		{

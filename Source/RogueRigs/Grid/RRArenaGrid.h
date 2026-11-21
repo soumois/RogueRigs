@@ -358,21 +358,13 @@ struct FRRGridSpecialBarrel
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Special Barrel")
 	FIntPoint Cell = FIntPoint::ZeroValue;
 
-	/** True for a barrel in a wall along a path (a floor cell beside it); false for one inside a rock mass. */
+	/** Rings of plain floor beyond its crate's overhang at placement (at least the row FreeCells, measured up to 12, task-578-07). */
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Special Barrel")
-	bool bInWall = false;
-
-	/** Rock-piece cells all around it at placement (0 for a wall barrel): its depth inside the rock mass. */
-	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Special Barrel")
-	int32 BurialDepth = 0;
+	int32 FreeCells = 0;
 
 	/** True once its cell was destroyed (it exploded, or the extractor removed it). */
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Special Barrel")
 	bool bDestroyed = false;
-
-	/** Plain layout rock cells turned to floor around it at placement (task-578: wall barrels, row FreeCells rings). */
-	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Special Barrel")
-	int32 ClearedCells = 0;
 };
 
 /**
@@ -656,8 +648,8 @@ public:
 	/** Visual of special barrel SpecialBarrelId (a component of the grid: SpecialBarrelMesh, else the band and beacon marker), or null. */
 	UStaticMeshComponent* GetSpecialBarrelMarker(int32 SpecialBarrelId) const;
 
-	/** True for a layout rock cell turned to floor around a special barrel at placement (the layout loader counts it as file rock). */
-	bool IsSpecialBarrelClearedCell(FIntPoint Cell) const { return SpecialBarrelClearedCells.Contains(Cell); }
+	/** Rings around its cell that a special barrel crate overhangs: ceil((SpecialBarrelScale - 1) / 2) with SpecialBarrelMesh (1 at scale 2), else 0 (task-578-07). */
+	int32 GetSpecialBarrelOverhangRings() const;
 
 	/**
 	 * Rest transform of the visual of the special barrel in Cell: SpecialBarrelMesh uniformly scaled from its bounds to fit one cell in
@@ -1759,6 +1751,10 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grid|Rare Ore", meta = (ClampMin = "0"))
 	int32 RareVeinSpawnClearCells = 12;
 
+	/** Task-578-07: no special barrel within this many cells (Chebyshev) of the spawn, where the arrival extractor lands and clears its footprint. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grid|Special Barrels", meta = (ClampMin = "0"))
+	int32 SpecialBarrelSpawnClearCells = 12;
+
 	/**
 	 * Marker drawn over each special barrel (task-559): the blue-white company band and the white beacon, a mesh built in the space
 	 * of BarrelMesh (SM_SpecialBarrelMarker), drawn with the barrel's render transform and its fuse shake; null = no marker.
@@ -2061,16 +2057,13 @@ protected:
 	/** Special barrel id per cell, row-major; INDEX_NONE elsewhere and once destroyed. */
 	TArray<int32> CellSpecialBarrelId;
 
-	/** Layout rock cells turned to floor around special barrels at the last placement (task-578). */
-	TSet<FIntPoint> SpecialBarrelClearedCells;
-
 	/** Marker component per special barrel id (null once destroyed); destroyed on rebuild. */
 	UPROPERTY(Transient)
 	TArray<TObjectPtr<UStaticMeshComponent>> SpecialBarrelMarkers;
 
 	/**
-	 * After PlaceBlackBoxes: for special barrels, turns layout rock cells into Barrel cells, half in walls along paths (a floor
-	 * cell beside them), half inside rock masses (BurialDepth cells of rock all around), spread MinItemSpacing apart.
+	 * After PlaceBlackBoxes: for special barrels, turns walkable layout floor cells into Barrel cells with plain floor under the
+	 * crate overhang and FreeCells rings beyond (task-578-07), away from the spawn, spread MinItemSpacing apart.
 	 */
 	void PlaceSpecialBarrels();
 

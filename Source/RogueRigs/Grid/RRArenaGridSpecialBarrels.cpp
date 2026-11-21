@@ -1,5 +1,5 @@
-// Rogue Rigs - arena grid, special barrels (task-559, objective-variants): marked company barrels hidden in walls along paths and
-// inside rock masses; placement at build, band and beacon markers, destruction count.
+// Rogue Rigs - arena grid, special barrels (task-559, objective-variants; task-578: explosive crate on open floor): placement at
+// build, crate visual, destruction count.
 
 #include "Grid/RRArenaGrid.h"
 
@@ -32,6 +32,12 @@ int32 ARRArenaGrid::GetSpecialBarrelId(FIntPoint Cell) const
 	}
 	const int32 SpecialBarrelId = CellSpecialBarrelId[GetCellIndex(Cell)];
 	return SpecialBarrels.IsValidIndex(SpecialBarrelId) ? SpecialBarrelId : INDEX_NONE;
+}
+
+int32 ARRArenaGrid::GetSpecialBarrelOverhangRings() const
+{
+	// A crate SpecialBarrelScale cells wide centred on its cell reaches (Scale - 1) / 2 cells into the rings around it.
+	return SpecialBarrelMesh ? FMath::Max(0, FMath::CeilToInt32((FMath::Max(SpecialBarrelScale, 0.1f) - 1.f) * 0.5f - UE_KINDA_SMALL_NUMBER)) : 0;
 }
 
 int32 ARRArenaGrid::GetDestroyedSpecialBarrelCount() const
@@ -92,7 +98,6 @@ void ARRArenaGrid::PlaceSpecialBarrels()
 {
 	using RRArenaGridSpecialBarrelsPrivate::Mix;
 	SpecialBarrels.Reset();
-	SpecialBarrelClearedCells.Reset();
 	CellSpecialBarrelId.Init(INDEX_NONE, Cells.Num());
 	FRRSecondaryObjectiveRow Row;
 	if (static_cast<ERRSecondaryObjectiveType>(DrawnSecondaryObjective) != ERRSecondaryObjectiveType::SpecialBarrels
@@ -102,165 +107,101 @@ void ARRArenaGrid::PlaceSpecialBarrels()
 	}
 
 	auto TypeAt = [this](int32 X, int32 Y) { return IsValidCell(FIntPoint(X, Y)) ? Cells[GetCellIndex(FIntPoint(X, Y))] : ERRCellType::Void; };
-	// Rock-piece cells (rock and the ore kinds) around the cell at Chebyshev distance 1..MaxDepth: how deep it lies in the mass.
-	auto RingDepth = [&TypeAt](int32 X, int32 Y, int32 MaxDepth)
+	// Task-578-07 (owner 2026-11-21, "Il y a encore, des cas ou c'est dans le mur"): a special barrel stands on walkable open floor,
+	// never in a wall or a rock mass. Every cell its crate overhangs (GetSpecialBarrelOverhangRings) and FreeCells rings beyond
+	// are plain layout floor (no rock, ore, barrel, item, spawn or void).
+	const int32 Rings = GetSpecialBarrelOverhangRings() + FMath::Max(Row.FreeCells, 0);
+	auto IsOpenAround = [&TypeAt](int32 X, int32 Y, int32 R)
 	{
-		int32 Depth = 0;
-		for (int32 Ring = 1; Ring <= MaxDepth; ++Ring)
+		for (int32 DY = -R; DY <= R; ++DY)
 		{
-			for (int32 DY = -Ring; DY <= Ring; ++DY)
+			for (int32 DX = -R; DX <= R; ++DX)
 			{
-				for (int32 DX = -Ring; DX <= Ring; ++DX)
-				{
-					if ((FMath::Abs(DX) == Ring || FMath::Abs(DY) == Ring) && !IsRockPieceType(TypeAt(X + DX, Y + DY)))
-					{
-						return Depth;
-					}
-				}
-			}
-			Depth = Ring;
-		}
-		return Depth;
-	};
-	// A wall barrel replaces plain layout rock on the edge of a path: a floor cell beside it (4 sides) and rock on the side opposite
-	// that floor, so it sits in the wall, not in a lone pillar. No other barrel in its 8 neighbours (no accidental chain).
-	auto IsWallSpot = [&TypeAt](int32 X, int32 Y)
-	{
-		if (TypeAt(X, Y) != ERRCellType::Rock)
-		{
-			return false;
-		}
-		for (int32 DY = -1; DY <= 1; ++DY)
-		{
-			for (int32 DX = -1; DX <= 1; ++DX)
-			{
-				if (TypeAt(X + DX, Y + DY) == ERRCellType::Barrel)
+				if (TypeAt(X + DX, Y + DY) != ERRCellType::Floor)
 				{
 					return false;
 				}
 			}
 		}
-		const FIntPoint Sides[] = { FIntPoint(1, 0), FIntPoint(-1, 0), FIntPoint(0, 1), FIntPoint(0, -1) };
-		for (const FIntPoint& Side : Sides)
+		return true;
+	};
+	// Free rings beyond the crate measured at placement (logs, tests), up to MaxMeasured.
+	auto MeasureFree = [&IsOpenAround, this](int32 X, int32 Y)
+	{
+		constexpr int32 MaxMeasured = 12;
+		const int32 Overhang = GetSpecialBarrelOverhangRings();
+		int32 Free = 0;
+		while (Free < MaxMeasured && IsOpenAround(X, Y, Overhang + Free + 1))
 		{
-			if (TypeAt(X + Side.X, Y + Side.Y) == ERRCellType::Floor && IsRockPieceType(TypeAt(X - Side.X, Y - Side.Y)))
-			{
-				return true;
-			}
+			++Free;
 		}
-		return false;
+		return Free;
 	};
 
 	struct FCandidate
 	{
 		FIntPoint Cell;
 		FVector2D Center;
-		int32 Depth;
 		uint32 Order;
 	};
-	const int32 MinDepth = FMath::Max(Row.BurialDepth, 1);
 	const uint32 LayoutHash = FCrc::StrCrc32(*LayoutName);
-	// Task-569: a wall barrel touches a floor path the miner walks from his spawn; a rock barrel lies exactly MinDepth cells of rock
-	// from one (nearest walkable floor on ring MinDepth + 1). Other spots (deeper, by the void edge, by a sealed pocket) are fallbacks.
+	// Task-569 path rule: on floor the miner walks to from his spawn; an open spot in a sealed pocket is a fallback.
 	const TArray<int32> PathDistance = RRGridItemPlacement::ComputePathDistances(Cells, GridWidth, GridHeight, SpawnCell);
-	TArray<FCandidate> WallCandidates;
-	TArray<FCandidate> MassCandidates;
-	TArray<FCandidate> FallbackWallCandidates;
-	TArray<FCandidate> FallbackMassCandidates;
-	for (int32 Y = 0; Y < GridHeight; ++Y)
+	TArray<FCandidate> Candidates;
+	TArray<FCandidate> FallbackCandidates;
+	for (int32 Y = Rings; Y + Rings < GridHeight; ++Y)
 	{
-		for (int32 X = 0; X < GridWidth; ++X)
+		for (int32 X = Rings; X + Rings < GridWidth; ++X)
 		{
-			if (TypeAt(X, Y) != ERRCellType::Rock)
+			// Not under the arrival extractor, which clears its footprint around the spawn at the level start.
+			const bool bNearSpawn = IsValidCell(SpawnCell) && FMath::Max(FMath::Abs(SpawnCell.X - X), FMath::Abs(SpawnCell.Y - Y)) <= SpecialBarrelSpawnClearCells;
+			if (bNearSpawn || !IsOpenAround(X, Y, Rings))
 			{
 				continue;
 			}
 			const uint32 Order = Mix(Mix(static_cast<uint32>(X) * 0xcc9e2d51u ^ static_cast<uint32>(OreSeed) * 0x1b873593u)
 				^ static_cast<uint32>(Y) * 0xe6546b64u ^ LayoutHash);
-			const FVector2D Center((X + 0.5) * CellSize, (Y + 0.5) * CellSize);
-			const int32 Path = PathDistance[GetCellIndex(FIntPoint(X, Y))];
-			if (IsWallSpot(X, Y))
-			{
-				(Path == 1 ? WallCandidates : FallbackWallCandidates).Add({ FIntPoint(X, Y), Center, 0, Order });
-				continue;
-			}
-			const int32 Depth = RingDepth(X, Y, MinDepth);
-			if (Depth >= MinDepth)
-			{
-				(Path == MinDepth + 1 ? MassCandidates : FallbackMassCandidates).Add({ FIntPoint(X, Y), Center, Depth, Order });
-			}
+			const bool bOnPath = PathDistance[GetCellIndex(FIntPoint(X, Y))] == 0;
+			(bOnPath ? Candidates : FallbackCandidates).Add({ FIntPoint(X, Y), FVector2D((X + 0.5) * CellSize, (Y + 0.5) * CellSize), Order });
 		}
 	}
 	auto ByOrder = [](const FCandidate& A, const FCandidate& B)
 	{
 		return A.Order != B.Order ? A.Order < B.Order : (A.Cell.Y != B.Cell.Y ? A.Cell.Y < B.Cell.Y : A.Cell.X < B.Cell.X);
 	};
-	WallCandidates.Sort(ByOrder);
-	MassCandidates.Sort(ByOrder);
-	FallbackWallCandidates.Sort(ByOrder);
-	FallbackMassCandidates.Sort(ByOrder);
+	Candidates.Sort(ByOrder);
+	FallbackCandidates.Sort(ByOrder);
 
-	// Half in walls along paths, half inside rock masses (the wall half rounded up); a short kind is filled from the other.
-	const int32 WallWanted = (Row.ItemCount + 1) / 2;
+	// Spread first (MinItemSpacing), then relaxed spacing when the layout has too few far-apart spots; walkable spots before the rest.
 	TArray<FVector2D> PlacedCenters;
-	auto Take = [&](const TArray<FCandidate>& Candidates, bool bWall, int32 Limit)
+	for (const TArray<FCandidate>* Pass : { &Candidates, &FallbackCandidates })
 	{
-		RRGridItemPlacement::PlaceSpread(Candidates, Row.MinItemSpacing, Limit, PlacedCenters,
+		RRGridItemPlacement::PlaceSpread(*Pass, Row.MinItemSpacing, Row.ItemCount, PlacedCenters,
 			[&](const FCandidate& Candidate)
 			{
-				// A barrel placed meanwhile changed the cells: re-check the spot.
-				return bWall ? IsWallSpot(Candidate.Cell.X, Candidate.Cell.Y)
-					: (TypeAt(Candidate.Cell.X, Candidate.Cell.Y) == ERRCellType::Rock && RingDepth(Candidate.Cell.X, Candidate.Cell.Y, MinDepth) >= MinDepth);
+				// A barrel placed meanwhile turned floor into a Barrel cell: a spot whose rings reach it drops out here.
+				return IsOpenAround(Candidate.Cell.X, Candidate.Cell.Y, Rings);
 			},
 			[&](const FCandidate& Candidate)
 			{
+				// Measured while its own cell is still floor.
+				const int32 Free = MeasureFree(Candidate.Cell.X, Candidate.Cell.Y);
 				const int32 Index = GetCellIndex(Candidate.Cell);
 				CellSpecialBarrelId[Index] = SpecialBarrels.Num();
 				Cells[Index] = ERRCellType::Barrel;
 				FRRGridSpecialBarrel& SpecialBarrel = SpecialBarrels.AddDefaulted_GetRef();
 				SpecialBarrel.Cell = Candidate.Cell;
-				SpecialBarrel.bInWall = bWall;
-				SpecialBarrel.BurialDepth = Candidate.Depth;
-				// Task-578 (owner 2026-11-21, "un peu d'espace autour des barils spéciaux"): a wall barrel gets FreeCells rings of
-				// floor around it, carved from plain layout rock only (ore, deposits and other barrels stay). A rock-mass barrel
-				// stays buried: a carved pocket there would be a sealed floor area.
-				if (bWall)
-				{
-					const int32 Free = FMath::Max(Row.FreeCells, 0);
-					for (int32 DY = -Free; DY <= Free; ++DY)
-					{
-						for (int32 DX = -Free; DX <= Free; ++DX)
-						{
-							const FIntPoint Around(Candidate.Cell.X + DX, Candidate.Cell.Y + DY);
-							if ((DX != 0 || DY != 0) && TypeAt(Around.X, Around.Y) == ERRCellType::Rock)
-							{
-								Cells[GetCellIndex(Around)] = ERRCellType::Floor;
-								SpecialBarrelClearedCells.Add(Around);
-								++SpecialBarrel.ClearedCells;
-							}
-						}
-					}
-				}
+				SpecialBarrel.FreeCells = Free;
 			});
-	};
-	Take(WallCandidates, /*bWall*/ true, WallWanted);
-	Take(MassCandidates, /*bWall*/ false, Row.ItemCount);
-	Take(WallCandidates, /*bWall*/ true, Row.ItemCount);
-	Take(FallbackWallCandidates, /*bWall*/ true, Row.ItemCount);
-	Take(FallbackMassCandidates, /*bWall*/ false, Row.ItemCount);
+	}
 
 	FString Spots;
-	int32 InWall = 0;
 	for (const FRRGridSpecialBarrel& SpecialBarrel : SpecialBarrels)
 	{
-		InWall += SpecialBarrel.bInWall ? 1 : 0;
-		Spots += FString::Printf(TEXT("%s(%d, %d) %s"), Spots.IsEmpty() ? TEXT("") : TEXT(", "), SpecialBarrel.Cell.X, SpecialBarrel.Cell.Y,
-			SpecialBarrel.bInWall ? TEXT("wall") : *FString::Printf(TEXT("rock depth %d"), SpecialBarrel.BurialDepth));
+		Spots += FString::Printf(TEXT("%s(%d, %d) free %d"), Spots.IsEmpty() ? TEXT("") : TEXT(", "), SpecialBarrel.Cell.X, SpecialBarrel.Cell.Y, SpecialBarrel.FreeCells);
 	}
-	UE_LOG(LogRogueRigs, Log, TEXT("ARRArenaGrid %s: %d special barrel(s) placed of %d (%d in walls, %d in rock; %d wall and %d rock candidate spots by a path, %d and %d off the paths, depth >= %d) on layout %s, seed %d: %s."),
-		*GetName(), SpecialBarrels.Num(), Row.ItemCount, InWall, SpecialBarrels.Num() - InWall, WallCandidates.Num(), MassCandidates.Num(),
-		FallbackWallCandidates.Num(), FallbackMassCandidates.Num(), MinDepth,
-		*LayoutName, OreSeed, *Spots);
+	UE_LOG(LogRogueRigs, Log, TEXT("ARRArenaGrid %s: %d special barrel(s) placed of %d on open floor (%d rings of floor around, %d walkable and %d other candidate spots) on layout %s, seed %d: %s."),
+		*GetName(), SpecialBarrels.Num(), Row.ItemCount, Rings, Candidates.Num(), FallbackCandidates.Num(), *LayoutName, OreSeed, *Spots);
 	if (SpecialBarrels.Num() < Row.ItemCount)
 	{
 		UE_LOG(LogRogueRigs, Warning, TEXT("ARRArenaGrid %s: only %d special barrel(s) fit layout %s (wanted %d)."), *GetName(), SpecialBarrels.Num(), *LayoutName, Row.ItemCount);
