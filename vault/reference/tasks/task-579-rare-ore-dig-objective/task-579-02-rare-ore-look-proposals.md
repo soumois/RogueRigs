@@ -3,7 +3,7 @@ id: task-579-02-rare-ore-look-proposals
 description: "Art: four rare vein and shard look proposals, owner pick, turnaround sheets for his Meshy generation"
 parent: task-579-rare-ore-dig-objective
 kind: task
-status: in-progress
+status: wait-answers
 ---
 # New secondary objective: rare ore veins dug and picked up: art
 
@@ -21,7 +21,7 @@ status: in-progress
 - runs: open
 - milestone: M2
 - started: 2026-11-21T03:02:42Z
-- waiting_for: none
+- waiting_for: owner pick among the rare ore proposals A, A2, B, C, D (sheet Saved/Scratch/rare-ore/task-579-02-proposals-sheet.png, node art-prompts-rare-ore); then the turnarounds, then his Meshy vein and shard meshes in Art/Source/rare-ore/
 - result: open
 
 ## Relations
