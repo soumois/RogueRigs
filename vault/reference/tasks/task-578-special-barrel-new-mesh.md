@@ -1,9 +1,9 @@
 ---
 id: task-578-special-barrel-new-mesh
 description: "Global task: Special barrels secondary objective keeps its rules but gets a new silhouette that does not read as the normal barrel: proposals, owner Meshy mesh, integration."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Special barrel: new explosive object mesh, rules unchanged
 
@@ -15,14 +15,14 @@ status: in-progress
 - family: gros
 - confirmed_by_owner: yes (2026-11-21, "ok")
 - milestone: M2
-- next_step: task-578-07-special-barrel-open-floor
+- next_step: none
 - started: 2026-11-21T17:13:47Z
 - waiting_for: none
-- executor_tokens: input 376, cache write 816156, cache read 34179236, output 125022
-- executor_usage: runs 1, turns 176, context start 17k peak 331k, resumes 7, 876 min, units 5.06 M, USD 13.42
+- executor_tokens: input 430, cache write 865535, cache read 43439316, output 151227
+- executor_usage: runs 1, turns 202, context start 17k peak 381k, resumes 8, 886 min, units 6.18 M, USD 16.04
 - planning_tokens: input 7, cache write 18874, cache read 155568, output 7714
 - planning_usage: ab66ba74 "Plan secondary objectives rework" 1/3 (tasks 577, 578, 579), units 0.08 M, USD 0.28
-- result: A1 four non-barrel proposals, owner picked C (cell pack); A2 his Meshy mesh, corrected per his four points, replaces the special barrel in game (SM_SpecialBarrel via grid SpecialBarrelMesh); A3 seen next to a normal barrel at the game camera, twice as big since follow-up 06 (Saved/Captures/t578_06scan/c1_compare.png); A4 rules unchanged (one barrel cell, health, 1.5 s fuse, danger circle, blink on the new mesh, 16 per level, 6 to destroy, counter 0/6 -> 1/6; shake by the same code path, not seen on stills); A5 C1..C3 seen (Saved/Captures/t578_04/, t578_06/). Owner additions, provisional: lamp on its own slot blinking orange (strength 4); crate x2 (SpecialBarrelScale 2) with collision and shadow; wall special barrels get FreeCells 2 rings of rock carved to floor. GDD objective-variants not updated (white beacon wording, free space, size): to the planner. Budget overrun: about 176 turns / 5.1 M units against 90 / 1.5 M (standard): proposals with two provider refusals, three resumes (pick, Meshy mesh, x2 follow-up), four mesh corrections, C++ mesh swap, free space and scale, 9 -game runs.
+- result: Done. 5a1a3768. Owner 2026-11-21 after playing: 'Il y a encore, des cas ou c'est dans le mur'. Fix (defaults while he is away, provisional): special barrels now stand on walkable open floor like the black boxes of task-577-02: every cell the x2 crate overhangs (1 ring) plus FreeCells 2 rings beyond its visual extent is plain floor, not within 12 cells of the spawn (extractor); no rock carving, no buried barrel (BurialDepth 0, unused). Checked: 16 of 16 placed on the 4 fixed layouts (free rings 2 to 5) and on the 24 generated levels of RogueRigs.SecondaryObjective.Sample, 0 touching rock, asserted in both tests; SpecialBarrel 2/2 (rules: shot health 20, fuse, explosion, counter), LayoutLoader 3/3, Sample 1/1. -game: six barrels on open floor, Saved/Captures/t578_07scan/contact_sheet.png. Changes the owner rule of task-559 (half in walls, half in rock): the gdd objective-variants still says walls and rock masses, to the planner.
 
 ## Questions
 Decided 2026-11-21 (owner "ok"): every default below is accepted; values provisional, owner 2026-11-21.
@@ -38,7 +38,7 @@ Decided 2026-11-21 (owner "ok"): every default below is accepted; values provisi
 7. task-578-07-special-barrel-open-floor (vault/reference/tasks/task-578-special-barrel-new-mesh/task-578-07-special-barrel-open-floor.md) — cpp: follow-up after the owner played (2026-11-21, "Il y a encore, des cas ou c'est dans le mur"): special barrels on open floor, none in or against a wall
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-578-01-special-barrel-look-proposals]] — step 1, art.
 - [[task-578-02-special-barrel-mesh-import]] — step 2, 3d.
 - [[task-578-03-special-barrel-mesh-wire]] — step 3, bp.
