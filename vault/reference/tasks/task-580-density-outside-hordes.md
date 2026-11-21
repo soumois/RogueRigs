@@ -15,11 +15,11 @@ status: in-progress
 - family: comportement
 - confirmed_by_owner: yes (2026-11-21, "ok")
 - milestone: M2
-- next_step: task-580-02-density-capture
+- next_step: task-580-03-density-doc
 - started: 2026-11-21T01:45:24Z
 - waiting_for: none
-- executor_tokens: input 92, cache write 125999, cache read 4270505, output 30421
-- executor_usage: runs 1, turns 45, context start 16k peak 138k, resumes 0, 15 min, units 0.74 M, USD 2.09
+- executor_tokens: input 110, cache write 135514, cache read 5407362, output 33630
+- executor_usage: runs 1, turns 53, context start 16k peak 148k, resumes 1, 17 min, units 0.88 M, USD 2.43
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
 - result: open

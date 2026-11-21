@@ -3,7 +3,7 @@ id: task-580-03-density-doc
 description: "Doc: Update the spawner docs with the new values and the front detour filter rule."
 parent: task-580-density-outside-hordes
 kind: task
-status: todo
+status: in-progress
 ---
 # Moins de robots collés au mineur entre les hordes: doc
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-21T02:02:15Z
 - waiting_for: none
 - result: open
 
