@@ -3,7 +3,7 @@ id: task-576-04-point-blank-doc
 description: "Doc: Update the weapon system doc with the point-blank hit rule and the new test"
 parent: task-576-point-blank-robot-hits
 kind: task
-status: todo
+status: in-progress
 ---
 # Burst rifle shots must hit robots very close to the miner: doc
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-21T01:44:05Z
 - waiting_for: none
 - result: open
 
