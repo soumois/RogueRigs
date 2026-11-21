@@ -3,7 +3,7 @@ id: task-579-01-rare-ore-objective-logic
 description: "Cpp: rare ore secondary objective: draw, vein placement, drone dig, shard pickup, HUD counter, luck reward"
 parent: task-579-rare-ore-dig-objective
 kind: task
-status: todo
+status: in-progress
 ---
 # New secondary objective: rare ore veins dug and picked up: cpp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-21T02:47:16Z
 - waiting_for: none
 - result: open
 
