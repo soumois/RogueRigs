@@ -53,7 +53,7 @@ struct ROGUERIGS_API FRRSecondaryObjectiveRow : public FTableRowBase
 
 	/**
 	 * Black boxes (task-577): rings of plain floor all around the 2 x 2 wreck at placement, so it stands in the open (3). Special
-	 * barrels (task-578): rings of plain layout rock carved to floor around each wall barrel (1).
+	 * barrels (task-578): rings of plain layout rock carved to floor around each wall barrel (2 since the x2 crate of task-578-06).
 	 */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Secondary Objective", meta = (ClampMin = "0"))
 	int32 FreeCells = 0;

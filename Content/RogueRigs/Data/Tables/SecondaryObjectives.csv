@@ -1,5 +1,5 @@
 Name,Label,ItemCount,TargetCount,BarrelMaxDistance,MinItemSpacing,DuskiteDrop,LuckReward,ChipXP,BurialDepth,Health,FreeCells
 ArmoredCrates,ARMORED CRATES,8,3,350,1500,15,3,0,0,0,0
 BlackBoxes,BLACK BOXES,8,3,0,1500,0,3,8,0,150,3
-SpecialBarrels,SPECIAL BARRELS,16,6,0,1500,0,3,0,2,0,1
+SpecialBarrels,SPECIAL BARRELS,16,6,0,1500,0,3,0,2,0,2
 RareOre,RARE ORE,10,5,0,1500,0,3,0,0,2,0

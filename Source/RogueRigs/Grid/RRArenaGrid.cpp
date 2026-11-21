@@ -1343,7 +1343,7 @@ void ARRArenaGrid::BuildCellChunk(int32 ChunkIndex)
 			FBatch& Batch = *BatchOf(Type);
 			Batch.MapKey = Type;
 			Batch.Transforms.Add(GetBlockRenderTransform(Cell));
-			Batch.CollisionTransforms.Add(GetBlockInstanceTransform(Cell));
+			Batch.CollisionTransforms.Add(Type == ERRCellType::Barrel ? GetBarrelCollisionTransform(Cell) : GetBlockInstanceTransform(Cell));
 			Batch.BatchCells.Add(Cell);
 
 			if (bIsBlock)
@@ -1399,9 +1399,14 @@ void ARRArenaGrid::BuildBarrelShadows()
 			{
 				continue;
 			}
-			// Footprint: the barrel width as drawn (render transform scale x mesh width), at most one cell.
+			// Footprint: the barrel width as drawn (render transform scale x mesh width), at most one cell; a special barrel crate
+			// (task-578-06) SpecialBarrelScale cells.
 			float Width = CellSize;
-			if (BarrelMesh)
+			if (SpecialBarrelMesh && GetSpecialBarrelId(Cell) != INDEX_NONE)
+			{
+				Width = CellSize * FMath::Max(SpecialBarrelScale, 0.1f);
+			}
+			else if (BarrelMesh)
 			{
 				const FVector MeshSize = BarrelMesh->GetBoundingBox().GetSize();
 				const float MeshWidth = static_cast<float>(FMath::Max(MeshSize.X, MeshSize.Y));

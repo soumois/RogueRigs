@@ -63,10 +63,29 @@ FTransform ARRArenaGrid::GetSpecialBarrelRenderTransform(FIntPoint Cell) const
 		return GetBlockInstanceTransform(Cell);
 	}
 	// Same fit as the barrel (GetBlockRenderTransform): one cell wide, BarrelHeight high, bounds bottom centre on the floor top.
-	const float Scale = FMath::Min(CellSize / Width, BarrelHeight / static_cast<float>(Size.Z));
+	// Task-578-06: then SpecialBarrelScale times larger, still centred on the cell and standing on the floor top.
+	const float Scale = FMath::Min(CellSize / Width, BarrelHeight / static_cast<float>(Size.Z)) * FMath::Max(SpecialBarrelScale, 0.1f);
 	const FVector Anchor(Box.GetCenter().X, Box.GetCenter().Y, Box.Min.Z);
 	const FVector Location = FVector((Cell.X + 0.5f) * CellSize, (Cell.Y + 0.5f) * CellSize, 0.f) - Scale * Anchor;
 	return FTransform(FRotator::ZeroRotator, Location, FVector(Scale));
+}
+
+FTransform ARRArenaGrid::GetBarrelCollisionTransform(FIntPoint Cell) const
+{
+	FTransform Transform = GetBlockInstanceTransform(Cell);
+	if (!SpecialBarrelMesh || GetSpecialBarrelId(Cell) == INDEX_NONE)
+	{
+		return Transform;
+	}
+	// Centred box of the block, widened by SpecialBarrelScale; its top raised by the same factor (bottom kept).
+	const float Factor = FMath::Max(SpecialBarrelScale, 0.1f);
+	const FVector Scale = Transform.GetScale3D();
+	const float Bottom = static_cast<float>(Transform.GetLocation().Z - 0.5 * Scale.Z * MeshBaseSize);
+	const float Top = static_cast<float>(Transform.GetLocation().Z + 0.5 * Scale.Z * MeshBaseSize);
+	const float NewTop = Bottom + (Top - Bottom) * Factor;
+	Transform.SetScale3D(FVector(Scale.X * Factor, Scale.Y * Factor, (NewTop - Bottom) / MeshBaseSize));
+	Transform.SetLocation(FVector(Transform.GetLocation().X, Transform.GetLocation().Y, 0.5f * (Bottom + NewTop)));
+	return Transform;
 }
 
 void ARRArenaGrid::PlaceSpecialBarrels()

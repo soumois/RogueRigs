@@ -665,6 +665,9 @@ public:
 	 */
 	FTransform GetSpecialBarrelRenderTransform(FIntPoint Cell) const;
 
+	/** Collision instance transform of a barrel cell: the block transform, widened and raised by SpecialBarrelScale for a special barrel drawn with SpecialBarrelMesh (task-578-06). */
+	FTransform GetBarrelCollisionTransform(FIntPoint Cell) const;
+
 	// --- Rare ore veins (task-579, objective-variants; implementation in RRArenaGridRareOre.cpp) ---
 
 	/** Rare vein id of a standing rare vein cell; INDEX_NONE elsewhere (and once dug). */
@@ -1771,6 +1774,14 @@ protected:
 	 */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grid|Special Barrels")
 	TObjectPtr<UStaticMesh> SpecialBarrelMesh;
+
+	/**
+	 * Task-578-06 (owner 2026-11-21, "Tu peux le faire 2 fois plus gros, il faut qu'il ressorte", provisional): size factor of the
+	 * SpecialBarrelMesh crate over the one-cell barrel fit, in every dimension, centred on its cell; its collision instance (width
+	 * and top) and its blob shadow grow by the same factor. Rules unchanged. Only used while SpecialBarrelMesh is set.
+	 */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grid|Special Barrels", meta = (ClampMin = "0.1"))
+	float SpecialBarrelScale = 2.f;
 
 	// --- Components ---
 
