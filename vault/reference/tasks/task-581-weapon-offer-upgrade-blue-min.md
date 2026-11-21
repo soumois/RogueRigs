@@ -22,7 +22,7 @@ status: done
 - executor_usage: runs 1, turns 22, context start 16k peak 102k, resumes 0, 4 min, units 0.35 M, USD 1.09
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: Done. Commit bc6677a5. sys-upgrades: new 'Weapon offer rarity' rule (MinTier Blue, luck + WeaponOfferLuckBonus 7 for that draw only, reroll keeps it only when it again holds a weapon card, chest/shop/plain offers unchanged, measured shares), entry points and tunables updated. Lint clean.
+- result: Done. Upgrade cards beside a new-weapon card draw blue or higher with luck +7 for that draw (WeaponOfferMinTier Blue, WeaponOfferLuckBonus 7 on URRUpgradeComponent, commit 2a013585); test RogueRigs.Upgrades.WeaponOfferRarity proves A1-A5 (1000 offers: 0 grey/green, purple+yellow 60.1 % vs 43.7 % at luck alone; rerolls with a weapon follow the rule, rerolls without and shop/plain offers unchanged; miner luck unchanged); RogueRigs.Upgrades 16/16, RogueRigs.LevelUp 9/9 (A6, A7 with no existing test changed). Doc sys-upgrades bc6677a5.
 
 ## Questions
 Decided 2026-11-21 (owner "ok, tout par défaut"): every default below is accepted; values provisional, owner 2026-11-21.
