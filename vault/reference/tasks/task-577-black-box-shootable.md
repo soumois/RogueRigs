@@ -1,9 +1,9 @@
 ---
 id: task-577-black-box-shootable
 description: "Global task: Black box secondary objective: 150 health destroyed by shots, clear hit feedback, free space around it, new look from proposals and the owner's Meshy mesh."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Black box destroyed by shots, readable damage, more space, new look
 
@@ -15,14 +15,14 @@ status: in-progress
 - family: gros
 - confirmed_by_owner: yes (2026-11-21, "ok")
 - milestone: M2
-- next_step: task-577-07-black-box-doc
+- next_step: none
 - started: 2026-11-21T16:44:14Z
 - waiting_for: none
-- executor_tokens: input 480, cache write 1217614, cache read 57090985, output 179639
-- executor_usage: runs 2, turns 236, context start 16k peak 435k, resumes 3, 903 min, units 8.13 M, USD 21.10
+- executor_tokens: input 490, cache write 1225985, cache read 59285435, output 185506
+- executor_usage: runs 2, turns 241, context start 16k peak 444k, resumes 3, 904 min, units 8.39 M, USD 21.70
 - planning_tokens: input 7, cache write 18874, cache read 155568, output 7714
 - planning_usage: ab66ba74 "Plan secondary objectives rework" 1/3 (tasks 577, 578, 579), units 0.08 M, USD 0.28
-- result: open
+- result: Done. Done. sys-objectives-black-boxes rewritten (pods on open floor, FreeCells 3, spawn clearance, Health 150, shot and explosion damage, hit flash, health bar widget, damage numbers, break debris, count at destruction, chip reward, debug commands, tests, owner 'dalles' decision); bp-black-box (SM_BlackBoxPod, slots, beacon and slot blink, flash and bar defaults); bp-arena-grid, sys-objectives-secondary (Health, FreeCells columns) and sys-explosions (DamageBlackBoxesInRadius, PlayBlockDebris) updated; lint clean. Budget ALERT carried.
 
 ## Questions
 Decided 2026-11-21 (owner "ok"): every default below is accepted; values provisional, owner 2026-11-21.
@@ -43,7 +43,7 @@ Decided 2026-11-21 (owner "ok"): every default below is accepted; values provisi
 7. task-577-07-black-box-doc (vault/reference/tasks/task-577-black-box-shootable/task-577-07-black-box-doc.md) — doc: sys and bp nodes of the black box updated
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-577-01-black-box-shot-damage]] — step 1, cpp.
 - [[task-577-02-black-box-free-space]] — step 2, cpp.
 - [[task-577-03-black-box-look-proposals]] — step 3, art.
