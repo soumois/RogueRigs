@@ -3,7 +3,7 @@ id: task-577-black-box-shootable
 description: "Global task: Black box secondary objective: 150 health destroyed by shots, clear hit feedback, free space around it, new look from proposals and the owner's Meshy mesh."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Black box destroyed by shots, readable damage, more space, new look
 
@@ -16,7 +16,7 @@ status: todo
 - confirmed_by_owner: yes (2026-11-21, "ok")
 - milestone: M2
 - next_step: task-577-01-black-box-shot-damage
-- started: open
+- started: 2026-11-21T02:03:35Z
 - waiting_for: none
 - result: open
 
