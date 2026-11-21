@@ -15,9 +15,13 @@ status: in-progress
 - family: comportement
 - confirmed_by_owner: yes (2026-11-21, "ok, tout par défaut")
 - milestone: M2
-- next_step: task-581-01-weapon-offer-rarity-rule
+- next_step: task-581-02-weapon-offer-rarity-doc
 - started: 2026-11-21T01:48:31Z
 - waiting_for: none
+- executor_tokens: input 36, cache write 79393, cache read 1187416, output 14557
+- executor_usage: runs 1, turns 18, context start 16k peak 92k, resumes 0, 4 min, units 0.29 M, USD 0.93
+- planning_tokens: none (no planner run attributed)
+- planning_usage: none
 - result: open
 
 ## Questions

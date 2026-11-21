@@ -3,7 +3,7 @@ id: task-581-02-weapon-offer-rarity-doc
 description: "Doc: sys-upgrades describes the weapon-offer rarity rule as built."
 parent: task-581-weapon-offer-upgrade-blue-min
 kind: task
-status: todo
+status: in-progress
 ---
 # Upgrades offered beside a new weapon are blue or higher, drawn with +7 luck: doc
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-21T01:52:16Z
 - waiting_for: none
 - result: open
 
