@@ -369,6 +369,10 @@ struct FRRGridSpecialBarrel
 	/** True once its cell was destroyed (it exploded, or the extractor removed it). */
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Special Barrel")
 	bool bDestroyed = false;
+
+	/** Plain layout rock cells turned to floor around it at placement (task-578: wall barrels, row FreeCells rings). */
+	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Special Barrel")
+	int32 ClearedCells = 0;
 };
 
 /**
@@ -649,8 +653,17 @@ public:
 	/** Special barrel SpecialBarrelId, or null. */
 	const FRRGridSpecialBarrel* GetSpecialBarrel(int32 SpecialBarrelId) const { return SpecialBarrels.IsValidIndex(SpecialBarrelId) ? &SpecialBarrels[SpecialBarrelId] : nullptr; }
 
-	/** Band and beacon marker of special barrel SpecialBarrelId (a component of the grid drawn with the barrel's transform), or null. */
+	/** Visual of special barrel SpecialBarrelId (a component of the grid: SpecialBarrelMesh, else the band and beacon marker), or null. */
 	UStaticMeshComponent* GetSpecialBarrelMarker(int32 SpecialBarrelId) const;
+
+	/** True for a layout rock cell turned to floor around a special barrel at placement (the layout loader counts it as file rock). */
+	bool IsSpecialBarrelClearedCell(FIntPoint Cell) const { return SpecialBarrelClearedCells.Contains(Cell); }
+
+	/**
+	 * Rest transform of the visual of the special barrel in Cell: SpecialBarrelMesh uniformly scaled from its bounds to fit one cell in
+	 * width and BarrelHeight in height, bounds bottom centre on the cell centre at z 0; without SpecialBarrelMesh the barrel render transform.
+	 */
+	FTransform GetSpecialBarrelRenderTransform(FIntPoint Cell) const;
 
 	// --- Rare ore veins (task-579, objective-variants; implementation in RRArenaGridRareOre.cpp) ---
 
@@ -1746,6 +1759,15 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grid|Special Barrels")
 	TObjectPtr<UStaticMesh> SpecialBarrelMarkerMesh;
 
+	/**
+	 * Task-578: the explosive object drawn instead of the barrel for each special barrel (SM_SpecialBarrel, owner Meshy mesh). When set,
+	 * the special barrel's barrel instance is collapsed (scale 0, collision unchanged) and this mesh is drawn in its place, with the
+	 * fuse shake, and the fuse progress (0..1) in custom primitive data float BarrelFuseCustomDataIndex for its blink; it replaces
+	 * SpecialBarrelMarkerMesh. Null = the barrel with SpecialBarrelMarkerMesh (task-559 look).
+	 */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grid|Special Barrels")
+	TObjectPtr<UStaticMesh> SpecialBarrelMesh;
+
 	// --- Components ---
 
 	/** Root: the grid origin (cell (0, 0) corner, floor top). */
@@ -2023,6 +2045,9 @@ protected:
 
 	/** Special barrel id per cell, row-major; INDEX_NONE elsewhere and once destroyed. */
 	TArray<int32> CellSpecialBarrelId;
+
+	/** Layout rock cells turned to floor around special barrels at the last placement (task-578). */
+	TSet<FIntPoint> SpecialBarrelClearedCells;
 
 	/** Marker component per special barrel id (null once destroyed); destroyed on rebuild. */
 	UPROPERTY(Transient)

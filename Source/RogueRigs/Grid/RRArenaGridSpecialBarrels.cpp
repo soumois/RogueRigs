@@ -49,10 +49,31 @@ UStaticMeshComponent* ARRArenaGrid::GetSpecialBarrelMarker(int32 SpecialBarrelId
 	return SpecialBarrelMarkers.IsValidIndex(SpecialBarrelId) ? SpecialBarrelMarkers[SpecialBarrelId].Get() : nullptr;
 }
 
+FTransform ARRArenaGrid::GetSpecialBarrelRenderTransform(FIntPoint Cell) const
+{
+	if (!SpecialBarrelMesh)
+	{
+		return GetBlockRenderTransform(Cell);
+	}
+	const FBox Box = SpecialBarrelMesh->GetBoundingBox();
+	const FVector Size = Box.GetSize();
+	const float Width = static_cast<float>(FMath::Max(Size.X, Size.Y));
+	if (Width <= UE_KINDA_SMALL_NUMBER || Size.Z <= UE_KINDA_SMALL_NUMBER)
+	{
+		return GetBlockInstanceTransform(Cell);
+	}
+	// Same fit as the barrel (GetBlockRenderTransform): one cell wide, BarrelHeight high, bounds bottom centre on the floor top.
+	const float Scale = FMath::Min(CellSize / Width, BarrelHeight / static_cast<float>(Size.Z));
+	const FVector Anchor(Box.GetCenter().X, Box.GetCenter().Y, Box.Min.Z);
+	const FVector Location = FVector((Cell.X + 0.5f) * CellSize, (Cell.Y + 0.5f) * CellSize, 0.f) - Scale * Anchor;
+	return FTransform(FRotator::ZeroRotator, Location, FVector(Scale));
+}
+
 void ARRArenaGrid::PlaceSpecialBarrels()
 {
 	using RRArenaGridSpecialBarrelsPrivate::Mix;
 	SpecialBarrels.Reset();
+	SpecialBarrelClearedCells.Reset();
 	CellSpecialBarrelId.Init(INDEX_NONE, Cells.Num());
 	FRRSecondaryObjectiveRow Row;
 	if (static_cast<ERRSecondaryObjectiveType>(DrawnSecondaryObjective) != ERRSecondaryObjectiveType::SpecialBarrels
@@ -181,6 +202,26 @@ void ARRArenaGrid::PlaceSpecialBarrels()
 				SpecialBarrel.Cell = Candidate.Cell;
 				SpecialBarrel.bInWall = bWall;
 				SpecialBarrel.BurialDepth = Candidate.Depth;
+				// Task-578 (owner 2026-11-21, "un peu d'espace autour des barils spéciaux"): a wall barrel gets FreeCells rings of
+				// floor around it, carved from plain layout rock only (ore, deposits and other barrels stay). A rock-mass barrel
+				// stays buried: a carved pocket there would be a sealed floor area.
+				if (bWall)
+				{
+					const int32 Free = FMath::Max(Row.FreeCells, 0);
+					for (int32 DY = -Free; DY <= Free; ++DY)
+					{
+						for (int32 DX = -Free; DX <= Free; ++DX)
+						{
+							const FIntPoint Around(Candidate.Cell.X + DX, Candidate.Cell.Y + DY);
+							if ((DX != 0 || DY != 0) && TypeAt(Around.X, Around.Y) == ERRCellType::Rock)
+							{
+								Cells[GetCellIndex(Around)] = ERRCellType::Floor;
+								SpecialBarrelClearedCells.Add(Around);
+								++SpecialBarrel.ClearedCells;
+							}
+						}
+					}
+				}
 			});
 	};
 	Take(WallCandidates, /*bWall*/ true, WallWanted);
@@ -210,7 +251,7 @@ void ARRArenaGrid::PlaceSpecialBarrels()
 void ARRArenaGrid::BuildSpecialBarrelMarkers()
 {
 	DestroySpecialBarrelMarkers();
-	if (!SpecialBarrelMarkerMesh)
+	if (!SpecialBarrelMarkerMesh && !SpecialBarrelMesh)
 	{
 		return;
 	}
@@ -225,12 +266,12 @@ void ARRArenaGrid::BuildSpecialBarrelMarkers()
 		UStaticMeshComponent* Marker = NewObject<UStaticMeshComponent>(this, MakeUniqueObjectName(this, UStaticMeshComponent::StaticClass(),
 			*FString::Printf(TEXT("SpecialBarrelMarker_%d"), Id)), RF_Transient);
 		Marker->SetupAttachment(GridRoot);
-		Marker->SetStaticMesh(SpecialBarrelMarkerMesh);
+		Marker->SetStaticMesh(SpecialBarrelMesh ? SpecialBarrelMesh.Get() : SpecialBarrelMarkerMesh.Get());
 		Marker->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 		Marker->SetCanEverAffectNavigation(false);
 		// Barrels cast no light shadow (task-472-01): their blob shadow already lies under the marker.
 		Marker->SetCastShadow(false);
-		Marker->SetRelativeTransform(GetBlockRenderTransform(SpecialBarrel.Cell));
+		Marker->SetRelativeTransform(GetSpecialBarrelRenderTransform(SpecialBarrel.Cell));
 		if (GetWorld())
 		{
 			Marker->RegisterComponent();
@@ -255,7 +296,7 @@ void ARRArenaGrid::UpdateSpecialBarrelMarker(FIntPoint Cell, const FVector& Offs
 {
 	if (UStaticMeshComponent* Marker = GetSpecialBarrelMarker(GetSpecialBarrelId(Cell)))
 	{
-		FTransform Transform = GetBlockRenderTransform(Cell);
+		FTransform Transform = GetSpecialBarrelRenderTransform(Cell);
 		Transform.AddToTranslation(Offset);
 		Marker->SetRelativeTransform(Transform, /*bSweep*/ false, nullptr, ETeleportType::TeleportPhysics);
 	}

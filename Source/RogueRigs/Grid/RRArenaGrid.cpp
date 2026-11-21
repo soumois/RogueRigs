@@ -1087,6 +1087,11 @@ FTransform ARRArenaGrid::GetBlockRenderTransform(FIntPoint Cell) const
 	{
 		return GetBlockInstanceTransform(Cell);
 	}
+	// Task-578: a special barrel with its own mesh collapses its barrel instance (the grid draws SpecialBarrelMesh instead).
+	if (SpecialBarrelMesh && GetSpecialBarrelId(Cell) != INDEX_NONE)
+	{
+		return FTransform(FRotator::ZeroRotator, FVector((Cell.X + 0.5f) * CellSize, (Cell.Y + 0.5f) * CellSize, 0.f), FVector(0.001f));
+	}
 	const FBox Box = BarrelMesh->GetBoundingBox();
 	const FVector Size = Box.GetSize();
 	const float Width = FMath::Max(Size.X, Size.Y);
@@ -2910,6 +2915,14 @@ void ARRArenaGrid::WriteCellCustomData(FIntPoint Cell, int32 DataIndex, float Va
 		return;
 	}
 	const int32 Index = GetCellIndex(Cell);
+	// Task-578: the special barrel visual reads the fuse progress from its custom primitive data (same index as the barrel instance).
+	if (DataIndex == BarrelFuseCustomDataIndex && SpecialBarrelMesh)
+	{
+		if (UStaticMeshComponent* Visual = GetSpecialBarrelMarker(GetSpecialBarrelId(Cell)))
+		{
+			Visual->SetCustomPrimitiveDataFloat(DataIndex, Value);
+		}
+	}
 	UHierarchicalInstancedStaticMeshComponent* Component = GetCellRenderComponent(Cell);
 	if (!Component || !CellInstanceIndex.IsValidIndex(Index) || CellInstanceIndex[Index] == INDEX_NONE || Component->NumCustomDataFloats <= DataIndex)
 	{

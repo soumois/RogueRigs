@@ -6,7 +6,7 @@
   barrel fuse blink of M_BarrelPaint (barrel-asset: orange-white, 2 Hz to 12 Hz over 1.5 s, gate at progress 0) driven by the
   scalar FuseProgress read from custom primitive data index 4 (the grid writes the fuse progress there, BarrelFuseCustomDataIndex).
 - MI_SpecialBarrel_Lamp: instance of M_ArmoredCrate with the blink of MI_ObjectiveBeacon in orange (owner 2026-11-21: the lamp has
-  its own material and blinks orange).
+  its own material and blinks orange); EmissiveStrength LAMP_STRENGTH.
 - BP_ArenaGrid: SpecialBarrelMesh = SM_SpecialBarrel.
 Prints "SPECIALBARRELMESH" lines read back from the saved assets. Rerunnable."""
 import os
@@ -25,6 +25,7 @@ BEACON = "/Game/RogueRigs/Art/ArmoredCrate/MI_ObjectiveBeacon"
 GRID = "/Game/RogueRigs/Blueprints/Terrain/BP_ArenaGrid"
 FUSE_INDEX = 4
 TAG = "SPECIALBARRELMESH"
+LAMP_STRENGTH = 4.0
 
 tools = unreal.AssetToolsHelpers.get_asset_tools()
 lib = unreal.EditorAssetLibrary
@@ -127,10 +128,12 @@ beacon = lib.load_asset(BEACON)
 lamp = lib.load_asset(LAMP) if lib.does_asset_exist(LAMP) else tools.create_asset(
     "MI_SpecialBarrel_Lamp", ART, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
 mel.set_material_instance_parent(lamp, lib.load_asset(CRATE))
-for n in ("Metallic", "Roughness", "EmissiveStrength", "BlinkRate", "BlinkMin"):
+for n in ("Metallic", "Roughness", "BlinkRate", "BlinkMin"):
     mel.set_material_instance_scalar_parameter_value(lamp, n, mel.get_material_instance_scalar_parameter_value(beacon, n))
 mel.set_material_instance_vector_parameter_value(lamp, "BaseColor", unreal.LinearColor(0.3, 0.12, 0.02, 1.0))
 mel.set_material_instance_vector_parameter_value(lamp, "EmissiveColor", unreal.LinearColor(1.0, 0.4, 0.05, 1.0))
+# x 12 (the white beacon) saturates to near white at the game camera (task-578-03 capture): 4 keeps it orange.
+mel.set_material_instance_scalar_parameter_value(lamp, "EmissiveStrength", LAMP_STRENGTH)
 mel.update_material_instance(lamp)
 lib.save_loaded_asset(lamp)
 

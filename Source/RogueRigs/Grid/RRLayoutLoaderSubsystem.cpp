@@ -343,7 +343,9 @@ void URRLayoutLoaderSubsystem::ReadBackCounts()
 			// An ore table deposit turns layout rock into its ore type (sys-grid-deposits): count it as the rock of the file. An
 			// armored crate (task-557) and a black box (task-577) stand on layout floor: count them as that floor. A special barrel
 			// (task-559) and a rare ore vein (task-579) lie in layout rock.
+			// Rock carved to floor around a special barrel (task-578) is file rock too.
 			const ERRCellType Type = LoadedGrid->IsTableDepositCell(Cell) || LoadedGrid->GetSpecialBarrelId(Cell) != INDEX_NONE
+				|| LoadedGrid->IsSpecialBarrelClearedCell(Cell)
 				|| LoadedGrid->GetRareVeinId(Cell) != INDEX_NONE ? ERRCellType::Rock
 				: (LoadedGrid->GetArmoredCrateId(Cell) != INDEX_NONE || LoadedGrid->GetBlackBoxId(Cell) != INDEX_NONE ? ERRCellType::Floor
 				: LoadedGrid->GetCellType(Cell));
