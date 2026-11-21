@@ -15,11 +15,11 @@ status: in-progress
 - family: comportement
 - confirmed_by_owner: yes (2026-11-20, "ok")
 - milestone: M2
-- next_step: task-576-02-point-blank-fix
+- next_step: task-576-03-point-blank-game-check
 - started: 2026-11-21T01:24:30Z
 - waiting_for: none
-- executor_tokens: input 124, cache write 219368, cache read 8451169, output 46032
-- executor_usage: runs 1, turns 59, context start 16k peak 232k, resumes 3, 13 min, units 1.35 M, USD 3.71
+- executor_tokens: input 184, cache write 305391, cache read 11184703, output 67168
+- executor_usage: runs 2, turns 88, context start 16k peak 236k, resumes 3, 22 min, units 1.84 M, USD 5.11
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
 - result: open

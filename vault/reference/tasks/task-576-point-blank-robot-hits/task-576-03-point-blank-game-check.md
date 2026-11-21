@@ -3,7 +3,7 @@ id: task-576-03-point-blank-game-check
 description: "Capture: One -game run with robots against the miner, shot at contact, frames to the owner"
 parent: task-576-point-blank-robot-hits
 kind: task
-status: todo
+status: in-progress
 ---
 # Burst rifle shots must hit robots very close to the miner: capture
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-21T01:32:29Z
 - waiting_for: none
 - result: open
 
