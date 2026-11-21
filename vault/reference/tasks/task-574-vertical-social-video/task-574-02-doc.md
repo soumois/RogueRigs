@@ -3,7 +3,7 @@ id: task-574-02-doc
 description: "Doc: write the plan node of the vertical Instagram and TikTok video under video-index; only this node is committed."
 parent: task-574-vertical-social-video
 kind: task
-status: todo
+status: in-progress
 ---
 # Vertical Instagram / TikTok video cut from the same run: doc
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-21T01:23:48Z
 - waiting_for: none
 - result: open
 
