@@ -55,13 +55,18 @@ ARRPickup* URRPickupSubsystem::RequestSpawn(TSubclassOf<ARRPickup> PickupClass, 
 	});
 }
 
-ARRPickup* URRPickupSubsystem::RequestObjectiveXPChip(TSubclassOf<ARRPickup> PickupClass, const FVector& Location, float XPAmount, uint8 ObjectiveType, bool bAtRest)
+ARRPickup* URRPickupSubsystem::RequestObjectiveXPChip(TSubclassOf<ARRPickup> PickupClass, const FVector& Location, float XPAmount, uint8 ObjectiveType, bool bAtRest,
+	TOptional<float> PopYawDegrees)
 {
-	return AcquirePickup(PickupClass, Location, nullptr, [XPAmount, ObjectiveType, bAtRest](ARRPickup* Pickup)
+	return AcquirePickup(PickupClass, Location, nullptr, [XPAmount, ObjectiveType, bAtRest, PopYawDegrees](ARRPickup* Pickup)
 	{
 		Pickup->SetXPAmount(XPAmount);
 		Pickup->SetSecondaryObjectiveItem(ObjectiveType);
 		Pickup->SetSpawnAtRest(bAtRest);
+		if (PopYawDegrees.IsSet())
+		{
+			Pickup->SetPopYaw(PopYawDegrees.GetValue());
+		}
 	});
 }
 

@@ -17,6 +17,7 @@
 #include "Grid/RRBarrelSource.h"
 #include "Objectives/RRArmoredCrate.h"
 #include "Objectives/RRBlackBox.h"
+#include "Objectives/RRRareOreVein.h"
 #include "Grid/RRLayoutData.h"
 #include "Grid/RROreTypeRow.h"
 #include "Materials/MaterialInterface.h"
@@ -77,6 +78,8 @@ ARRArenaGrid::ARRArenaGrid()
 	BlackBoxInstances = CreateGridComponent(TEXT("BlackBoxInstances"), /*bWithCollision*/ false);
 	BlackBoxCollision = CreateCollisionComponent(TEXT("BlackBoxCollision"));
 	BlackBoxClass = ARRBlackBox::StaticClass();
+	// Rare ore veins (task-579): SpecialOre cells drawn as rock, marked by their display actors.
+	RareOreVeinClass = ARRRareOreVein::StaticClass();
 	static ConstructorHelpers::FClassFinder<ARRPickup> DefaultBlackBoxChipClass(TEXT("/Game/RogueRigs/Blueprints/Pickups/BP_PickupXPBig"));
 	BlackBoxChipClass = DefaultBlackBoxChipClass.Class;
 
@@ -163,6 +166,7 @@ void ARRArenaGrid::RebuildFromLayout()
 	PlaceArmoredCrates();
 	PlaceBlackBoxes();
 	PlaceSpecialBarrels();
+	PlaceRareVeins();
 	BuildInstances();
 }
 
@@ -184,6 +188,9 @@ void ARRArenaGrid::ResetToEmpty()
 	CellBlackBoxId.Reset();
 	SpecialBarrels.Reset();
 	CellSpecialBarrelId.Reset();
+	RareVeins.Reset();
+	CellRareVeinId.Reset();
+	RareVeinHealth = 0.f;
 	ShakingCells.Reset();
 	ClearBarrelFuses();
 	ClearPendingCellDestructions();
@@ -252,6 +259,7 @@ void ARRArenaGrid::RunIncrementalUnit(int32 Unit)
 		PlaceArmoredCrates();
 		PlaceBlackBoxes();
 		PlaceSpecialBarrels();
+		PlaceRareVeins();
 		return;
 	}
 	if (Unit == 1)
@@ -951,7 +959,8 @@ float ARRArenaGrid::GetBlockMaxHealth(ERRCellType Type) const
 	case ERRCellType::Rock:       return RockHealth;
 	case ERRCellType::Ore:        return OreHealth;
 	case ERRCellType::HealOre:    return HealOreHealth;
-	case ERRCellType::SpecialOre: return SpecialOreHealth;
+	// Rare ore veins (task-579) are the SpecialOre cells: their dig health is the row RareOre Health when the objective placed them.
+	case ERRCellType::SpecialOre: return RareVeinHealth > 0.f ? RareVeinHealth : SpecialOreHealth;
 	case ERRCellType::Barrel:     return BarrelHealth;
 	// Armored crates take no terrain damage (ApplyTerrainDamage refuses them); 1 marks a standing block.
 	case ERRCellType::ArmoredCrate: return 1.f;
@@ -1009,6 +1018,7 @@ void ARRArenaGrid::ClearAllInstances()
 	DestroyArmoredCrateActors();
 	DestroyBlackBoxActors();
 	DestroySpecialBarrelMarkers();
+	DestroyRareVeinActors();
 
 	// Templates hold no instances (a level saved before chunking may still carry some).
 	const TArray<UInstancedStaticMeshComponent*> Templates = { FloorInstances.Get(), RockInstances.Get(), OreInstances.Get(),
@@ -1169,6 +1179,11 @@ void ARRArenaGrid::BeginBuildInstances()
 	{
 		CellSpecialBarrelId.Init(INDEX_NONE, Cells.Num());
 		SpecialBarrels.Reset();
+	}
+	if (CellRareVeinId.Num() != Cells.Num())
+	{
+		CellRareVeinId.Init(INDEX_NONE, Cells.Num());
+		RareVeins.Reset();
 	}
 	TSet<ERRCellType> ColoredTypes;
 	for (const FRRGridDeposit& Deposit : Deposits)
@@ -2829,6 +2844,12 @@ bool ARRArenaGrid::DestroySingleCell(FIntPoint Cell, ERRTerrainDamageSource Sour
 	if (Type == ERRCellType::Barrel && CellSpecialBarrelId.IsValidIndex(Index) && CellSpecialBarrelId[Index] != INDEX_NONE)
 	{
 		OnSpecialBarrelDestroyed(Cell, Source);
+	}
+
+	// Rare ore vein (task-579): its display actor goes and its shard pops (the pickup counts, not the dig).
+	if (Type == ERRCellType::SpecialOre && CellRareVeinId.IsValidIndex(Index) && CellRareVeinId[Index] != INDEX_NONE)
+	{
+		OnRareVeinDestroyed(Cell, Source);
 	}
 
 	// Every destroyed barrel explodes, whatever destroyed it (shots, dig, another explosion), except under the extractor

@@ -55,7 +55,10 @@ struct ROGUERIGS_API FRRSecondaryObjectiveRow : public FTableRowBase
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Secondary Objective", meta = (ClampMin = "0"))
 	int32 FreeCells = 0;
 
-	/** Black boxes (task-577): health of one black box, lowered by shots and explosions; it breaks apart at 0 (150, owner 2026-11-20). */
+	/**
+	 * Black boxes (task-577): health of one black box, lowered by shots and explosions; it breaks apart at 0 (150, owner 2026-11-20).
+	 * Rare ore (task-579): dig health of one rare vein in dig-seconds at mining speed 1, like an ore deposit (2, owner 2026-11-21).
+	 */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Secondary Objective", meta = (ClampMin = "0"))
 	float Health = 0.f;
 };

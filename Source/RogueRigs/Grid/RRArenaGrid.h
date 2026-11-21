@@ -9,6 +9,7 @@
 
 class ARRArmoredCrate;
 class ARRBlackBox;
+class ARRRareOreVein;
 class ARRPickup;
 class URRBarrelSource;
 class URRBlobShadowComponent;
@@ -400,6 +401,28 @@ struct FRRGridBlackBox
 	bool bOpened = false;
 };
 
+/**
+ * One rare ore vein of the grid (task-579): a SpecialOre cell made from layout rock in a wall along a path, marked by its display
+ * actor (vein look and the blinking white beacon); the drone digs it like an ore deposit and it pops one rare ore shard.
+ */
+USTRUCT(BlueprintType)
+struct FRRGridRareVein
+{
+	GENERATED_BODY()
+
+	/** Its SpecialOre cell. */
+	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Rare Ore")
+	FIntPoint Cell = FIntPoint::ZeroValue;
+
+	/** Unit grid step from the vein to the open floor beside it ((1, 0), (-1, 0), (0, 1) or (0, -1)): the wall face it shows on. */
+	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Rare Ore")
+	FIntPoint FloorSide = FIntPoint(1, 0);
+
+	/** True once its cell was destroyed (dug, blown up, or removed by the extractor); its shard was popped then. */
+	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Rare Ore")
+	bool bDug = false;
+};
+
 /** Fired once when an armored crate opens: crate id, source (Barrel, Kamikaze or Extractor). */
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FRROnArmoredCrateOpenedSignature, int32, CrateId, ERRTerrainDamageSource, Source);
 
@@ -628,6 +651,29 @@ public:
 
 	/** Band and beacon marker of special barrel SpecialBarrelId (a component of the grid drawn with the barrel's transform), or null. */
 	UStaticMeshComponent* GetSpecialBarrelMarker(int32 SpecialBarrelId) const;
+
+	// --- Rare ore veins (task-579, objective-variants; implementation in RRArenaGridRareOre.cpp) ---
+
+	/** Rare vein id of a standing rare vein cell; INDEX_NONE elsewhere (and once dug). */
+	UFUNCTION(BlueprintPure, Category = "Grid|Rare Ore")
+	int32 GetRareVeinId(FIntPoint Cell) const;
+
+	/** Rare veins placed at the last build. */
+	UFUNCTION(BlueprintPure, Category = "Grid|Rare Ore")
+	int32 GetRareVeinCount() const { return RareVeins.Num(); }
+
+	/** Rare veins dug (destroyed) since the last build. */
+	UFUNCTION(BlueprintPure, Category = "Grid|Rare Ore")
+	int32 GetDugRareVeinCount() const;
+
+	/** Rare vein RareVeinId, or null. */
+	const FRRGridRareVein* GetRareVein(int32 RareVeinId) const { return RareVeins.IsValidIndex(RareVeinId) ? &RareVeins[RareVeinId] : nullptr; }
+
+	/** Display actor of rare vein RareVeinId (game worlds), or null. */
+	ARRRareOreVein* GetRareVeinActor(int32 RareVeinId) const;
+
+	/** Rare ore shard pickup class the veins pop (RareOreShardClass, else BlackBoxChipClass as a placeholder). */
+	TSubclassOf<ARRPickup> GetRareOreShardClass() const;
 
 	/** Path of the ore type table, relative to FPaths::ProjectContentDir(). */
 	static const TCHAR* OreTypesPath;
@@ -1674,6 +1720,25 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grid|Black Boxes", meta = (ClampMin = "0", Units = "cm"))
 	float BlackBoxChipHeight = 60.f;
 
+	/** Display actor spawned per rare ore vein in game worlds (task-579: vein look and beacon; BP in the arena grid Blueprint); null = no display. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grid|Rare Ore")
+	TSubclassOf<ARRRareOreVein> RareOreVeinClass;
+
+	/**
+	 * Rare ore shard a vein pops when dug (task-579): an objective pickup counted on RARE ORE when collected, worth no Duskite and
+	 * no XP. Null = BlackBoxChipClass as a placeholder until the shard Blueprint exists.
+	 */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grid|Rare Ore")
+	TSubclassOf<ARRPickup> RareOreShardClass;
+
+	/** Height above the floor top where a shard pops from (on the vein's wall face). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grid|Rare Ore", meta = (ClampMin = "0", Units = "cm"))
+	float RareOreShardHeight = 60.f;
+
+	/** No rare vein within this Chebyshev distance in cells of the spawn: the arrival extractor clears its footprint there (as black boxes). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grid|Rare Ore", meta = (ClampMin = "0"))
+	int32 RareVeinSpawnClearCells = 12;
+
 	/**
 	 * Marker drawn over each special barrel (task-559): the blue-white company band and the white beacon, a mesh built in the space
 	 * of BarrelMesh (SM_SpecialBarrelMarker), drawn with the barrel's render transform and its fuse shake; null = no marker.
@@ -1980,6 +2045,35 @@ protected:
 
 	/** The barrel cell of a special barrel was destroyed by Source: its marker goes; it counts unless the extractor removed it. */
 	void OnSpecialBarrelDestroyed(FIntPoint Cell, ERRTerrainDamageSource Source);
+
+	/** Rare ore veins of the last build, id = index (task-579). */
+	UPROPERTY(VisibleInstanceOnly, Transient, Category = "Grid|State")
+	TArray<FRRGridRareVein> RareVeins;
+
+	/** Rare vein id per cell, row-major; INDEX_NONE elsewhere and once dug. */
+	TArray<int32> CellRareVeinId;
+
+	/** Display actor per rare vein id (game worlds); destroyed on rebuild. */
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<ARRRareOreVein>> RareVeinActors;
+
+	/** Dig health of a rare vein cell in dig-seconds (row RareOre Health, read at placement); 0 = SpecialOreHealth. */
+	float RareVeinHealth = 0.f;
+
+	/**
+	 * After PlaceSpecialBarrels: for rare ore, turns layout rock cells in walls along paths walked from the spawn (a floor cell
+	 * beside, rock behind) into SpecialOre cells, spread MinItemSpacing apart, none near the spawn.
+	 */
+	void PlaceRareVeins();
+
+	/** End of the build (game worlds), before the objective starts: spawns the rare vein display actors. */
+	void BeginRareVeins();
+
+	/** Destroys the rare vein display actors. */
+	void DestroyRareVeinActors();
+
+	/** The cell of a rare vein was destroyed by Source: its actor goes and its shard pops (at rest under the extractor). */
+	void OnRareVeinDestroyed(FIntPoint Cell, ERRTerrainDamageSource Source);
 
 	/** Block cells marked as objective rocks (SetCellMarked). Reset on rebuild; a destroyed block leaves the set. */
 	TSet<FIntPoint> MarkedCells;

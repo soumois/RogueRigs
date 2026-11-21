@@ -187,6 +187,13 @@ namespace RRSecondaryObjectiveSampleTests
 				Items.Emplace(Grid->GetBlackBox(Id)->MinCell, 2);
 			}
 		}
+		else if (Type == ERRSecondaryObjectiveType::RareOre)
+		{
+			for (int32 Id = 0; Id < Grid->GetRareVeinCount(); ++Id)
+			{
+				Items.Emplace(Grid->GetRareVein(Id)->Cell, 1);
+			}
+		}
 		else
 		{
 			for (int32 Id = 0; Id < Grid->GetSpecialBarrelCount(); ++Id)
@@ -196,8 +203,9 @@ namespace RRSecondaryObjectiveSampleTests
 		}
 
 		// Out of reach: no walkable floor within 120 cells, or more rock to dig than the burial rule asks plus 2 cells.
-		// Crates and black boxes (task-577) stand on walkable floor.
-		const int32 FarLimit = (Type == ERRSecondaryObjectiveType::ArmoredCrates || Type == ERRSecondaryObjectiveType::BlackBoxes ? 1 : FMath::Max(Row.BurialDepth, 1) + 1) + 2;
+		// Crates and black boxes (task-577) stand on walkable floor; rare veins (task-579) touch it.
+		const int32 FarLimit = (Type == ERRSecondaryObjectiveType::ArmoredCrates || Type == ERRSecondaryObjectiveType::BlackBoxes
+			|| Type == ERRSecondaryObjectiveType::RareOre ? 1 : FMath::Max(Row.BurialDepth, 1) + 1) + 2;
 		FString Spots;
 		for (const TPair<FIntPoint, int32>& Item : Items)
 		{

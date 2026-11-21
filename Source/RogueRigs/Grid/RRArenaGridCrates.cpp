@@ -225,12 +225,14 @@ void ARRArenaGrid::BeginArmoredCrates()
 		}
 	}
 	BeginBlackBoxes();
+	BeginRareVeins();
 	if (URRSecondaryObjectiveSubsystem* Objective = World->GetSubsystem<URRSecondaryObjectiveSubsystem>())
 	{
 		const ERRSecondaryObjectiveType Type = static_cast<ERRSecondaryObjectiveType>(DrawnSecondaryObjective);
 		const int32 Items = Type == ERRSecondaryObjectiveType::ArmoredCrates ? ArmoredCrates.Num()
 			: (Type == ERRSecondaryObjectiveType::BlackBoxes ? BlackBoxes.Num()
-			: (Type == ERRSecondaryObjectiveType::SpecialBarrels ? SpecialBarrels.Num() : 0));
+			: (Type == ERRSecondaryObjectiveType::SpecialBarrels ? SpecialBarrels.Num()
+			: (Type == ERRSecondaryObjectiveType::RareOre ? RareVeins.Num() : 0)));
 		Objective->Begin(Type, Items);
 	}
 }

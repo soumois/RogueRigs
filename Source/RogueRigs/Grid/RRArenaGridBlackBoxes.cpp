@@ -48,7 +48,7 @@ uint8 ARRArenaGrid::ChooseSecondaryObjective() const
 	}
 #if !UE_BUILD_SHIPPING
 	// Captures and checks (rr.SecondaryObjective.Force, Debug/RRBlackBoxDebugCommands.cpp): 1 armored crates, 2 black boxes,
-	// 3 special barrels.
+	// 3 special barrels, 4 rare ore.
 	// The command line switch -RRSecondaryObjective=<n> works from the first build of a -game run (a console variable set by
 	// -ExecCmds or -dpcvars arrives after the map's grid is built).
 	int32 Value = 0;
@@ -59,7 +59,7 @@ uint8 ARRArenaGrid::ChooseSecondaryObjective() const
 			Value = Force->GetInt();
 		}
 	}
-	if (Value > 0 && Value <= static_cast<int32>(ERRSecondaryObjectiveType::SpecialBarrels))
+	if (Value > 0 && Value <= static_cast<int32>(ERRSecondaryObjectiveType::RareOre))
 	{
 		return static_cast<uint8>(Value);
 	}

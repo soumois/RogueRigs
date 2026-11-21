@@ -80,10 +80,11 @@ public:
 	/**
 	 * Acquires one secondary objective XP pickup (task-558, black box data chip) of PickupClass at Location from the pool, at
 	 * once (never merged), giving XPAmount raw XP and counting for ObjectiveType (ERRSecondaryObjectiveType value) when collected
-	 * (ARRPickup::SetSecondaryObjectiveItem). bAtRest: starts at rest without pop (extractor). Same delivery rules and return
-	 * value as RequestSpawn.
+	 * (ARRPickup::SetSecondaryObjectiveItem). bAtRest: starts at rest without pop (extractor). PopYawDegrees, when set, is the world
+	 * ejection yaw (task-579: a rare ore shard pops out of its wall onto the path). Same delivery rules and return value as RequestSpawn.
 	 */
-	ARRPickup* RequestObjectiveXPChip(TSubclassOf<ARRPickup> PickupClass, const FVector& Location, float XPAmount, uint8 ObjectiveType, bool bAtRest = false);
+	ARRPickup* RequestObjectiveXPChip(TSubclassOf<ARRPickup> PickupClass, const FVector& Location, float XPAmount, uint8 ObjectiveType, bool bAtRest = false,
+		TOptional<float> PopYawDegrees = {});
 
 	/**
 	 * Resolves the XP cube requests collected since the last flush (task-110-01): grouped per small class and per XPMergeBucketSize
