@@ -15,10 +15,10 @@ kind: doc
   4. Smallest turn first, each candidate's turned shot is predicted the same way; the first whose turned shot meets a robot first wins (a rock block or a barrel in the way, real shot width, rules it out). The bullet then flies flat straight at that robot's current position (no lead).
 - not affected: shotgun pellets (`ARRShotgun::FireOnce` does not call it, row value 0), turret bullets (`ARRTurret` never copies the value, it stays 0; launcher row 0). The 3 extra shots of 4-direction fire do not exist in code yet. Mouse and stick: same rule (it reads the shot direction only). The aim laser still shows the raw aim ([[sys-aim-indicator]] unchanged). No player option.
 - entry_points: `ARRWeapon::GetAimAssistedRotation`, `GetAimAssistDeg()` (BlueprintPure).
-- data: `WeaponStats.csv` column `AimAssistDeg`, largest turn in degrees per weapon row, copied to `ARRWeapon::AimAssistDeg` in `ApplyStatsRow` (a CSV constant, not an attribute); 0 turns the assist off for that weapon. Rifle value: row `BurstRifle` (provisional, owner 2026-11-06, Q40).
+- data: `WeaponStats.csv` column `AimAssistDeg`, largest turn in degrees per weapon row, copied to `ARRWeapon::AimAssistDeg` in `ApplyStatsRow` (a CSV constant, not an attribute); 0 turns the assist off for that weapon. Rifle value: row `BurstRifle` (provisional, owner 2026-11-06, Q40; raised 2026-11-21, task-576 Q5); the same value bounds the turn and the search cone.
 - depends_on: [[sys-projectiles]] (capsule, ignored actors), [[sys-enemies]] (hit capsule), the arena grid (barrel cells).
 - implements: [[burst-rifle]], [[miner]] (aim).
-- test: `RogueRigs.Weapons.AimAssist` (spread forced to 0): near miss turned to the robot and the fired bullet hits it; shot already on the robot, robot outside the cone, beyond range, behind a rock, `AimAssistDeg` 0 and a shot on a barrel with a robot beside it are unchanged; CSV rows rifle above 0 and at most 5, shotgun and turret launcher 0.
+- test: `RogueRigs.Weapons.AimAssist` (spread forced to 0): near miss turned to the robot and the fired bullet hits it; shot already on the robot, robot outside the cone, beyond range, behind a rock, `AimAssistDeg` 0 and a shot on a barrel with a robot beside it are unchanged; CSV rows rifle above 0 and at most 8 (task-576), shotgun and turret launcher 0.
 - gotchas: cost per bullet only when the value is above 0: one or two sweeps for the straight shot, one sphere overlap, one or two sweeps per candidate in the cone. Feel unverified in game (owner judges it).
 
 ## Relations
