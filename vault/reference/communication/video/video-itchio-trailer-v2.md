@@ -38,4 +38,5 @@ ffmpeg, one clip per shot: `-ss <run time>` before the input, `-frames:v <n>`, d
 - [[video-index]] — parent.
 - [[task-573-itchio-trailer-v2]] — the task that made it.
 - [[art-prompts-itch-trailer-endcard]] — the end-card key art.
-- [[task-574-vertical-social-video]] — the vertical clip that reuses this shot list.
+- [[task-574-vertical-social-video]] — the task of the vertical clip cut from the same run.
+- [[video-vertical-social-v1]] — the 9:16 social clip from the same run.
