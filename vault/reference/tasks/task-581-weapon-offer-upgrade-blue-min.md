@@ -1,9 +1,9 @@
 ---
 id: task-581-weapon-offer-upgrade-blue-min
 description: "Global task: In an offer holding a new-weapon card, every upgrade card is at least blue and its rarity is drawn with luck +7, so weapon versus upgrade is a real choice."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Upgrades offered beside a new weapon are blue or higher, drawn with +7 luck
 
@@ -15,14 +15,14 @@ status: in-progress
 - family: comportement
 - confirmed_by_owner: yes (2026-11-21, "ok, tout par défaut")
 - milestone: M2
-- next_step: task-581-02-weapon-offer-rarity-doc
+- next_step: none
 - started: 2026-11-21T01:48:31Z
 - waiting_for: none
-- executor_tokens: input 36, cache write 79393, cache read 1187416, output 14557
-- executor_usage: runs 1, turns 18, context start 16k peak 92k, resumes 0, 4 min, units 0.29 M, USD 0.93
+- executor_tokens: input 44, cache write 89053, cache read 1571995, output 16683
+- executor_usage: runs 1, turns 22, context start 16k peak 102k, resumes 0, 4 min, units 0.35 M, USD 1.09
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: open
+- result: Done. Commit bc6677a5. sys-upgrades: new 'Weapon offer rarity' rule (MinTier Blue, luck + WeaponOfferLuckBonus 7 for that draw only, reroll keeps it only when it again holds a weapon card, chest/shop/plain offers unchanged, measured shares), entry points and tunables updated. Lint clean.
 
 ## Questions
 Decided 2026-11-21 (owner "ok, tout par défaut"): every default below is accepted; values provisional, owner 2026-11-21.
@@ -35,6 +35,6 @@ Decided 2026-11-21 (owner "ok, tout par défaut"): every default below is accept
 2. task-581-02-weapon-offer-rarity-doc (vault/reference/tasks/task-581-weapon-offer-upgrade-blue-min/task-581-02-weapon-offer-rarity-doc.md) — doc: sys-upgrades describes the weapon-offer rarity rule as built.
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-581-01-weapon-offer-rarity-rule]] — step 1, cpp.
 - [[task-581-02-weapon-offer-rarity-doc]] — step 2, doc.

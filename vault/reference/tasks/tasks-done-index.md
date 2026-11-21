@@ -585,3 +585,4 @@ Archive: it exceeds the index size limits of [[_authoring]] on purpose (owner, 2
 - [[task-574-vertical-social-video]] — A separate 9:16 short video for Instagram Reels and TikTok from the 2026-11-20 run, not a crop of the itch.io trailer; method added to the trailer vault node. Status done.
 - [[task-575-regarde-nombre-monstre-aussi]] — Réglage (no planner): Regarde le nombre de monstre aussi, tu peux comparer avec la vidéo de ma run de ... Status cancelled.
 - [[task-576-point-blank-robot-hits]] — Close robots missed because the mouse aim lands on the floor beyond them; aim at the robot under the cursor, aim assist raised a little. Status done.
+- [[task-581-weapon-offer-upgrade-blue-min]] — In an offer holding a new-weapon card, every upgrade card is at least blue and its rarity is drawn with luck +7, so weapon versus upgrade is a real choice. Status done.
