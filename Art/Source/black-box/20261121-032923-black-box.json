@@ -1,0 +1,25 @@
+{
+  "run_id": "20261121-032923-black-box",
+  "asset": "black-box",
+  "model": "gpt-image-2-text-to-image",
+  "aspect_ratio": "1:1",
+  "resolution": "1K",
+  "variants": 1,
+  "prompt_file": "Art/Source/black-box/prompts/01-proposal-a-pod.txt",
+  "prompt": "Concept proposal for a game prop: a Rig black box wreck, the secondary objective item of a top-down roguelite shooter. The player shoots it until it breaks apart and recovers a data chip from it.\nView: one object alone, three-quarter top view from a steep camera (about 60 degrees down), plain light grey background, centred with a margin, no ground plane, no other objects.\nStyle: stylized flat-shaded low-poly game asset, chunky blocky volumes with large flat facets, facets clearly visible, no smoothing, clean hard-surface look. Rigid mechanical parts only: plates, pistons, bolts, rivets, welded repairs, no cloth, no organic forms. Strong directional light with lifted shadows so everything stays readable.\nFootprint and size: it fills a square footprint, about as wide as it is deep, low and wide (height about 1.2 times the width at most), so its silhouette reads clearly from a near-vertical top-down camera.\nFaction and colours: it belongs to the Rigs, the player's salvage crew: patched, mismatched white and teal plates with rust chips, bolts and welded repairs, repaired, bolted and improvised. The recorder core itself is dark charcoal with a small glowing magenta data slot. On its top sits one small round white beacon lamp on a short mount. No orange body, no yellow, green, blue or violet, no red. Not a crate or a chest: no box with a lid, no dark reinforced steel crate with violet glowing seams.\nNo text, no logo, no UI, no captions.\nDesign A, crashed recorder pod: a squat faceted escape pod that crash-landed and lies tilted on one side, a cracked white and teal hull with a torn panel showing the dark recorder core inside a bolted cage, two stubby landing struts bent under it, a scorched thruster nozzle at the back.",
+  "refs": [],
+  "tasks": [
+    {
+      "task_id": "fac4d84aec4e8809c5de3541f1ea230e",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_0000000057248212a6295ec929af0314.png"
+      ]
+    }
+  ],
+  "files": [
+    "Art/Source/black-box/20261121-032923-black-box-1.png"
+  ]
+}

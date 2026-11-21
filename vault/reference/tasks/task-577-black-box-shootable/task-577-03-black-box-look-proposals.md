@@ -20,8 +20,8 @@ status: wait-answers
 - usage: open
 - runs: open
 - milestone: M2
-- started: 2026-11-21T02:28:39Z
-- waiting_for: owner pick among four black box look proposals A pod, B walker, C sled, D station (sheet Saved/Scratch/black-box/proposals-sheet.png; images Art/Source/black-box/20261121-032923, -033027, -033130, -033234 -black-box-1.png, untracked until the pick: the pick is kept, the others go to Saved/Scratch/black-box/). Critic: A pass, D pass but may read as a turret or gun from the top, B fail (data slot violet, not magenta), C fail (dark strapped core dominates the top view and reads as the armored crate); a picked B or C gets that one correction before the turnaround. Then the owner generates the Meshy mesh from the turnaround and drops it in Art/Source/black-box/.
+- started: 2026-11-21T14:23:36Z
+- waiting_for: owner go on the black box turnaround Art/Source/black-box/20261121-152550-black-box-1.png for his Meshy generation (critic: side profile fixed; small fails he may accept or have corrected: top lamp lens faces front and side, views slightly from above, struts taller than proposal A); then his Meshy export in Art/Source/black-box/.
 - result: open
 
 ## Relations

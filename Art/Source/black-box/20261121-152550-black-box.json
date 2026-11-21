@@ -1,0 +1,28 @@
+{
+  "run_id": "20261121-152550-black-box",
+  "asset": "black-box",
+  "model": "gpt-image-2-image-to-image",
+  "aspect_ratio": "16:9",
+  "resolution": "1K",
+  "variants": 1,
+  "prompt_file": "Art/Source/black-box/prompts/06-turnaround-side-fix.txt",
+  "prompt": "Keep this exact image (Image 1): same left front view, same right back view, same art style, colours, plates, rust, lighting, white background, size and baseline. Only change the middle view: redraw it as an exact 90 degree side profile of the same pod, seen from a level camera at the body's mid-height. In this profile the caged front with the magenta slot is seen edge-on at the left end (its face not visible), the dark thruster nozzle is in pure profile at the right end, the body is the elongated low capsule of Image 2 (length about 1.4 times its height, belly close to the ground), with one short splayed landing strut near the front and one near the back, and the same small white beacon lamp on top. Same height and scale as the two other views. No text, no labels, no shadows.",
+  "refs": [
+    "Art/Source/black-box/20261121-152344-black-box-1.png",
+    "Art/Source/black-box/20261121-032923-black-box-1.png"
+  ],
+  "tasks": [
+    {
+      "task_id": "4a76e8e919e9cbdf6e562654800ca886",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000955c81f5a179d0440a233c31.png"
+      ]
+    }
+  ],
+  "files": [
+    "Art/Source/black-box/20261121-152550-black-box-1.png"
+  ]
+}
