@@ -3,25 +3,25 @@ id: task-581-weapon-offer-upgrade-blue-min
 description: "Global task: In an offer holding a new-weapon card, every upgrade card is at least blue and its rarity is drawn with luck +7, so weapon versus upgrade is a real choice."
 parent: tasks-to-do-index
 kind: task
-status: wait-answers
+status: todo
 ---
 # Upgrades offered beside a new weapon are blue or higher, drawn with +7 luck
 
-- request: Owner 2026-11-21, verbatim: "Lorsqu'on propose une arme, il faut que l'amélioration qui soit proposé à la place d'une arme soit d'une qualité bleu minimum et tu peux rajouter +7 luck ( qu'on est un vrai choix à faire entre une nouvelle arme et une bonne amélioration )"
+- request: Owner 2026-11-21, verbatim: "Lorsqu'on propose une arme, il faut que l'amélioration qui soit proposé à la place d'une arme soit d'une qualité bleu minimum et tu peux rajouter +7 luck ( qu'on est un vrai choix à faire entre une nouvelle arme et une bonne amélioration )". Owner answer 2026-11-21 (relayed by the main session, verbatim): "ok, tout par défaut" = the plan and the defaults of Q1, Q2, Q3 accepted.
 - goal: When an offer shows a new-weapon card (level-up on levels 5, 10, 15...), the upgrade cards offered beside it are never grey or green, and their rarity is drawn as if the miner had 7 more luck, so they are good enough to compete with the weapon.
 - acceptance: A1 In an offer with at least one new-weapon card, no upgrade card is grey or green (checked over many draws, e.g. 1000 offers, by an automation test). A2 The rarity of those upgrade cards follows the level-up table with grey and green at 0, weighted by the rarities formula with luck = miner luck + 7: the measured share of purple and yellow is higher than with the miner luck alone. A3 The +7 applies to that draw only: the miner's luck stat, the pause menu stats and offers without a weapon card are unchanged. A4 A reroll of an offer that again holds a weapon card follows A1 to A3; a rerolled offer without a weapon card uses the normal rule. A5 Offers without a weapon card, the bonus chest and the run shop draw as before. A6 Weapon card count and the levels that show them are unchanged. A7 Existing upgrade tests pass, updated only where this change breaks an expectation.
 - gdd_check: Read upgrades, rarities, xp-level-up. No conflict: new-weapon cards appear only on level-up levels 5, 10, 15... (1 card, 2 when at least 2 weapons remain), the other cards are upgrades drawn from the level-up table 46/42/6/4/0.66 with weight = base x (1 + 0.1 x luck)^rank. Decisions taken by default (provisional, owner 2026-11-21): blue = the third of the five tiers (grey, green, blue, purple, yellow), blue minimum = grey and green weights set to 0 for those cards; +7 luck is added to the miner luck in that rarity draw only; it applies to every upgrade card of an offer holding a weapon card (2 cards with 1 weapon, 1 card with 2 weapons) and to rerolls that again hold a weapon card. Nothing open. Every pool stat has a blue value or higher (luck 5, piercing from blue targeted), so blue minimum leaves no stat without a card except global piercing at blue, which simply draws purple or yellow or another stat. No code read. GDD edits: upgrades (new-weapon cards bullet) and rarities (base weights bullet).
 - verification_level: standard
 - family: comportement
-- confirmed_by_owner: no (plan and questions handed back 2026-11-21)
+- confirmed_by_owner: yes (2026-11-21, "ok, tout par défaut")
 - milestone: M2
 - next_step: task-581-01-weapon-offer-rarity-rule
 - started: open
-- waiting_for: owner answers to Q1-Q3 and plan confirmation
+- waiting_for: none
 - result: open
 
 ## Questions
-Asked 2026-11-21, each with a default; open until the owner answers.
+Decided 2026-11-21 (owner "ok, tout par défaut"): every default below is accepted; values provisional, owner 2026-11-21.
 - Q1 Portée : la règle (bleu minimum, +7 luck) s'applique à toutes les cartes d'amélioration d'un écran qui contient une carte nouvelle arme (2 cartes quand il y a 1 arme, 1 carte quand il y en a 2), pas seulement à une seule. Défaut : toutes les améliorations de cet écran.
 - Q2 Luck +7 : ajouté à la luck du mineur pour ce seul tirage de rareté (formule actuelle, LuckFactor 0.1), sans changer sa stat. "Bleu minimum" = gris et vert retirés du tirage de ces cartes (table level-up 46/42/6/4/0.66 devient 0/0/6/4/0.66 avant l'effet de la luck). Défaut : ok tel quel.
 - Q3 Reroll : relancer un écran qui contient encore une carte arme garde la règle ; s'il n'en contient plus, tirage normal. Défaut : oui.
