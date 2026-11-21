@@ -11,4 +11,4 @@ A global task moves to [[tasks-done-index]] when it is done or cancelled (`vault
 ## Relations
 - [[tasks-index]] — parent index.
 - [[task-579-rare-ore-dig-objective]] — Fourth secondary objective, something dug and picked up: rare ore veins the drone digs, shards the miner picks up, counted on the HUD; proposals and owner Meshy meshes. Status wait-answers.
-- [[task-582-gdd-secondary-objectives-catchup]] — GDD update only: objective-variants and color-code brought in line with the built black box and special barrel rules and looks, rare ore colour. Status todo.
+- [[task-582-gdd-secondary-objectives-catchup]] — GDD update only: objective-variants and color-code brought in line with the built black box and special barrel rules and looks, rare ore colour. Status in-progress.

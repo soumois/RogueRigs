@@ -3,7 +3,7 @@ id: task-582-gdd-secondary-objectives-catchup
 description: "Global task: GDD update only: objective-variants and color-code brought in line with the built black box and special barrel rules and looks, rare ore colour."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # GDD catch-up: secondary objectives as built (black box, special barrel, rare ore look)
 
@@ -16,7 +16,7 @@ status: todo
 - confirmed_by_owner: yes (2026-11-21, "Oui, lance-la")
 - milestone: M2
 - next_step: task-582-01-gdd-catchup-check
-- started: open
+- started: 2026-11-21T17:41:03Z
 - waiting_for: none
 - result: open
 

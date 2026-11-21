@@ -3,7 +3,7 @@ id: task-582-01-gdd-catchup-check
 description: "Doc: doc: the updated gdd lines checked against what is built; sys and bp nodes of the black box and special barrel link objective-variants"
 parent: task-582-gdd-secondary-objectives-catchup
 kind: task
-status: todo
+status: in-progress
 ---
 # GDD catch-up: secondary objectives as built (black box, special barrel, rare ore look): doc
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-21T17:41:04Z
 - waiting_for: none
 - result: open
 
