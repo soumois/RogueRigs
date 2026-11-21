@@ -3,7 +3,7 @@ id: task-580-02-density-capture
 description: "Capture: One after run of L_ArenaM1 and one sheet compared with the baseline run and the owner video."
 parent: task-580-density-outside-hordes
 kind: task
-status: todo
+status: in-progress
 ---
 # Moins de robots collés au mineur entre les hordes: capture
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-21T02:00:05Z
 - waiting_for: none
 - result: open
 
