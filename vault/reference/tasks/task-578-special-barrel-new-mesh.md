@@ -15,11 +15,11 @@ status: in-progress
 - family: gros
 - confirmed_by_owner: yes (2026-11-21, "ok")
 - milestone: M2
-- next_step: task-578-02-special-barrel-mesh-import
+- next_step: task-578-03-special-barrel-mesh-wire
 - started: 2026-11-21T16:19:38Z
 - waiting_for: none
-- executor_tokens: input 236, cache write 453813, cache read 15460296, output 86554
-- executor_usage: runs 1, turns 110, context start 17k peak 244k, resumes 3, 841 min, units 2.55 M, USD 7.09
+- executor_tokens: input 240, cache write 455990, cache read 15949215, output 87861
+- executor_usage: runs 1, turns 112, context start 17k peak 246k, resumes 3, 841 min, units 2.60 M, USD 7.23
 - planning_tokens: input 7, cache write 18874, cache read 155568, output 7714
 - planning_usage: ab66ba74 "Plan secondary objectives rework" 1/3 (tasks 577, 578, 579), units 0.08 M, USD 0.28
 - result: open

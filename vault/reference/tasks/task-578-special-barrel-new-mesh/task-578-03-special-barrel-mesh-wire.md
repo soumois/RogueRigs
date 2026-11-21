@@ -3,7 +3,7 @@ id: task-578-03-special-barrel-mesh-wire
 description: "Bp: special barrel uses the new mesh with fuse shake, blink, explosion and beacon working"
 parent: task-578-special-barrel-new-mesh
 kind: task
-status: todo
+status: in-progress
 ---
 # Special barrel: new explosive object mesh, rules unchanged: bp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-21T16:36:34Z
 - waiting_for: none
 - result: open
 
