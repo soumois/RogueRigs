@@ -383,9 +383,9 @@ struct FRRGridBlackBox
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Black Box")
 	FIntPoint MinCell = FIntPoint::ZeroValue;
 
-	/** Rock-piece cells all around the 2 x 2 at placement (at least the row BurialDepth): its depth inside the rock mass. */
+	/** Rings of plain floor all around the 2 x 2 at placement (at least the row FreeCells, measured up to 12, task-577). */
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Black Box")
-	int32 BurialDepth = 0;
+	int32 FreeCells = 0;
 
 	/** Health left (task-577): starts at MaxHealth, lowered by DamageBlackBox; the box breaks apart at 0. */
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Black Box")
@@ -1921,7 +1921,7 @@ protected:
 	UPROPERTY(Transient)
 	TArray<TObjectPtr<ARRBlackBox>> BlackBoxActors;
 
-	/** After PlaceArmoredCrates: for black boxes, places them on layout rock at least BurialDepth cells inside a rock mass. */
+	/** After PlaceArmoredCrates: for black boxes, places them on walkable layout floor with FreeCells rings of plain floor all around (task-577). */
 	void PlaceBlackBoxes();
 
 	/** End of the build (game worlds), before the objective starts: spawns the black box actors. */
@@ -1936,6 +1936,13 @@ protected:
 	 * secondary objective (not when the extractor removes it).
 	 */
 	bool DestroyBlackBox(int32 BlackBoxId, ERRTerrainDamageSource Source);
+
+	/**
+	 * No black box cell within this Chebyshev distance in cells of the spawn (task-577): the arrival extractor clears its footprint
+	 * (ARRShuttle FootprintCells 16 x 12 plus ClearMarginCells 2, so 10 cells from the spawn) at the level start.
+	 */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grid|Black Boxes", meta = (ClampMin = "0"))
+	int32 BlackBoxSpawnClearCells = 12;
 
 	/** Debris particles per cell when a black box breaks apart (4 cells; the block debris effect caps the total). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grid|Black Boxes", meta = (ClampMin = "1"))

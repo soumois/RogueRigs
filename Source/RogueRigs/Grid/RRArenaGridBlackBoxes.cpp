@@ -1,5 +1,5 @@
 // Rogue Rigs - arena grid, black boxes (task-558, rules of task-577, objective-variants): the level's secondary objective choice,
-// placement at build, display actors, health lowered by shots and explosions, destruction (count, debris, data chip).
+// placement on open floor at build, display actors, health lowered by shots and explosions, destruction (count, debris, data chip).
 
 #include "Grid/RRArenaGrid.h"
 
@@ -115,65 +115,61 @@ void ARRArenaGrid::PlaceBlackBoxes()
 	}
 
 	auto TypeAt = [this](int32 X, int32 Y) { return IsValidCell(FIntPoint(X, Y)) ? Cells[GetCellIndex(FIntPoint(X, Y))] : ERRCellType::Void; };
-	// Rock-piece cells (rock and the ore kinds) around the 2 x 2 square at Chebyshev distance 1..Depth: how deep it is buried.
-	auto RingDepth = [this, &TypeAt](int32 X, int32 Y, int32 MaxDepth)
+	// Task-577: the 2 x 2 and every cell around it at Chebyshev distance 1..FreeCells are plain layout floor (no rock, ore, barrel,
+	// crate, other black box, spawn or void): the wreck stands in the open with room to shoot it from every side.
+	const int32 FreeCells = FMath::Max(Row.FreeCells, 0);
+	auto IsOpenSquare = [&TypeAt](int32 X, int32 Y, int32 Rings)
 	{
-		int32 Depth = 0;
-		for (int32 Ring = 1; Ring <= MaxDepth; ++Ring)
+		for (int32 DY = -Rings; DY <= 1 + Rings; ++DY)
 		{
-			for (int32 DY = -Ring; DY <= 1 + Ring; ++DY)
+			for (int32 DX = -Rings; DX <= 1 + Rings; ++DX)
 			{
-				for (int32 DX = -Ring; DX <= 1 + Ring; ++DX)
+				if (TypeAt(X + DX, Y + DY) != ERRCellType::Floor)
 				{
-					const bool bOnRing = DX == -Ring || DX == 1 + Ring || DY == -Ring || DY == 1 + Ring;
-					if (bOnRing && !IsRockPieceType(TypeAt(X + DX, Y + DY)))
-					{
-						return Depth;
-					}
+					return false;
 				}
 			}
-			Depth = Ring;
 		}
-		return Depth;
+		return true;
 	};
-	// The 2 x 2 itself is plain layout rock (never ore, never another black box).
-	auto IsRockSquare = [&TypeAt](int32 X, int32 Y)
+	// Free rings measured at placement (logs, tests), up to MaxMeasured.
+	auto MeasureFree = [&IsOpenSquare](int32 X, int32 Y)
 	{
-		return TypeAt(X, Y) == ERRCellType::Rock && TypeAt(X + 1, Y) == ERRCellType::Rock && TypeAt(X, Y + 1) == ERRCellType::Rock
-			&& TypeAt(X + 1, Y + 1) == ERRCellType::Rock;
+		constexpr int32 MaxMeasured = 12;
+		int32 Rings = 0;
+		while (Rings < MaxMeasured && IsOpenSquare(X, Y, Rings + 1))
+		{
+			++Rings;
+		}
+		return Rings;
 	};
 
 	struct FCandidate
 	{
 		FIntPoint MinCell;
 		FVector2D Center;
-		int32 Depth;
 		uint32 Order;
 	};
-	const int32 MinDepth = FMath::Max(Row.BurialDepth, 0);
 	const uint32 LayoutHash = FCrc::StrCrc32(*LayoutName);
-	// Task-569: a black box lies exactly BurialDepth cells of rock from a floor path the miner walks from his spawn (its nearest
-	// walkable floor on ring BurialDepth + 1); deeper spots, or spots near only the void edge or a sealed pocket, are fallbacks.
+	// Task-569 path rule: a black box stands on floor the miner walks to from his spawn; a square in a sealed pocket is a fallback.
 	const TArray<int32> PathDistance = RRGridItemPlacement::ComputePathDistances(Cells, GridWidth, GridHeight, SpawnCell);
 	TArray<FCandidate> Candidates;
 	TArray<FCandidate> FallbackCandidates;
-	for (int32 Y = 0; Y + 1 < GridHeight; ++Y)
+	for (int32 Y = FreeCells; Y + 1 + FreeCells < GridHeight; ++Y)
 	{
-		for (int32 X = 0; X + 1 < GridWidth; ++X)
+		for (int32 X = FreeCells; X + 1 + FreeCells < GridWidth; ++X)
 		{
-			if (!IsRockSquare(X, Y))
-			{
-				continue;
-			}
-			const int32 Depth = RingDepth(X, Y, MinDepth);
-			if (Depth < MinDepth)
+			// Not under the arrival extractor, which clears its footprint around the spawn at the level start.
+			const bool bNearSpawn = IsValidCell(SpawnCell) && FMath::Max(FMath::Max(SpawnCell.X - (X + 1), X - SpawnCell.X),
+				FMath::Max(SpawnCell.Y - (Y + 1), Y - SpawnCell.Y)) <= BlackBoxSpawnClearCells;
+			if (bNearSpawn || !IsOpenSquare(X, Y, FreeCells))
 			{
 				continue;
 			}
 			const uint32 Order = Mix(Mix(static_cast<uint32>(X) * 0x9e3779b1u ^ static_cast<uint32>(OreSeed) * 0x632be5abu)
 				^ static_cast<uint32>(Y) * 0x85ebca77u ^ LayoutHash);
-			const bool bNearPath = RRGridItemPlacement::SquarePathDistance(PathDistance, GridWidth, FIntPoint(X, Y), 2) == MinDepth + 1;
-			(bNearPath ? Candidates : FallbackCandidates).Add({ FIntPoint(X, Y), FVector2D((X + 1) * CellSize, (Y + 1) * CellSize), Depth, Order });
+			const bool bOnPath = RRGridItemPlacement::SquarePathDistance(PathDistance, GridWidth, FIntPoint(X, Y), 2) == 0;
+			(bOnPath ? Candidates : FallbackCandidates).Add({ FIntPoint(X, Y), FVector2D((X + 1) * CellSize, (Y + 1) * CellSize), Order });
 		}
 	}
 	auto ByOrder = [](const FCandidate& A, const FCandidate& B)
@@ -183,22 +179,22 @@ void ARRArenaGrid::PlaceBlackBoxes()
 	Candidates.Sort(ByOrder);
 	FallbackCandidates.Sort(ByOrder);
 
-	// Spread first (MinItemSpacing), then relaxed spacing when the layout has too few far-apart spots; spots by a path before the rest.
+	// Spread first (MinItemSpacing), then relaxed spacing when the layout has too few far-apart spots; walkable spots before the rest.
 	TArray<FVector2D> PlacedCenters;
 	for (const TArray<FCandidate>* Pass : { &Candidates, &FallbackCandidates })
 	{
 		RRGridItemPlacement::PlaceSpread(*Pass, Row.MinItemSpacing, Row.ItemCount, PlacedCenters,
 			[&](const FCandidate& Candidate)
 			{
-				// A black box placed meanwhile turned rock into BlackBox cells: overlapping and touching squares drop out here.
-				return IsRockSquare(Candidate.MinCell.X, Candidate.MinCell.Y) && RingDepth(Candidate.MinCell.X, Candidate.MinCell.Y, MinDepth) >= MinDepth;
+				// A black box placed meanwhile turned floor into BlackBox cells: a square overlapping it or its free rings drops out here.
+				return IsOpenSquare(Candidate.MinCell.X, Candidate.MinCell.Y, FreeCells);
 			},
 			[&](const FCandidate& Candidate)
 			{
 				const int32 BlackBoxId = BlackBoxes.Num();
 				FRRGridBlackBox& BlackBox = BlackBoxes.AddDefaulted_GetRef();
 				BlackBox.MinCell = Candidate.MinCell;
-				BlackBox.BurialDepth = Candidate.Depth;
+				BlackBox.FreeCells = MeasureFree(Candidate.MinCell.X, Candidate.MinCell.Y);
 				BlackBox.MaxHealth = FMath::Max(Row.Health, 1.f);
 				BlackBox.Health = BlackBox.MaxHealth;
 				for (int32 DY = 0; DY < 2; ++DY)
@@ -216,10 +212,10 @@ void ARRArenaGrid::PlaceBlackBoxes()
 	FString Spots;
 	for (const FRRGridBlackBox& BlackBox : BlackBoxes)
 	{
-		Spots += FString::Printf(TEXT("%s(%d, %d)"), Spots.IsEmpty() ? TEXT("") : TEXT(", "), BlackBox.MinCell.X, BlackBox.MinCell.Y);
+		Spots += FString::Printf(TEXT("%s(%d, %d) free %d"), Spots.IsEmpty() ? TEXT("") : TEXT(", "), BlackBox.MinCell.X, BlackBox.MinCell.Y, BlackBox.FreeCells);
 	}
-	UE_LOG(LogRogueRigs, Log, TEXT("ARRArenaGrid %s: %d black box(es) placed of %d (%d candidate spots by a path, %d deeper or off the paths, burial depth >= %d) on layout %s, seed %d: %s."),
-		*GetName(), BlackBoxes.Num(), Row.ItemCount, Candidates.Num(), FallbackCandidates.Num(), MinDepth, *LayoutName, OreSeed, *Spots);
+	UE_LOG(LogRogueRigs, Log, TEXT("ARRArenaGrid %s: %d black box(es) placed of %d (%d candidate spots on walkable open floor, %d off the paths, free cells >= %d) on layout %s, seed %d: %s."),
+		*GetName(), BlackBoxes.Num(), Row.ItemCount, Candidates.Num(), FallbackCandidates.Num(), FreeCells, *LayoutName, OreSeed, *Spots);
 	if (BlackBoxes.Num() < Row.ItemCount)
 	{
 		UE_LOG(LogRogueRigs, Warning, TEXT("ARRArenaGrid %s: only %d black box(es) fit layout %s (wanted %d)."), *GetName(), BlackBoxes.Num(), *LayoutName, Row.ItemCount);

@@ -10,6 +10,7 @@
 #include "EngineUtils.h"
 #include "GameFramework/PlayerController.h"
 #include "Grid/RRArenaGrid.h"
+#include "Grid/RRGridItemPlacement.h"
 #include "Damage/RRDamageNumberSubsystem.h"
 #include "Objectives/RRBlackBox.h"
 #include "Objectives/RRSecondaryObjectiveSubsystem.h"
@@ -51,11 +52,6 @@ namespace RRBlackBoxTests
 		Grid->FinishSpawning(Origin);
 		Test.TestTrue(*FString::Printf(TEXT("layout %s loaded"), *Layout), Grid->GetGridSize() == FIntPoint(240, 240));
 		return Grid;
-	}
-
-	bool IsRockMassType(ERRCellType Type)
-	{
-		return Type == ERRCellType::Rock || Type == ERRCellType::Ore || Type == ERRCellType::HealOre || Type == ERRCellType::SpecialOre;
 	}
 
 	/** Live data chips of the black boxes: big XP chips of the grid's chip class carrying the row ChipXP (a reward, never counted itself). */
@@ -118,15 +114,28 @@ bool FRRBlackBoxPlacementTest::RunTest(const FString& Parameters)
 		}
 		TestEqual(*FString::Printf(TEXT("%s: %d black boxes"), Layout, Row.ItemCount), Grid->GetBlackBoxCount(), Row.ItemCount);
 		TestEqual(*FString::Printf(TEXT("%s: no armored crate"), Layout), Grid->GetArmoredCrateCount(), 0);
+		TestTrue(*FString::Printf(TEXT("%s: row FreeCells 3"), Layout), Row.FreeCells == 3);
+		// Walkable floor from the spawn, from the built cells (black boxes block like rock).
+		const FIntPoint Size = Grid->GetGridSize();
+		TArray<ERRCellType> Types;
+		Types.Reserve(Size.X * Size.Y);
+		for (int32 Y = 0; Y < Size.Y; ++Y)
+		{
+			for (int32 X = 0; X < Size.X; ++X)
+			{
+				Types.Add(Grid->GetCellType(FIntPoint(X, Y)));
+			}
+		}
+		const TArray<int32> PathDistance = RRGridItemPlacement::ComputePathDistances(Types, Size.X, Size.Y, Grid->GetSpawnCell());
 		FString Report;
 		for (int32 Id = 0; Id < Grid->GetBlackBoxCount(); ++Id)
 		{
 			const FIntPoint Min = Grid->GetBlackBox(Id)->MinCell;
 			bool bCells = true;
-			bool bBuried = true;
-			for (int32 DY = -Row.BurialDepth; DY <= 1 + Row.BurialDepth; ++DY)
+			bool bOpen = true;
+			for (int32 DY = -Row.FreeCells; DY <= 1 + Row.FreeCells; ++DY)
 			{
-				for (int32 DX = -Row.BurialDepth; DX <= 1 + Row.BurialDepth; ++DX)
+				for (int32 DX = -Row.FreeCells; DX <= 1 + Row.FreeCells; ++DX)
 				{
 					const FIntPoint Cell = Min + FIntPoint(DX, DY);
 					if (DX >= 0 && DX <= 1 && DY >= 0 && DY <= 1)
@@ -135,33 +144,24 @@ bool FRRBlackBoxPlacementTest::RunTest(const FString& Parameters)
 					}
 					else
 					{
-						bBuried &= IsRockMassType(Grid->GetCellType(Cell));
+						bOpen &= Grid->GetCellType(Cell) == ERRCellType::Floor;
 					}
 				}
 			}
-			// Measured again from the cells: rings of rock until the first open cell.
-			int32 Depth = 0;
-			for (bool bRing = true; bRing && Depth < 40; )
-			{
-				const int32 Ring = Depth + 1;
-				for (int32 DY = -Ring; bRing && DY <= 1 + Ring; ++DY)
-				{
-					for (int32 DX = -Ring; bRing && DX <= 1 + Ring; ++DX)
-					{
-						if ((DX == -Ring || DX == 1 + Ring || DY == -Ring || DY == 1 + Ring) && !IsRockMassType(Grid->GetCellType(Min + FIntPoint(DX, DY))))
-						{
-							bRing = false;
-						}
-					}
-				}
-				Depth += bRing ? 1 : 0;
-			}
+			// The floor right beside it is walkable from the spawn (task-569 path rule).
+			const FIntPoint Beside = Min - FIntPoint(1, 0);
+			const bool bReachable = PathDistance.IsValidIndex(Beside.Y * Size.X + Beside.X) && PathDistance[Beside.Y * Size.X + Beside.X] == 0;
 			TestTrue(*FString::Printf(TEXT("%s black box %d: 2 x 2 black box cells"), Layout, Id), bCells);
-			TestTrue(*FString::Printf(TEXT("%s black box %d: at least %d cells of rock all around (depth %d)"), Layout, Id, Row.BurialDepth, Depth), bBuried && Depth >= Row.BurialDepth);
+			TestTrue(*FString::Printf(TEXT("%s black box %d: %d free floor cells all around (measured %d)"), Layout, Id, Row.FreeCells, Grid->GetBlackBox(Id)->FreeCells),
+				bOpen && Grid->GetBlackBox(Id)->FreeCells >= Row.FreeCells);
+			TestTrue(*FString::Printf(TEXT("%s black box %d: reachable from the spawn"), Layout, Id), bReachable);
+			const FIntPoint Spawn = Grid->GetSpawnCell();
+			const int32 SpawnDistance = FMath::Max(FMath::Max(Spawn.X - (Min.X + 1), Min.X - Spawn.X), FMath::Max(Spawn.Y - (Min.Y + 1), Min.Y - Spawn.Y));
+			TestTrue(*FString::Printf(TEXT("%s black box %d: clear of the arrival extractor (%d cells from the spawn)"), Layout, Id, SpawnDistance), SpawnDistance > 10);
 			TestFalse(*FString::Printf(TEXT("%s black box %d: the drone does not dig it"), Layout, Id), Grid->IsDiggableCell(Min));
 			TestEqual(*FString::Printf(TEXT("%s black box %d: health (row Health)"), Layout, Id), Grid->GetBlackBox(Id)->Health, Row.Health);
 			TestNotNull(*FString::Printf(TEXT("%s black box %d: display actor"), Layout, Id), Grid->GetBlackBoxActor(Id));
-			Report += FString::Printf(TEXT(" (%d, %d) depth %d;"), Min.X, Min.Y, Depth);
+			Report += FString::Printf(TEXT(" (%d, %d) free %d;"), Min.X, Min.Y, Grid->GetBlackBox(Id)->FreeCells);
 		}
 		const URRSecondaryObjectiveSubsystem* Objective = TestWorld.Get()->GetSubsystem<URRSecondaryObjectiveSubsystem>();
 		if (TestNotNull(TEXT("secondary objective subsystem"), Objective))
@@ -169,7 +169,7 @@ bool FRRBlackBoxPlacementTest::RunTest(const FString& Parameters)
 			TestEqual(*FString::Printf(TEXT("%s: objective type"), Layout), Objective->GetType(), ERRSecondaryObjectiveType::BlackBoxes);
 			TestEqual(*FString::Printf(TEXT("%s: counter text"), Layout), Objective->GetCounterText().ToString(), FString::Printf(TEXT("%s 0/%d"), *Row.Label, Row.TargetCount));
 		}
-		AddInfo(FString::Printf(TEXT("%s: %d black boxes, cells and burial depth:%s"), Layout, Grid->GetBlackBoxCount(), *Report));
+		AddInfo(FString::Printf(TEXT("%s: %d black boxes, cells and free rings:%s"), Layout, Grid->GetBlackBoxCount(), *Report));
 
 		// Same layout and seed: same black boxes; items off: none.
 		ARRArenaGrid* Same = SpawnLevelGrid(*this, TestWorld, Layout);

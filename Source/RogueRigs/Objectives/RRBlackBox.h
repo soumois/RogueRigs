@@ -91,7 +91,7 @@ protected:
 
 	/** Seconds the white hit flash lasts after each hit. */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Black Box|Hit Flash", meta = (ClampMin = "0.01", Units = "s"))
-	float FlashSeconds = 0.08f;
+	float FlashSeconds = 0.06f;
 
 	/** Emissive colour of the flash. */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Black Box|Hit Flash")
@@ -99,7 +99,7 @@ protected:
 
 	/** Emissive strength of the flash. */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Black Box|Hit Flash", meta = (ClampMin = "0"))
-	float FlashStrength = 4.f;
+	float FlashStrength = 1.5f;
 
 	/** Vector parameter of the slot materials set to FlashColor during the flash. */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Black Box|Hit Flash")

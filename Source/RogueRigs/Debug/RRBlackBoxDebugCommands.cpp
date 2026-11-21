@@ -22,7 +22,7 @@ namespace RRBlackBoxCommands
 		ECVF_Cheat);
 
 	/** Straight corridor 2 cells wide from black box Id to the first open floor: direction and the rock cells to clear (empty when none). */
-	bool FindCorridor(const ARRArenaGrid* Grid, int32 Id, FIntPoint& OutDirection, TArray<FIntPoint>& OutCells)
+	bool FindCorridor(const ARRArenaGrid* Grid, int32 Id, FIntPoint& OutDirection, TArray<FIntPoint>& OutCells, int32 OnlySide = INDEX_NONE)
 	{
 		const FRRGridBlackBox* BlackBox = Grid->GetBlackBox(Id);
 		if (!BlackBox)
@@ -32,8 +32,13 @@ namespace RRBlackBoxCommands
 		const FIntPoint Min = BlackBox->MinCell;
 		static const FIntPoint Directions[] = { FIntPoint(1, 0), FIntPoint(-1, 0), FIntPoint(0, 1), FIntPoint(0, -1) };
 		int32 Best = MAX_int32;
-		for (const FIntPoint& Direction : Directions)
+		for (int32 Side = 0; Side < 4; ++Side)
 		{
+			const FIntPoint& Direction = Directions[Side];
+			if (OnlySide != INDEX_NONE && Side != OnlySide)
+			{
+				continue;
+			}
 			// The two lanes leaving the 2 x 2 on that side.
 			const FIntPoint Lanes[2] = {
 				Direction.X != 0 ? FIntPoint(Direction.X > 0 ? Min.X + 1 : Min.X, Min.Y) : FIntPoint(Min.X, Direction.Y > 0 ? Min.Y + 1 : Min.Y),
@@ -98,25 +103,28 @@ namespace RRBlackBoxCommands
 
 	FAutoConsoleCommandWithWorldAndArgs GotoCommand(
 		TEXT("rr.BlackBox.Goto"),
-		TEXT("rr.BlackBox.Goto <id>: moves the player miner onto the open floor at the end of the shortest straight way out of black box <id> (the wall it is buried in)."),
+		TEXT("rr.BlackBox.Goto <id> [cells=3] [side 0..3 = +X, -X, +Y, -Y]: moves the player miner onto the floor <cells> cells from black box <id>, on the given side or the side of the shortest straight way out, facing it."),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 		{
 			ARRArenaGrid* Grid = RRCheats::FindCheatGrid(World);
 			ARRMiner* Miner = RRCheats::FindPlayerMiner(World);
 			const int32 Id = Args.Num() > 0 ? FCString::Atoi(*Args[0]) : 0;
+			const int32 Gap = Args.Num() > 1 ? FMath::Max(FCString::Atoi(*Args[1]), 1) : 3;
+			const int32 Side = Args.Num() > 2 ? FMath::Clamp(FCString::Atoi(*Args[2]), 0, 3) : INDEX_NONE;
 			FIntPoint Direction;
 			TArray<FIntPoint> Cells;
-			if (!Grid || !Miner || !FindCorridor(Grid, Id, Direction, Cells))
+			if (!Grid || !Miner || !FindCorridor(Grid, Id, Direction, Cells, Side))
 			{
 				UE_LOG(LogRogueRigs, Warning, TEXT("rr.BlackBox.Goto: refused (no grid, no miner, no black box %d or no way out)."), Id);
 				return;
 			}
-			// Two cells past the last rock of the corridor, on its axis.
-			const FIntPoint Last = Cells.Num() > 0 ? Cells.Last() : Grid->GetBlackBox(Id)->MinCell;
-			const FIntPoint Floor = Last + Direction * 2;
-			const FVector Target = Grid->GetCellCenter(Floor.X, Floor.Y);
+			// From the box centre (the corner of its 4 cells): 1 cell to its face, then Gap cells past the last rock of the way out.
+			const FVector Dir(Direction.X, Direction.Y, 0.0);
+			const FVector Target = Grid->GetBlackBoxCenter(Id) + Dir * (Grid->GetCellSize() * (1.0 + Cells.Num() + Gap - 0.5));
 			Miner->SetActorLocation(FVector(Target.X, Target.Y, Miner->GetActorLocation().Z), false, nullptr, ETeleportType::TeleportPhysics);
-			UE_LOG(LogRogueRigs, Log, TEXT("rr.BlackBox.Goto: miner at cell (%d, %d), %d rock cell(s) between it and black box %d."), Floor.X, Floor.Y, Cells.Num(), Id);
+			Miner->SetActorRotation(FRotator(0.f, (-Dir).Rotation().Yaw, 0.f));
+			UE_LOG(LogRogueRigs, Log, TEXT("rr.BlackBox.Goto: miner %d cell(s) from black box %d toward (%d, %d), %d rock cell(s) on the way, aim yaw %.0f."), Gap, Id,
+				Direction.X, Direction.Y, Cells.Num(), (-Dir).Rotation().Yaw);
 		}),
 		ECVF_Cheat);
 
