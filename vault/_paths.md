@@ -334,6 +334,7 @@ run-log-schema  reference/tech/pipelines/run-log-schema.md
 run-shop  reference/gdd/run/run-shop.md
 run-structure  reference/gdd/run/run-structure.md
 shotgun  reference/gdd/weapons/shotgun.md
+special-barrel-mesh  reference/tech/pipelines/special-barrel-mesh.md
 style-guide-text  reference/gdd/art-audio/style-guide-text.md
 style-loop  reference/tech/pipelines/style-loop.md
 sys-actor-pool  reference/tech/systems/world/sys-actor-pool.md

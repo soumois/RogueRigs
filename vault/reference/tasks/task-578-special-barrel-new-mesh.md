@@ -3,7 +3,7 @@ id: task-578-special-barrel-new-mesh
 description: "Global task: Special barrels secondary objective keeps its rules but gets a new silhouette that does not read as the normal barrel: proposals, owner Meshy mesh, integration."
 parent: tasks-to-do-index
 kind: task
-status: wait-answers
+status: in-progress
 ---
 # Special barrel: new explosive object mesh, rules unchanged
 
@@ -15,9 +15,13 @@ status: wait-answers
 - family: gros
 - confirmed_by_owner: yes (2026-11-21, "ok")
 - milestone: M2
-- next_step: task-578-01-special-barrel-look-proposals
-- started: 2026-11-21T14:23:37Z
-- waiting_for: owner decision on the C turnaround Art/Source/special-barrel/20261121-152344-special-barrel-1.png (critic fail A17: side view narrower, straps and conduits inconsistent; correction refused by the provider content filter): use it for Meshy as is, or say how to get a consistent sheet; then his Meshy export in Art/Source/special-barrel/
+- next_step: task-578-02-special-barrel-mesh-import
+- started: 2026-11-21T16:19:38Z
+- waiting_for: none
+- executor_tokens: input 236, cache write 453813, cache read 15460296, output 86554
+- executor_usage: runs 1, turns 110, context start 17k peak 244k, resumes 3, 841 min, units 2.55 M, USD 7.09
+- planning_tokens: input 7, cache write 18874, cache read 155568, output 7714
+- planning_usage: ab66ba74 "Plan secondary objectives rework" 1/3 (tasks 577, 578, 579), units 0.08 M, USD 0.28
 - result: open
 
 ## Questions

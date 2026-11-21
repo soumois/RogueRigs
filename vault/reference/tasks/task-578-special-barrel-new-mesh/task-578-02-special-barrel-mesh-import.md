@@ -3,7 +3,7 @@ id: task-578-02-special-barrel-mesh-import
 description: "3d: owner Meshy mesh of the explosive object cleaned and imported"
 parent: task-578-special-barrel-new-mesh
 kind: task
-status: todo
+status: in-progress
 ---
 # Special barrel: new explosive object mesh, rules unchanged: 3d
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-21T16:36:18Z
 - waiting_for: none
 - result: open
 
