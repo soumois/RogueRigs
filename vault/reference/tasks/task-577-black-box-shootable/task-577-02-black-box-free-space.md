@@ -3,7 +3,7 @@ id: task-577-02-black-box-free-space
 description: "Cpp: layout generator places black boxes on open floor with 3 free cells around"
 parent: task-577-black-box-shootable
 kind: task
-status: todo
+status: in-progress
 ---
 # Black box destroyed by shots, readable damage, more space, new look: cpp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-21T02:19:07Z
 - waiting_for: none
 - result: open
 
