@@ -15,6 +15,7 @@
 #include "EngineUtils.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SkeletalMeshComponent.h"
+#include "Components/StaticMeshComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PlayerController.h"
 #include "GameFramework/SpringArmComponent.h"
@@ -677,23 +678,47 @@ bool ARRMiner::ApplyMouseAimRay(const FVector& RayOrigin, const FVector& RayDire
 	MouseAimPoint = AimPoint;
 	bHasMouseAimPoint = true;
 
-	// Mouse aim on a robot (task-576, option A): the first living robot the cursor ray crosses, up to the floor point, is aimed at
-	// its centre; a cursor on a close robot otherwise lands on the floor beyond it, off its side. Pawn object query: robot hit and
-	// root capsules (the miner, its weapons and dead or pooled robots are skipped).
+	// Mouse aim on a robot (task-576, option A): the first living robot whose visible body the cursor ray crosses, up to the floor
+	// point, is aimed at its centre; a cursor on a close robot otherwise lands on the floor beyond it, off its side. "Body" = the
+	// bounding boxes of its visible meshes and of its hit capsule (a heavy's arms and legs are far wider than its hit capsule).
+	// Candidates: a sphere sweep of the ray against Pawn objects (the miner, its weapons and dead or pooled robots are skipped).
 	MouseAimRobot.Reset();
 	if (const UWorld* World = GetWorld())
 	{
 		FCollisionQueryParams Params(SCENE_QUERY_STAT(RRMouseAimRobot), /*bTraceComplex*/ false, this);
 		TArray<FHitResult> Hits;
-		World->LineTraceMultiByObjectType(Hits, RayOrigin, AimPoint, FCollisionObjectQueryParams(ECC_Pawn), Params);
-		Hits.Sort([](const FHitResult& A, const FHitResult& B) { return A.Distance < B.Distance; });
+		World->SweepMultiByObjectType(Hits, RayOrigin, AimPoint, FQuat::Identity, FCollisionObjectQueryParams(ECC_Pawn),
+			FCollisionShape::MakeSphere(FMath::Max(MouseAimRobotSearchRadius, 1.f)), Params);
+		float BestTime = TNumericLimits<float>::Max();
+		TArray<const ARREnemy*, TInlineAllocator<8>> Checked;
 		for (const FHitResult& Hit : Hits)
 		{
 			const ARREnemy* Robot = Cast<ARREnemy>(Hit.GetActor());
-			if (Robot && !Robot->IsDead() && !Robot->IsHidden() && !Robot->IsActorBeingDestroyed())
+			if (!Robot || Checked.Contains(Robot) || Robot->IsDead() || Robot->IsHidden() || Robot->IsActorBeingDestroyed())
 			{
-				MouseAimRobot = Robot;
-				break;
+				continue;
+			}
+			Checked.Add(Robot);
+			FBox Body(ForceInit);
+			Robot->ForEachComponent<UPrimitiveComponent>(/*bIncludeFromChildActors*/ false, [&Body, Robot](const UPrimitiveComponent* Component)
+			{
+				const bool bVisibleMesh = (Component->IsA<UStaticMeshComponent>() || Component->IsA<USkinnedMeshComponent>()) && Component->IsVisible();
+				if (Component->IsRegistered() && (bVisibleMesh || Component == Robot->GetHitCapsule()))
+				{
+					Body += Component->Bounds.GetBox();
+				}
+			});
+			FVector HitLocation;
+			FVector HitNormal;
+			float HitTime = 0.f;
+			if (Body.IsValid && (Body.IsInside(RayOrigin)
+				|| FMath::LineExtentBoxIntersection(Body, RayOrigin, AimPoint, FVector::ZeroVector, HitLocation, HitNormal, HitTime)))
+			{
+				if (HitTime < BestTime)
+				{
+					BestTime = HitTime;
+					MouseAimRobot = Robot;
+				}
 			}
 		}
 	}

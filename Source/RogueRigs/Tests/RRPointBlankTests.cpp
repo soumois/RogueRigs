@@ -7,6 +7,7 @@
 
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
+#include "Components/StaticMeshComponent.h"
 #include "Enemies/RREnemy.h"
 #include "EngineUtils.h"
 #include "GAS/RRHealthAttributeSet.h"
@@ -354,11 +355,30 @@ bool FRRWeaponPointBlankTest::RunTest(const FString& Parameters)
 					const FVector Direction = ScreenUp.RotateAngleAxis(Bearing, FVector::UpVector);
 					PlaceRobot(Robot, MinerAxis + Direction * (MinerRadius + RootRadius + Gap), FloorZ);
 					TestWorld.Tick();
+					// Cursor points: the hit capsule centre and half a half-width to each side on screen, then the lower body (legs: the
+					// visible mesh bounds at 15% of their height above their bottom, robot axis), below the hit capsule for a heavy.
+					FBox MeshBox(ForceInit);
+					Robot->ForEachComponent<UStaticMeshComponent>(false, [&MeshBox](const UStaticMeshComponent* Mesh)
+					{
+						if (Mesh->IsVisible() && Mesh->GetStaticMesh())
+						{
+							MeshBox += Mesh->Bounds.GetBox();
+						}
+					});
+					TArray<TPair<FString, FVector>, TInlineAllocator<4>> CursorPoints;
 					for (const float Fraction : CursorSideFractions)
 					{
-						const FVector CursorPoint = Robot->GetHitCapsule()->GetComponentLocation() + ScreenRight * (Fraction * HitRadius);
+						CursorPoints.Emplace(FString::Printf(TEXT("%+.1f half-width on screen"), Fraction), Robot->GetHitCapsule()->GetComponentLocation() + ScreenRight * (Fraction * HitRadius));
+					}
+					if (MeshBox.IsValid)
+					{
+						CursorPoints.Emplace(TEXT("legs"), FVector(Robot->GetActorLocation().X, Robot->GetActorLocation().Y, MeshBox.Min.Z + 0.15 * (MeshBox.Max.Z - MeshBox.Min.Z)));
+					}
+					for (const TPair<FString, FVector>& Point : CursorPoints)
+					{
+						const FVector CursorPoint = Point.Value;
 						const FVector CameraLocation = Camera->GetComponentLocation();
-						const FString Case = FString::Printf(TEXT("cursor on the %s (%+.1f half-width on screen), bearing %3d deg from screen up, gap %3.0f"), Type.Name, Fraction, Bearing, Gap);
+						const FString Case = FString::Printf(TEXT("cursor on the %s (%s), bearing %3d deg from screen up, gap %3.0f"), Type.Name, *Point.Key, Bearing, Gap);
 						if (!TestTrue(Case + TEXT(": cursor ray meets the aim plane"), Miner->ApplyMouseAimRay(CameraLocation, (CursorPoint - CameraLocation).GetSafeNormal())))
 						{
 							continue;

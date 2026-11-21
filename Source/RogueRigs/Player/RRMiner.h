@@ -126,8 +126,8 @@ public:
 	 * Mouse aim from one cursor ray (camera origin and direction, as DeprojectMousePositionToWorld gives them; called by
 	 * UpdateMouseAim each tick, and by tests). The floor point is where the ray meets the aim plane (MouseAimPlaneHeight above the
 	 * feet): it stays the mouse aim point (GetMouseAimPoint, turret placement). Mouse aim on a robot (task-576, owner option A): when
-	 * the ray crosses a living robot (any ARREnemy: chaser, kamikaze, shooter, heavy; never barrels or blocks), the aim points at the
-	 * centre of the first one along the ray; else at the floor point. False (aim kept) when the ray never meets the plane.
+	 * the ray crosses the visible body (mesh bounds) of a living robot (any ARREnemy: chaser, kamikaze, shooter, heavy; never
+	 * barrels or blocks), the aim points at the centre of the first one along the ray; else at the floor point. False (aim kept) when the ray never meets the plane.
 	 */
 	bool ApplyMouseAimRay(const FVector& RayOrigin, const FVector& RayDirection);
 
@@ -464,6 +464,13 @@ protected:
 	/** Height of the mouse aim plane above the miner's feet, in uu (0 = floor under the capsule). */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Miner|Aim", meta = (Units = "cm"))
 	float MouseAimPlaneHeight = 0.f;
+
+	/**
+	 * Mouse aim on a robot (task-576): radius in uu of the sphere swept along the cursor ray to find the robots whose visible body
+	 * (mesh bounds) may be under the cursor; at least the half-width of the widest robot body (provisional, technical).
+	 */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Miner|Aim", meta = (ClampMin = 1, Units = "cm"))
+	float MouseAimRobotSearchRadius = 200.f;
 
 	/** Stick inputs with a length at or below this value are ignored (keeps the last aim). */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Miner|Aim", meta = (ClampMin = 0, ClampMax = 1))
