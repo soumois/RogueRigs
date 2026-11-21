@@ -1,0 +1,54 @@
+{
+  "tris": 21784,
+  "dimensions_cm": [
+    0.734,
+    0.697,
+    0.952
+  ],
+  "materials": [
+    "body",
+    "lamp"
+  ],
+  "uv_layers": [
+    "UVMap"
+  ],
+  "warnings": [
+    "881 open boundary edges after the mirror welds (257 in the Meshy input)"
+  ],
+  "tris_in": 15503,
+  "orange_source_hsv": [
+    0.04577968642115593,
+    1.0,
+    0.8941177129745483
+  ],
+  "orange_target_hsv": [
+    0.06410256773233414,
+    0.9251968860626221,
+    0.988235354423523
+  ],
+  "orange_texels": 1122609,
+  "light_edges": 2157,
+  "lamp_faces": 112,
+  "mirror_plusY": [
+    1269,
+    2047
+  ],
+  "mirror_minusX": [
+    3446,
+    2623
+  ],
+  "welded_verts": 1409,
+  "open_boundary_edges_in": 257,
+  "open_boundary_edges": 881,
+  "texture": "T_SpecialBarrel_BaseColor.png",
+  "texture_size": [
+    2048,
+    2048
+  ],
+  "unreal_dimensions_cm": [
+    73.39,
+    69.73,
+    95.17
+  ],
+  "lamp_slot_faces": 112
+}

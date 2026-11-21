@@ -27,6 +27,7 @@ kind: note
 - [[barrel-asset]] — the barrel as built and integrated: files, slots, decals, wear, rejected approaches, Unreal side.
 - [[armored-crate-asset]] — the armored crate objective item (Blender route): mockup, prompts, script, FBX, Unreal mesh and slots.
 - [[black-box-wreck-asset]] — the black box wreck objective item (Blender route): mockup, prompts, script, FBX, Unreal mesh and slots.
+- [[special-barrel-mesh]] — the special barrel explosive object from the owner Meshy mesh: corrections, script, files, Unreal mesh and materials.
 - [[asteroid-asset]] — the four background asteroid meshes (Blender route): files, budget, seeds, rebuild command.
 - [[kie-image-workflow]] — Kie.ai image generation in practice: hosts, variables, costs, permissions, rules.
 - [[miner-mixamo-clips]] — the nine Mixamo clips of the miner: measures per clip (direction, speed), in-place method, FBX export settings.
