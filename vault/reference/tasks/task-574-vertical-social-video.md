@@ -22,7 +22,7 @@ status: done
 - executor_usage: runs 1, turns 38, context start 17k peak 105k, resumes 6, 308 min, units 0.64 M, USD 2.04
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: Done. Node video-vertical-social-v1 under video-index (source, shot list with run timestamps, reframing, safe zone, texts, music, 9:16 end card, render method, final path, open points); video-index child and video-itchio-trailer-v2 relation added; lint clean; commit 02ccf71c holds only vault nodes.
+- result: Vertical 9:16 clip C:/Users/soumo/Videos/RogueRigs_vertical_v1.mp4 (1080x1920, AAC, 25.83 s, not committed), owner go 2026-11-21 on cut 1 without corrections; plan node video-vertical-social-v1 under video-index. Open: clipped in-game subtitles 16.2-21.7 s (kept by the owner), Suno music licence. ALERT task-574-01: one resume, cause the planned owner review round (wait-answers for the go).
 
 ## Questions
 Decided 2026-11-20 (owner "Pour le 5, tu peux commencer à faire une branche communication puis vidéo. Chaque fois tu expliqueras le plan de la vidéo. Seulement ça sera commit (owner 2026-11-20; Q1-Q4 and Q6-Q8 not mentioned: defaults kept)"): every default below is accepted; values provisional, owner 2026-11-20.
