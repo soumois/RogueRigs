@@ -15,11 +15,11 @@ status: in-progress
 - family: gros
 - confirmed_by_owner: yes (2026-11-21, "ok")
 - milestone: M2
-- next_step: task-577-05-black-box-mesh-wire
+- next_step: task-577-06-black-box-capture
 - started: 2026-11-21T16:44:14Z
 - waiting_for: none
-- executor_tokens: input 428, cache write 1182512, cache read 46698548, output 166803
-- executor_usage: runs 2, turns 211, context start 16k peak 400k, resumes 2, 892 min, units 6.98 M, USD 18.59
+- executor_tokens: input 464, cache write 1205006, cache read 54095803, output 176181
+- executor_usage: runs 2, turns 229, context start 16k peak 423k, resumes 2, 901 min, units 7.80 M, USD 20.37
 - planning_tokens: input 7, cache write 18874, cache read 155568, output 7714
 - planning_usage: ab66ba74 "Plan secondary objectives rework" 1/3 (tasks 577, 578, 579), units 0.08 M, USD 0.28
 - result: open
