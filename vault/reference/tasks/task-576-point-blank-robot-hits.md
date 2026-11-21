@@ -1,9 +1,9 @@
 ---
 id: task-576-point-blank-robot-hits
 description: "Global task: close robots missed because the mouse aim lands on the floor beyond them; aim at the robot under the cursor, aim assist raised a little."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Burst rifle shots must hit robots very close to the miner
 
@@ -15,14 +15,14 @@ status: in-progress
 - family: comportement
 - confirmed_by_owner: yes (2026-11-20, "ok")
 - milestone: M2
-- next_step: task-576-04-point-blank-doc
+- next_step: none
 - started: 2026-11-21T01:24:30Z
 - waiting_for: none
-- executor_tokens: input 240, cache write 371915, cache read 14784582, output 94015
-- executor_usage: runs 2, turns 116, context start 16k peak 236k, resumes 3, 33 min, units 2.41 M, USD 6.70
+- executor_tokens: input 250, cache write 381203, cache read 15615279, output 96350
+- executor_usage: runs 2, turns 121, context start 16k peak 236k, resumes 3, 34 min, units 2.52 M, USD 6.96
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: open
+- result: Done. Commit 577507d7: sys-weapons gets the Point-blank hits bullet (sweep from the miner axis to the Muzzle catches robots in contact; mouse aim on the robot under the cursor via ARRMiner::ApplyMouseAimRay, visible body bounds, MouseAimRobotSearchRadius 200 uu technical provisional; floor point kept for turrets; stick unchanged; test RogueRigs.Weapons.PointBlank); sys-weapons-aim-assist: rifle value raised by task-576 Q5, one value for turn and cone, test bound at most 8. Lint clean. ALERT: executor run over the standard budget, cause as in 03 (subtask 01 run counted, in-game body defect and fix).
 
 ## Questions
 Decided 2026-11-20 (owner "ok"): every default below is accepted; values provisional, owner 2026-11-20.
@@ -43,7 +43,7 @@ Asked 2026-11-20 after subtask 01; decided 2026-11-21 (owner "ok"): every defaul
 4. task-576-04-point-blank-doc (vault/reference/tasks/task-576-point-blank-robot-hits/task-576-04-point-blank-doc.md) — doc: Update the weapon system doc with the point-blank hit rule and the new test
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-576-01-point-blank-test]] — step 1, cpp.
 - [[task-576-02-point-blank-fix]] — step 2, cpp.
 - [[task-576-03-point-blank-game-check]] — step 3, capture.
