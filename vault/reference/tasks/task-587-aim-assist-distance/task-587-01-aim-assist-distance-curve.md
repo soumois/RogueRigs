@@ -3,7 +3,7 @@ id: task-587-01-aim-assist-distance-curve
 description: "Cpp: Aim assist angle from the target distance per Q1, with the tests of A2 and A3"
 parent: task-587-aim-assist-distance
 kind: task
-status: todo
+status: in-progress
 ---
 # Aim assist angle grows a little with distance: cpp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-22T04:28:34Z
 - waiting_for: none
 - result: open
 
