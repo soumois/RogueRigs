@@ -3,7 +3,7 @@ id: task-590-03-black-box-double-size-doc
 description: "Doc: Black box and arena grid docs state the new size"
 parent: task-590-black-box-double-size
 kind: task
-status: in-progress
+status: done
 ---
 # Black box twice as big: doc
 
@@ -15,14 +15,14 @@ status: in-progress
 - done_when: bp-black-box and bp-arena-grid updated; lint clean.
 - editor_state: decided by the Executor
 - token_ceiling: open
-- model: open
-- tokens: open
-- usage: open
-- runs: open
+- model: opus
+- tokens: included in the executor run of task-590
+- usage: included in the executor run of task-590
+- runs: 1
 - milestone: M2
 - started: 2026-11-22T05:22:32Z
 - waiting_for: none
-- result: open
+- result: Commit 309f1deb: bp-black-box (BodyScale 2, HealthBarHeight 175, task-590 capture) and bp-arena-grid (BlackBoxCells 4, BlackBoxHeight 180, BlackBoxDamageNumberHeight 200) updated; lint clean. Budget ALERT (light, 40 turns / 0.6 M) at subtask 02: the Weapons AimAssistObjects test spot finder had to learn the bigger square, and rr.BlackBox.Goto needed the new face offset for the capture. Not updated (not in inputs): sys-objectives-black-boxes and sys-weapons-aim-assist may still say 2 x 2.
 
 ## Relations
 - [[task-590-black-box-double-size]] — parent global task.

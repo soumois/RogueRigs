@@ -1,9 +1,9 @@
 ---
 id: task-590-black-box-double-size
 description: "Global task: black box secondary objective shown and colliding at twice its size, placement reserving the larger footprint."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Black box twice as big
 
@@ -20,14 +20,14 @@ status: in-progress
 - family: comportement
 - confirmed_by_owner: yes (2026-11-22, "Owner answers 2026-11-22 (relayed, verbatim). On Q2: "Q2 : En vrai si je tire à droite du robot ça devrait toucher le coté droit du robot ( ex si c'est le coté droit, il faudrait détecter qu'on voulait viser ce robot et savoir quelle partie et la plus proche, une fois une que tu as le point, le point de visée = point trouver + 10*vector normalisé de la direction du centre par rapport au point, comme ça on touche le bord un peu enfoncé vers le centre )". Then: "le reste par défaut" (Q1, Q3, Q4, Q5 at their defaults).")
 - milestone: M2
-- next_step: task-590-03-black-box-double-size-doc
+- next_step: none
 - started: 2026-11-22T05:14:18Z
 - waiting_for: none
-- executor_tokens: input 76, cache write 118321, cache read 3642301, output 24648
-- executor_usage: runs 1, turns 38, context start 17k peak 131k, resumes 0, 8 min, units 0.64 M, USD 1.81
+- executor_tokens: input 82, cache write 121946, cache read 4039148, output 27331
+- executor_usage: runs 1, turns 41, context start 17k peak 135k, resumes 0, 9 min, units 0.69 M, USD 1.96
 - planning_tokens: input 8, cache write 36377, cache read 229172, output 5998
 - planning_usage: a9b9c13b "Plan aim assist and run feedback" 1/5 (tasks 587, 588, 589, 590, 591), units 0.10 M, USD 0.35
-- result: open
+- result: Done. Commit 309f1deb: bp-black-box (BodyScale 2, HealthBarHeight 175, task-590 capture) and bp-arena-grid (BlackBoxCells 4, BlackBoxHeight 180, BlackBoxDamageNumberHeight 200) updated; lint clean. Budget ALERT (light, 40 turns / 0.6 M) at subtask 02: the Weapons AimAssistObjects test spot finder had to learn the bigger square, and rr.BlackBox.Goto needed the new face offset for the capture. Not updated (not in inputs): sys-objectives-black-boxes and sys-weapons-aim-assist may still say 2 x 2.
 
 ## Questions
 Decided 2026-11-22 (owner "Owner answers 2026-11-22 (relayed, verbatim). On Q2: "Q2 : En vrai si je tire à droite du robot ça devrait toucher le coté droit du robot ( ex si c'est le coté droit, il faudrait détecter qu'on voulait viser ce robot et savoir quelle partie et la plus proche, une fois une que tu as le point, le point de visée = point trouver + 10*vector normalisé de la direction du centre par rapport au point, comme ça on touche le bord un peu enfoncé vers le centre )". Then: "le reste par défaut" (Q1, Q3, Q4, Q5 at their defaults)."): every default below is accepted; values provisional, owner 2026-11-22.
@@ -39,7 +39,7 @@ Decided 2026-11-22 (owner "Owner answers 2026-11-22 (relayed, verbatim). On Q2: 
 3. task-590-03-black-box-double-size-doc (vault/reference/tasks/task-590-black-box-double-size/task-590-03-black-box-double-size-doc.md) — doc: Black box and arena grid docs state the new size
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-590-01-black-box-double-size-scale]] — step 1, cpp.
 - [[task-590-02-black-box-double-size-capture]] — step 2, capture.
 - [[task-590-03-black-box-double-size-doc]] — step 3, doc.
