@@ -3,7 +3,7 @@ id: task-585-split-visual-from-behaviour
 description: "Global task: a request mixing a look to find with new or changed behaviour is planned as two globals, visuel and comportement."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Séparer la partie visuelle de la partie comportement en tâches globales distinctes
 
@@ -16,7 +16,7 @@ status: todo
 - confirmed_by_owner: yes (2026-11-22, "Q1 120k, le reste par défaut (Q1: trop lourd = contexte du dernier tour au-dessus de 120k tokens, complexe = défaut; Q2, Q3, Q4: défauts)")
 - milestone: M2
 - next_step: task-585-01-planner-rules-split
-- started: open
+- started: 2026-11-22T03:51:24Z
 - waiting_for: none
 - result: open
 

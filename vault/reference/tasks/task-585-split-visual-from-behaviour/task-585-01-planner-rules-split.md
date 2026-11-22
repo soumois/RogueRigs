@@ -3,7 +3,7 @@ id: task-585-01-planner-rules-split
 description: "Executor: write the visual/behaviour split in the planning rule nodes and Claude files"
 parent: task-585-split-visual-from-behaviour
 kind: task
-status: todo
+status: in-progress
 ---
 # Séparer la partie visuelle de la partie comportement en tâches globales distinctes: executor
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-22T03:51:24Z
 - waiting_for: none
 - result: open
 
