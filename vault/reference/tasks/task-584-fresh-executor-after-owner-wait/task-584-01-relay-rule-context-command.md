@@ -3,7 +3,7 @@ id: task-584-01-relay-rule-context-command
 description: "Executor: write the fresh-executor-after-owner-wait rule in the rule nodes and Claude files, with the relay's one-command context reading"
 parent: task-584-fresh-executor-after-owner-wait
 kind: task
-status: todo
+status: in-progress
 ---
 # Exécuteur neuf après une attente de l'owner (tâche complexe ou contexte trop lourd): executor
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-22T03:48:39Z
 - waiting_for: none
 - result: open
 

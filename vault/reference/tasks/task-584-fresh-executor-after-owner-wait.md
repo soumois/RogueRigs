@@ -3,7 +3,7 @@ id: task-584-fresh-executor-after-owner-wait
 description: "Global task: after an owner wait, a new executor resumes the same global from the vault when the task is complex or its context heavy."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Exécuteur neuf après une attente de l'owner (tâche complexe ou contexte trop lourd)
 
@@ -16,7 +16,7 @@ status: todo
 - confirmed_by_owner: yes (2026-11-22, "Q1 120k, le reste par défaut (Q1: trop lourd = contexte du dernier tour au-dessus de 120k tokens, complexe = défaut; Q2, Q3, Q4: défauts)")
 - milestone: M2
 - next_step: task-584-01-relay-rule-context-command
-- started: open
+- started: 2026-11-22T03:48:39Z
 - waiting_for: none
 - result: open
 
