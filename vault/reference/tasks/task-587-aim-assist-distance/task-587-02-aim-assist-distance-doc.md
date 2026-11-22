@@ -3,7 +3,7 @@ id: task-587-02-aim-assist-distance-doc
 description: "Doc: Weapon system doc states the distance angle of the aim assist"
 parent: task-587-aim-assist-distance
 kind: task
-status: todo
+status: in-progress
 ---
 # Aim assist angle grows a little with distance: doc
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-22T04:36:26Z
 - waiting_for: none
 - result: open
 
