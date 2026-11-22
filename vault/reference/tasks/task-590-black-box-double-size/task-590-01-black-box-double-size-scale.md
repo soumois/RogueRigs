@@ -3,7 +3,7 @@ id: task-590-01-black-box-double-size-scale
 description: "Cpp: Black box at twice its size with collision and placement per Q4"
 parent: task-590-black-box-double-size
 kind: task
-status: todo
+status: in-progress
 ---
 # Black box twice as big: cpp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-22T05:14:18Z
 - waiting_for: none
 - result: open
 
