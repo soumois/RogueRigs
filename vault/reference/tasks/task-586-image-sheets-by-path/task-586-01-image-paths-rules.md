@@ -3,7 +3,7 @@ id: task-586-01-image-paths-rules
 description: "Executor: write the image-by-path rule for executor, relay and critic in the rule nodes and Claude files"
 parent: task-586-image-sheets-by-path
 kind: task
-status: todo
+status: in-progress
 ---
 # Planches d'images passées par chemin cliquable, critiques qui lisent les fichiers: executor
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-22T03:52:29Z
 - waiting_for: none
 - result: open
 

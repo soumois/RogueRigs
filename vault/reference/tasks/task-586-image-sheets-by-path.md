@@ -3,7 +3,7 @@ id: task-586-image-sheets-by-path
 description: "Global task: images travel as clickable file paths; the relay shows them, style-guide reads them, the executor no longer reads them only to hand over."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Planches d'images passées par chemin cliquable, critiques qui lisent les fichiers
 
@@ -16,7 +16,7 @@ status: todo
 - confirmed_by_owner: yes (2026-11-22, "Q1 120k, le reste par défaut (Q1: trop lourd = contexte du dernier tour au-dessus de 120k tokens, complexe = défaut; Q2, Q3, Q4: défauts)")
 - milestone: M2
 - next_step: task-586-01-image-paths-rules
-- started: open
+- started: 2026-11-22T03:52:29Z
 - waiting_for: none
 - result: open
 
