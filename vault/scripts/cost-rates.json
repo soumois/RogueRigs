@@ -109,5 +109,15 @@
         "input": 0.1
       }
     }
+  },
+  "freshExecutor": {
+    "note": "agent-context.js: after an executor stops on an owner wait, the relay launches a fresh executor on the same global when the context of its last turn is over contextTokens or the global is complex (family in complexFamilies or verification_level in complexLevels); otherwise it resumes the same executor. Checked only by the relay at an owner wait, never during a run (not the handover removed by task-508). Provisional, owner 2026-11-22 (task-584, Q1 120k).",
+    "contextTokens": 120000,
+    "complexFamilies": [
+      "gros"
+    ],
+    "complexLevels": [
+      "exploratory"
+    ]
   }
 }
