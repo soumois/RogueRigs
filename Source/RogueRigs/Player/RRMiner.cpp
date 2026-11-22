@@ -9,6 +9,7 @@
 #include "Camera/RRCameraShakeLibrary.h"
 #include "Camera/RRHitCameraShake.h"
 #include "Damage/RRGE_IFrames.h"
+#include "Debug/RRDebugCursorAim.h"
 #include "Drone/RRDrone.h"
 #include "Enemies/RREnemy.h"
 #include "Engine/World.h"
@@ -666,7 +667,19 @@ void ARRMiner::UpdateMouseAim()
 
 	FVector RayOrigin;
 	FVector RayDirection;
-	if (!PlayerController->DeprojectMousePositionToWorld(RayOrigin, RayDirection))
+	// rr.Debug.AimCursor (task-588, development builds): a fixed viewport point stands in for the real cursor in -game captures.
+	FVector2D DebugFraction;
+	int32 ViewportX = 0;
+	int32 ViewportY = 0;
+	if (RRDebugCursorAim::GetViewportFraction(DebugFraction))
+	{
+		PlayerController->GetViewportSize(ViewportX, ViewportY);
+		if (!PlayerController->DeprojectScreenPositionToWorld(DebugFraction.X * ViewportX, DebugFraction.Y * ViewportY, RayOrigin, RayDirection))
+		{
+			return;
+		}
+	}
+	else if (!PlayerController->DeprojectMousePositionToWorld(RayOrigin, RayDirection))
 	{
 		return;
 	}
