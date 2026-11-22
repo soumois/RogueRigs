@@ -1,9 +1,9 @@
 ---
 id: task-592-art-no-self-review
 description: "Global task: the executor no longer self-reviews generated art against the A rules; style-guide is the only style judge; own captures still checked."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Images générées : plus d'auto-relecture par l'exécuteur, le critique style-guide seul juge
 
@@ -15,10 +15,14 @@ status: in-progress
 - family: comportement
 - confirmed_by_owner: yes (2026-11-22, "ok")
 - milestone: M2
-- next_step: task-592-01-art-self-review-rule
+- next_step: none
 - started: 2026-11-22T04:23:43Z
 - waiting_for: none
-- result: open
+- executor_tokens: input 16, cache write 44078, cache read 231784, output 2955
+- executor_usage: runs 1, turns 8, context start 17k peak 44k, resumes 0, 1 min, units 0.09 M, USD 0.33
+- planning_tokens: none (no planner run attributed)
+- planning_usage: none
+- result: Done. agent-art: description, definition_of_done (style-guide review then owner validation, no self-review), new no_self_review field (no candidate opened to judge it; file check without reading allowed; game captures still read per agent-executor self_check), image_handover aligned. Checked agent-executor, execution-protocol, agent-style-guide, agent-text, agent-3d, art-3d-lessons, kie-image-workflow, .claude/agents/executor.md and style-guide.md: none asks the executor to judge its own images or texts; executor.md unchanged. Old self-review sections in gdd art-prompts-* nodes are history, left untouched. Lint clean; task-576/577/578 untouched.
 
 ## Questions
 Decided 2026-11-22 (owner "ok"): every default below is accepted; values provisional, owner 2026-11-22.
@@ -28,5 +32,5 @@ Decided 2026-11-22 (owner "ok"): every default below is accepted; values provisi
 1. task-592-01-art-self-review-rule (vault/reference/tasks/task-592-art-no-self-review/task-592-01-art-self-review-rule.md) — executor: align agent-art and any node still asking the executor to self-review generated images with executor.md step 5
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-592-01-art-self-review-rule]] — step 1, executor.
