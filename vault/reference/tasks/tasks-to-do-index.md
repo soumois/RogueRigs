@@ -16,4 +16,4 @@ A global task moves to [[tasks-done-index]] when it is done or cancelled (`vault
 - [[task-589-aim-assist-objects]] — barrels and the shootable secondary objectives join the aim assist candidates, same angles, no priority. Status wait-answers.
 - [[task-590-black-box-double-size]] — black box secondary objective shown and colliding at twice its size, placement reserving the larger footprint. Status wait-answers.
 - [[task-591-miner-stuck-backing-dig]] — a miner walking backward into rock while aiming away gets the drone to dig it and is never stuck. Status wait-answers.
-- [[task-592-art-no-self-review]] — the executor no longer self-reviews generated art against the A rules; style-guide is the only style judge; own game captures still read for functional checks. Status todo.
+- [[task-592-art-no-self-review]] — the executor no longer self-reviews generated art against the A rules; style-guide is the only style judge; own game captures still read for functional checks. Status in-progress.

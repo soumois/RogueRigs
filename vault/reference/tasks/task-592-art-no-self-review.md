@@ -3,7 +3,7 @@ id: task-592-art-no-self-review
 description: "Global task: the executor no longer self-reviews generated art against the A rules; style-guide is the only style judge; own captures still checked."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Images générées : plus d'auto-relecture par l'exécuteur, le critique style-guide seul juge
 
@@ -16,7 +16,7 @@ status: todo
 - confirmed_by_owner: yes (2026-11-22, "ok")
 - milestone: M2
 - next_step: task-592-01-art-self-review-rule
-- started: open
+- started: 2026-11-22T04:23:43Z
 - waiting_for: none
 - result: open
 

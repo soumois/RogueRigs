@@ -3,7 +3,7 @@ id: task-592-01-art-self-review-rule
 description: "Executor: align agent-art and any node still asking the executor to self-review generated images with executor.md step 5"
 parent: task-592-art-no-self-review
 kind: task
-status: todo
+status: in-progress
 ---
 # Images générées : plus d'auto-relecture par l'exécuteur, le critique style-guide seul juge: executor
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-22T04:23:43Z
 - waiting_for: none
 - result: open
 
