@@ -593,3 +593,4 @@ Archive: it exceeds the index size limits of [[_authoring]] on purpose (owner, 2
 - [[task-583-oui-retire-retirer-minerai]] — Réglage (no planner): Oui, retire-le — retirer le minerai rare (RareOre) du tirage des objectifs secondaires en attendant les ... Status done.
 - [[task-584-fresh-executor-after-owner-wait]] — after an owner wait, a new executor resumes the same global from the vault when the task is complex or its context heavy. Status done.
 - [[task-585-split-visual-from-behaviour]] — a request mixing a look to find with new or changed behaviour is planned as two globals, visuel and comportement. Status done.
+- [[task-586-image-sheets-by-path]] — images travel as clickable file paths; the relay shows them, style-guide reads them, the executor no longer reads them only to hand over. Status done.

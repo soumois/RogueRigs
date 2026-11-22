@@ -1,9 +1,9 @@
 ---
 id: task-586-image-sheets-by-path
 description: "Global task: images travel as clickable file paths; the relay shows them, style-guide reads them, the executor no longer reads them only to hand over."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Planches d'images passées par chemin cliquable, critiques qui lisent les fichiers
 
@@ -15,10 +15,14 @@ status: in-progress
 - family: comportement
 - confirmed_by_owner: yes (2026-11-22, "Q1 120k, le reste par défaut (Q1: trop lourd = contexte du dernier tour au-dessus de 120k tokens, complexe = défaut; Q2, Q3, Q4: défauts)")
 - milestone: M2
-- next_step: task-586-01-image-paths-rules
+- next_step: none
 - started: 2026-11-22T03:52:29Z
 - waiting_for: none
-- result: open
+- executor_tokens: input 18, cache write 38530, cache read 311460, output 5694
+- executor_usage: runs 1, turns 9, context start 16k peak 51k, resumes 0, 1 min, units 0.11 M, USD 0.37
+- planning_tokens: none (no planner run attributed)
+- planning_usage: none
+- result: Done. A1-A5 pass: image-by-path rule written in agent-executor (output_format, critic), execution-protocol 5.3 and 5.7, executor.md, task.md step 5, CLAUDE.md, agent-style-guide (image_input, Q4 sheet once, per-label verdict) and style-guide.md, agent-art (image_handover) and agent-capture (visual_check); no tool or mod added; lint clean; commit 94291a5c; task-576/577/578 untouched.
 
 ## Questions
 Decided 2026-11-22 (owner "Q1 120k, le reste par défaut (Q1: trop lourd = contexte du dernier tour au-dessus de 120k tokens, complexe = défaut; Q2, Q3, Q4: défauts)"): every default below is accepted; values provisional, owner 2026-11-22.
@@ -28,5 +32,5 @@ Decided 2026-11-22 (owner "Q1 120k, le reste par défaut (Q1: trop lourd = conte
 1. task-586-01-image-paths-rules (vault/reference/tasks/task-586-image-sheets-by-path/task-586-01-image-paths-rules.md) — executor: write the image-by-path rule for executor, relay and critic in the rule nodes and Claude files
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-586-01-image-paths-rules]] — step 1, executor.
