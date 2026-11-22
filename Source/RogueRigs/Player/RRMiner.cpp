@@ -773,6 +773,7 @@ void ARRMiner::Tick(float DeltaSeconds)
 	{
 		PendingMoveInput = FVector::ZeroVector;
 		bTouchingRock = false;
+		bPushingIntoRock = false;
 		if (IsValid(Drone))
 		{
 			Drone->ReleaseDig();
@@ -803,6 +804,7 @@ void ARRMiner::Tick(float DeltaSeconds)
 void ARRMiner::UpdateDigTrigger(const FVector& MoveInput)
 {
 	bTouchingRock = false;
+	bPushingIntoRock = false;
 	if (!IsValid(ArenaGrid) || !IsValid(Drone))
 	{
 		return;
@@ -854,12 +856,14 @@ void ARRMiner::UpdateDigTrigger(const FVector& MoveInput)
 		WallDirection = GetActorForwardVector().GetSafeNormal2D();
 	}
 
-	// The move input steers the arc while it pushes into the wall.
+	// The move input steers the arc while it pushes into the wall, whatever the aim (backward or sideways too). A push
+	// also takes the drone off a hack (task-591, Q5: the miner is never stuck against rock).
 	FVector ArcDirection = WallDirection;
 	const FVector MoveDirection = MoveInput.GetSafeNormal2D();
 	if (MoveInput.Size2D() > DigMinMoveInput && FVector::DotProduct(MoveDirection, WallDirection) > 0.0)
 	{
 		ArcDirection = MoveDirection;
+		bPushingIntoRock = true;
 	}
 
 	// The touching cells let the drone dig the nearest one when the steered arc misses them all (task-065-01).

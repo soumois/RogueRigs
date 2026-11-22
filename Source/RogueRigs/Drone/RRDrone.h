@@ -87,7 +87,9 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FRROnDigBlockStoppedSignature, FInt
  * location + HackLinkOffset. A console with a data socket (ARRConsole::GetHackDataSocket, task-313-01, owner decision 13) is
  * hacked from its front instead: the drone hovers HackSocketStandoff in front of the socket along its facing, at the socket
  * height + HackSocketHeightOffset, looks at it and aims the link at it (same clear-point rule toward the miner); the bonus
- * chest has no socket and keeps the default hover. One target at a time; RequestArcDig is refused while hacking. StopHack (or the target or miner
+ * chest has no socket and keeps the default hover. One target at a time; RequestArcDig is refused while hacking, except while the
+ * miner pushes into rock (ARRMiner::IsPushingIntoRock, task-591): then the hack ends, the drone digs, and StartHack is
+ * refused until the push stops. StopHack (or the target or miner
  * gone) returns it to Orbit. The objective owns the hack progress.
  * Parts (task-253-01, owner 2026-10-20, provisional, visual only): the root Mesh is the base (body); its yaw is the actor yaw,
  * which turns toward the dig or hack target at BaseYawTurnRate at most (never instantly). LaserPivot (the laser arm, hanging

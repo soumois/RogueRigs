@@ -927,6 +927,127 @@ bool FRRDigArcReleaseTest::RunTest(const FString& Parameters)
 	return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRRDigPushIntoRockAnyAimTest, "RogueRigs.Dig.PushIntoRockAnyAim",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+
+bool FRRDigPushIntoRockAnyAimTest::RunTest(const FString& Parameters)
+{
+	using namespace RRDigTests;
+
+	// Task-591 (owner video 2026-11-22, 2:21-2:24): the miner, aiming away, backs into the rock behind him inside a console
+	// zone; the drone stays on the hack and the miner is stuck. Q5: whatever the aim, a push into rock makes the drone dig
+	// the touched rock, and the miner moves on as it breaks. Wall x = 129-130 east of (128, 115), floor at x = 131.
+	struct FCase
+	{
+		const TCHAR* Name;
+		float AimYaw;
+		bool bHack;
+	};
+	const FCase Cases[] = {
+		{ TEXT("backward (aim west)"), 180.f, false },
+		{ TEXT("sideways (aim north)"), 90.f, false },
+		{ TEXT("sideways (aim south)"), -90.f, false },
+		{ TEXT("forward (aim east)"), 0.f, false },
+		{ TEXT("backward during a hack"), 180.f, true },
+		{ TEXT("sideways during a hack"), 90.f, true },
+	};
+	// Rock 0.65 s = 39 frames at 60 fps; the wall is 2 cells thick, then about 0.25 s of walking.
+	constexpr int32 RockFrames = 39;
+	constexpr int32 MaxFrames = 150;
+	for (const FCase& Case : Cases)
+	{
+		FTestWorld TestWorld;
+		ARRArenaGrid* Grid = nullptr;
+		ARRMiner* Miner = nullptr;
+		ARRDrone* Drone = SpawnArcDigScene(*this, TestWorld, FineRockWestFloorCell, Grid, Miner);
+		if (!Drone)
+		{
+			return false;
+		}
+		UCharacterMovementComponent* Movement = Miner->GetCharacterMovement();
+		Movement->bRunPhysicsWithNoController = true;
+		Movement->SetDefaultMovementMode();
+		Miner->SetDebugAimOverride(Case.AimYaw);
+		AActor* Target = nullptr;
+		if (Case.bHack)
+		{
+			// The objective calls StartHack every tick while the miner is in its zone (ARRConsole::Tick), before the miner here.
+			Target = TestWorld.Spawn<ATargetPoint>(ATargetPoint::StaticClass(), Grid->GetCellCenter(122, 115));
+			if (!TestNotNull(TEXT("hack target spawned"), Target))
+			{
+				return false;
+			}
+		}
+		auto Step = [&](const FVector& Input)
+		{
+			if (Target)
+			{
+				Drone->StartHack(Target);
+			}
+			if (!Input.IsZero())
+			{
+				FMinerAccess::PendingMoveInputOf(Miner) = Input;
+				Miner->AddMovementInput(Input, 1.f);
+			}
+			TestWorld.Tick();
+		};
+
+		// Standing against the rock without input.
+		for (int32 Frame = 0; Frame < 10; ++Frame)
+		{
+			Step(FVector::ZeroVector);
+		}
+		TestTrue(FString::Printf(TEXT("%s: touching the rock"), Case.Name), Miner->IsTouchingRock());
+		TestFalse(FString::Printf(TEXT("%s: no push without input"), Case.Name), Miner->IsPushingIntoRock());
+		if (Case.bHack)
+		{
+			// Contact without a push leaves the hack alone (the console still progresses next to a wall).
+			TestEqual(FString::Printf(TEXT("%s: still hacking without a push"), Case.Name), Drone->GetState(), ERRDroneState::Hack);
+			TestNearlyEqual(FString::Printf(TEXT("%s: rock untouched while hacking"), Case.Name), Grid->GetCellHealth(FineRockCell), 0.65f, 1e-4f);
+		}
+		const double StartX = Miner->GetActorLocation().X;
+
+		// Push east into the rock, whatever the aim.
+		int32 FirstDigFrame = INDEX_NONE;
+		int32 RockBrokenFrame = INDEX_NONE;
+		int32 ThroughFrame = INDEX_NONE;
+		int32 HackFramesWhilePushing = 0;
+		int32 StuckFrames = 0;
+		int32 LongestStuck = 0;
+		for (int32 Frame = 1; Frame <= MaxFrames && ThroughFrame == INDEX_NONE; ++Frame)
+		{
+			const double PreviousX = Miner->GetActorLocation().X;
+			Step(FVector::ForwardVector);
+			// Stuck = a pushed frame that gains less than 0.5 uu east.
+			StuckFrames = Miner->GetActorLocation().X - PreviousX < 0.5 ? StuckFrames + 1 : 0;
+			LongestStuck = FMath::Max(LongestStuck, StuckFrames);
+			FirstDigFrame = FirstDigFrame == INDEX_NONE && Drone->GetState() == ERRDroneState::Dig ? Frame : FirstDigFrame;
+			RockBrokenFrame = RockBrokenFrame == INDEX_NONE && !Grid->IsBlockCell(FineRockCell) ? Frame : RockBrokenFrame;
+			// Once the wall is gone the miner walks free and the objective may link the drone again: count contact frames only.
+			HackFramesWhilePushing += Miner->IsPushingIntoRock() && Drone->GetState() == ERRDroneState::Hack ? 1 : 0;
+			ThroughFrame = Grid->GetCellAtWorld(Miner->GetActorLocation()).X >= 131 ? Frame : INDEX_NONE;
+		}
+		AddInfo(FString::Printf(TEXT("%s: dig from frame %d, rock (129, 115) broken at frame %d, miner on x = 131 at frame %d (%.1f uu walked), longest stop %d frames, %d hack frames while pushing"),
+			Case.Name, FirstDigFrame, RockBrokenFrame, ThroughFrame, Miner->GetActorLocation().X - StartX, LongestStuck, HackFramesWhilePushing));
+		TestEqual(FString::Printf(TEXT("%s: the drone digs from the first push"), Case.Name), FirstDigFrame, 1);
+		TestTrue(FString::Printf(TEXT("%s: the touched rock breaks in the dig time"), Case.Name), RockBrokenFrame != INDEX_NONE && RockBrokenFrame <= RockFrames + 1);
+		TestTrue(FString::Printf(TEXT("%s: the miner walks through the 2-cell wall"), Case.Name), ThroughFrame != INDEX_NONE);
+		TestTrue(FString::Printf(TEXT("%s: never stopped longer than the dig time of one block"), Case.Name), LongestStuck <= RockFrames + 1);
+		TestEqual(FString::Printf(TEXT("%s: no hack while pushing"), Case.Name), HackFramesWhilePushing, 0);
+
+		if (Case.bHack)
+		{
+			// The push over: the objective links the drone again.
+			for (int32 Frame = 0; Frame < 5; ++Frame)
+			{
+				Step(FVector::ZeroVector);
+			}
+			TestEqual(FString::Printf(TEXT("%s: hack resumes once the push stops"), Case.Name), Drone->GetState(), ERRDroneState::Hack);
+		}
+	}
+	return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRRDronePatrolTest, "RogueRigs.Dig.DronePatrol",
 	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 

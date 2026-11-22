@@ -258,6 +258,11 @@ bool ARRDrone::StartHack(AActor* Target)
 		// One target at a time.
 		return HackTarget == Target;
 	}
+	if (OwnerMiner->IsPushingIntoRock())
+	{
+		// The miner pushes into rock: the drone digs it first (task-591, Q5).
+		return false;
+	}
 	if (State == ERRDroneState::Dig)
 	{
 		StopDig();
@@ -284,10 +289,20 @@ bool ARRDrone::RequestArcDig(ARRArenaGrid* Grid, FVector ArcDirection)
 
 bool ARRDrone::RequestArcDig(ARRArenaGrid* Grid, FVector ArcDirection, const TArray<FIntPoint>& TouchingCells)
 {
-	// The drone cannot dig and hack at the same time: the objective releases it first.
-	if (State == ERRDroneState::Hack || !IsValid(OwnerMiner) || !IsValid(Grid))
+	// The drone cannot dig and hack at the same time: the objective releases it first, unless the miner pushes into the
+	// rock (task-591, Q5): then the dig wins and the hack ends (StartHack stays refused while the push lasts).
+	if (!IsValid(OwnerMiner) || !IsValid(Grid))
 	{
 		return false;
+	}
+	if (State == ERRDroneState::Hack)
+	{
+		if (!OwnerMiner->IsPushingIntoRock())
+		{
+			return false;
+		}
+		EndHack();
+		State = ERRDroneState::Orbit;
 	}
 
 	const FVector Direction = FVector(ArcDirection.X, ArcDirection.Y, 0.0).GetSafeNormal();

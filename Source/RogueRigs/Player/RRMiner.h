@@ -174,6 +174,14 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Miner|Dig")
 	bool IsTouchingRock() const { return bTouchingRock; }
 
+	/**
+	 * True when, at its last tick, the miner touched rock and its move input (above DigMinMoveInput) pushed into it,
+	 * whatever its aim (task-591, Q5). A push into rock wins over a hack: the drone leaves the console or chest to dig
+	 * (ARRDrone::RequestArcDig) and StartHack is refused while it lasts.
+	 */
+	UFUNCTION(BlueprintPure, Category = "Miner|Dig")
+	bool IsPushingIntoRock() const { return bPushingIntoRock; }
+
 	/** Arena grid found at BeginPlay (first ARRArenaGrid in the world); null if the level has none. */
 	UFUNCTION(BlueprintPure, Category = "Miner|Dig")
 	ARRArenaGrid* GetArenaGrid() const { return ArenaGrid; }
@@ -372,7 +380,7 @@ protected:
 	 * contact normal (from the nearest block point to the miner). Arc direction = MoveInput when its length exceeds
 	 * DigMinMoveInput and it points into the wall, else the wall direction. Calls RequestArcDig (with the touching cells,
 	 * for the drone's empty-arc fallback) on contact, ReleaseDig
-	 * otherwise; sets bTouchingRock. Assumes an unrotated grid.
+	 * otherwise; sets bTouchingRock and bPushingIntoRock. Assumes an unrotated grid.
 	 */
 	void UpdateDigTrigger(const FVector& MoveInput);
 
@@ -569,6 +577,9 @@ protected:
 
 	/** True when a block was touched at the last dig trigger (IsTouchingRock). */
 	bool bTouchingRock = false;
+
+	/** True when the last dig trigger saw a move input pushing into the touched rock (IsPushingIntoRock, task-591). */
+	bool bPushingIntoRock = false;
 
 	/** Last cursor point on the mouse aim plane (valid when bHasMouseAimPoint). */
 	FVector MouseAimPoint = FVector::ZeroVector;
