@@ -1,9 +1,9 @@
 ---
 id: task-588-aim-laser-raw-aim
 description: "Global task: the aim laser follows the cursor or stick only; aim assist and robot-under-cursor targeting change the bullet angle, never the laser."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Aim laser never moved by the aim assist; only the bullets turn
 
@@ -20,14 +20,14 @@ status: in-progress
 - family: comportement
 - confirmed_by_owner: yes (2026-11-22, "Owner answers 2026-11-22 (relayed, verbatim). On Q2: "Q2 : En vrai si je tire à droite du robot ça devrait toucher le coté droit du robot ( ex si c'est le coté droit, il faudrait détecter qu'on voulait viser ce robot et savoir quelle partie et la plus proche, une fois une que tu as le point, le point de visée = point trouver + 10*vector normalisé de la direction du centre par rapport au point, comme ça on touche le bord un peu enfoncé vers le centre )". Then: "le reste par défaut" (Q1, Q3, Q4, Q5 at their defaults).")
 - milestone: M2
-- next_step: task-588-03-aim-laser-raw-aim-doc
+- next_step: none
 - started: 2026-11-22T04:37:57Z
 - waiting_for: none
-- executor_tokens: input 128, cache write 195815, cache read 7893580, output 62595
-- executor_usage: runs 1, turns 61, context start 17k peak 209k, resumes 4, 17 min, units 1.35 M, USD 3.81
+- executor_tokens: input 142, cache write 212948, cache read 9413245, output 68055
+- executor_usage: runs 1, turns 68, context start 17k peak 226k, resumes 4, 18 min, units 1.55 M, USD 4.31
 - planning_tokens: input 8, cache write 36377, cache read 229172, output 5998
 - planning_usage: a9b9c13b "Plan aim assist and run feedback" 1/5 (tasks 587, 588, 589, 590, 591), units 0.10 M, USD 0.35
-- result: open
+- result: Done. Commit 64263279: sys-aim-indicator (direction = raw aim only, task-576 snap explained, rr.Debug.AimCursor), sys-weapons (GetShotAimYaw, robot point under the cursor, flight from the miner axis for a hugging robot, AimEdgeInset 10 uu, PointBlank figures), sys-weapons-aim-assist (EdgeAimPoint rule 4, FindAssistedDirection EdgeInset, AimEdge test, A1 edge yaw); lint clean.
 
 ## Questions
 Decided 2026-11-22 (owner "Owner answers 2026-11-22 (relayed, verbatim). On Q2: "Q2 : En vrai si je tire à droite du robot ça devrait toucher le coté droit du robot ( ex si c'est le coté droit, il faudrait détecter qu'on voulait viser ce robot et savoir quelle partie et la plus proche, une fois une que tu as le point, le point de visée = point trouver + 10*vector normalisé de la direction du centre par rapport au point, comme ça on touche le bord un peu enfoncé vers le centre )". Then: "le reste par défaut" (Q1, Q3, Q4, Q5 at their defaults)."): Q2 was answered with the owner's own rule (see request), not the default: the laser part of the default stands, the bullets aim at the nearest outline point + 10 uu toward the centre instead of the centre; values provisional, owner 2026-11-22.
@@ -39,7 +39,7 @@ Decided 2026-11-22 (owner "Owner answers 2026-11-22 (relayed, verbatim). On Q2: 
 3. task-588-03-aim-laser-raw-aim-doc (vault/reference/tasks/task-588-aim-laser-raw-aim/task-588-03-aim-laser-raw-aim-doc.md) — doc: Aim indicator and weapon docs state that the laser shows the raw aim only
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-588-01-aim-laser-raw-aim-fix]] — step 1, cpp.
 - [[task-588-02-aim-laser-raw-aim-capture]] — step 2, capture.
 - [[task-588-03-aim-laser-raw-aim-doc]] — step 3, doc.

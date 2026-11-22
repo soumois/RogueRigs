@@ -595,4 +595,5 @@ Archive: it exceeds the index size limits of [[_authoring]] on purpose (owner, 2
 - [[task-585-split-visual-from-behaviour]] — a request mixing a look to find with new or changed behaviour is planned as two globals, visuel and comportement. Status done.
 - [[task-586-image-sheets-by-path]] — images travel as clickable file paths; the relay shows them, style-guide reads them, the executor no longer reads them only to hand over. Status done.
 - [[task-587-aim-assist-distance]] — burst rifle aim assist helps a little more far than near: angle set by target distance instead of a flat 8 degrees. Status done.
+- [[task-588-aim-laser-raw-aim]] — the aim laser follows the cursor or stick only; aim assist and robot-under-cursor targeting change the bullet angle, never the laser. Status done.
 - [[task-592-art-no-self-review]] — the executor no longer self-reviews generated art against the A rules; style-guide is the only style judge; own game captures still read for functional checks. Status done.
