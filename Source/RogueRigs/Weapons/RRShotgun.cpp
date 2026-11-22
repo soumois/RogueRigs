@@ -48,9 +48,10 @@ void ARRShotgun::FireOnce()
 
 	// task-412 Q4: the shotgun has no hand socket, so its pellets leave from the shown weapon's Muzzle (burst rifle) with the same
 	// capsule and miner-to-Muzzle sweep as the rifle bullets (ARRWeapon::GetShotPlacement); one placement for the 7 pellets.
-	const FRRShotPlacement Placement = GetShotPlacement();
-	const FVector Direction = GetAimDirection().GetSafeNormal2D(UE_SMALL_NUMBER, FVector::ForwardVector);
-	const float AimYaw = Direction.Rotation().Yaw;
+	FRRShotPlacement Placement = GetShotPlacement();
+	// task-588: the volley is centred on GetShotAimYaw (the robot under the cursor, else the raw aim).
+	const float AimYaw = GetShotAimYaw(Placement);
+	const FVector Direction = FRotator(0.f, AimYaw, 0.f).Vector();
 	const int32 MaxHits = GetPierceCount();
 
 	LastPelletsSpawned = 0;

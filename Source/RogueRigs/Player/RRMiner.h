@@ -125,14 +125,23 @@ public:
 	/**
 	 * Mouse aim from one cursor ray (camera origin and direction, as DeprojectMousePositionToWorld gives them; called by
 	 * UpdateMouseAim each tick, and by tests). The floor point is where the ray meets the aim plane (MouseAimPlaneHeight above the
-	 * feet): it stays the mouse aim point (GetMouseAimPoint, turret placement). Mouse aim on a robot (task-576, owner option A): when
-	 * the ray crosses the visible body (mesh bounds) of a living robot (any ARREnemy: chaser, kamikaze, shooter, heavy; never
-	 * barrels or blocks), the aim points at the centre of the first one along the ray; else at the floor point. False (aim kept) when the ray never meets the plane.
+	 * feet): it stays the mouse aim point (GetMouseAimPoint, turret placement) and the aim always points at it (raw aim, task-588:
+	 * the laser shows it). Robot under the cursor (task-576, task-588 Q2): when the ray crosses the visible body (mesh bounds) of a
+	 * living robot (any ARREnemy: chaser, kamikaze, shooter, heavy; never barrels or blocks), the first one along the ray is kept with
+	 * the point of the ray nearest its axis (GetMouseAimRobotPoint); the weapons turn their bullets to it, the aim is not moved.
+	 * False (aim kept) when the ray never meets the plane.
 	 */
 	bool ApplyMouseAimRay(const FVector& RayOrigin, const FVector& RayDirection);
 
-	/** Robot under the cursor at the last mouse aim (the one aimed at), or null (floor aim, stick aim). */
+	/** Robot under the cursor at the last mouse aim (the one the bullets aim at), or null (floor aim, stick aim). */
 	const class ARREnemy* GetMouseAimRobot() const { return MouseAimRobot.Get(); }
+
+	/**
+	 * task-588 Q2: point of the robot under the cursor the bullets aim at: the point of the cursor ray nearest (2D) the robot's
+	 * axis, so a cursor on a robot's right side aims at its right side. False without a living robot under the cursor, with stick
+	 * aim or rr.Debug.Aim.
+	 */
+	bool GetMouseAimRobotPoint(FVector& OutPoint) const;
 
 	/** Current aim direction in world space (unit vector, Z = 0). Facing direction until the first aim input. */
 	UFUNCTION(BlueprintPure, Category = "Miner|Aim")
@@ -567,8 +576,11 @@ protected:
 	/** True once the cursor ray hit the mouse aim plane. */
 	bool bHasMouseAimPoint = false;
 
-	/** Robot the last cursor ray crossed first (task-576), aimed at instead of the floor point; null otherwise. */
+	/** Robot the last cursor ray crossed first (task-576); the bullets aim at it (task-588), the aim does not; null otherwise. */
 	TWeakObjectPtr<const class ARREnemy> MouseAimRobot;
+
+	/** Point of the last cursor ray nearest (2D) MouseAimRobot's axis (task-588 Q2); valid while MouseAimRobot is. */
+	FVector MouseAimRobotPoint = FVector::ZeroVector;
 
 	/** True while rr.Debug.Aim fixes the aim to DebugAimDirection (visual checks only; false in normal play). */
 	bool bDebugAimOverride = false;

@@ -202,11 +202,23 @@ public:
 	/**
 	 * Light aim assist (task-463, RRAimAssist): rotation of a shot fired with Placement along ShotRotation. Unchanged when
 	 * AimAssistDeg <= 0, when the straight shot (real capsule, up to Range) meets a living robot or a barrel first, or when no robot
-	 * qualifies; else the flat rotation straight at the current position of the living robot within Range and within
-	 * GetAimAssistDegAt(its distance from the Muzzle) of the shot that needs the smallest turn and whose turned shot meets a robot first (no rock block or barrel in the way).
-	 * OutTarget (optional) receives that robot, null when unchanged.
+	 * qualifies; else the flat rotation toward the living robot within Range and within GetAimAssistDegAt(its distance from the
+	 * Muzzle) of the shot that needs the smallest turn and whose turned shot meets a robot first (no rock block or barrel in the way),
+	 * aimed at its hit capsule outline point nearest the shot line, AimEdgeInset uu inside (task-588 Q2, RRAimAssist::EdgeAimPoint).
+	 * OutTarget (optional) receives that robot, null when unchanged. Never changes the miner's aim or its laser (task-588).
 	 */
 	FRotator GetAimAssistedRotation(const FRRShotPlacement& Placement, const FRotator& ShotRotation, const ARREnemy** OutTarget = nullptr) const;
+
+	/**
+	 * Yaw of a shot before its spread and aim assist (task-588): toward the robot under the miner's cursor when there is one
+	 * (ARRMiner::GetMouseAimRobotPoint, kept AimEdgeInset uu inside its hit capsule by RRAimAssist::EdgeAimPoint), from the Muzzle
+	 * of InOutPlacement; when that robot is not clear ahead of the Muzzle (it hugs the miner, who faces the raw aim), the flight
+	 * starts from the miner axis instead (InOutPlacement.Origin moved to SweepStart). Else the yaw of GetAimDirection (raw aim).
+	 */
+	float GetShotAimYaw(FRRShotPlacement& InOutPlacement) const;
+
+	/** task-588 Q2: how far inside a robot's hit capsule outline the turned bullets aim, in uu (AimEdgeInset). */
+	float GetAimEdgeInset() const { return AimEdgeInset; }
 
 	/** Name shown in the UI (CSV column DisplayName, or StatsRowName when empty or before acquisition). */
 	UFUNCTION(BlueprintPure, Category = "Weapon|Stats")
@@ -267,7 +279,7 @@ protected:
 
 	/**
 	 * Fires one shot, called by the auto-fire for each bullet. Default (burst rifle): makes a DamageEffectClass spec
-	 * on the weapon's ASC, spawns one ProjectileClass placed by GetShotPlacement (SpawnShot), flat, toward GetAimDirection rotated
+	 * on the weapon's ASC, spawns one ProjectileClass placed by GetShotPlacement (SpawnShot), flat, along GetShotAimYaw rotated
 	 * by a random yaw in [-SpreadDeg, SpreadDeg], with speed ProjectileSpeed and lifetime Range / ProjectileSpeed (Owner: this
 	 * weapon, Instigator: the miner). Logged and skipped if ProjectileClass is unset or ProjectileSpeed or Range is <= 0.
 	 * When the projectile spawned, one muzzle flash along ShotRotation (SpawnMuzzleFlash; none for a turret).
@@ -438,7 +450,14 @@ protected:
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Weapon|Stats")
 	float AimAssistNearDistance = 0.f;
 
-	/** UI name, copied from the CSV column DisplayName at acquisition. */
+	/**
+	 * task-588 Q2 (owner 2026-11-22, provisional): a bullet turned toward a robot (aim assist, robot under the cursor) aims at the
+	 * point of its hit capsule outline nearest the aim, moved this many uu toward its centre.
+	 */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon|Aim", meta = (ClampMin = 0, Units = "cm"))
+	float AimEdgeInset = 10.f;
+
+		/** UI name, copied from the CSV column DisplayName at acquisition. */
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Weapon|Stats")
 	FString DisplayName;
 

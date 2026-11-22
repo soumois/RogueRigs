@@ -6,6 +6,7 @@
 #include "Components/CapsuleComponent.h"
 #include "Components/SceneComponent.h"
 #include "Damage/RRGE_Damage.h"
+#include "Enemies/RREnemy.h"
 #include "Debug/RRShotFirstFrameDebug.h"
 #include "Engine/DataTable.h"
 #include "Engine/World.h"
@@ -349,11 +350,48 @@ FRotator ARRWeapon::GetAimAssistedRotation(const FRRShotPlacement& Placement, co
 
 	FVector Direction;
 	if (!RRAimAssist::FindAssistedDirection(*World, Query, ShotRotation.Vector(),
-		RRAimAssist::FAssistAngle{ AimAssistDeg, AimAssistFarDeg, AimAssistNearDistance }, Direction, OutTarget))
+		RRAimAssist::FAssistAngle{ AimAssistDeg, AimAssistFarDeg, AimAssistNearDistance }, AimEdgeInset, Direction, OutTarget))
 	{
 		return ShotRotation;
 	}
 	return FRotator(0.f, Direction.Rotation().Yaw, 0.f);
+}
+
+float ARRWeapon::GetShotAimYaw(FRRShotPlacement& InOutPlacement) const
+{
+	const float RawYaw = GetAimDirection().Rotation().Yaw;
+	FVector CursorPoint;
+	const ARREnemy* Robot = OwnerMiner ? OwnerMiner->GetMouseAimRobot() : nullptr;
+	if (Robot == nullptr || Robot->GetHitCapsule() == nullptr || !OwnerMiner->GetMouseAimRobotPoint(CursorPoint))
+	{
+		return RawYaw;
+	}
+	// task-588 Q2: the point of the robot under the cursor, kept AimEdgeInset inside its hit capsule so the shot line crosses it.
+	const UCapsuleComponent* HitCapsule = Robot->GetHitCapsule();
+	const float RobotRadius = HitCapsule->GetScaledCapsuleRadius();
+	const FVector Target = RRAimAssist::EdgeAimPoint(HitCapsule->GetComponentLocation(), RobotRadius, CursorPoint, AimEdgeInset);
+	const FVector Target2D(Target.X, Target.Y, 0.0);
+	const FVector Start(InOutPlacement.Origin.X, InOutPlacement.Origin.Y, 0.0);
+	if (InOutPlacement.bSweepFromMiner)
+	{
+		// The miner faces the raw aim, not the robot: a robot hugging him can be level with or behind the Muzzle. When the robot
+		// is not clear ahead of the Muzzle seen from the miner axis, the shot flies from the axis (Origin moved there, same height).
+		const FVector Axis(InOutPlacement.SweepStart.X, InOutPlacement.SweepStart.Y, 0.0);
+		const FVector AxisToTarget = Target2D - Axis;
+		const double TargetDistance = AxisToTarget.Size();
+		const double Reach = RobotRadius + ARRProjectile::GetDefaultCollisionRadius(ProjectileClass);
+		if (TargetDistance <= UE_KINDA_SMALL_NUMBER)
+		{
+			return RawYaw;
+		}
+		if (FVector::DotProduct(Start - Axis, AxisToTarget / TargetDistance) > TargetDistance - Reach)
+		{
+			InOutPlacement.Origin = InOutPlacement.SweepStart;
+			return AxisToTarget.Rotation().Yaw;
+		}
+	}
+	const FVector ToTarget = Target2D - Start;
+	return ToTarget.SizeSquared() > 1.0 ? ToTarget.Rotation().Yaw : RawYaw;
 }
 
 FGameplayEffectSpecHandle ARRWeapon::MakeDamageSpec() const
@@ -406,9 +444,11 @@ void ARRWeapon::FireOnce()
 
 	// Flat shot: aim yaw plus a uniform spread in [-SpreadDeg, SpreadDeg].
 	const float SpreadYaw = SpreadDeg > 0.f ? FMath::FRandRange(-SpreadDeg, SpreadDeg) : 0.f;
-	const FRRShotPlacement Placement = GetShotPlacement();
+	FRRShotPlacement Placement = GetShotPlacement();
+	// task-588: the spread and the assist turn the bullet from GetShotAimYaw (raw aim, or the robot under the cursor), never the aim.
+	const float AimYaw = GetShotAimYaw(Placement);
 	// task-463: light aim assist on the shot as fired (spread included), each bullet decided on its own.
-	const FRotator ShotRotation = GetAimAssistedRotation(Placement, FRotator(0.f, GetAimDirection().Rotation().Yaw + SpreadYaw, 0.f));
+	const FRotator ShotRotation = GetAimAssistedRotation(Placement, FRotator(0.f, AimYaw + SpreadYaw, 0.f));
 	if (SpawnShot(Placement, ShotRotation, Spec, GetPierceCount(), 0.f))
 	{
 		// task-414 Q3: one flash per bullet (3 per rifle burst); none for a turret (no hand weapon).

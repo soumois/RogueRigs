@@ -1912,7 +1912,12 @@ bool FRRWeaponAimAssistTest::RunTest(const FString& Parameters)
 	AddInfo(FString::Printf(TEXT("A1 near miss: yaw %.2f -> %.2f deg"), NearMissYaw, NearMissAssisted));
 	TestEqual(TEXT("A1 the robot is chosen"), Chosen, static_cast<const ARREnemy*>(Target));
 	TestTrue(TEXT("A1 turned by at most AimAssistDeg"), FMath::Abs(FMath::FindDeltaAngleDegrees(NearMissYaw, NearMissAssisted)) <= MaxDeg + 0.01f);
-	TestTrue(TEXT("A1 aimed at the robot centre (yaw 0)"), FMath::Abs(NearMissAssisted) < 0.5f);
+	// task-588 Q2: aimed at the outline point nearest the shot line, AimEdgeInset inside: on the shot's side (positive yaw), not the centre.
+	{
+		const float EdgeYaw = FMath::RadiansToDegrees(FMath::Atan((Target->GetHitCapsule()->GetScaledCapsuleRadius() - Rifle->GetAimEdgeInset()) / Distance));
+		AddInfo(FString::Printf(TEXT("A1 expected edge yaw %.2f deg"), EdgeYaw));
+		TestTrue(TEXT("A1 aimed just inside the robot's near edge, not its centre"), FMath::Abs(NearMissAssisted - EdgeYaw) < 0.3f);
+	}
 
 	const float HealthBefore = TargetHealth(Target);
 	FVector LastLocation;
@@ -2138,7 +2143,8 @@ bool FRRWeaponAimAssistDistanceTest::RunTest(const FString& Parameters)
 
 	const float FarTurn = RunCase(TEXT("A2 far robot at the same angle"), FarDistance, BetweenDeg, Chosen);
 	TestNotNull(TEXT("A2 far robot at the same angle: chosen"), Chosen);
-	TestTrue(TEXT("A2 far robot: turned beyond the near angle, within its cone"), FarTurn > NearDeg && FarTurn <= Rifle->GetAimAssistDegAt(FarDistance) + 0.01f);
+	// task-588 Q2: the turn goes to the robot's near edge (AimEdgeInset inside), so it is smaller than the angle to the centre.
+	TestTrue(TEXT("A2 far robot: turned, within its cone"), FarTurn > 0.f && FarTurn <= Rifle->GetAimAssistDegAt(FarDistance) + 0.01f);
 
 	RunCase(TEXT("A2 far robot beyond its cone"), FarDistance, Rifle->GetAimAssistDegAt(FarDistance) + 0.3f, Chosen);
 	TestNull(TEXT("A2 far robot beyond its cone: not chosen"), Chosen);
@@ -2148,13 +2154,96 @@ bool FRRWeaponAimAssistDistanceTest::RunTest(const FString& Parameters)
 	const float EdgeAngle = Rifle->GetAimAssistDegAt(EdgeDistance) - 0.2f;
 	const float EdgeTurn = RunCase(TEXT("A2 robot near the range"), EdgeDistance, EdgeAngle, Chosen);
 	TestNotNull(TEXT("A2 robot near the range: chosen"), Chosen);
-	TestTrue(TEXT("A2 robot near the range: turned close to the far angle, not beyond"), EdgeTurn > FarDeg - 0.5f && EdgeTurn <= FarDeg + 0.01f);
+	TestTrue(TEXT("A2 robot near the range: turned, not beyond the far angle"), EdgeTurn > 0.f && EdgeTurn <= FarDeg + 0.01f);
 
 	// A1: AimAssistDeg 0 still turns the assist off, at any distance.
 	FWeaponAccess::AimAssistDegOf(Rifle) = 0.f;
 	RunCase(TEXT("A1 assist off, far robot"), FarDistance, BetweenDeg, Chosen);
 	TestNull(TEXT("A1 assist off: not chosen"), Chosen);
 	FWeaponAccess::AimAssistDegOf(Rifle) = NearDeg;
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRRWeaponAimEdgeTest, "RogueRigs.Weapons.AimEdge",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+
+bool FRRWeaponAimEdgeTest::RunTest(const FString& Parameters)
+{
+	// task-588 Q2 (owner 2026-11-22): a shot turned by the assist aims at the outline point of the robot nearest the raw shot,
+	// AimEdgeInset uu toward its centre: a shot to the right of a robot hits its right side, just inside the edge.
+
+	// EdgeAimPoint on its own: radius 40, inset 10.
+	const FVector Centre(100.0, 200.0, 50.0);
+	TestTrue(TEXT("point well inside: kept"), RRAimAssist::EdgeAimPoint(Centre, 40.f, Centre + FVector(20.0, 0.0, 0.0), 10.f).Equals(Centre + FVector(20.0, 0.0, 0.0), 0.01));
+	TestTrue(TEXT("point outside on the right: 30 uu right of the centre"), RRAimAssist::EdgeAimPoint(Centre, 40.f, Centre + FVector(0.0, 90.0, 0.0), 10.f).Equals(Centre + FVector(0.0, 30.0, 0.0), 0.01));
+	TestTrue(TEXT("point outside on the left: 30 uu left of the centre"), RRAimAssist::EdgeAimPoint(Centre, 40.f, Centre + FVector(0.0, -500.0, 0.0), 10.f).Equals(Centre + FVector(0.0, -30.0, 0.0), 0.01));
+	TestTrue(TEXT("point on the axis: the centre"), RRAimAssist::EdgeAimPoint(Centre, 40.f, Centre + FVector(0.0, 0.0, 300.0), 10.f).Equals(Centre, 0.01));
+	TestTrue(TEXT("radius under the inset: the centre"), RRAimAssist::EdgeAimPoint(Centre, 5.f, Centre + FVector(60.0, 0.0, 0.0), 10.f).Equals(Centre, 0.01));
+
+	FTestWorld TestWorld(TEXT("RRWeaponTestWorld"));
+	ARRArenaGrid* Grid = SpawnGrid(*this, TestWorld);
+	ARRWeapon* Rifle = Grid ? SpawnRifle(*this, TestWorld, FVector::ZeroVector) : nullptr;
+	if (!Rifle)
+	{
+		return false;
+	}
+	Rifle->GetAutoFireComponent()->StopFiring();
+	FWeaponAccess::SpreadDegOf(Rifle) = 0.f;
+	TestEqual(TEXT("AimEdgeInset 10 uu (owner Q2)"), Rifle->GetAimEdgeInset(), 10.f);
+
+	// Robots on row 42 east of the shooter cell (open from 42 to 46), close (2 cells) and far (4 cells); shots passing beside them
+	// on each side, from just outside the hit reach to deeper inside the cone.
+	const float CellSize = Grid->GetCellSize();
+	int32 Cases = 0;
+	for (const int32 Cells : { 2, 4 })
+	{
+		const float Distance = Cells * CellSize;
+		const float MaxDeg = Rifle->GetAimAssistDegAt(Distance);
+		for (const float Sign : { 1.f, -1.f })
+		{
+			for (const float ExtraFraction : { 0.f, 0.5f })
+			{
+				ARRChaser* Robot = SpawnStillChaser(*this, TestWorld, Grid->GetCellCenter(AssistShooterCell.X + Cells, AssistShooterCell.Y));
+				if (!Robot)
+				{
+					return false;
+				}
+				const float Radius = Robot->GetHitCapsule()->GetScaledCapsuleRadius();
+				const float HitReach = Radius + ARRProjectile::GetDefaultCollisionRadius(Rifle->GetProjectileClass());
+				const float MissDeg = FMath::RadiansToDegrees(FMath::Atan((HitReach + 5.f) / Distance));
+				const float OffDeg = MissDeg + ExtraFraction * FMath::Max(MaxDeg - 0.2f - MissDeg, 0.f);
+				const float ShotYaw = Sign * OffDeg;
+				AimRifleFrom(Rifle, Grid, AssistShooterCell, ShotYaw);
+				const FVector RobotCentre = Robot->GetHitCapsule()->GetComponentLocation();
+				const FString Case = FString::Printf(TEXT("robot %d cells away, shot %.2f deg to its %s"), Cells, OffDeg, Sign > 0.f ? TEXT("right (+Y)") : TEXT("left (-Y)"));
+
+				const ARREnemy* Chosen = nullptr;
+				const float Assisted = AssistedYaw(Rifle, ShotYaw, Chosen);
+				TestEqual(Case + TEXT(": the robot is chosen"), Chosen, static_cast<const ARREnemy*>(Robot));
+				// Where the turned line passes the robot: lateral offset (+Y) at the robot's distance along the line.
+				const FVector Line = FRotator(0.f, Assisted, 0.f).Vector();
+				const FVector Origin = Rifle->GetShotPlacement().Origin;
+				const FVector ToCentre(RobotCentre.X - Origin.X, RobotCentre.Y - Origin.Y, 0.0);
+				// Signed side offset of the line from the centre (+ = +Y side for a line along +X).
+				const double Lateral = -(Line.X * ToCentre.Y - Line.Y * ToCentre.X);
+				const double ExpectedLateral = Sign * (Radius - Rifle->GetAimEdgeInset());
+				TestTrue(FString::Printf(TEXT("%s: turned line passes %+.1f uu from the centre, expected %+.1f (edge %+.1f, inset %.0f)"), *Case, Lateral, ExpectedLateral, Sign * Radius, Rifle->GetAimEdgeInset()),
+					FMath::Abs(Lateral - ExpectedLateral) < 2.0);
+
+				// Fire: the bullet, on that line (side checked above), hits the robot.
+				const float HealthBefore = TargetHealth(Robot);
+				FVector LastLocation;
+				TickUntilDestroyed(TestWorld, FireSingleShot(*this, Rifle), 60, LastLocation);
+				AddInfo(FString::Printf(TEXT("%s: yaw %.2f -> %.2f, line %+.1f uu from the centre, health %.0f -> %.0f"), *Case, ShotYaw, Assisted,
+					Lateral, HealthBefore, TargetHealth(Robot)));
+				TestTrue(Case + TEXT(": the bullet hits the robot"), TargetHealth(Robot) < HealthBefore);
+				Robot->Destroy();
+				TestWorld.Tick();
+				++Cases;
+			}
+		}
+	}
+	TestEqual(TEXT("cases run"), Cases, 8);
 	return true;
 }
 

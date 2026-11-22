@@ -412,6 +412,17 @@ bool ARRMiner::GetMouseAimPoint(FVector& OutPoint) const
 	return true;
 }
 
+bool ARRMiner::GetMouseAimRobotPoint(FVector& OutPoint) const
+{
+	const ARREnemy* Robot = MouseAimRobot.Get();
+	if (!bUsingMouseAim || bDebugAimOverride || Robot == nullptr || Robot->IsDead() || Robot->IsHidden())
+	{
+		return false;
+	}
+	OutPoint = MouseAimRobotPoint;
+	return true;
+}
+
 void ARRMiner::SetDebugAimOverride(float YawDegrees)
 {
 	bDebugAimOverride = true;
@@ -678,8 +689,8 @@ bool ARRMiner::ApplyMouseAimRay(const FVector& RayOrigin, const FVector& RayDire
 	MouseAimPoint = AimPoint;
 	bHasMouseAimPoint = true;
 
-	// Mouse aim on a robot (task-576, option A): the first living robot whose visible body the cursor ray crosses, up to the floor
-	// point, is aimed at its centre; a cursor on a close robot otherwise lands on the floor beyond it, off its side. "Body" = the
+	// Robot under the cursor (task-576, option A; task-588): the first living robot whose visible body the cursor ray crosses, up to
+	// the floor point; the bullets aim at it (a cursor on a close robot otherwise lands on the floor beyond it), never the aim. "Body" = the
 	// bounding boxes of its visible meshes and of its hit capsule (a heavy's arms and legs are far wider than its hit capsule).
 	// Candidates: a sphere sweep of the ray against Pawn objects (the miner, its weapons and dead or pooled robots are skipped).
 	MouseAimRobot.Reset();
@@ -723,8 +734,18 @@ bool ARRMiner::ApplyMouseAimRay(const FVector& RayOrigin, const FVector& RayDire
 		}
 	}
 
-	const FVector Target = MouseAimRobot.IsValid() ? MouseAimRobot->GetActorLocation() : AimPoint;
-	AimDirection = (Target - GetActorLocation()).GetSafeNormal2D(UE_SMALL_NUMBER, AimDirection);
+	if (const ARREnemy* Robot = MouseAimRobot.Get())
+	{
+		// task-588 Q2: the point of the ray nearest the robot axis (2D): keeps the side of the robot the cursor is on, drops the depth.
+		const FVector Axis = Robot->GetActorLocation();
+		const FVector2D Ray2D(AimPoint - RayOrigin);
+		const double RayLengthSq = Ray2D.SizeSquared();
+		const double Alpha = RayLengthSq > UE_SMALL_NUMBER ? FMath::Clamp(FVector2D::DotProduct(FVector2D(Axis - RayOrigin), Ray2D) / RayLengthSq, 0.0, 1.0) : 1.0;
+		MouseAimRobotPoint = RayOrigin + (AimPoint - RayOrigin) * Alpha;
+	}
+
+	// task-588: the aim (and the laser) always points at the floor point under the cursor, robot or not.
+	AimDirection = (AimPoint - GetActorLocation()).GetSafeNormal2D(UE_SMALL_NUMBER, AimDirection);
 	return true;
 }
 

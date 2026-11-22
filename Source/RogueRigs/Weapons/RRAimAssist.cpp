@@ -94,6 +94,23 @@ namespace RRAimAssist
 		return static_cast<float>(FMath::Lerp(static_cast<double>(NearDeg), static_cast<double>(FarDeg), Alpha));
 	}
 
+	FVector EdgeAimPoint(const FVector& Centre, float Radius, const FVector& Near, float Inset)
+	{
+		const FVector Offset(Near.X - Centre.X, Near.Y - Centre.Y, 0.0);
+		const double Distance = Offset.Size();
+		const double Inner = FMath::Max(static_cast<double>(Radius) - static_cast<double>(Inset), 0.0);
+		if (Distance <= Inner)
+		{
+			return FVector(Near.X, Near.Y, Centre.Z);
+		}
+		if (Distance <= UE_KINDA_SMALL_NUMBER)
+		{
+			return Centre;
+		}
+		// Outline point nearest Near (Centre + Radius * dir), then Inset toward the centre.
+		return Centre + Offset / Distance * Inner;
+	}
+
 	EFirstHit PredictFirstHit(const UWorld& World, const FShotQuery& Query, const FVector& Direction, const ARREnemy** OutRobot)
 	{
 		if (Query.bSweepFromMiner)
@@ -113,7 +130,7 @@ namespace RRAimAssist
 	}
 
 	bool FindAssistedDirection(const UWorld& World, const FShotQuery& Query, const FVector& ShotDirection, const FAssistAngle& Angle,
-		FVector& OutDirection, const ARREnemy** OutTarget)
+		float EdgeInset, FVector& OutDirection, const ARREnemy** OutTarget)
 	{
 		OutDirection = ShotDirection;
 		const FVector Shot2D = ShotDirection.GetSafeNormal2D();
@@ -142,19 +159,25 @@ namespace RRAimAssist
 			{
 				continue;
 			}
-			FVector ToRobot = Robot->GetHitCapsule()->GetComponentLocation() - Query.Origin;
+			const FVector Centre = Robot->GetHitCapsule()->GetComponentLocation();
+			FVector ToRobot = Centre - Query.Origin;
 			ToRobot.Z = 0.0;
 			const double Distance = ToRobot.Size();
 			if (Distance <= UE_KINDA_SMALL_NUMBER || Distance > Query.Range)
 			{
 				continue;
 			}
-			const FVector Direction = ToRobot / Distance;
-			const float TurnDeg = static_cast<float>(FMath::RadiansToDegrees(FMath::Acos(FMath::Clamp(FVector::DotProduct(Direction, Shot2D), -1.0, 1.0))));
+			// Cone and order by the robot centre (task-463, task-587).
+			const float TurnDeg = static_cast<float>(FMath::RadiansToDegrees(FMath::Acos(FMath::Clamp(FVector::DotProduct(ToRobot / Distance, Shot2D), -1.0, 1.0))));
 			if (TurnDeg > Angle.MaxDegAt(Distance, Query.Range))
 			{
 				continue;
 			}
+			// task-588 Q2: aim at the outline point nearest the raw shot line, EdgeInset inside (a shot right of the robot hits its right side).
+			const FVector LinePoint = Query.Origin + Shot2D * FMath::Max(FVector::DotProduct(ToRobot, Shot2D), 0.0);
+			FVector ToPoint = EdgeAimPoint(Centre, Robot->GetHitCapsule()->GetScaledCapsuleRadius(), LinePoint, EdgeInset) - Query.Origin;
+			ToPoint.Z = 0.0;
+			const FVector Direction = ToPoint.Size() > 1.0 ? ToPoint.GetSafeNormal() : ToRobot / Distance;
 			Candidates.Add({ Robot, TurnDeg, Direction });
 		}
 		Candidates.Sort([](const FCandidate& A, const FCandidate& B) { return A.AngleDeg < B.AngleDeg; });
