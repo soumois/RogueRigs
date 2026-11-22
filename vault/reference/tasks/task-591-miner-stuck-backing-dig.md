@@ -1,0 +1,41 @@
+---
+id: task-591-miner-stuck-backing-dig
+description: "Global task: a miner walking backward into rock while aiming away gets the drone to dig it and is never stuck."
+parent: tasks-to-do-index
+kind: task
+status: wait-answers
+---
+# Miner backing into rock gets it dug, never stuck
+
+- request: Owner 2026-11-22, after a run on the Shipping package built from master that day, video C:\Users\soumo\Videos\2026-11-22 04-57-39.mp4, verbatim: "Voilà, la vidéo de ma dernière run, voici les modifications :
+* Il faut que le degré d'aide pour le aim assist change en fonction de la distance ( on aide plus de loin que de prés , c'est léger par contre ).
+* Le AIM assist ne doit pas bouger le AIM Laser, c'est trop visible, il faut modifier l'angle des balles
+* Les barils et les objectives à détruire doivent faire partie de ce qui le aim assist cible )
+* La size de la black box doit être doublé.
+* 2:21 à 2:24, j'essaye de miner la roche dérriere moi en reculant, mais je reste coincé" This global covers the fifth point (2:21 to 2:24 of the video: he backs into the rock behind him to mine it and stays stuck).
+- goal: Whatever the miner aims at, walking into rock makes the drone dig that rock, and the miner moves on as it breaks.
+- acceptance: A1 the executor describes what the video shows at 2:21-2:24 (aim, movement, drone, blocks) before deciding a cause; A2 an automated test reproduces it: miner aiming one way and moving into rock on the other side (backward, and to the sides): the drone digs the touched rock and the miner advances as it breaks, never stuck longer than the dig time; A3 digging forward, the diagonal-corner rule and the existing drone dig tests are unchanged; A4 one -game run: miner backing into rock while aiming away, the rock behind is dug and he walks through; frames sent to the owner, unverified points said.
+- gdd_check: Read drone (Dig: "an arc of blocks in front of the miner", diagonal contact rule), miner ("Standing against a block makes the drone dig it"). "In front" is ambiguous with backward movement: clarified by Q5, edit on drone. Defect not diagnosed by the planner. No code read.
+- verification_level: standard
+- family: comportement
+- confirmed_by_owner: no (plan and questions handed back 2026-11-22)
+- milestone: M2
+- next_step: task-591-01-miner-stuck-backing-dig-fix
+- started: open
+- waiting_for: owner answer to Q5 and plan confirmation
+- result: open
+
+## Questions
+Asked 2026-11-22, each with a default; open until the owner answers.
+- Q5 Creuser en reculant. Défaut : le drone creuse toujours la roche que le mineur touche, du côté où il pousse, quelle que soit sa visée ou son orientation ; reculer ou se déplacer de côté dans la roche la creuse aussi, et le mineur ne reste jamais bloqué contre elle.
+
+## Subtasks
+1. task-591-01-miner-stuck-backing-dig-fix (vault/reference/tasks/task-591-miner-stuck-backing-dig/task-591-01-miner-stuck-backing-dig-fix.md) — cpp: Watch the video at 2:21-2:24, reproduce in a test, make backing into rock dig it per Q5
+2. task-591-02-miner-stuck-backing-dig-capture (vault/reference/tasks/task-591-miner-stuck-backing-dig/task-591-02-miner-stuck-backing-dig-capture.md) — capture: One -game run of the miner backing into rock while aiming away
+3. task-591-03-miner-stuck-backing-dig-doc (vault/reference/tasks/task-591-miner-stuck-backing-dig/task-591-03-miner-stuck-backing-dig-doc.md) — doc: Drone dig doc states the dig side rule
+
+## Relations
+- [[tasks-to-do-index]] — parent index.
+- [[task-591-01-miner-stuck-backing-dig-fix]] — step 1, cpp.
+- [[task-591-02-miner-stuck-backing-dig-capture]] — step 2, capture.
+- [[task-591-03-miner-stuck-backing-dig-doc]] — step 3, doc.

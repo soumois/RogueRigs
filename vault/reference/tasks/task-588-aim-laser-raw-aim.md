@@ -1,0 +1,41 @@
+---
+id: task-588-aim-laser-raw-aim
+description: "Global task: the aim laser follows the cursor or stick only; aim assist and robot-under-cursor targeting change the bullet angle, never the laser."
+parent: tasks-to-do-index
+kind: task
+status: wait-answers
+---
+# Aim laser never moved by the aim assist; only the bullets turn
+
+- request: Owner 2026-11-22, after a run on the Shipping package built from master that day, video C:\Users\soumo\Videos\2026-11-22 04-57-39.mp4, verbatim: "Voilà, la vidéo de ma dernière run, voici les modifications :
+* Il faut que le degré d'aide pour le aim assist change en fonction de la distance ( on aide plus de loin que de prés , c'est léger par contre ).
+* Le AIM assist ne doit pas bouger le AIM Laser, c'est trop visible, il faut modifier l'angle des balles
+* Les barils et les objectives à détruire doivent faire partie de ce qui le aim assist cible )
+* La size de la black box doit être doublé.
+* 2:21 à 2:24, j'essaye de miner la roche dérriere moi en reculant, mais je reste coincé" This global covers the second point (the aim laser must not move with the assist).
+- goal: The aim laser always shows the player's raw aim and moves smoothly with the cursor or stick; whatever helps the shot (aim assist, robot under the cursor of task-576) only changes the bullets' angle.
+- acceptance: A1 the owner's video shows where the laser moves without his input, and the executor records which mechanism moved it; A2 with the mouse, moving the cursor across a robot or near one, the laser direction changes continuously, passes under the cursor on screen and never jumps or snaps to a robot; with the stick it follows the stick only; A3 the bullets still get the aim assist deflection and still aim at the centre of the robot under the cursor (task-576 point-blank cursor test 768/768 kept); A4 the laser still stops on the first robot, barrel or rock on its own line; A5 one -game run: frames with the cursor beside and over close and far robots show the laser on the cursor while the shots bend to the robot; frames sent to the owner with what is unverified said plainly.
+- gdd_check: Read miner (aim assist, mouse aim on a robot), aim-indicator, task-576 (Q7: laser followed the robot under the cursor). Conflict: task-576 Q7 made the laser turn to the robot under the cursor; the owner now wants the laser untouched and the bullets turned. Q1 default replaces Q7; edits on miner and aim-indicator. The miner GDD already said the laser keeps the raw aim for the assist; what moved it in the video is not diagnosed here. No code read.
+- verification_level: standard
+- family: comportement
+- confirmed_by_owner: no (plan and questions handed back 2026-11-22)
+- milestone: M2
+- next_step: task-588-01-aim-laser-raw-aim-fix
+- started: open
+- waiting_for: owner answer to Q2 and plan confirmation
+- result: open
+
+## Questions
+Asked 2026-11-22, each with a default; open until the owner answers.
+- Q2 Le laser ne bouge plus ni avec l'aide à la visée ni quand le curseur passe sur un robot (le choix Q7 de la tâche 576 est remplacé). Défaut : le laser suit le curseur en continu et passe sous lui à l'écran, sans jamais sauter vers un robot ; les balles, elles, gardent l'aide à la visée et visent toujours le centre du robot sous le curseur. (Autre choix : seule l'aide à la visée ne bouge plus le laser, et il continue de sauter vers le robot sous le curseur.)
+
+## Subtasks
+1. task-588-01-aim-laser-raw-aim-fix (vault/reference/tasks/task-588-aim-laser-raw-aim/task-588-01-aim-laser-raw-aim-fix.md) — cpp: Watch the owner video, then make the laser follow the raw aim only while bullets keep the assist and robot-under-cursor aim, with tests
+2. task-588-02-aim-laser-raw-aim-capture (vault/reference/tasks/task-588-aim-laser-raw-aim/task-588-02-aim-laser-raw-aim-capture.md) — capture: One -game run: laser on the cursor, shots bending to robots, frames to the owner
+3. task-588-03-aim-laser-raw-aim-doc (vault/reference/tasks/task-588-aim-laser-raw-aim/task-588-03-aim-laser-raw-aim-doc.md) — doc: Aim indicator and weapon docs state that the laser shows the raw aim only
+
+## Relations
+- [[tasks-to-do-index]] — parent index.
+- [[task-588-01-aim-laser-raw-aim-fix]] — step 1, cpp.
+- [[task-588-02-aim-laser-raw-aim-capture]] — step 2, capture.
+- [[task-588-03-aim-laser-raw-aim-doc]] — step 3, doc.

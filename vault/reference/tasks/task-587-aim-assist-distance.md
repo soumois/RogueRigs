@@ -1,0 +1,39 @@
+---
+id: task-587-aim-assist-distance
+description: "Global task: burst rifle aim assist helps a little more far than near: angle set by target distance instead of a flat 8 degrees."
+parent: tasks-to-do-index
+kind: task
+status: wait-answers
+---
+# Aim assist angle grows a little with distance
+
+- request: Owner 2026-11-22, after a run on the Shipping package built from master that day, video C:\Users\soumo\Videos\2026-11-22 04-57-39.mp4, verbatim: "Voilà, la vidéo de ma dernière run, voici les modifications :
+* Il faut que le degré d'aide pour le aim assist change en fonction de la distance ( on aide plus de loin que de prés , c'est léger par contre ).
+* Le AIM assist ne doit pas bouger le AIM Laser, c'est trop visible, il faut modifier l'angle des balles
+* Les barils et les objectives à détruire doivent faire partie de ce qui le aim assist cible )
+* La size de la black box doit être doublé.
+* 2:21 à 2:24, j'essaye de miner la roche dérriere moi en reculant, mais je reste coincé" This global covers the first point (aim assist by distance).
+- goal: The burst rifle aim assist angle depends on the target distance: a little less help near, a little more far, still light.
+- acceptance: A1 the deflection and search-cone angle follow the Q1 curve (near value up to the near distance, linear to the far value at the weapon range), both angles alike, values in data with 0 still meaning off; A2 automated tests show a near target taking at most the near angle and a far one up to the far angle, the existing aim assist tests pass with only the old flat-value expectations updated; A3 the task-576 point-blank rule (a robot crossed by the raw aim line within 100 uu wins over the assist) and stick, rock blocking and pierce tests are unchanged.
+- gdd_check: Read miner (aim assist, provisional 8 degrees from task-576 Q5), burst-rifle, task-576. No conflict: the owner changes a provisional value into a distance curve. Values chosen by the Q1 default, edit on miner. No visual feedback (aim-indicator), so no capture. No code read.
+- verification_level: light
+- family: comportement
+- confirmed_by_owner: no (plan and questions handed back 2026-11-22)
+- milestone: M2
+- next_step: task-587-01-aim-assist-distance-curve
+- started: open
+- waiting_for: owner answer to Q1 and plan confirmation
+- result: open
+
+## Questions
+Asked 2026-11-22, each with a default; open until the owner answers.
+- Q1 Courbe de l'aide selon la distance (léger). Défaut : 7 degrés pour une cible jusqu'à 300 uu du canon, puis monte en ligne droite jusqu'à 10 degrés à la portée du fusil ; même angle pour la déviation et pour le cône de recherche ; fusil à rafales, tir principal seulement, comme aujourd'hui. (Autres choix : 6 -> 10, ou 8 -> 12.)
+
+## Subtasks
+1. task-587-01-aim-assist-distance-curve (vault/reference/tasks/task-587-aim-assist-distance/task-587-01-aim-assist-distance-curve.md) — cpp: Aim assist angle from the target distance per Q1, with the tests of A2 and A3
+2. task-587-02-aim-assist-distance-doc (vault/reference/tasks/task-587-aim-assist-distance/task-587-02-aim-assist-distance-doc.md) — doc: Weapon system doc states the distance angle of the aim assist
+
+## Relations
+- [[tasks-to-do-index]] — parent index.
+- [[task-587-01-aim-assist-distance-curve]] — step 1, cpp.
+- [[task-587-02-aim-assist-distance-doc]] — step 2, doc.
