@@ -94,7 +94,8 @@ FVector ARRArenaGrid::GetBlackBoxCenter(int32 BlackBoxId) const
 		return FVector::ZeroVector;
 	}
 	const FIntPoint Min = BlackBoxes[BlackBoxId].MinCell;
-	return GetActorTransform().TransformPosition(FVector((Min.X + 1) * CellSize, (Min.Y + 1) * CellSize, 0.f));
+	const float Half = 0.5f * GetBlackBoxCells();
+	return GetActorTransform().TransformPosition(FVector((Min.X + Half) * CellSize, (Min.Y + Half) * CellSize, 0.f));
 }
 
 ARRBlackBox* ARRArenaGrid::GetBlackBoxActor(int32 BlackBoxId) const
@@ -115,14 +116,17 @@ void ARRArenaGrid::PlaceBlackBoxes()
 	}
 
 	auto TypeAt = [this](int32 X, int32 Y) { return IsValidCell(FIntPoint(X, Y)) ? Cells[GetCellIndex(FIntPoint(X, Y))] : ERRCellType::Void; };
-	// Task-577: the 2 x 2 and every cell around it at Chebyshev distance 1..FreeCells are plain layout floor (no rock, ore, barrel,
+	// Task-590: a black box is a square of Side cells (BlackBoxCells, 4 x 4; 2 x 2 before).
+	const int32 Side = GetBlackBoxCells();
+	const int32 Last = Side - 1;
+	// Task-577: the square and every cell around it at Chebyshev distance 1..FreeCells are plain layout floor (no rock, ore, barrel,
 	// crate, other black box, spawn or void): the wreck stands in the open with room to shoot it from every side.
 	const int32 FreeCells = FMath::Max(Row.FreeCells, 0);
-	auto IsOpenSquare = [&TypeAt](int32 X, int32 Y, int32 Rings)
+	auto IsOpenSquare = [&TypeAt, Last](int32 X, int32 Y, int32 Rings)
 	{
-		for (int32 DY = -Rings; DY <= 1 + Rings; ++DY)
+		for (int32 DY = -Rings; DY <= Last + Rings; ++DY)
 		{
-			for (int32 DX = -Rings; DX <= 1 + Rings; ++DX)
+			for (int32 DX = -Rings; DX <= Last + Rings; ++DX)
 			{
 				if (TypeAt(X + DX, Y + DY) != ERRCellType::Floor)
 				{
@@ -155,21 +159,21 @@ void ARRArenaGrid::PlaceBlackBoxes()
 	const TArray<int32> PathDistance = RRGridItemPlacement::ComputePathDistances(Cells, GridWidth, GridHeight, SpawnCell);
 	TArray<FCandidate> Candidates;
 	TArray<FCandidate> FallbackCandidates;
-	for (int32 Y = FreeCells; Y + 1 + FreeCells < GridHeight; ++Y)
+	for (int32 Y = FreeCells; Y + Last + FreeCells < GridHeight; ++Y)
 	{
-		for (int32 X = FreeCells; X + 1 + FreeCells < GridWidth; ++X)
+		for (int32 X = FreeCells; X + Last + FreeCells < GridWidth; ++X)
 		{
 			// Not under the arrival extractor, which clears its footprint around the spawn at the level start.
-			const bool bNearSpawn = IsValidCell(SpawnCell) && FMath::Max(FMath::Max(SpawnCell.X - (X + 1), X - SpawnCell.X),
-				FMath::Max(SpawnCell.Y - (Y + 1), Y - SpawnCell.Y)) <= BlackBoxSpawnClearCells;
+			const bool bNearSpawn = IsValidCell(SpawnCell) && FMath::Max(FMath::Max(SpawnCell.X - (X + Last), X - SpawnCell.X),
+				FMath::Max(SpawnCell.Y - (Y + Last), Y - SpawnCell.Y)) <= BlackBoxSpawnClearCells;
 			if (bNearSpawn || !IsOpenSquare(X, Y, FreeCells))
 			{
 				continue;
 			}
 			const uint32 Order = Mix(Mix(static_cast<uint32>(X) * 0x9e3779b1u ^ static_cast<uint32>(OreSeed) * 0x632be5abu)
 				^ static_cast<uint32>(Y) * 0x85ebca77u ^ LayoutHash);
-			const bool bOnPath = RRGridItemPlacement::SquarePathDistance(PathDistance, GridWidth, FIntPoint(X, Y), 2) == 0;
-			(bOnPath ? Candidates : FallbackCandidates).Add({ FIntPoint(X, Y), FVector2D((X + 1) * CellSize, (Y + 1) * CellSize), Order });
+			const bool bOnPath = RRGridItemPlacement::SquarePathDistance(PathDistance, GridWidth, FIntPoint(X, Y), Side) == 0;
+			(bOnPath ? Candidates : FallbackCandidates).Add({ FIntPoint(X, Y), FVector2D((X + 0.5f * Side) * CellSize, (Y + 0.5f * Side) * CellSize), Order });
 		}
 	}
 	auto ByOrder = [](const FCandidate& A, const FCandidate& B)
@@ -197,9 +201,9 @@ void ARRArenaGrid::PlaceBlackBoxes()
 				BlackBox.FreeCells = MeasureFree(Candidate.MinCell.X, Candidate.MinCell.Y);
 				BlackBox.MaxHealth = FMath::Max(Row.Health, 1.f);
 				BlackBox.Health = BlackBox.MaxHealth;
-				for (int32 DY = 0; DY < 2; ++DY)
+				for (int32 DY = 0; DY < Side; ++DY)
 				{
-					for (int32 DX = 0; DX < 2; ++DX)
+					for (int32 DX = 0; DX < Side; ++DX)
 					{
 						const int32 Index = GetCellIndex(Candidate.MinCell + FIntPoint(DX, DY));
 						Cells[Index] = ERRCellType::BlackBox;
@@ -304,12 +308,13 @@ int32 ARRArenaGrid::DamageBlackBoxesInRadius(FVector Center, float Radius, float
 		{
 			continue;
 		}
-		// Same reach as the terrain: a cell centre of the 2 x 2 within the 2D radius; the box takes the damage once.
+		// Same reach as the terrain: a cell centre of the square within the 2D radius; the box takes the damage once.
 		const FIntPoint Min = BlackBoxes[BlackBoxId].MinCell;
+		const int32 Side = GetBlackBoxCells();
 		bool bInside = false;
-		for (int32 Index = 0; Index < 4 && !bInside; ++Index)
+		for (int32 Index = 0; Index < Side * Side && !bInside; ++Index)
 		{
-			const FIntPoint Cell = Min + FIntPoint(Index % 2, Index / 2);
+			const FIntPoint Cell = Min + FIntPoint(Index % Side, Index / Side);
 			bInside = FVector::DistSquared2D(GetCellCenter(Cell.X, Cell.Y), Center) <= RadiusSquared;
 		}
 		if (bInside)
@@ -331,11 +336,12 @@ bool ARRArenaGrid::DestroyBlackBox(int32 BlackBoxId, ERRTerrainDamageSource Sour
 	BlackBoxes[BlackBoxId].Health = 0.f;
 	const FIntPoint Min = BlackBoxes[BlackBoxId].MinCell;
 
-	// The 4 cells become floor (OnCellDestroyed per cell: flow field, minimap, run log, rock pieces around).
+	// Its cells become floor (OnCellDestroyed per cell: flow field, minimap, run log, rock pieces around).
 	TArray<FRRExplosionBrokenBlock> Broken;
-	for (int32 DY = 0; DY < 2; ++DY)
+	const int32 Side = GetBlackBoxCells();
+	for (int32 DY = 0; DY < Side; ++DY)
 	{
-		for (int32 DX = 0; DX < 2; ++DX)
+		for (int32 DX = 0; DX < Side; ++DX)
 		{
 			const FIntPoint Cell = Min + FIntPoint(DX, DY);
 			if (GetCellType(Cell) != ERRCellType::BlackBox)

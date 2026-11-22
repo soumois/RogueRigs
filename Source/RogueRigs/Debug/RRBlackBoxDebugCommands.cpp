@@ -30,6 +30,7 @@ namespace RRBlackBoxCommands
 			return false;
 		}
 		const FIntPoint Min = BlackBox->MinCell;
+		const int32 Last = Grid->GetBlackBoxCells() - 1;
 		static const FIntPoint Directions[] = { FIntPoint(1, 0), FIntPoint(-1, 0), FIntPoint(0, 1), FIntPoint(0, -1) };
 		int32 Best = MAX_int32;
 		for (int32 Side = 0; Side < 4; ++Side)
@@ -39,10 +40,10 @@ namespace RRBlackBoxCommands
 			{
 				continue;
 			}
-			// The two lanes leaving the 2 x 2 on that side.
+			// Two lanes leaving the square on that side (its first two rows or columns).
 			const FIntPoint Lanes[2] = {
-				Direction.X != 0 ? FIntPoint(Direction.X > 0 ? Min.X + 1 : Min.X, Min.Y) : FIntPoint(Min.X, Direction.Y > 0 ? Min.Y + 1 : Min.Y),
-				Direction.X != 0 ? FIntPoint(Direction.X > 0 ? Min.X + 1 : Min.X, Min.Y + 1) : FIntPoint(Min.X + 1, Direction.Y > 0 ? Min.Y + 1 : Min.Y) };
+				Direction.X != 0 ? FIntPoint(Direction.X > 0 ? Min.X + Last : Min.X, Min.Y) : FIntPoint(Min.X, Direction.Y > 0 ? Min.Y + Last : Min.Y),
+				Direction.X != 0 ? FIntPoint(Direction.X > 0 ? Min.X + Last : Min.X, Min.Y + 1) : FIntPoint(Min.X + 1, Direction.Y > 0 ? Min.Y + Last : Min.Y) };
 			TArray<FIntPoint> Cells;
 			bool bOpen = false;
 			for (int32 Step = 1; Step <= 40 && !bOpen; ++Step)

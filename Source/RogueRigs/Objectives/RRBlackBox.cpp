@@ -46,6 +46,7 @@ ARRBlackBox::ARRBlackBox()
 void ARRBlackBox::BeginPlay()
 {
 	// Values a Blueprint may have changed, applied before the widget component creates its widget.
+	Body->SetRelativeScale3D(FVector(FMath::Max(BodyScale, 0.01f)));
 	HealthBar->SetRelativeLocation(FVector(0.f, 0.f, HealthBarHeight));
 	HealthBar->SetDrawSize(HealthBarSize);
 	HealthBar->SetPivot(FVector2D(0.5, 0.5));

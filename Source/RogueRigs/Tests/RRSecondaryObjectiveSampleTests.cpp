@@ -184,7 +184,7 @@ namespace RRSecondaryObjectiveSampleTests
 		{
 			for (int32 Id = 0; Id < Grid->GetBlackBoxCount(); ++Id)
 			{
-				Items.Emplace(Grid->GetBlackBox(Id)->MinCell, 2);
+				Items.Emplace(Grid->GetBlackBox(Id)->MinCell, Grid->GetBlackBoxCells());
 			}
 		}
 		else if (Type == ERRSecondaryObjectiveType::RareOre)

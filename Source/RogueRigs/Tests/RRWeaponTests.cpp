@@ -2283,6 +2283,8 @@ namespace RRWeaponTests
 		float AimRadius = 0.f;
 		/** Side offset from the centre, at the object, of a line that must still meet it from the spot (the turned shot's path). */
 		float EdgeLateral = 0.f;
+		/** Half side of a square object (black box, grid axes): the miss radius is its half width seen from the spot; 0 = MissRadius. */
+		float SquareHalf = 0.f;
 	};
 
 	/** A shooting spot for an object: Muzzle at Distance, yaw straight at its centre, shot yaw passing Sign * OffDeg beside it. */
@@ -2323,16 +2325,18 @@ namespace RRWeaponTests
 		using RRAimAssist::EFirstHit;
 		const float ShotRadius = ARRProjectile::GetDefaultCollisionRadius(Rifle->GetProjectileClass());
 		const float MuzzleHeight = 0.5f * FMath::Min(Grid->GetBlockHeight(), Grid->GetCellBlockTopHeight(Object.Cell));
-		for (const float Distance : { 900.f, 1100.f, 1300.f, 700.f })
+		for (const float Distance : { 900.f, 1100.f, 1300.f, 700.f, 1500.f, 1700.f })
 		{
-			const float OffDeg = FMath::RadiansToDegrees(FMath::Atan((Object.MissRadius + ShotRadius + 5.f) / Distance));
-			if (OffDeg + 0.3f >= Rifle->GetAimAssistDegAt(Distance))
-			{
-				continue;
-			}
 			for (int32 Step = 0; Step < 24; ++Step)
 			{
 				const FVector Out = FRotator(0.f, Step * 15.f, 0.f).Vector();
+				// A square (task-590 black box, 4 x 4) is as wide as its half side times (|cos| + |sin|) seen from the spot.
+				const float MissRadius = Object.SquareHalf > 0.f ? Object.SquareHalf * static_cast<float>(FMath::Abs(Out.X) + FMath::Abs(Out.Y)) : Object.MissRadius;
+				const float OffDeg = FMath::RadiansToDegrees(FMath::Atan((MissRadius + ShotRadius + 5.f) / Distance));
+				if (OffDeg + 0.3f >= Rifle->GetAimAssistDegAt(Distance))
+				{
+					continue;
+				}
 				const FVector Floor = Object.Centre + Out * Distance;
 				const FIntPoint SpotCell = Grid->GetCellAtWorld(Floor);
 				if (Grid->GetCellType(SpotCell) != ERRCellType::Floor && Grid->GetCellType(SpotCell) != ERRCellType::Spawn)
@@ -2551,19 +2555,21 @@ bool FRRWeaponAimAssistObjectsTest::RunTest(const FString& Parameters)
 	BarrelGrid->Destroy();
 	TestWorld.Tick();
 
-	// Black box: the first one with a spot (its outline: the square of its 2 x 2 cells).
+	// Black box: the first one with a spot (its outline: the square of its cells, 4 x 4 since task-590, read from the grid).
 	if (ARRArenaGrid* BoxGrid = SpawnObjectiveGrid(*this, TestWorld, ERRSecondaryObjectiveType::BlackBoxes))
 	{
 		bool bDone = false;
 		TestTrue(TEXT("black boxes placed"), BoxGrid->GetBlackBoxCount() > 0);
+		TestEqual(TEXT("black box outline: half of its 4 cells"), BoxGrid->GetBlackBoxHalfExtent(), 2.f * BoxGrid->GetCellSize());
 		for (int32 Id = 0; Id < BoxGrid->GetBlackBoxCount() && !bDone; ++Id)
 		{
 			FAssistObject Box;
 			Box.Cell = BoxGrid->GetBlackBox(Id)->MinCell;
 			Box.Name = FString::Printf(TEXT("black box %d (%d, %d)"), Id, Box.Cell.X, Box.Cell.Y);
 			Box.Centre = BoxGrid->GetBlackBoxCenter(Id);
-			Box.MissRadius = BoxGrid->GetCellSize() * UE_SQRT_2;
-			Box.EdgeLateral = 0.5f * BoxGrid->GetCellSize();
+			Box.MissRadius = BoxGrid->GetBlackBoxHalfExtent() * UE_SQRT_2;
+			Box.EdgeLateral = 0.5f * BoxGrid->GetBlackBoxHalfExtent();
+			Box.SquareHalf = BoxGrid->GetBlackBoxHalfExtent();
 			auto IsBox = [BoxGrid, Id](FIntPoint Hit) { return BoxGrid->GetBlackBoxId(Hit) == Id; };
 			FAssistSpot Spot;
 			if (FindAssistSpot(Rifle, BoxGrid, Box, EFirstHit::BlackBox, IsBox, Spot))

@@ -71,9 +71,10 @@ namespace RRBlackBoxTests
 	bool IsStanding(const ARRArenaGrid* Grid, FIntPoint Min)
 	{
 		bool bStanding = true;
-		for (int32 Index = 0; Index < 4; ++Index)
+		const int32 Side = Grid->GetBlackBoxCells();
+		for (int32 Index = 0; Index < Side * Side; ++Index)
 		{
-			bStanding &= Grid->GetCellType(Min + FIntPoint(Index % 2, Index / 2)) == ERRCellType::BlackBox;
+			bStanding &= Grid->GetCellType(Min + FIntPoint(Index % Side, Index / Side)) == ERRCellType::BlackBox;
 		}
 		return bStanding;
 	}
@@ -81,9 +82,10 @@ namespace RRBlackBoxTests
 	bool IsFloor(const ARRArenaGrid* Grid, FIntPoint Min)
 	{
 		bool bFloor = true;
-		for (int32 Index = 0; Index < 4; ++Index)
+		const int32 Side = Grid->GetBlackBoxCells();
+		for (int32 Index = 0; Index < Side * Side; ++Index)
 		{
-			bFloor &= Grid->GetCellType(Min + FIntPoint(Index % 2, Index / 2)) == ERRCellType::Floor;
+			bFloor &= Grid->GetCellType(Min + FIntPoint(Index % Side, Index / Side)) == ERRCellType::Floor;
 		}
 		return bFloor;
 	}
@@ -116,6 +118,9 @@ bool FRRBlackBoxPlacementTest::RunTest(const FString& Parameters)
 		TestEqual(*FString::Printf(TEXT("%s: no armored crate"), Layout), Grid->GetArmoredCrateCount(), 0);
 		TestTrue(*FString::Printf(TEXT("%s: row FreeCells 3"), Layout), Row.FreeCells == 3);
 		// Walkable floor from the spawn, from the built cells (black boxes block like rock).
+		// Task-590 (owner Q4): twice the task-577 size, 4 x 4 cells, the pod drawn x2 above a collision taller than it.
+		const int32 Side = Grid->GetBlackBoxCells();
+		TestEqual(*FString::Printf(TEXT("%s: black box 4 x 4 cells"), Layout), Side, 4);
 		const FIntPoint Size = Grid->GetGridSize();
 		TArray<ERRCellType> Types;
 		Types.Reserve(Size.X * Size.Y);
@@ -133,12 +138,12 @@ bool FRRBlackBoxPlacementTest::RunTest(const FString& Parameters)
 			const FIntPoint Min = Grid->GetBlackBox(Id)->MinCell;
 			bool bCells = true;
 			bool bOpen = true;
-			for (int32 DY = -Row.FreeCells; DY <= 1 + Row.FreeCells; ++DY)
+			for (int32 DY = -Row.FreeCells; DY < Side + Row.FreeCells; ++DY)
 			{
-				for (int32 DX = -Row.FreeCells; DX <= 1 + Row.FreeCells; ++DX)
+				for (int32 DX = -Row.FreeCells; DX < Side + Row.FreeCells; ++DX)
 				{
 					const FIntPoint Cell = Min + FIntPoint(DX, DY);
-					if (DX >= 0 && DX <= 1 && DY >= 0 && DY <= 1)
+					if (DX >= 0 && DX < Side && DY >= 0 && DY < Side)
 					{
 						bCells &= Grid->GetCellType(Cell) == ERRCellType::BlackBox && Grid->GetBlackBoxId(Cell) == Id;
 					}
@@ -151,16 +156,26 @@ bool FRRBlackBoxPlacementTest::RunTest(const FString& Parameters)
 			// The floor right beside it is walkable from the spawn (task-569 path rule).
 			const FIntPoint Beside = Min - FIntPoint(1, 0);
 			const bool bReachable = PathDistance.IsValidIndex(Beside.Y * Size.X + Beside.X) && PathDistance[Beside.Y * Size.X + Beside.X] == 0;
-			TestTrue(*FString::Printf(TEXT("%s black box %d: 2 x 2 black box cells"), Layout, Id), bCells);
+			TestTrue(*FString::Printf(TEXT("%s black box %d: 4 x 4 black box cells"), Layout, Id), bCells);
 			TestTrue(*FString::Printf(TEXT("%s black box %d: %d free floor cells all around (measured %d)"), Layout, Id, Row.FreeCells, Grid->GetBlackBox(Id)->FreeCells),
 				bOpen && Grid->GetBlackBox(Id)->FreeCells >= Row.FreeCells);
 			TestTrue(*FString::Printf(TEXT("%s black box %d: reachable from the spawn"), Layout, Id), bReachable);
 			const FIntPoint Spawn = Grid->GetSpawnCell();
-			const int32 SpawnDistance = FMath::Max(FMath::Max(Spawn.X - (Min.X + 1), Min.X - Spawn.X), FMath::Max(Spawn.Y - (Min.Y + 1), Min.Y - Spawn.Y));
+			const int32 SpawnDistance = FMath::Max(FMath::Max(Spawn.X - (Min.X + Side - 1), Min.X - Spawn.X), FMath::Max(Spawn.Y - (Min.Y + Side - 1), Min.Y - Spawn.Y));
 			TestTrue(*FString::Printf(TEXT("%s black box %d: clear of the arrival extractor (%d cells from the spawn)"), Layout, Id, SpawnDistance), SpawnDistance > 10);
 			TestFalse(*FString::Printf(TEXT("%s black box %d: the drone does not dig it"), Layout, Id), Grid->IsDiggableCell(Min));
 			TestEqual(*FString::Printf(TEXT("%s black box %d: health (row Health)"), Layout, Id), Grid->GetBlackBox(Id)->Health, Row.Health);
-			TestNotNull(*FString::Printf(TEXT("%s black box %d: display actor"), Layout, Id), Grid->GetBlackBoxActor(Id));
+			if (const ARRBlackBox* Actor = Grid->GetBlackBoxActor(Id); TestNotNull(*FString::Printf(TEXT("%s black box %d: display actor"), Layout, Id), Actor))
+			{
+				const float Half = 0.5f * Side * Grid->GetCellSize();
+				const FVector Expected = Grid->GetActorTransform().TransformPosition(FVector((Min.X * Grid->GetCellSize()) + Half, (Min.Y * Grid->GetCellSize()) + Half, 0.f));
+				TestTrue(*FString::Printf(TEXT("%s black box %d: actor at the centre of its 4 x 4 cells"), Layout, Id), Actor->GetActorLocation().Equals(Expected, 0.5f));
+				TestTrue(*FString::Printf(TEXT("%s black box %d: pod drawn x2"), Layout, Id), Actor->GetBody()->GetComponentScale().Equals(FVector(2.f), 1e-3f));
+				// The pod at x2 (bounds) fits its square and stays under the collision top.
+				const FBox Bounds = Actor->GetBody()->Bounds.GetBox();
+				TestTrue(*FString::Printf(TEXT("%s black box %d: pod within its %.0f uu square (%.0f x %.0f)"), Layout, Id, 2.f * Half, Bounds.GetSize().X, Bounds.GetSize().Y),
+					Bounds.GetSize().X <= 2.f * Half + 1.f && Bounds.GetSize().Y <= 2.f * Half + 1.f && Bounds.GetSize().X > Half);
+			}
 			Report += FString::Printf(TEXT(" (%d, %d) free %d;"), Min.X, Min.Y, Grid->GetBlackBox(Id)->FreeCells);
 		}
 		const URRSecondaryObjectiveSubsystem* Objective = TestWorld.Get()->GetSubsystem<URRSecondaryObjectiveSubsystem>();
@@ -243,7 +258,7 @@ bool FRRBlackBoxShotsTest::RunTest(const FString& Parameters)
 	}
 	TestEqual(TEXT("destroyed by the 6th shot of 25"), Shots, 6);
 	TestTrue(TEXT("destroyed"), Grid->GetBlackBox(0)->bOpened);
-	TestTrue(TEXT("its 4 cells are floor"), IsFloor(Grid, Min));
+	TestTrue(TEXT("its 16 cells are floor"), IsFloor(Grid, Min));
 	TestTrue(TEXT("display actor broken"), Actor->IsBroken());
 	TestFalse(TEXT("health bar hidden once broken"), Actor->IsHealthBarShown());
 	TestEqual(TEXT("counter 1 at the destruction"), Objective->GetCount(), 1);
@@ -308,7 +323,7 @@ bool FRRBlackBoxExplosionTest::RunTest(const FString& Parameters)
 		Grid->DamageBlackBoxesInRadius(Grid->GetBlackBoxCenter(0), 50.f, 40.f, ERRTerrainDamageSource::Kamikaze);
 	}
 	TestEqual(TEXT("destroyed by the 4th explosion of 40"), Explosions, 4);
-	TestTrue(TEXT("its 4 cells are floor"), IsFloor(Grid, Min));
+	TestTrue(TEXT("its 16 cells are floor"), IsFloor(Grid, Min));
 	TestEqual(TEXT("counter 1"), Objective->GetCount(), 1);
 
 	// The extractor removes a black box without counting it; its chip appears at rest.

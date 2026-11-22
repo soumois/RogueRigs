@@ -368,19 +368,19 @@ struct FRRGridSpecialBarrel
 };
 
 /**
- * One black box of the grid (task-558, rules of task-577): four BlackBox cells from MinCell to MinCell + (1, 1), a Rig wreck with
- * its own health (SecondaryObjectives.csv BlackBoxes Health), lowered by shots and explosions.
+ * One black box of the grid (task-558, rules of task-577): a square of BlackBox cells from MinCell, ARRArenaGrid::BlackBoxCells
+ * on a side (4 x 4 since task-590, was 2 x 2), a Rig wreck with its own health (SecondaryObjectives.csv BlackBoxes Health), lowered by shots and explosions.
  */
 USTRUCT(BlueprintType)
 struct FRRGridBlackBox
 {
 	GENERATED_BODY()
 
-	/** Lowest corner cell of the 2 x 2 black box. */
+	/** Lowest corner cell of the black box square (BlackBoxCells on a side). */
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Black Box")
 	FIntPoint MinCell = FIntPoint::ZeroValue;
 
-	/** Rings of plain floor all around the 2 x 2 at placement (at least the row FreeCells, measured up to 12, task-577). */
+	/** Rings of plain floor all around the square at placement (at least the row FreeCells, measured up to 12, task-577). */
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Black Box")
 	int32 FreeCells = 0;
 
@@ -604,7 +604,13 @@ public:
 	/** Black box BlackBoxId, or null. */
 	const FRRGridBlackBox* GetBlackBox(int32 BlackBoxId) const { return BlackBoxes.IsValidIndex(BlackBoxId) ? &BlackBoxes[BlackBoxId] : nullptr; }
 
-	/** World centre of black box BlackBoxId on the floor top (the corner shared by its 4 cells); zero for a bad id. */
+	/** Side of a black box square in cells (BlackBoxCells, at least 1). */
+	int32 GetBlackBoxCells() const { return FMath::Max(BlackBoxCells, 1); }
+
+	/** Half width in uu of a black box footprint (GetBlackBoxCells() * CellSize / 2): its collision square, aim assist outline (task-590). */
+	float GetBlackBoxHalfExtent() const { return 0.5f * GetBlackBoxCells() * CellSize; }
+
+	/** World centre of black box BlackBoxId on the floor top (centre of its square of cells); zero for a bad id. */
 	UFUNCTION(BlueprintPure, Category = "Grid|Black Boxes")
 	FVector GetBlackBoxCenter(int32 BlackBoxId) const;
 
@@ -1719,9 +1725,17 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grid|Armored Crates")
 	TSubclassOf<ARRArmoredCrate> ArmoredCrateClass;
 
-	/** Collision top of a black box cell (task-577: the owner's pod mesh is 71 cm high; above the weapons' ShotHeight 50 so shots stop on it). */
+	/**
+	 * Side of a black box in cells (task-590, owner Q4 2026-11-22: twice the task-577 size, 4 x 4 instead of 2 x 2, provisional):
+	 * its BlackBox cells (collision, shots, miner), placement square and free rings, aim assist outline. Keep ARRBlackBox BodyScale
+	 * at BlackBoxCells / 2 so the pod drawn matches it.
+	 */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grid|Black Boxes", meta = (ClampMin = "1"))
+	int32 BlackBoxCells = 4;
+
+	/** Collision top of a black box cell (task-590: the pod drawn x2 is 142 cm high, was 71 at 90; above the weapons' ShotHeight 50 so shots stop on it). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grid|Black Boxes", meta = (ClampMin = "1.0", Units = "cm"))
-	float BlackBoxHeight = 90.f;
+	float BlackBoxHeight = 180.f;
 
 	/** Display actor spawned per black box in game worlds (BP_BlackBox in the arena grid Blueprint); null = no display. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grid|Black Boxes")
@@ -2032,7 +2046,7 @@ protected:
 	void DestroyBlackBoxActors();
 
 	/**
-	 * Destroys black box BlackBoxId with Source (task-577): its 4 cells become floor, it breaks apart (Rig teal debris through
+	 * Destroys black box BlackBoxId with Source (task-577): its cells become floor, it breaks apart (Rig teal debris through
 	 * URRExplosionSubsystem::PlayBlockDebris, the actor's Break), its data chip pops as a reward, and the destruction counts on the
 	 * secondary objective (not when the extractor removes it).
 	 */
@@ -2045,13 +2059,13 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grid|Black Boxes", meta = (ClampMin = "0"))
 	int32 BlackBoxSpawnClearCells = 12;
 
-	/** Debris particles per cell when a black box breaks apart (4 cells; the block debris effect caps the total). */
+	/** Debris particles per cell when a black box breaks apart (BlackBoxCells squared cells; the block debris effect caps the total). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grid|Black Boxes", meta = (ClampMin = "1"))
 	int32 BlackBoxDebrisPerCell = 8;
 
-	/** Height above the floor top of a black box's damage numbers (above the wreck top). */
+	/** Height above the floor top of a black box's damage numbers (above the wreck top, 142 cm since task-590). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grid|Black Boxes", meta = (ClampMin = "0", Units = "cm"))
-	float BlackBoxDamageNumberHeight = 130.f;
+	float BlackBoxDamageNumberHeight = 200.f;
 
 	/** Special barrels of the last build, id = index (task-559). */
 	UPROPERTY(VisibleInstanceOnly, Transient, Category = "Grid|State")

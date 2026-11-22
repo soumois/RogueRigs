@@ -1,4 +1,4 @@
-// Rogue Rigs - black box wreck display actor (task-558, rules of task-577): the 2 x 2 Rig wreck mesh over the grid black box
+// Rogue Rigs - black box wreck display actor (task-558, rules of task-577, x2 in task-590): the Rig wreck mesh over the grid black box
 // cells, its hit feedback (white flash, small health bar) and its break-apart when destroyed.
 
 #pragma once
@@ -13,8 +13,9 @@ class UWidgetComponent;
 
 /**
  * Display of one black box (objective-variants, task-577): a Rig wreck the player destroys with shots and explosions. The black
- * box itself is four BlackBox cells of ARRArenaGrid (collision, health, destruction); the grid spawns one of these per black box at
- * build, on the floor top at the centre of the 2 x 2 cells, calls NotifyDamaged on every hit (the grid shows the damage number) and
+ * box itself is a square of BlackBox cells of ARRArenaGrid (BlackBoxCells on a side, 4 x 4 since task-590: collision, health,
+ * destruction); the grid spawns one of these per black box at build, on the floor top at the centre of its cells, the pod drawn at
+ * BodyScale, calls NotifyDamaged on every hit (the grid shows the damage number) and
  * Break when its health reaches 0 (the grid plays the debris, pops the data chip and counts). No collision of its own, no blob shadow.
  * Hit flash: every Body material slot gets a dynamic instance at the first hit; for FlashSeconds the vector parameter
  * FlashColorParameter is set to FlashColor and the scalar FlashStrengthParameter to FlashStrength (M_ArmoredCrate EmissiveColor /
@@ -109,9 +110,16 @@ protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Black Box|Hit Flash")
 	FName FlashStrengthParameter = TEXT("EmissiveStrength");
 
-	/** Height of the health bar above the floor top (above the wreck top). */
+	/**
+	 * Uniform scale of the pod mesh (task-590, owner Q4 2026-11-22: twice the task-577 size, 260 x 242 x 142 cm over the grid's
+	 * 4 x 4 cells; keep it at ARRArenaGrid BlackBoxCells / 2). Applied to Body at BeginPlay.
+	 */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Black Box", meta = (ClampMin = "0.01"))
+	float BodyScale = 2.f;
+
+	/** Height of the health bar above the floor top (above the wreck top, 142 cm at BodyScale 2). */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Black Box|Health Bar", meta = (ClampMin = "0", Units = "cm"))
-	float HealthBarHeight = 105.f;
+	float HealthBarHeight = 175.f;
 
 	/** Size of the health bar on screen, in slate units. */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Black Box|Health Bar")

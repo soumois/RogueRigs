@@ -260,8 +260,10 @@ namespace RRAimAssist
 			const float CellSize = Grid->GetCellSize();
 			const FIntPoint Size = Grid->GetGridSize();
 			const FIntPoint OriginCell = Grid->GetCellAtWorld(Query.Origin);
-			// A special barrel's crate and a black box reach past their cell: margin cells, then the centre distance decides.
-			const int32 Reach = FMath::CeilToInt32(Query.Range / CellSize) + 2;
+			// A special barrel's crate and a black box reach past their cell (a black box is seen from its min cell, up to
+			// BlackBoxCells further): margin cells, then the centre distance decides.
+			const int32 Reach = FMath::CeilToInt32(Query.Range / CellSize) + FMath::Max(2, Grid->GetBlackBoxCells());
+			const float BlackBoxHalf = Grid->GetBlackBoxHalfExtent();
 			const float BarrelBody = Grid->GetBarrelBodyRadius();
 			for (int32 Y = FMath::Max(OriginCell.Y - Reach, 0); Y <= FMath::Min(OriginCell.Y + Reach, Size.Y - 1); ++Y)
 			{
@@ -284,7 +286,7 @@ namespace RRAimAssist
 					{
 						const int32 BlackBoxId = Grid->GetBlackBoxId(Cell);
 						const FRRGridBlackBox* BlackBox = Grid->GetBlackBox(BlackBoxId);
-						// Once per box, from its min cell; its outline is the square of its 2 x 2 cells.
+						// Once per box, from its min cell; its outline is the square of its cells (BlackBoxCells on a side, task-590).
 						if (BlackBox == nullptr || BlackBox->MinCell != Cell)
 						{
 							continue;
@@ -293,7 +295,7 @@ namespace RRAimAssist
 						FAssistTarget Target;
 						Target.Kind = EFirstHit::BlackBox;
 						Target.Cell = Cell;
-						Consider(Target, Centre, [&](const FVector& Near) { return EdgeAimPointBox(Centre, CellSize, Near, EdgeInset); });
+						Consider(Target, Centre, [&](const FVector& Near) { return EdgeAimPointBox(Centre, BlackBoxHalf, Near, EdgeInset); });
 					}
 				}
 			}
