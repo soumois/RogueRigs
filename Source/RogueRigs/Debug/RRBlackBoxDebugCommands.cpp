@@ -119,9 +119,9 @@ namespace RRBlackBoxCommands
 				UE_LOG(LogRogueRigs, Warning, TEXT("rr.BlackBox.Goto: refused (no grid, no miner, no black box %d or no way out)."), Id);
 				return;
 			}
-			// From the box centre (the corner of its 4 cells): 1 cell to its face, then Gap cells past the last rock of the way out.
+			// From the box centre: half its side (BlackBoxCells / 2 cells) to its face, then Gap cells past the last rock of the way out.
 			const FVector Dir(Direction.X, Direction.Y, 0.0);
-			const FVector Target = Grid->GetBlackBoxCenter(Id) + Dir * (Grid->GetCellSize() * (1.0 + Cells.Num() + Gap - 0.5));
+			const FVector Target = Grid->GetBlackBoxCenter(Id) + Dir * (Grid->GetCellSize() * (0.5 * Grid->GetBlackBoxCells() + Cells.Num() + Gap - 0.5));
 			Miner->SetActorLocation(FVector(Target.X, Target.Y, Miner->GetActorLocation().Z), false, nullptr, ETeleportType::TeleportPhysics);
 			Miner->SetActorRotation(FRotator(0.f, (-Dir).Rotation().Yaw, 0.f));
 			UE_LOG(LogRogueRigs, Log, TEXT("rr.BlackBox.Goto: miner %d cell(s) from black box %d toward (%d, %d), %d rock cell(s) on the way, aim yaw %.0f."), Gap, Id,
