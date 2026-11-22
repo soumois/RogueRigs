@@ -1,4 +1,4 @@
-// Rogue Rigs - automation tests of the rare ore veins (task-579): draw, placement in walls along paths on the 4 level layouts
+// Rogue Rigs - automation tests of the rare ore veins (task-579): draw (out of it since task-583), placement in walls along paths on the 4 level layouts
 // (row RareOre), drone dig in about 2 s, one shard per vein (no Duskite, no XP), the pickup counts, 5 pickups finish the objective.
 
 #include "Misc/AutomationTest.h"
@@ -24,8 +24,10 @@ namespace RRRareOreTests
 
 	const TCHAR* const OrePickupClassPath = TEXT("/Game/RogueRigs/Blueprints/Pickups/BP_PickupOre.BP_PickupOre_C");
 
-	/** BP_ArenaGrid on a 240 x 240 level layout at the game cell size, seed 1, rare ore forced (items off when bPlaceItems is false). */
-	ARRArenaGrid* SpawnLevelGrid(FAutomationTestBase& Test, const FTestWorld& TestWorld, const FString& Layout, bool bPlaceItems = true)
+	/** BP_ArenaGrid on a 240 x 240 level layout at the game cell size, seed 1, rare ore forced (items off when bPlaceItems is false;
+	 *  Forced 0 = the level's own draw). */
+	ARRArenaGrid* SpawnLevelGrid(FAutomationTestBase& Test, const FTestWorld& TestWorld, const FString& Layout, bool bPlaceItems = true,
+		uint8 Forced = static_cast<uint8>(ERRSecondaryObjectiveType::RareOre))
 	{
 		UClass* GridClass = LoadTestClass<ARRArenaGrid>(Test, ArenaGridClassPath);
 		if (!GridClass)
@@ -41,7 +43,7 @@ namespace RRRareOreTests
 		FGridAccess::LayoutNameOf(Grid) = Layout;
 		FGridAccess::CellSizeOf(Grid) = FineCellSize;
 		FGridAccess::PlaceArmoredCratesOf(Grid) = bPlaceItems;
-		FGridAccess::ForcedSecondaryObjectiveOf(Grid) = static_cast<uint8>(ERRSecondaryObjectiveType::RareOre);
+		FGridAccess::ForcedSecondaryObjectiveOf(Grid) = Forced;
 		if (!FGridAccess::OreClassRef(Grid))
 		{
 			FGridAccess::OreClassRef(Grid) = LoadTestClass<ARRPickup>(Test, OrePickupClassPath);
@@ -114,8 +116,9 @@ bool FRRRareOrePlacementTest::RunTest(const FString& Parameters)
 	TestNearlyEqual(TEXT("row: +3 luck"), Row.LuckReward, 3.f);
 	TestEqual(TEXT("row: no Duskite"), Row.DuskiteDrop, 0);
 
-	// The draw includes rare ore alongside the three other types.
-	TestTrue(TEXT("rare ore is a built type"), URRSecondaryObjectiveSubsystem::GetBuiltTypes().Contains(ERRSecondaryObjectiveType::RareOre));
+	// Rare ore is out of the draw until its meshes are integrated (owner 2026-11-22, task-583); task-579 restores the draw and
+	// these two checks (built type, drawn at least once). The placement below forces the type.
+	TestFalse(TEXT("rare ore is not a built type"), URRSecondaryObjectiveSubsystem::GetBuiltTypes().Contains(ERRSecondaryObjectiveType::RareOre));
 	{
 		int32 RareDraws = 0;
 		for (int32 Level = 1; Level <= 4; ++Level)
@@ -125,7 +128,7 @@ bool FRRRareOrePlacementTest::RunTest(const FString& Parameters)
 				RareDraws += URRSecondaryObjectiveSubsystem::DrawType(Level, Seed) == ERRSecondaryObjectiveType::RareOre ? 1 : 0;
 			}
 		}
-		TestTrue(*FString::Printf(TEXT("draw: rare ore drawn %d times over 64 level-seed pairs"), RareDraws), RareDraws > 0);
+		TestEqual(*FString::Printf(TEXT("draw: rare ore drawn %d times over 64 level-seed pairs"), RareDraws), RareDraws, 0);
 	}
 
 	const TCHAR* const Layouts[] = { FineLayoutName, TEXT("arena_l2"), TEXT("arena_l3"), TEXT("arena_l4") };
@@ -182,6 +185,11 @@ bool FRRRareOrePlacementTest::RunTest(const FString& Parameters)
 			}
 			TestTrue(*FString::Printf(TEXT("%s: deterministic"), Layout), bSame);
 			TestEqual(*FString::Printf(TEXT("%s: none when off"), Layout), Off->GetRareVeinCount(), 0);
+		}
+		// Task-583: the level's own draw (not forced) never places rare veins while rare ore is out of the draw.
+		if (ARRArenaGrid* Drawn = SpawnLevelGrid(*this, TestWorld, Layout, /*bPlaceItems*/ true, /*Forced*/ 0))
+		{
+			TestEqual(*FString::Printf(TEXT("%s: no rare vein from the draw"), Layout), Drawn->GetRareVeinCount(), 0);
 		}
 	}
 	return true;

@@ -84,9 +84,9 @@ bool FRRArmoredCratePlacementTest::RunTest(const FString& Parameters)
 	{
 		return false;
 	}
-	// Task-558, task-559, task-579: the draw picks among the built types (armored crates, black boxes, special barrels, rare ore),
-	// the same for the same level and seed.
-	TestEqual(TEXT("draw: built types"), URRSecondaryObjectiveSubsystem::GetBuiltTypes().Num(), 4);
+	// Task-558, task-559, task-583: the draw picks among the built types (armored crates, black boxes, special barrels; rare ore
+	// out until task-579), the same for the same level and seed.
+	TestEqual(TEXT("draw: built types"), URRSecondaryObjectiveSubsystem::GetBuiltTypes().Num(), 3);
 	TestEqual(TEXT("draw: deterministic"), URRSecondaryObjectiveSubsystem::DrawType(3, 7), URRSecondaryObjectiveSubsystem::DrawType(3, 7));
 	{
 		TSet<ERRSecondaryObjectiveType> Drawn;

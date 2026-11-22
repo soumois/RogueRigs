@@ -27,3 +27,5 @@ status: in-progress
 - [[tasks-to-do-index]] — parent index.
 - [[task-583-01-oui-retire-retirer-minerai]] — step 1, executor.
 - [[request-families]] — the family path this task follows.
+- [[task-579-rare-ore-dig-objective]] — its mesh wire subtask restores the draw.
+- [[sys-objectives-secondary]] — the draw doc updated.

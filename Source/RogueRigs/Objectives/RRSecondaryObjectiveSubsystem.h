@@ -46,7 +46,7 @@ public:
 	/** CSV of the secondary objective rows, Content-relative. */
 	static const TCHAR* TablePath;
 
-	/** Types that can be drawn now, in a fixed order (ArmoredCrates, BlackBoxes, SpecialBarrels, RareOre). */
+	/** Types that can be drawn now, in a fixed order (ArmoredCrates, BlackBoxes, SpecialBarrels; RareOre out until task-579). */
 	static TArray<ERRSecondaryObjectiveType> GetBuiltTypes();
 
 	/** Deterministic draw among GetBuiltTypes for a run level (1-based) and a seed: same level and seed, same type. */

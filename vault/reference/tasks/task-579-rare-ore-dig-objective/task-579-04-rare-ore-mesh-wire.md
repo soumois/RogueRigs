@@ -12,7 +12,7 @@ status: todo
 - depends_on: task-579-03-rare-ore-mesh-import
 - inputs: objective-variants (vault/reference/gdd/run/objective-variants.md), Art/Source/rare-ore/
 - expected_output: see done_when
-- done_when: In a game run the veins and shards show the owner's meshes; beacon, dig, pop and pickup work as in the logic subtask.
+- done_when: In a game run the veins and shards show the owner's meshes; beacon, dig, pop and pickup work as in the logic subtask; RareOre is back in the draw (`GetBuiltTypes` in `Objectives/RRSecondaryObjectiveSubsystem.cpp`, taken out by [[task-583-oui-retire-retirer-minerai]], owner 2026-11-22) with the draw checks of `RRArmoredCrateTests` (4 built types) and `RRRareOreTests` (built type, drawn at least once; drop the unforced no-vein check) and the sample test list restored.
 - editor_state: decided by the Executor
 - token_ceiling: open
 - model: open
@@ -26,3 +26,4 @@ status: todo
 
 ## Relations
 - [[task-579-rare-ore-dig-objective]] — parent global task.
+- [[task-583-oui-retire-retirer-minerai]] — took rare ore out of the draw; this subtask puts it back.

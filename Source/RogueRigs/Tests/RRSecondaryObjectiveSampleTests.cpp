@@ -284,7 +284,10 @@ bool FRRSecondaryObjectiveSampleTest::RunTest(const FString& Parameters)
 	}
 	const URRRunSettings* Settings = GetDefault<URRRunSettings>();
 	const FRRGeneratorLayoutProvider Provider;
-	const TArray<ERRSecondaryObjectiveType> Types = URRSecondaryObjectiveSubsystem::GetBuiltTypes();
+	const TArray<ERRSecondaryObjectiveType> DrawnTypes = URRSecondaryObjectiveSubsystem::GetBuiltTypes();
+	// Rare ore is out of the draw until task-579 (task-583) but its placement is still sampled, forced.
+	TArray<ERRSecondaryObjectiveType> Types = DrawnTypes;
+	Types.AddUnique(ERRSecondaryObjectiveType::RareOre);
 	TMap<ERRSecondaryObjectiveType, FTypeTotals> Totals;
 	for (const int32 RunSeed : RunSeeds)
 	{
@@ -302,7 +305,7 @@ bool FRRSecondaryObjectiveSampleTest::RunTest(const FString& Parameters)
 			}
 			// A1: every level draws one of the built types.
 			const ERRSecondaryObjectiveType Drawn = URRSecondaryObjectiveSubsystem::DrawType(Level, GameOreSeed);
-			TestTrue(*FString::Printf(TEXT("run %d level %d: one objective drawn"), RunSeed, Level), Types.Contains(Drawn));
+			TestTrue(*FString::Printf(TEXT("run %d level %d: one objective drawn"), RunSeed, Level), DrawnTypes.Contains(Drawn));
 			for (const ERRSecondaryObjectiveType Type : Types)
 			{
 				if (!SampleType(*this, GridClass, *Layout, Level, RunSeed, Type, Type == Drawn, Totals.FindOrAdd(Type)))
