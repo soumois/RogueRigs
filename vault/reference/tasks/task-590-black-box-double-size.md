@@ -20,11 +20,11 @@ status: in-progress
 - family: comportement
 - confirmed_by_owner: yes (2026-11-22, "Owner answers 2026-11-22 (relayed, verbatim). On Q2: "Q2 : En vrai si je tire à droite du robot ça devrait toucher le coté droit du robot ( ex si c'est le coté droit, il faudrait détecter qu'on voulait viser ce robot et savoir quelle partie et la plus proche, une fois une que tu as le point, le point de visée = point trouver + 10*vector normalisé de la direction du centre par rapport au point, comme ça on touche le bord un peu enfoncé vers le centre )". Then: "le reste par défaut" (Q1, Q3, Q4, Q5 at their defaults).")
 - milestone: M2
-- next_step: task-590-02-black-box-double-size-capture
+- next_step: task-590-03-black-box-double-size-doc
 - started: 2026-11-22T05:14:18Z
 - waiting_for: none
-- executor_tokens: input 60, cache write 106996, cache read 2641905, output 21426
-- executor_usage: runs 1, turns 30, context start 17k peak 120k, resumes 0, 7 min, units 0.51 M, USD 1.49
+- executor_tokens: input 76, cache write 118321, cache read 3642301, output 24648
+- executor_usage: runs 1, turns 38, context start 17k peak 131k, resumes 0, 8 min, units 0.64 M, USD 1.81
 - planning_tokens: input 8, cache write 36377, cache read 229172, output 5998
 - planning_usage: a9b9c13b "Plan aim assist and run feedback" 1/5 (tasks 587, 588, 589, 590, 591), units 0.10 M, USD 0.35
 - result: open

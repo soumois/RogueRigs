@@ -3,7 +3,7 @@ id: task-590-03-black-box-double-size-doc
 description: "Doc: Black box and arena grid docs state the new size"
 parent: task-590-black-box-double-size
 kind: task
-status: todo
+status: in-progress
 ---
 # Black box twice as big: doc
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-22T05:22:32Z
 - waiting_for: none
 - result: open
 
