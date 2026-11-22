@@ -3,7 +3,7 @@ id: task-588-03-aim-laser-raw-aim-doc
 description: "Doc: Aim indicator and weapon docs state that the laser shows the raw aim only"
 parent: task-588-aim-laser-raw-aim
 kind: task
-status: todo
+status: in-progress
 ---
 # Aim laser never moved by the aim assist; only the bullets turn: doc
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-22T04:54:43Z
 - waiting_for: none
 - result: open
 
