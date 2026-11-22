@@ -3,7 +3,7 @@ id: task-588-02-aim-laser-raw-aim-capture
 description: "Capture: One -game run: laser on the cursor, shots bending to robots, frames to the owner"
 parent: task-588-aim-laser-raw-aim
 kind: task
-status: todo
+status: in-progress
 ---
 # Aim laser never moved by the aim assist; only the bullets turn: capture
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-22T04:47:01Z
 - waiting_for: none
 - result: open
 
