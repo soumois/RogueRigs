@@ -3,25 +3,25 @@ id: task-585-split-visual-from-behaviour
 description: "Global task: a request mixing a look to find with new or changed behaviour is planned as two globals, visuel and comportement."
 parent: tasks-to-do-index
 kind: task
-status: wait-answers
+status: todo
 ---
 # Séparer la partie visuelle de la partie comportement en tâches globales distinctes
 
-- request: Owner decisions 2026-11-22 (relayed by the main session, verbatim), answering three proposals after the cost analysis of tasks 576/577/578 (USD 6.96 / 21.70 / 16.04; executor resumed after every owner wait, context grown to 380-450k, 30 and 33 images read into the executor context, visual and behaviour parts mixed in one global): "* Après une attente de l'owner, lancer un exécuteur neuf - Seulement en cas de tâche complexe ou de contexte trop lourd * Séparer la partie visuelle de la partie comportemen * Envoyer aux critiques les planches d'images, si c'est cliquable oui." Then: "Oui, lance le planner". This global covers point 2 only. Meaning as presented to the owner: split the visual part (a look to find, proposals, mesh/art import) from the behaviour part (new or changed system/code) into separate global tasks.
+- request: Owner decisions 2026-11-22 (relayed by the main session, verbatim), answering three proposals after the cost analysis of tasks 576/577/578 (USD 6.96 / 21.70 / 16.04; executor resumed after every owner wait, context grown to 380-450k, 30 and 33 images read into the executor context, visual and behaviour parts mixed in one global): "* Après une attente de l'owner, lancer un exécuteur neuf - Seulement en cas de tâche complexe ou de contexte trop lourd * Séparer la partie visuelle de la partie comportemen * Envoyer aux critiques les planches d'images, si c'est cliquable oui." Then: "Oui, lance le planner". This global covers point 2 only. Meaning as presented to the owner: split the visual part (a look to find, proposals, mesh/art import) from the behaviour part (new or changed system/code) into separate global tasks. Owner answer 2026-11-22 (relayed by the main session, verbatim): "Q1 120k, le reste par défaut (Q1: trop lourd = contexte du dernier tour au-dessus de 120k tokens, complexe = défaut; Q2, Q3, Q4: défauts)" = the plan and the defaults of Q3 accepted.
 - goal: The Planner plans a request that holds both a look to find and new or changed behaviour as two separate globals, each with its own family, confirmation and executor.
 - acceptance: A1 orchestration-protocol step 1 or 3, agent-planner, orchestrator-lessons (Splitting) and request-families state the split: a visual part (look to find, proposals, art or Meshy mesh, import) and a behaviour part (new or changed system or code) are two globals, family visuel and family comportement, ordered as decided in Q3; A2 the gros morceau row of request-families and the task-508 wording still hold for a large request without both parts (one global with its subtasks), and the text says how the two rules combine; A3 .claude/commands/task.md and CLAUDE.md agree: the relay still states one family for the request, the planner writes the family per global; A4 lint clean, committed by path, task-576/577/578 untouched.
 - gdd_check: No gdd node touched (crew rules only). Read: agent-executor, execution-protocol, request-families, agent-style-guide, agent-planner, orchestration-protocol, orchestrator-lessons, task-spec, .claude/commands/task.md, task-508-workflow-back-to-old. Owner intent explicit, so kind: rule edits are authorised for this point. Constraint: task-576, task-577 and task-578 carry uncommitted executor_tokens/executor_usage lines the owner has not decided on: do not touch, stage or commit them; commit by explicit path only. No unrequested tests, bot runs or screenshots. Conflict: request-families and task-508 (owner 2026-11-12) say a gros morceau is one global, not split; the new split is by kind of work (look versus behaviour), not by size. Open value: the order of the two globals (Q3).
 - verification_level: light
 - family: comportement
-- confirmed_by_owner: no (plan and questions handed back 2026-11-22)
+- confirmed_by_owner: yes (2026-11-22, "Q1 120k, le reste par défaut (Q1: trop lourd = contexte du dernier tour au-dessus de 120k tokens, complexe = défaut; Q2, Q3, Q4: défauts)")
 - milestone: M2
 - next_step: task-585-01-planner-rules-split
 - started: open
-- waiting_for: owner answers Q3 and plan confirmation
+- waiting_for: none
 - result: open
 
 ## Questions
-Asked 2026-11-22, each with a default; open until the owner answers.
+Decided 2026-11-22 (owner "Q1 120k, le reste par défaut (Q1: trop lourd = contexte du dernier tour au-dessus de 120k tokens, complexe = défaut; Q2, Q3, Q4: défauts)"): every default below is accepted; values provisional, owner 2026-11-22.
 - Q3 Ordre des deux globales : la globale comportement passe d'abord sur le mesh actuel ou un placeholder, la globale visuel remplace ensuite l'asset, pour que le code ne soit pas bloqué par les attentes sur le look ; visuel d'abord seulement quand le comportement dépend du nouvel asset (taille, collision, points d'attache). Un gros morceau sans partie visuelle reste une seule globale (task-508). Défaut : oui.
 
 ## Subtasks
