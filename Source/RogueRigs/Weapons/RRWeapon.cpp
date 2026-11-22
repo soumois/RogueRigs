@@ -27,6 +27,7 @@
 #include "Weapons/RRWeaponAttributeSet.h"
 #include "Weapons/RRWeaponStatsRow.h"
 #include "World/RRShadows.h"
+#include "World/RRWorld.h"
 #include "UObject/ConstructorHelpers.h"
 
 #include UE_INLINE_GENERATED_CPP_BY_NAME(RRWeapon)
@@ -319,11 +320,16 @@ float ARRWeapon::GetAimAssistDegAt(float Distance) const
 	return RRAimAssist::FAssistAngle{ AimAssistDeg, AimAssistFarDeg, AimAssistNearDistance }.MaxDegAt(Distance, Range);
 }
 
-FRotator ARRWeapon::GetAimAssistedRotation(const FRRShotPlacement& Placement, const FRotator& ShotRotation, const ARREnemy** OutTarget) const
+FRotator ARRWeapon::GetAimAssistedRotation(const FRRShotPlacement& Placement, const FRotator& ShotRotation, const ARREnemy** OutTarget,
+	RRAimAssist::FAssistTarget* OutChoice) const
 {
 	if (OutTarget)
 	{
 		*OutTarget = nullptr;
+	}
+	if (OutChoice)
+	{
+		*OutChoice = RRAimAssist::FAssistTarget();
 	}
 	const UWorld* World = GetWorld();
 	const ARRProjectile* ProjectileDefault = ProjectileClass ? ProjectileClass->GetDefaultObject<ARRProjectile>() : nullptr;
@@ -347,12 +353,23 @@ FRotator ARRWeapon::GetAimAssistedRotation(const FRRShotPlacement& Placement, co
 		Query.IgnoredActors.Add(GetOwner());
 	}
 	Query.IgnoredActors.Add(OwnerMiner ? static_cast<const AActor*>(OwnerMiner) : GetInstigator());
+	// task-589: barrels, special barrels and black boxes of the arena grid are targets too.
+	Query.Grid = OwnerMiner && OwnerMiner->GetArenaGrid() ? OwnerMiner->GetArenaGrid() : RRWorld::FindArenaGrid(World);
 
 	FVector Direction;
+	RRAimAssist::FAssistTarget Choice;
 	if (!RRAimAssist::FindAssistedDirection(*World, Query, ShotRotation.Vector(),
-		RRAimAssist::FAssistAngle{ AimAssistDeg, AimAssistFarDeg, AimAssistNearDistance }, AimEdgeInset, Direction, OutTarget))
+		RRAimAssist::FAssistAngle{ AimAssistDeg, AimAssistFarDeg, AimAssistNearDistance }, AimEdgeInset, Direction, &Choice))
 	{
 		return ShotRotation;
+	}
+	if (OutTarget)
+	{
+		*OutTarget = Choice.Robot;
+	}
+	if (OutChoice)
+	{
+		*OutChoice = Choice;
 	}
 	return FRotator(0.f, Direction.Rotation().Yaw, 0.f);
 }

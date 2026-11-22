@@ -1,4 +1,4 @@
-// Rogue Rigs - automation tests of the weapon rules (RogueRigs.Weapons.*): burst timing, magazine and reload, projectile stop on rock, GAS damage and crits on a still chaser, miner starting weapon and shot origin, miner moving while firing, miner shots hitting a still chaser, projectile hit filter, pierce (robots per bullet, rock stop, no double hit, piercing upgrade), light aim assist (task-463).
+// Rogue Rigs - automation tests of the weapon rules (RogueRigs.Weapons.*): burst timing, magazine and reload, projectile stop on rock, GAS damage and crits on a still chaser, miner starting weapon and shot origin, miner moving while firing, miner shots hitting a still chaser, projectile hit filter, pierce (robots per bullet, rock stop, no double hit, piercing upgrade), light aim assist (task-463; barrels, special barrels and black boxes as targets, task-589).
 
 #include "CoreMinimal.h"
 #include "Misc/AutomationTest.h"
@@ -26,6 +26,7 @@
 #include "NiagaraSystem.h"
 #include "NiagaraSystemInstance.h"
 #include "NiagaraSystemInstanceController.h"
+#include "Objectives/RRSecondaryObjectiveSubsystem.h"
 #include "Pool/RRNiagaraPoolSubsystem.h"
 #include "Projectiles/RRCollisionChannels.h"
 #include "Projectiles/RREnemyProjectile.h"
@@ -2244,6 +2245,365 @@ bool FRRWeaponAimEdgeTest::RunTest(const FString& Parameters)
 		}
 	}
 	TestEqual(TEXT("cases run"), Cases, 8);
+	return true;
+}
+
+namespace RRWeaponTests
+{
+	/** BP_ArenaGrid on arena_m1_fine at the game cell size with the secondary objective Type forced (task-589 cases). */
+	ARRArenaGrid* SpawnObjectiveGrid(FAutomationTestBase& Test, const FTestWorld& TestWorld, ERRSecondaryObjectiveType Type)
+	{
+		UClass* GridClass = LoadTestClass<ARRArenaGrid>(Test, ArenaGridClassPath);
+		if (!GridClass)
+		{
+			return nullptr;
+		}
+		const FTransform Origin(FVector::ZeroVector);
+		ARRArenaGrid* Grid = TestWorld.Get()->SpawnActorDeferred<ARRArenaGrid>(GridClass, Origin, nullptr, nullptr, ESpawnActorCollisionHandlingMethod::AlwaysSpawn);
+		if (!Test.TestNotNull(TEXT("grid spawned"), Grid))
+		{
+			return nullptr;
+		}
+		FGridAccess::LayoutNameOf(Grid) = FineLayoutName;
+		FGridAccess::CellSizeOf(Grid) = FineCellSize;
+		FGridAccess::PlaceArmoredCratesOf(Grid) = true;
+		FGridAccess::ForcedSecondaryObjectiveOf(Grid) = static_cast<uint8>(Type);
+		Grid->FinishSpawning(Origin);
+		return Grid;
+	}
+
+	/** One object to aim near: its centre on the floor, the radius a straight shot must clear to miss it, a cell of it. */
+	struct FAssistObject
+	{
+		FString Name;
+		FVector Centre = FVector::ZeroVector;
+		float MissRadius = 0.f;
+		FIntPoint Cell = FIntPoint(INDEX_NONE, INDEX_NONE);
+		/** Edge aim radius for a round target (barrels), 0 for a square (black box). */
+		float AimRadius = 0.f;
+		/** Side offset from the centre, at the object, of a line that must still meet it from the spot (the turned shot's path). */
+		float EdgeLateral = 0.f;
+	};
+
+	/** A shooting spot for an object: Muzzle at Distance, yaw straight at its centre, shot yaw passing Sign * OffDeg beside it. */
+	struct FAssistSpot
+	{
+		FVector Muzzle = FVector::ZeroVector;
+		float Distance = 0.f;
+		float CentreYaw = 0.f;
+		float OffDeg = 0.f;
+		float Sign = 1.f;
+	};
+
+	/** The rifle's shot query at its current placement (the one GetAimAssistedRotation builds, grid included). */
+	RRAimAssist::FShotQuery RifleQuery(const ARRWeapon* Rifle, const ARRArenaGrid* Grid)
+	{
+		RRAimAssist::FShotQuery Query;
+		const FRRShotPlacement Placement = Rifle->GetShotPlacement();
+		Query.SweepStart = Placement.SweepStart;
+		Query.bSweepFromMiner = Placement.bSweepFromMiner;
+		Query.Origin = Placement.Origin;
+		Query.Radius = ARRProjectile::GetDefaultCollisionRadius(Rifle->GetProjectileClass());
+		Query.HalfHeight = FMath::Max(Placement.CapsuleHalfHeight, Query.Radius);
+		Query.Range = Rifle->GetRange();
+		Query.Responses = FCollisionResponseParams(Rifle->GetProjectileClass()->GetDefaultObject<ARRProjectile>()->GetCollisionCapsule()->GetCollisionResponseToChannels());
+		Query.IgnoredActors.Add(Rifle);
+		Query.Grid = Grid;
+		return Query;
+	}
+
+	/**
+	 * Finds a spot on open floor from which the straight line to Object's centre meets it first (ExpectedKind, a cell of it) and a
+	 * shot OffDeg beside it (straight shot clearing MissRadius by 5 uu, inside the cone of its distance) meets no target first.
+	 * The rifle is left aimed there. False when none of the tried spots fits.
+	 */
+	bool FindAssistSpot(ARRWeapon* Rifle, const ARRArenaGrid* Grid, const FAssistObject& Object, RRAimAssist::EFirstHit ExpectedKind,
+		TFunctionRef<bool(FIntPoint)> IsObjectCell, FAssistSpot& OutSpot)
+	{
+		using RRAimAssist::EFirstHit;
+		const float ShotRadius = ARRProjectile::GetDefaultCollisionRadius(Rifle->GetProjectileClass());
+		const float MuzzleHeight = 0.5f * FMath::Min(Grid->GetBlockHeight(), Grid->GetCellBlockTopHeight(Object.Cell));
+		for (const float Distance : { 900.f, 1100.f, 1300.f, 700.f })
+		{
+			const float OffDeg = FMath::RadiansToDegrees(FMath::Atan((Object.MissRadius + ShotRadius + 5.f) / Distance));
+			if (OffDeg + 0.3f >= Rifle->GetAimAssistDegAt(Distance))
+			{
+				continue;
+			}
+			for (int32 Step = 0; Step < 24; ++Step)
+			{
+				const FVector Out = FRotator(0.f, Step * 15.f, 0.f).Vector();
+				const FVector Floor = Object.Centre + Out * Distance;
+				const FIntPoint SpotCell = Grid->GetCellAtWorld(Floor);
+				if (Grid->GetCellType(SpotCell) != ERRCellType::Floor && Grid->GetCellType(SpotCell) != ERRCellType::Spawn)
+				{
+					continue;
+				}
+				const float CentreYaw = static_cast<float>((-Out).Rotation().Yaw);
+				Rifle->SetActorRotation(FRotator(0.f, CentreYaw, 0.f), ETeleportType::TeleportPhysics);
+				const FVector Muzzle(Floor.X, Floor.Y, Object.Centre.Z + MuzzleHeight);
+				PlaceMuzzleAt(Rifle, Muzzle);
+				const RRAimAssist::FShotQuery Query = RifleQuery(Rifle, Grid);
+				FIntPoint Hit(INDEX_NONE, INDEX_NONE);
+				if (RRAimAssist::PredictFirstHit(*Rifle->GetWorld(), Query, -Out, nullptr, &Hit) != ExpectedKind || !IsObjectCell(Hit))
+				{
+					continue;
+				}
+				for (const float Sign : { 1.f, -1.f })
+				{
+					// The turned shot flies to the object's edge on the shot side: that path must be clear too (no rock clipping it).
+					const FVector ToCentre = -Out * Distance;
+					const FVector EdgeDirection = (ToCentre + FVector::CrossProduct(FVector::UpVector, -Out) * (Sign * Object.EdgeLateral)).GetSafeNormal2D();
+					FIntPoint EdgeHit(INDEX_NONE, INDEX_NONE);
+					if (RRAimAssist::PredictFirstHit(*Rifle->GetWorld(), Query, EdgeDirection, nullptr, &EdgeHit) != ExpectedKind || !IsObjectCell(EdgeHit))
+					{
+						continue;
+					}
+					const EFirstHit Straight = RRAimAssist::PredictFirstHit(*Rifle->GetWorld(), Query, FRotator(0.f, CentreYaw + Sign * OffDeg, 0.f).Vector());
+					if (Straight == EFirstHit::Robot || Straight == EFirstHit::Barrel || Straight == EFirstHit::BlackBox)
+					{
+						continue;
+					}
+					OutSpot = { Muzzle, Distance, CentreYaw, OffDeg, Sign };
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRRWeaponAimAssistObjectsTest, "RogueRigs.Weapons.AimAssistObjects",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+
+bool FRRWeaponAimAssistObjectsTest::RunTest(const FString& Parameters)
+{
+	// task-589 Q3 (owner 2026-11-22): barrels, special barrels and black boxes are aim assist targets like the robots, same angles,
+	// no priority (the smallest correction wins), aimed at their outline point nearest the shot, AimEdgeInset inside (task-588 Q2).
+	// Armored crates (and rare ore veins, the console, chests) never are. A shot already on a target is not turned.
+	using RRAimAssist::EFirstHit;
+
+	// The square edge aim point on its own: half size 60, inset 10.
+	{
+		const FVector Centre(100.0, 200.0, 50.0);
+		TestTrue(TEXT("box: point well inside kept"), RRAimAssist::EdgeAimPointBox(Centre, 60.f, Centre + FVector(30.0, -40.0, 0.0), 10.f).Equals(Centre + FVector(30.0, -40.0, 0.0), 0.01));
+		TestTrue(TEXT("box: point beyond the +Y side: 10 uu inside that side"), RRAimAssist::EdgeAimPointBox(Centre, 60.f, Centre + FVector(20.0, 300.0, 0.0), 10.f).Equals(Centre + FVector(20.0 - 10.0 * 20.0 / FMath::Sqrt(20.0 * 20.0 + 60.0 * 60.0), 60.0 - 10.0 * 60.0 / FMath::Sqrt(20.0 * 20.0 + 60.0 * 60.0), 0.0), 0.01));
+		TestTrue(TEXT("box: point inside the inset band: pushed from its side"), RRAimAssist::EdgeAimPointBox(Centre, 60.f, Centre + FVector(-55.0, 0.0, 0.0), 10.f).Equals(Centre + FVector(-50.0, 0.0, 0.0), 0.01));
+		TestTrue(TEXT("box: half size under the inset: the centre"), RRAimAssist::EdgeAimPointBox(Centre, 8.f, Centre + FVector(90.0, 0.0, 0.0), 10.f).Equals(Centre, 0.01));
+	}
+
+	FTestWorld TestWorld(TEXT("RRWeaponTestWorld"));
+	ARRArenaGrid* BarrelGrid = SpawnObjectiveGrid(*this, TestWorld, ERRSecondaryObjectiveType::SpecialBarrels);
+	ARRWeapon* Rifle = BarrelGrid ? SpawnRifle(*this, TestWorld, FVector::ZeroVector) : nullptr;
+	if (!Rifle || !TestTrue(TEXT("special barrels placed"), BarrelGrid->GetSpecialBarrelCount() > 0))
+	{
+		return false;
+	}
+	Rifle->GetAutoFireComponent()->StopFiring();
+	FWeaponAccess::SpreadDegOf(Rifle) = 0.f;
+	const float Inset = Rifle->GetAimEdgeInset();
+	const float ShotRadius = ARRProjectile::GetDefaultCollisionRadius(Rifle->GetProjectileClass());
+
+	// One object case: spot found, A4 the shot at its centre is not turned, A1 the shot beside it is turned onto it, within the cone,
+	// on the shot's side, and the fired bullet hits it (Damaged reads its health). Returns false when no spot fits.
+	auto RunObjectCase = [&](ARRArenaGrid* Grid, const FAssistObject& Object, EFirstHit Kind, TFunctionRef<bool(FIntPoint)> IsObjectCell,
+		TFunctionRef<float()> Health, FAssistSpot& OutSpot) -> bool
+	{
+		if (!TestTrue(Object.Name + TEXT(": a shooting spot with a clear line found"), FindAssistSpot(Rifle, Grid, Object, Kind, IsObjectCell, OutSpot)))
+		{
+			return false;
+		}
+		const ARREnemy* Robot = nullptr;
+		RRAimAssist::FAssistTarget Choice;
+		// A4: the shot straight at it is left alone.
+		const float CentreAssisted = Rifle->GetAimAssistedRotation(Rifle->GetShotPlacement(), FRotator(0.f, OutSpot.CentreYaw, 0.f), &Robot, &Choice).Yaw;
+		TestTrue(Object.Name + TEXT(": A4 the shot already on it is not turned"), FMath::IsNearlyEqual(FMath::FindDeltaAngleDegrees(OutSpot.CentreYaw, CentreAssisted), 0.f, 0.001f));
+		TestTrue(Object.Name + TEXT(": A4 no target chosen"), Choice.Kind == EFirstHit::Nothing);
+
+		// A1: the near miss.
+		const float ShotYaw = OutSpot.CentreYaw + OutSpot.Sign * OutSpot.OffDeg;
+		const float Assisted = Rifle->GetAimAssistedRotation(Rifle->GetShotPlacement(), FRotator(0.f, ShotYaw, 0.f), &Robot, &Choice).Yaw;
+		const float Turn = FMath::Abs(FMath::FindDeltaAngleDegrees(ShotYaw, Assisted));
+		const FVector Line = FRotator(0.f, Assisted, 0.f).Vector();
+		const FVector Origin = Rifle->GetShotPlacement().Origin;
+		const FVector ToCentre(Object.Centre.X - Origin.X, Object.Centre.Y - Origin.Y, 0.0);
+		const double Lateral = -(Line.X * ToCentre.Y - Line.Y * ToCentre.X);
+		AddInfo(FString::Printf(TEXT("%s: spot %.0f uu, shot %.2f deg off -> turn %.2f deg (cone %.2f), line %+.1f uu from the centre"), *Object.Name, OutSpot.Distance,
+			OutSpot.OffDeg, Turn, Rifle->GetAimAssistDegAt(OutSpot.Distance), Lateral));
+		TestTrue(Object.Name + TEXT(": A1 chosen"), Choice.Kind == Kind && IsObjectCell(Choice.Cell));
+		TestNull(Object.Name + TEXT(": A1 no robot reported"), Robot);
+		TestTrue(Object.Name + TEXT(": A1 turned within the cone"), Turn > 0.f && Turn <= Rifle->GetAimAssistDegAt(OutSpot.Distance) + 0.01f);
+		TestTrue(Object.Name + TEXT(": A1 aimed on the shot's side of the centre"), Lateral * OutSpot.Sign > 0.0);
+		if (Object.AimRadius > 0.f)
+		{
+			TestTrue(FString::Printf(TEXT("%s: A1 aimed %.0f uu inside its edge (line %+.1f, expected %+.1f)"), *Object.Name, Inset, Lateral, OutSpot.Sign * (Object.AimRadius - Inset)),
+				FMath::Abs(Lateral - OutSpot.Sign * (Object.AimRadius - Inset)) < 2.0);
+		}
+		const float Before = Health();
+		FVector LastLocation;
+		Rifle->SetActorRotation(FRotator(0.f, ShotYaw, 0.f), ETeleportType::TeleportPhysics);
+		PlaceMuzzleAt(Rifle, OutSpot.Muzzle);
+		TickUntilDestroyed(TestWorld, FireSingleShot(*this, Rifle), 90, LastLocation);
+		AddInfo(FString::Printf(TEXT("%s: fired bullet ended near %s, health %.1f -> %.1f"), *Object.Name, *LastLocation.ToCompactString(), Before, Health()));
+		TestTrue(Object.Name + TEXT(": A1 the fired bullet hits it"), Health() < Before);
+		return true;
+	};
+
+	// Plain barrel: the first one with a spot.
+	const FIntPoint GridSize = BarrelGrid->GetGridSize();
+	bool bPlainDone = false;
+	FAssistObject Plain;
+	FAssistSpot PlainSpot;
+	for (int32 Y = 0; Y < GridSize.Y && !bPlainDone; ++Y)
+	{
+		for (int32 X = 0; X < GridSize.X && !bPlainDone; ++X)
+		{
+			const FIntPoint Cell(X, Y);
+			if (BarrelGrid->GetCellType(Cell) != ERRCellType::Barrel || BarrelGrid->GetSpecialBarrelId(Cell) != INDEX_NONE)
+			{
+				continue;
+			}
+			Plain.Name = FString::Printf(TEXT("barrel (%d, %d)"), X, Y);
+			Plain.Centre = BarrelGrid->GetCellCenter(X, Y);
+			Plain.Cell = Cell;
+			Plain.MissRadius = BarrelGrid->GetBarrelCollisionRadius(Cell);
+			Plain.AimRadius = FMath::Min(BarrelGrid->GetBarrelBodyRadius(), Plain.MissRadius);
+			Plain.EdgeLateral = Plain.AimRadius - Inset;
+			auto IsCell = [Cell](FIntPoint Hit) { return Hit == Cell; };
+			if (FindAssistSpot(Rifle, BarrelGrid, Plain, EFirstHit::Barrel, IsCell, PlainSpot))
+			{
+				bPlainDone = true;
+				// Fired after the tie cases below, which need it standing.
+			}
+		}
+	}
+	if (!TestTrue(TEXT("a plain barrel with a shooting spot"), bPlainDone))
+	{
+		return false;
+	}
+
+	// A3: robot and barrel both in the cone on either side of the shot: the one needing the smaller turn wins, either way.
+	{
+		ARRChaser* Probe = SpawnStillChaser(*this, TestWorld, FVector(PlainSpot.Muzzle.X, PlainSpot.Muzzle.Y, Plain.Centre.Z) + FVector(0.0, 0.0, 0.0));
+		const float RobotReach = Probe ? Probe->GetHitCapsule()->GetScaledCapsuleRadius() + ShotRadius : 0.f;
+		if (Probe)
+		{
+			Probe->Destroy();
+		}
+		const float Distance = PlainSpot.Distance;
+		const float BarrelMiss = PlainSpot.OffDeg;
+		const float RobotMiss = FMath::RadiansToDegrees(FMath::Atan((RobotReach + 5.f) / Distance));
+		const float Gap = BarrelMiss + RobotMiss + 1.5f;
+		const float Cone = Rifle->GetAimAssistDegAt(Distance);
+		AddInfo(FString::Printf(TEXT("A3: barrel miss %.2f deg, robot miss %.2f deg, gap %.2f deg, cone %.2f deg"), BarrelMiss, RobotMiss, Gap, Cone));
+		if (TestTrue(TEXT("A3 both sides fit in the cone"), RobotReach > 0.f && Gap - FMath::Min(BarrelMiss, RobotMiss) < Cone - 0.2f))
+		{
+			const float RobotYaw = PlainSpot.CentreYaw + PlainSpot.Sign * Gap;
+			const FVector RobotFloor(PlainSpot.Muzzle.X + FRotator(0.f, RobotYaw, 0.f).Vector().X * Distance, PlainSpot.Muzzle.Y + FRotator(0.f, RobotYaw, 0.f).Vector().Y * Distance, Plain.Centre.Z);
+			ARRChaser* Robot = SpawnStillChaser(*this, TestWorld, RobotFloor);
+			if (Robot)
+			{
+				Rifle->SetActorRotation(FRotator(0.f, PlainSpot.CentreYaw, 0.f), ETeleportType::TeleportPhysics);
+				PlaceMuzzleAt(Rifle, PlainSpot.Muzzle);
+				const ARREnemy* ChosenRobot = nullptr;
+				RRAimAssist::FAssistTarget Choice;
+				// Closer to the barrel: the barrel needs the smaller turn.
+				Rifle->GetAimAssistedRotation(Rifle->GetShotPlacement(), FRotator(0.f, PlainSpot.CentreYaw + PlainSpot.Sign * BarrelMiss, 0.f), &ChosenRobot, &Choice);
+				TestTrue(TEXT("A3 shot nearer the barrel: the barrel is chosen"), Choice.Kind == EFirstHit::Barrel && Choice.Cell == Plain.Cell);
+				// Closer to the robot: the robot wins.
+				Rifle->GetAimAssistedRotation(Rifle->GetShotPlacement(), FRotator(0.f, RobotYaw - PlainSpot.Sign * RobotMiss, 0.f), &ChosenRobot, &Choice);
+				TestTrue(TEXT("A3 shot nearer the robot: the robot is chosen"), Choice.Kind == EFirstHit::Robot && ChosenRobot == Robot);
+				Robot->Destroy();
+				TestWorld.Tick();
+			}
+		}
+	}
+
+	{
+		FAssistSpot Spot;
+		RunObjectCase(BarrelGrid, Plain, EFirstHit::Barrel, [&Plain](FIntPoint Hit) { return Hit == Plain.Cell; },
+			[&]() { return BarrelGrid->GetCellType(Plain.Cell) == ERRCellType::Barrel ? BarrelGrid->GetCellShotHealth(Plain.Cell) : -1.f; }, Spot);
+	}
+
+	// Special barrel: the first one with a spot.
+	{
+		bool bDone = false;
+		for (int32 Id = 0; Id < BarrelGrid->GetSpecialBarrelCount() && !bDone; ++Id)
+		{
+			FAssistObject Special;
+			Special.Cell = BarrelGrid->GetSpecialBarrel(Id)->Cell;
+			Special.Name = FString::Printf(TEXT("special barrel %d (%d, %d)"), Id, Special.Cell.X, Special.Cell.Y);
+			Special.Centre = BarrelGrid->GetCellCenter(Special.Cell.X, Special.Cell.Y);
+			Special.MissRadius = BarrelGrid->GetBarrelCollisionRadius(Special.Cell);
+			Special.AimRadius = Special.MissRadius;
+			Special.EdgeLateral = Special.AimRadius - Inset;
+			auto IsCell = [Cell = Special.Cell](FIntPoint Hit) { return Hit == Cell; };
+			FAssistSpot Spot;
+			if (FindAssistSpot(Rifle, BarrelGrid, Special, EFirstHit::Barrel, IsCell, Spot))
+			{
+				bDone = true;
+				RunObjectCase(BarrelGrid, Special, EFirstHit::Barrel, IsCell,
+					[&]() { return BarrelGrid->GetCellType(Special.Cell) == ERRCellType::Barrel ? BarrelGrid->GetCellShotHealth(Special.Cell) : -1.f; }, Spot);
+			}
+		}
+		TestTrue(TEXT("a special barrel with a shooting spot"), bDone);
+	}
+	BarrelGrid->Destroy();
+	TestWorld.Tick();
+
+	// Black box: the first one with a spot (its outline: the square of its 2 x 2 cells).
+	if (ARRArenaGrid* BoxGrid = SpawnObjectiveGrid(*this, TestWorld, ERRSecondaryObjectiveType::BlackBoxes))
+	{
+		bool bDone = false;
+		TestTrue(TEXT("black boxes placed"), BoxGrid->GetBlackBoxCount() > 0);
+		for (int32 Id = 0; Id < BoxGrid->GetBlackBoxCount() && !bDone; ++Id)
+		{
+			FAssistObject Box;
+			Box.Cell = BoxGrid->GetBlackBox(Id)->MinCell;
+			Box.Name = FString::Printf(TEXT("black box %d (%d, %d)"), Id, Box.Cell.X, Box.Cell.Y);
+			Box.Centre = BoxGrid->GetBlackBoxCenter(Id);
+			Box.MissRadius = BoxGrid->GetCellSize() * UE_SQRT_2;
+			Box.EdgeLateral = 0.5f * BoxGrid->GetCellSize();
+			auto IsBox = [BoxGrid, Id](FIntPoint Hit) { return BoxGrid->GetBlackBoxId(Hit) == Id; };
+			FAssistSpot Spot;
+			if (FindAssistSpot(Rifle, BoxGrid, Box, EFirstHit::BlackBox, IsBox, Spot))
+			{
+				bDone = true;
+				RunObjectCase(BoxGrid, Box, EFirstHit::BlackBox, IsBox, [&]() { return BoxGrid->GetBlackBox(Id)->Health; }, Spot);
+			}
+		}
+		TestTrue(TEXT("a black box with a shooting spot"), bDone);
+		BoxGrid->Destroy();
+		TestWorld.Tick();
+	}
+
+	// A2: an armored crate (shots do not damage it) never attracts a shot.
+	if (ARRArenaGrid* CrateGrid = SpawnObjectiveGrid(*this, TestWorld, ERRSecondaryObjectiveType::ArmoredCrates))
+	{
+		bool bDone = false;
+		TestTrue(TEXT("armored crates placed"), CrateGrid->GetArmoredCrateCount() > 0);
+		for (int32 Id = 0; Id < CrateGrid->GetArmoredCrateCount() && !bDone; ++Id)
+		{
+			FAssistObject Crate;
+			Crate.Centre = CrateGrid->GetArmoredCrateCenter(Id);
+			Crate.Cell = CrateGrid->GetCellAtWorld(Crate.Centre);
+			Crate.Name = FString::Printf(TEXT("armored crate %d"), Id);
+			Crate.MissRadius = CrateGrid->GetCellSize() * UE_SQRT_2;
+			auto IsCrate = [CrateGrid, Id](FIntPoint Hit) { return CrateGrid->GetArmoredCrateId(Hit) == Id; };
+			FAssistSpot Spot;
+			if (FindAssistSpot(Rifle, CrateGrid, Crate, EFirstHit::Block, IsCrate, Spot))
+			{
+				bDone = true;
+				const float ShotYaw = Spot.CentreYaw + Spot.Sign * Spot.OffDeg;
+				RRAimAssist::FAssistTarget Choice;
+				const float Assisted = Rifle->GetAimAssistedRotation(Rifle->GetShotPlacement(), FRotator(0.f, ShotYaw, 0.f), nullptr, &Choice).Yaw;
+				AddInfo(FString::Printf(TEXT("%s: spot %.0f uu, shot %.2f deg off -> %.2f"), *Crate.Name, Spot.Distance, Spot.OffDeg, FMath::FindDeltaAngleDegrees(ShotYaw, Assisted)));
+				TestTrue(TEXT("A2 a shot beside an armored crate is not turned to it"), Choice.Kind == EFirstHit::Nothing && FMath::IsNearlyEqual(FMath::FindDeltaAngleDegrees(ShotYaw, Assisted), 0.f, 0.001f));
+			}
+		}
+		TestTrue(TEXT("an armored crate with a shooting spot"), bDone);
+		CrateGrid->Destroy();
+	}
 	return true;
 }
 

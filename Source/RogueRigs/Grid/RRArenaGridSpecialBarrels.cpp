@@ -94,6 +94,12 @@ FTransform ARRArenaGrid::GetBarrelCollisionTransform(FIntPoint Cell) const
 	return Transform;
 }
 
+float ARRArenaGrid::GetBarrelCollisionRadius(FIntPoint Cell) const
+{
+	// The collision ISM is scaled like a MeshBaseSize cube (or cylinder) to the block volume.
+	return 0.5f * static_cast<float>(GetBarrelCollisionTransform(Cell).GetScale3D().X) * MeshBaseSize;
+}
+
 void ARRArenaGrid::PlaceSpecialBarrels()
 {
 	using RRArenaGridSpecialBarrelsPrivate::Mix;

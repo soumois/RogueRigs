@@ -21,6 +21,7 @@ class URRWeaponAttributeSet;
 class USceneComponent;
 struct FRRWeaponStatsRow;
 struct FOnAttributeChangeData;
+namespace RRAimAssist { struct FAssistTarget; }
 
 /**
  * Where and how one shot of a weapon is spawned (ARRWeapon::GetShotPlacement, task-412). Origin: the projectile location (its shot
@@ -201,13 +202,15 @@ public:
 
 	/**
 	 * Light aim assist (task-463, RRAimAssist): rotation of a shot fired with Placement along ShotRotation. Unchanged when
-	 * AimAssistDeg <= 0, when the straight shot (real capsule, up to Range) meets a living robot or a barrel first, or when no robot
-	 * qualifies; else the flat rotation toward the living robot within Range and within GetAimAssistDegAt(its distance from the
-	 * Muzzle) of the shot that needs the smallest turn and whose turned shot meets a robot first (no rock block or barrel in the way),
-	 * aimed at its hit capsule outline point nearest the shot line, AimEdgeInset uu inside (task-588 Q2, RRAimAssist::EdgeAimPoint).
-	 * OutTarget (optional) receives that robot, null when unchanged. Never changes the miner's aim or its laser (task-588).
+	 * AimAssistDeg <= 0, when the straight shot (real capsule, up to Range) meets a target first, or when no target qualifies; else
+	 * the flat rotation toward the target within Range and within GetAimAssistDegAt(its distance from the Muzzle) of the shot that
+	 * needs the smallest turn and whose turned shot meets it first (no rock block or other object in the way), aimed at its outline
+	 * point nearest the shot line, AimEdgeInset uu inside (task-588 Q2). Targets (task-589 Q3, no priority): living robots, barrels,
+	 * special barrels and black boxes of the miner's arena grid. OutTarget (optional) receives the chosen robot, null when unchanged
+	 * or an object; OutObject (optional) the full choice. Never changes the miner's aim or its laser (task-588).
 	 */
-	FRotator GetAimAssistedRotation(const FRRShotPlacement& Placement, const FRotator& ShotRotation, const ARREnemy** OutTarget = nullptr) const;
+	FRotator GetAimAssistedRotation(const FRRShotPlacement& Placement, const FRotator& ShotRotation, const ARREnemy** OutTarget = nullptr,
+		RRAimAssist::FAssistTarget* OutChoice = nullptr) const;
 
 	/**
 	 * Yaw of a shot before its spread and aim assist (task-588): toward the robot under the miner's cursor when there is one

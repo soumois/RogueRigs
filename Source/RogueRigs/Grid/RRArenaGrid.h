@@ -660,6 +660,9 @@ public:
 	/** Collision instance transform of a barrel cell: the block transform, widened and raised by SpecialBarrelScale for a special barrel drawn with SpecialBarrelMesh (task-578-06). */
 	FTransform GetBarrelCollisionTransform(FIntPoint Cell) const;
 
+	/** Half width in uu of the collision of the barrel in Cell (GetBarrelCollisionTransform): half a cell, SpecialBarrelScale times that for a special barrel. Aim assist outline (task-589). */
+	float GetBarrelCollisionRadius(FIntPoint Cell) const;
+
 	// --- Rare ore veins (task-579, objective-variants; implementation in RRArenaGridRareOre.cpp) ---
 
 	/** Rare vein id of a standing rare vein cell; INDEX_NONE elsewhere (and once dug). */
