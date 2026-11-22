@@ -1,9 +1,9 @@
 ---
 id: task-587-aim-assist-distance
 description: "Global task: burst rifle aim assist helps a little more far than near: angle set by target distance instead of a flat 8 degrees."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Aim assist angle grows a little with distance
 
@@ -20,14 +20,14 @@ status: in-progress
 - family: comportement
 - confirmed_by_owner: yes (2026-11-22, "Owner answers 2026-11-22 (relayed, verbatim). On Q2: "Q2 : En vrai si je tire à droite du robot ça devrait toucher le coté droit du robot ( ex si c'est le coté droit, il faudrait détecter qu'on voulait viser ce robot et savoir quelle partie et la plus proche, une fois une que tu as le point, le point de visée = point trouver + 10*vector normalisé de la direction du centre par rapport au point, comme ça on touche le bord un peu enfoncé vers le centre )". Then: "le reste par défaut" (Q1, Q3, Q4, Q5 at their defaults).")
 - milestone: M2
-- next_step: task-587-02-aim-assist-distance-doc
+- next_step: none
 - started: 2026-11-22T04:28:34Z
 - waiting_for: none
-- executor_tokens: input 58, cache write 95796, cache read 2142698, output 35891
-- executor_usage: runs 1, turns 29, context start 17k peak 109k, resumes 0, 8 min, units 0.51 M, USD 1.63
+- executor_tokens: input 72, cache write 103935, cache read 2929376, output 40523
+- executor_usage: runs 1, turns 36, context start 17k peak 117k, resumes 0, 9 min, units 0.63 M, USD 1.92
 - planning_tokens: input 8, cache write 36377, cache read 229172, output 5998
 - planning_usage: a9b9c13b "Plan aim assist and run feedback" 1/5 (tasks 587, 588, 589, 590, 591), units 0.10 M, USD 0.35
-- result: open
+- result: Done. Done (c56f8099). sys-weapons-aim-assist: FAssistAngle, distance angle rule (near angle up to AimAssistNearDistance, linear to AimAssistFarDeg at Range, same angle for cone and turn), CSV columns, entry points, both tests; sys-weapons data and hub lines name the three columns. Lint clean (node still over 400 words, as before).
 
 ## Questions
 Decided 2026-11-22 (owner "Owner answers 2026-11-22 (relayed, verbatim). On Q2: "Q2 : En vrai si je tire à droite du robot ça devrait toucher le coté droit du robot ( ex si c'est le coté droit, il faudrait détecter qu'on voulait viser ce robot et savoir quelle partie et la plus proche, une fois une que tu as le point, le point de visée = point trouver + 10*vector normalisé de la direction du centre par rapport au point, comme ça on touche le bord un peu enfoncé vers le centre )". Then: "le reste par défaut" (Q1, Q3, Q4, Q5 at their defaults)."): every default below is accepted; values provisional, owner 2026-11-22.
@@ -38,6 +38,6 @@ Decided 2026-11-22 (owner "Owner answers 2026-11-22 (relayed, verbatim). On Q2: 
 2. task-587-02-aim-assist-distance-doc (vault/reference/tasks/task-587-aim-assist-distance/task-587-02-aim-assist-distance-doc.md) — doc: Weapon system doc states the distance angle of the aim assist
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-587-01-aim-assist-distance-curve]] — step 1, cpp.
 - [[task-587-02-aim-assist-distance-doc]] — step 2, doc.
