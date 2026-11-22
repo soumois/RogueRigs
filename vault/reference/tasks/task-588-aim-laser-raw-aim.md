@@ -3,7 +3,7 @@ id: task-588-aim-laser-raw-aim
 description: "Global task: the aim laser follows the cursor or stick only; aim assist and robot-under-cursor targeting change the bullet angle, never the laser."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Aim laser never moved by the aim assist; only the bullets turn
 
@@ -21,7 +21,7 @@ status: todo
 - confirmed_by_owner: yes (2026-11-22, "Owner answers 2026-11-22 (relayed, verbatim). On Q2: "Q2 : En vrai si je tire à droite du robot ça devrait toucher le coté droit du robot ( ex si c'est le coté droit, il faudrait détecter qu'on voulait viser ce robot et savoir quelle partie et la plus proche, une fois une que tu as le point, le point de visée = point trouver + 10*vector normalisé de la direction du centre par rapport au point, comme ça on touche le bord un peu enfoncé vers le centre )". Then: "le reste par défaut" (Q1, Q3, Q4, Q5 at their defaults).")
 - milestone: M2
 - next_step: task-588-01-aim-laser-raw-aim-fix
-- started: open
+- started: 2026-11-22T04:37:57Z
 - waiting_for: none
 - result: open
 

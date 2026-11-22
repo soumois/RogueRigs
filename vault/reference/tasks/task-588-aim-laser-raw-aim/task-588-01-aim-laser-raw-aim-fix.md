@@ -3,7 +3,7 @@ id: task-588-01-aim-laser-raw-aim-fix
 description: "Cpp: Watch the owner video, then make the laser follow the raw aim only while bullets keep the assist and robot-under-cursor aim, with tests"
 parent: task-588-aim-laser-raw-aim
 kind: task
-status: todo
+status: in-progress
 ---
 # Aim laser never moved by the aim assist; only the bullets turn: cpp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-22T04:37:57Z
 - waiting_for: none
 - result: open
 
