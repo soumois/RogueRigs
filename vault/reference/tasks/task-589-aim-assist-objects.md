@@ -1,9 +1,9 @@
 ---
 id: task-589-aim-assist-objects
 description: "Global task: barrels and the shootable secondary objectives join the aim assist candidates, same angles, no priority."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Aim assist also targets barrels, special barrels and black boxes
 
@@ -20,14 +20,14 @@ status: in-progress
 - family: comportement
 - confirmed_by_owner: yes (2026-11-22, "Owner answers 2026-11-22 (relayed, verbatim). On Q2: "Q2 : En vrai si je tire à droite du robot ça devrait toucher le coté droit du robot ( ex si c'est le coté droit, il faudrait détecter qu'on voulait viser ce robot et savoir quelle partie et la plus proche, une fois une que tu as le point, le point de visée = point trouver + 10*vector normalisé de la direction du centre par rapport au point, comme ça on touche le bord un peu enfoncé vers le centre )". Then: "le reste par défaut" (Q1, Q3, Q4, Q5 at their defaults).")
 - milestone: M2
-- next_step: task-589-02-aim-assist-objects-doc
+- next_step: none
 - started: 2026-11-22T04:56:15Z
 - waiting_for: none
-- executor_tokens: input 130, cache write 196528, cache read 8884560, output 68518
-- executor_usage: runs 1, turns 65, context start 17k peak 209k, resumes 0, 16 min, units 1.48 M, USD 4.13
+- executor_tokens: input 140, cache write 209504, cache read 9948010, output 76771
+- executor_usage: runs 1, turns 70, context start 17k peak 222k, resumes 0, 17 min, units 1.64 M, USD 4.57
 - planning_tokens: input 8, cache write 36377, cache read 229172, output 5998
 - planning_usage: a9b9c13b "Plan aim assist and run feedback" 1/5 (tasks 587, 588, 589, 590, 591), units 0.10 M, USD 0.35
-- result: open
+- result: Done. Commit c60fb073. sys-weapons names the targets (robots, barrels, special barrels, black boxes; never armored crates, rare ore veins, console, chests) and the tie rule (no priority, smallest turn whose turned shot meets it first); sys-weapons-aim-assist updated: candidates, outlines per target, EdgeAimPointBox, FAssistTarget, GetBarrelCollisionRadius, test AimAssistObjects, cost of the cell scan. Lint clean.
 
 ## Questions
 Decided 2026-11-22 (owner "Owner answers 2026-11-22 (relayed, verbatim). On Q2: "Q2 : En vrai si je tire à droite du robot ça devrait toucher le coté droit du robot ( ex si c'est le coté droit, il faudrait détecter qu'on voulait viser ce robot et savoir quelle partie et la plus proche, une fois une que tu as le point, le point de visée = point trouver + 10*vector normalisé de la direction du centre par rapport au point, comme ça on touche le bord un peu enfoncé vers le centre )". Then: "le reste par défaut" (Q1, Q3, Q4, Q5 at their defaults)."): every default below is accepted; values provisional, owner 2026-11-22.
@@ -38,6 +38,6 @@ Decided 2026-11-22 (owner "Owner answers 2026-11-22 (relayed, verbatim). On Q2: 
 2. task-589-02-aim-assist-objects-doc (vault/reference/tasks/task-589-aim-assist-objects/task-589-02-aim-assist-objects-doc.md) — doc: Weapon system doc lists the aim assist targets
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-589-01-aim-assist-objects-targets]] — step 1, cpp.
 - [[task-589-02-aim-assist-objects-doc]] — step 2, doc.

@@ -3,7 +3,7 @@ id: task-589-02-aim-assist-objects-doc
 description: "Doc: Weapon system doc lists the aim assist targets"
 parent: task-589-aim-assist-objects
 kind: task
-status: in-progress
+status: done
 ---
 # Aim assist also targets barrels, special barrels and black boxes: doc
 
@@ -15,14 +15,14 @@ status: in-progress
 - done_when: sys-weapons lists the targets and the tie rule; lint clean.
 - editor_state: decided by the Executor
 - token_ceiling: open
-- model: open
-- tokens: open
-- usage: open
-- runs: open
+- model: opus
+- tokens: included in the executor run of task-589
+- usage: included in the executor run of task-589
+- runs: 1
 - milestone: M2
 - started: 2026-11-22T05:12:30Z
 - waiting_for: none
-- result: open
+- result: Commit c60fb073. sys-weapons names the targets (robots, barrels, special barrels, black boxes; never armored crates, rare ore veins, console, chests) and the tie rule (no priority, smallest turn whose turned shot meets it first); sys-weapons-aim-assist updated: candidates, outlines per target, EdgeAimPointBox, FAssistTarget, GetBarrelCollisionRadius, test AimAssistObjects, cost of the cell scan. Lint clean.
 
 ## Relations
 - [[task-589-aim-assist-objects]] — parent global task.
