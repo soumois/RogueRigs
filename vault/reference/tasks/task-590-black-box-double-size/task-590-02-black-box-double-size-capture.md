@@ -3,7 +3,7 @@ id: task-590-02-black-box-double-size-capture
 description: "Capture: One -game launch, one sheet of the bigger black box beside the task-577 look"
 parent: task-590-black-box-double-size
 kind: task
-status: todo
+status: in-progress
 ---
 # Black box twice as big: capture
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-22T05:20:52Z
 - waiting_for: none
 - result: open
 
