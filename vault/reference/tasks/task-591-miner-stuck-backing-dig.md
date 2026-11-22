@@ -3,11 +3,11 @@ id: task-591-miner-stuck-backing-dig
 description: "Global task: a miner walking backward into rock while aiming away gets the drone to dig it and is never stuck."
 parent: tasks-to-do-index
 kind: task
-status: wait-answers
+status: todo
 ---
 # Miner backing into rock gets it dug, never stuck
 
-- request: Owner 2026-11-22, after a run on the Shipping package built from master that day, video C:\Users\soumo\Videos\2026-11-22 04-57-39.mp4, verbatim: "Voilà, la vidéo de ma dernière run, voici les modifications :
+- request: Owner 2026-11-22, after a run on the Shipping package built from master that day, video C:\Users\soumo\Videos\2026-11-22 04-57-39.mp4, verbatim: "Voilà, la vidéo de ma dernière run, voici les modifications :. Owner answer 2026-11-22 (relayed by the main session, verbatim): "Owner answers 2026-11-22 (relayed, verbatim). On Q2: "Q2 : En vrai si je tire à droite du robot ça devrait toucher le coté droit du robot ( ex si c'est le coté droit, il faudrait détecter qu'on voulait viser ce robot et savoir quelle partie et la plus proche, une fois une que tu as le point, le point de visée = point trouver + 10*vector normalisé de la direction du centre par rapport au point, comme ça on touche le bord un peu enfoncé vers le centre )". Then: "le reste par défaut" (Q1, Q3, Q4, Q5 at their defaults)." = the plan and the defaults of Q5 accepted.
 * Il faut que le degré d'aide pour le aim assist change en fonction de la distance ( on aide plus de loin que de prés , c'est léger par contre ).
 * Le AIM assist ne doit pas bouger le AIM Laser, c'est trop visible, il faut modifier l'angle des balles
 * Les barils et les objectives à détruire doivent faire partie de ce qui le aim assist cible )
@@ -18,15 +18,15 @@ status: wait-answers
 - gdd_check: Read drone (Dig: "an arc of blocks in front of the miner", diagonal contact rule), miner ("Standing against a block makes the drone dig it"). "In front" is ambiguous with backward movement: clarified by Q5, edit on drone. Defect not diagnosed by the planner. No code read.
 - verification_level: standard
 - family: comportement
-- confirmed_by_owner: no (plan and questions handed back 2026-11-22)
+- confirmed_by_owner: yes (2026-11-22, "Owner answers 2026-11-22 (relayed, verbatim). On Q2: "Q2 : En vrai si je tire à droite du robot ça devrait toucher le coté droit du robot ( ex si c'est le coté droit, il faudrait détecter qu'on voulait viser ce robot et savoir quelle partie et la plus proche, une fois une que tu as le point, le point de visée = point trouver + 10*vector normalisé de la direction du centre par rapport au point, comme ça on touche le bord un peu enfoncé vers le centre )". Then: "le reste par défaut" (Q1, Q3, Q4, Q5 at their defaults).")
 - milestone: M2
 - next_step: task-591-01-miner-stuck-backing-dig-fix
 - started: open
-- waiting_for: owner answer to Q5 and plan confirmation
+- waiting_for: none
 - result: open
 
 ## Questions
-Asked 2026-11-22, each with a default; open until the owner answers.
+Decided 2026-11-22 (owner "Owner answers 2026-11-22 (relayed, verbatim). On Q2: "Q2 : En vrai si je tire à droite du robot ça devrait toucher le coté droit du robot ( ex si c'est le coté droit, il faudrait détecter qu'on voulait viser ce robot et savoir quelle partie et la plus proche, une fois une que tu as le point, le point de visée = point trouver + 10*vector normalisé de la direction du centre par rapport au point, comme ça on touche le bord un peu enfoncé vers le centre )". Then: "le reste par défaut" (Q1, Q3, Q4, Q5 at their defaults)."): every default below is accepted; values provisional, owner 2026-11-22.
 - Q5 Creuser en reculant. Défaut : le drone creuse toujours la roche que le mineur touche, du côté où il pousse, quelle que soit sa visée ou son orientation ; reculer ou se déplacer de côté dans la roche la creuse aussi, et le mineur ne reste jamais bloqué contre elle.
 
 ## Subtasks

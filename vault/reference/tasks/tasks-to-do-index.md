@@ -11,8 +11,8 @@ A global task moves to [[tasks-done-index]] when it is done or cancelled (`vault
 ## Relations
 - [[tasks-index]] — parent index.
 - [[task-579-rare-ore-dig-objective]] — Fourth secondary objective, something dug and picked up: rare ore veins the drone digs, shards the miner picks up, counted on the HUD; proposals and owner Meshy meshes. Status wait-answers.
-- [[task-587-aim-assist-distance]] — burst rifle aim assist helps a little more far than near: angle set by target distance instead of a flat 8 degrees. Status wait-answers.
-- [[task-588-aim-laser-raw-aim]] — the aim laser follows the cursor or stick only; aim assist and robot-under-cursor targeting change the bullet angle, never the laser. Status wait-answers.
-- [[task-589-aim-assist-objects]] — barrels and the shootable secondary objectives join the aim assist candidates, same angles, no priority. Status wait-answers.
-- [[task-590-black-box-double-size]] — black box secondary objective shown and colliding at twice its size, placement reserving the larger footprint. Status wait-answers.
-- [[task-591-miner-stuck-backing-dig]] — a miner walking backward into rock while aiming away gets the drone to dig it and is never stuck. Status wait-answers.
+- [[task-587-aim-assist-distance]] — burst rifle aim assist helps a little more far than near: angle set by target distance instead of a flat 8 degrees. Status todo.
+- [[task-588-aim-laser-raw-aim]] — the aim laser follows the cursor or stick only; aim assist and robot-under-cursor targeting change the bullet angle, never the laser. Status todo.
+- [[task-589-aim-assist-objects]] — barrels and the shootable secondary objectives join the aim assist candidates, same angles, no priority. Status todo.
+- [[task-590-black-box-double-size]] — black box secondary objective shown and colliding at twice its size, placement reserving the larger footprint. Status todo.
+- [[task-591-miner-stuck-backing-dig]] — a miner walking backward into rock while aiming away gets the drone to dig it and is never stuck. Status todo.

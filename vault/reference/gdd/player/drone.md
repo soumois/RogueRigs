@@ -12,7 +12,7 @@ status: approved
 
 ## States
 - **Orbit:** patrols the miner's zone by default (owner 2026-10-20, replaces the escort, which replaced the circle; the state keeps its name): it flies to a patrol point picked at random around the miner and picks another when it reaches it or after a few seconds. The zone moves with the miner; the miner's facing, aim and movement direction never place the drone. It follows with a lag: the farther from its point, the faster; the nearer, the slower. A miner walking a little in circles causes no sudden move; a miner walking away leaves the drone behind (even when its point lies ahead), then it catches up.
-- **Dig:** when the miner stands against rock (contact is enough, no need to push), the drone cuts an arc of blocks in front of the miner, several at once like DRGS (owner 2026-10-06). It stays right next to the miner, on the free side of the wall (see Walls).
+- **Dig:** when the miner stands against rock (contact is enough, no need to push), the drone cuts an arc of blocks in front of the miner, several at once like DRGS (owner 2026-10-06). "In front" means toward the rock the miner touches, whatever his aim or facing: backing into rock while aiming away digs it too, and the miner never stays stuck against it (provisional, owner 2026-11-22, [[task-591-miner-stuck-backing-dig]]). It stays right next to the miner, on the free side of the wall (see Walls).
 - **Hack:** inside an objective zone, it links to the command console ([[objective-console]]) or a bonus chest ([[objective-bonus-chest]]). It hacks one target at a time.
 - It cannot dig and hack at the same time.
 

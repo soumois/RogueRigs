@@ -3,11 +3,11 @@ id: task-587-aim-assist-distance
 description: "Global task: burst rifle aim assist helps a little more far than near: angle set by target distance instead of a flat 8 degrees."
 parent: tasks-to-do-index
 kind: task
-status: wait-answers
+status: todo
 ---
 # Aim assist angle grows a little with distance
 
-- request: Owner 2026-11-22, after a run on the Shipping package built from master that day, video C:\Users\soumo\Videos\2026-11-22 04-57-39.mp4, verbatim: "Voilà, la vidéo de ma dernière run, voici les modifications :
+- request: Owner 2026-11-22, after a run on the Shipping package built from master that day, video C:\Users\soumo\Videos\2026-11-22 04-57-39.mp4, verbatim: "Voilà, la vidéo de ma dernière run, voici les modifications :. Owner answer 2026-11-22 (relayed by the main session, verbatim): "Owner answers 2026-11-22 (relayed, verbatim). On Q2: "Q2 : En vrai si je tire à droite du robot ça devrait toucher le coté droit du robot ( ex si c'est le coté droit, il faudrait détecter qu'on voulait viser ce robot et savoir quelle partie et la plus proche, une fois une que tu as le point, le point de visée = point trouver + 10*vector normalisé de la direction du centre par rapport au point, comme ça on touche le bord un peu enfoncé vers le centre )". Then: "le reste par défaut" (Q1, Q3, Q4, Q5 at their defaults)." = the plan and the defaults of Q1 accepted.
 * Il faut que le degré d'aide pour le aim assist change en fonction de la distance ( on aide plus de loin que de prés , c'est léger par contre ).
 * Le AIM assist ne doit pas bouger le AIM Laser, c'est trop visible, il faut modifier l'angle des balles
 * Les barils et les objectives à détruire doivent faire partie de ce qui le aim assist cible )
@@ -18,15 +18,15 @@ status: wait-answers
 - gdd_check: Read miner (aim assist, provisional 8 degrees from task-576 Q5), burst-rifle, task-576. No conflict: the owner changes a provisional value into a distance curve. Values chosen by the Q1 default, edit on miner. No visual feedback (aim-indicator), so no capture. No code read.
 - verification_level: light
 - family: comportement
-- confirmed_by_owner: no (plan and questions handed back 2026-11-22)
+- confirmed_by_owner: yes (2026-11-22, "Owner answers 2026-11-22 (relayed, verbatim). On Q2: "Q2 : En vrai si je tire à droite du robot ça devrait toucher le coté droit du robot ( ex si c'est le coté droit, il faudrait détecter qu'on voulait viser ce robot et savoir quelle partie et la plus proche, une fois une que tu as le point, le point de visée = point trouver + 10*vector normalisé de la direction du centre par rapport au point, comme ça on touche le bord un peu enfoncé vers le centre )". Then: "le reste par défaut" (Q1, Q3, Q4, Q5 at their defaults).")
 - milestone: M2
 - next_step: task-587-01-aim-assist-distance-curve
 - started: open
-- waiting_for: owner answer to Q1 and plan confirmation
+- waiting_for: none
 - result: open
 
 ## Questions
-Asked 2026-11-22, each with a default; open until the owner answers.
+Decided 2026-11-22 (owner "Owner answers 2026-11-22 (relayed, verbatim). On Q2: "Q2 : En vrai si je tire à droite du robot ça devrait toucher le coté droit du robot ( ex si c'est le coté droit, il faudrait détecter qu'on voulait viser ce robot et savoir quelle partie et la plus proche, une fois une que tu as le point, le point de visée = point trouver + 10*vector normalisé de la direction du centre par rapport au point, comme ça on touche le bord un peu enfoncé vers le centre )". Then: "le reste par défaut" (Q1, Q3, Q4, Q5 at their defaults)."): every default below is accepted; values provisional, owner 2026-11-22.
 - Q1 Courbe de l'aide selon la distance (léger). Défaut : 7 degrés pour une cible jusqu'à 300 uu du canon, puis monte en ligne droite jusqu'à 10 degrés à la portée du fusil ; même angle pour la déviation et pour le cône de recherche ; fusil à rafales, tir principal seulement, comme aujourd'hui. (Autres choix : 6 -> 10, ou 8 -> 12.)
 
 ## Subtasks
