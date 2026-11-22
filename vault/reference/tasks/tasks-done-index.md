@@ -598,4 +598,5 @@ Archive: it exceeds the index size limits of [[_authoring]] on purpose (owner, 2
 - [[task-588-aim-laser-raw-aim]] — the aim laser follows the cursor or stick only; aim assist and robot-under-cursor targeting change the bullet angle, never the laser. Status done.
 - [[task-589-aim-assist-objects]] — barrels and the shootable secondary objectives join the aim assist candidates, same angles, no priority. Status done.
 - [[task-590-black-box-double-size]] — black box secondary objective shown and colliding at twice its size, placement reserving the larger footprint. Status done.
+- [[task-591-miner-stuck-backing-dig]] — a miner walking backward into rock while aiming away gets the drone to dig it and is never stuck. Status done.
 - [[task-592-art-no-self-review]] — the executor no longer self-reviews generated art against the A rules; style-guide is the only style judge; own game captures still read for functional checks. Status done.

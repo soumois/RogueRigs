@@ -1,9 +1,9 @@
 ---
 id: task-591-miner-stuck-backing-dig
 description: "Global task: a miner walking backward into rock while aiming away gets the drone to dig it and is never stuck."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Miner backing into rock gets it dug, never stuck
 
@@ -20,14 +20,14 @@ status: in-progress
 - family: comportement
 - confirmed_by_owner: yes (2026-11-22, "Owner answers 2026-11-22 (relayed, verbatim). On Q2: "Q2 : En vrai si je tire à droite du robot ça devrait toucher le coté droit du robot ( ex si c'est le coté droit, il faudrait détecter qu'on voulait viser ce robot et savoir quelle partie et la plus proche, une fois une que tu as le point, le point de visée = point trouver + 10*vector normalisé de la direction du centre par rapport au point, comme ça on touche le bord un peu enfoncé vers le centre )". Then: "le reste par défaut" (Q1, Q3, Q4, Q5 at their defaults).")
 - milestone: M2
-- next_step: task-591-03-miner-stuck-backing-dig-doc
+- next_step: none
 - started: 2026-11-22T05:23:37Z
 - waiting_for: none
-- executor_tokens: input 120, cache write 140076, cache read 5862752, output 33089
-- executor_usage: runs 1, turns 58, context start 17k peak 153k, resumes 3, 12 min, units 0.93 M, USD 2.54
+- executor_tokens: input 124, cache write 141854, cache read 6169578, output 34138
+- executor_usage: runs 1, turns 60, context start 17k peak 155k, resumes 3, 12 min, units 0.97 M, USD 2.63
 - planning_tokens: input 8, cache write 36377, cache read 229172, output 5998
 - planning_usage: a9b9c13b "Plan aim assist and run feedback" 1/5 (tasks 587, 588, 589, 590, 591), units 0.10 M, USD 0.35
-- result: open
+- result: Done. sys-drone-dig RequestArcDig entry: dig whatever the aim, dig side rule (IsPushingIntoRock, push ends a hack, StartHack refused while it lasts, contact without push keeps the hack), cause and test Dig.PushIntoRockAnyAim. Lint clean.
 
 ## Questions
 Decided 2026-11-22 (owner "Owner answers 2026-11-22 (relayed, verbatim). On Q2: "Q2 : En vrai si je tire à droite du robot ça devrait toucher le coté droit du robot ( ex si c'est le coté droit, il faudrait détecter qu'on voulait viser ce robot et savoir quelle partie et la plus proche, une fois une que tu as le point, le point de visée = point trouver + 10*vector normalisé de la direction du centre par rapport au point, comme ça on touche le bord un peu enfoncé vers le centre )". Then: "le reste par défaut" (Q1, Q3, Q4, Q5 at their defaults)."): every default below is accepted; values provisional, owner 2026-11-22.
@@ -39,7 +39,7 @@ Decided 2026-11-22 (owner "Owner answers 2026-11-22 (relayed, verbatim). On Q2: 
 3. task-591-03-miner-stuck-backing-dig-doc (vault/reference/tasks/task-591-miner-stuck-backing-dig/task-591-03-miner-stuck-backing-dig-doc.md) — doc: Drone dig doc states the dig side rule
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-591-01-miner-stuck-backing-dig-fix]] — step 1, cpp.
 - [[task-591-02-miner-stuck-backing-dig-capture]] — step 2, capture.
 - [[task-591-03-miner-stuck-backing-dig-doc]] — step 3, doc.
