@@ -3,7 +3,7 @@ id: task-583-oui-retire-retirer-minerai
 description: "Global task: Réglage (no planner): Oui, retire-le — retirer le minerai rare (RareOre) du tirage des objectifs secondaires en attendant les ..."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Réglage: Oui, retire-le — retirer le minerai rare (RareOre) du tirage des objectifs secondaires en attendant les ...
 
@@ -16,7 +16,7 @@ status: todo
 - confirmed_by_owner: yes (2026-11-22, the request itself, réglage family)
 - milestone: M2
 - next_step: task-583-01-oui-retire-retirer-minerai
-- started: open
+- started: 2026-11-22T03:36:35Z
 - waiting_for: none
 - result: open
 
