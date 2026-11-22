@@ -21,7 +21,7 @@ status: todo
 - result: open
 
 ## Questions
-Decided 2026-11-22 (owner "Q1 120k, le reste par défaut (Q1: trop lourd = contexte du dernier tour au-dessus de 120k tokens, complexe = défaut; Q2, Q3, Q4: défauts)"): every default below is accepted; values provisional, owner 2026-11-22.
+Decided 2026-11-22 (owner "Q1 120k, le reste par défaut (Q1: trop lourd = contexte du dernier tour au-dessus de 120k tokens, complexe = défaut; Q2, Q3, Q4: défauts)"): Q1 decided as its owner answer says (too heavy = over 120k tokens, not the 200k default; complex = default), Q2 default accepted; values provisional, owner 2026-11-22. Owner words verbatim: "Q1 120k, le reste par défaut"; the parenthesis is the relay's reading.
 - Q1 Seuils : "tâche complexe" et "contexte trop lourd". Défaut : complexe = famille gros ou niveau exploratoire ; trop lourd = contexte du dernier tour de l'exécuteur au-dessus de 200k tokens, lu par le relais avec une commande après chaque arrêt. Sinon le relais reprend le même exécuteur. Valeurs provisoires, owner 2026-11-22. Owner answer 2026-11-22: "Q1 120k" = trop lourd au-dessus de 120k tokens (contexte du dernier tour, lu par le relais après chaque arrêt; environ la médiane des pics de 167 exécuteurs depuis 2026-11-01 : p25 89k, médiane 129k, p75 198k, p90 287k, max 624k) ; complexe reste au défaut (famille gros ou niveau exploratoire). Provisional, owner 2026-11-22.
 - Q2 État laissé pour l'exécuteur neuf : à chaque attente de l'owner, l'exécuteur écrit dans le `result` de la sous-tâche en attente 2 ou 3 lignes (fichiers produits, choix attendu, ce qui reste). Pas d'autre note de passation, rien d'automatique en cours de run (le handover 120k retiré par task-508 ne revient pas). Défaut : oui.
 
