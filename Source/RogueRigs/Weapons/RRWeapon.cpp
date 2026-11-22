@@ -152,6 +152,8 @@ void ARRWeapon::ApplyStatsRow(const FRRWeaponStatsRow& Row)
 	Range = Row.Range;
 	SpreadDeg = Row.SpreadDeg;
 	AimAssistDeg = Row.AimAssistDeg;
+	AimAssistFarDeg = Row.AimAssistFarDeg;
+	AimAssistNearDistance = Row.AimAssistNearDistance;
 	DisplayName = Row.DisplayName;
 }
 
@@ -311,6 +313,11 @@ ARRProjectile* ARRWeapon::SpawnShot(const FRRShotPlacement& Placement, const FRo
 	return Projectile;
 }
 
+float ARRWeapon::GetAimAssistDegAt(float Distance) const
+{
+	return RRAimAssist::FAssistAngle{ AimAssistDeg, AimAssistFarDeg, AimAssistNearDistance }.MaxDegAt(Distance, Range);
+}
+
 FRotator ARRWeapon::GetAimAssistedRotation(const FRRShotPlacement& Placement, const FRotator& ShotRotation, const ARREnemy** OutTarget) const
 {
 	if (OutTarget)
@@ -341,7 +348,8 @@ FRotator ARRWeapon::GetAimAssistedRotation(const FRRShotPlacement& Placement, co
 	Query.IgnoredActors.Add(OwnerMiner ? static_cast<const AActor*>(OwnerMiner) : GetInstigator());
 
 	FVector Direction;
-	if (!RRAimAssist::FindAssistedDirection(*World, Query, ShotRotation.Vector(), AimAssistDeg, Direction, OutTarget))
+	if (!RRAimAssist::FindAssistedDirection(*World, Query, ShotRotation.Vector(),
+		RRAimAssist::FAssistAngle{ AimAssistDeg, AimAssistFarDeg, AimAssistNearDistance }, Direction, OutTarget))
 	{
 		return ShotRotation;
 	}

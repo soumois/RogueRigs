@@ -70,11 +70,19 @@ struct ROGUERIGS_API FRRWeaponStatsRow : public FTableRowBase
 	float SpreadDeg = 0.f;
 
 	/**
-	 * Light aim assist (task-463): largest yaw turn in degrees toward a robot given to a shot that would miss (constant; read by
-	 * ARRWeapon::FireOnce, so the burst rifle; 0 = no assist for this weapon).
+	 * Light aim assist (task-463, task-587): largest yaw turn in degrees toward a robot given to a shot that would miss, for a robot
+	 * up to AimAssistNearDistance from the Muzzle (constant; read by ARRWeapon::FireOnce, so the burst rifle; 0 = no assist).
 	 */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Weapon Stats")
 	float AimAssistDeg = 0.f;
+
+	/** Aim assist turn in degrees for a robot at the weapon Range; linear from AimAssistDeg beyond AimAssistNearDistance (task-587). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Weapon Stats")
+	float AimAssistFarDeg = 0.f;
+
+	/** Distance in uu from the Muzzle up to which the aim assist turn stays AimAssistDeg (task-587). */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Weapon Stats")
+	float AimAssistNearDistance = 0.f;
 
 	/** Name shown in the UI (upgrade card target), French (constant). Empty = the row name. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Weapon Stats")

@@ -80,6 +80,20 @@ namespace RRAimAssist
 		};
 	}
 
+	float FAssistAngle::MaxDegAt(double Distance, double Range) const
+	{
+		if (!IsOn())
+		{
+			return 0.f;
+		}
+		if (Distance <= NearDistance || Range <= NearDistance)
+		{
+			return NearDeg;
+		}
+		const double Alpha = FMath::Clamp((Distance - NearDistance) / (Range - NearDistance), 0.0, 1.0);
+		return static_cast<float>(FMath::Lerp(static_cast<double>(NearDeg), static_cast<double>(FarDeg), Alpha));
+	}
+
 	EFirstHit PredictFirstHit(const UWorld& World, const FShotQuery& Query, const FVector& Direction, const ARREnemy** OutRobot)
 	{
 		if (Query.bSweepFromMiner)
@@ -98,12 +112,12 @@ namespace RRAimAssist
 		return SweepFirstHit(World, Query, Query.Origin, Query.Origin + Flat * Query.Range, OutRobot);
 	}
 
-	bool FindAssistedDirection(const UWorld& World, const FShotQuery& Query, const FVector& ShotDirection, float MaxAngleDeg,
+	bool FindAssistedDirection(const UWorld& World, const FShotQuery& Query, const FVector& ShotDirection, const FAssistAngle& Angle,
 		FVector& OutDirection, const ARREnemy** OutTarget)
 	{
 		OutDirection = ShotDirection;
 		const FVector Shot2D = ShotDirection.GetSafeNormal2D();
-		if (MaxAngleDeg <= 0.f || Query.Range <= 0.f || Shot2D.IsNearlyZero())
+		if (!Angle.IsOn() || Query.Range <= 0.f || Shot2D.IsNearlyZero())
 		{
 			return false;
 		}
@@ -115,12 +129,11 @@ namespace RRAimAssist
 			return false;
 		}
 
-		// Q41: robots within Range and the cone, smallest turn first.
+		// Q41: robots within Range and the cone of their distance (task-587), smallest turn first.
 		TArray<FOverlapResult> Overlaps;
 		FCollisionQueryParams Params(SCENE_QUERY_STAT(RRAimAssistCandidates), /*bTraceComplex*/ false);
 		World.OverlapMultiByObjectType(Overlaps, Query.Origin, FQuat::Identity, FCollisionObjectQueryParams(ECC_Pawn), FCollisionShape::MakeSphere(Query.Range), Params);
 
-		const double CosMax = FMath::Cos(FMath::DegreesToRadians(static_cast<double>(MaxAngleDeg)));
 		TArray<FCandidate, TInlineAllocator<8>> Candidates;
 		for (const FOverlapResult& Overlap : Overlaps)
 		{
@@ -137,12 +150,12 @@ namespace RRAimAssist
 				continue;
 			}
 			const FVector Direction = ToRobot / Distance;
-			const double Cos = FVector::DotProduct(Direction, Shot2D);
-			if (Cos < CosMax)
+			const float TurnDeg = static_cast<float>(FMath::RadiansToDegrees(FMath::Acos(FMath::Clamp(FVector::DotProduct(Direction, Shot2D), -1.0, 1.0))));
+			if (TurnDeg > Angle.MaxDegAt(Distance, Query.Range))
 			{
 				continue;
 			}
-			Candidates.Add({ Robot, static_cast<float>(FMath::RadiansToDegrees(FMath::Acos(FMath::Clamp(Cos, -1.0, 1.0)))), Direction });
+			Candidates.Add({ Robot, TurnDeg, Direction });
 		}
 		Candidates.Sort([](const FCandidate& A, const FCandidate& B) { return A.AngleDeg < B.AngleDeg; });
 

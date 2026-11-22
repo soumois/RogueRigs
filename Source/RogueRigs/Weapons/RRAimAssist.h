@@ -15,8 +15,9 @@ class UWorld;
  * - PredictFirstHit sweeps the real shot (its capsule, its collision responses, from the miner axis to the Muzzle then along the
  *   direction up to Range) and says what it meets first: a living robot, a barrel cell, another block (rock, ore, wall) or nothing.
  * - FindAssistedDirection: when the straight shot meets a block or nothing, picks among the living robots within Range, within
- *   MaxAngleDeg of the shot direction (2D), the one needing the smallest turn whose own turned shot meets a robot first (so a rock
- *   or a barrel in the way, with the real shot width, rules it out); the shot then aims straight at its current position.
+ *   the angle FAssistAngle::MaxDegAt gives for their distance (2D, from the Muzzle; task-587) of the shot direction, the one
+ *   needing the smallest turn whose own turned shot meets a robot first (so a rock or a barrel in the way, with the real shot
+ *   width, rules it out); the shot then aims straight at its current position.
  *   A shot whose straight path meets a robot or a barrel first is never turned; barrels never attract a shot.
  */
 namespace RRAimAssist
@@ -28,6 +29,23 @@ namespace RRAimAssist
 		Robot,
 		Barrel,
 		Block
+	};
+
+	/**
+	 * Largest turn of the assist by target distance (task-587 Q1, CSV columns AimAssistDeg, AimAssistFarDeg, AimAssistNearDistance):
+	 * NearDeg up to NearDistance from the Muzzle, then linear to FarDeg at the shot Range. The same angle bounds the search cone and
+	 * the deflection. NearDeg <= 0 = no assist.
+	 */
+	struct FAssistAngle
+	{
+		float NearDeg = 0.f;
+		float FarDeg = 0.f;
+		float NearDistance = 0.f;
+
+		bool IsOn() const { return NearDeg > 0.f; }
+
+		/** Largest turn in degrees toward a robot Distance uu (2D) from the Muzzle, for a shot of Range uu; 0 when off. */
+		ROGUERIGS_API float MaxDegAt(double Distance, double Range) const;
 	};
 
 	/** Geometry of one shot as fired (ARRWeapon::GetShotPlacement and the projectile class). */
@@ -58,9 +76,10 @@ namespace RRAimAssist
 	ROGUERIGS_API EFirstHit PredictFirstHit(const UWorld& World, const FShotQuery& Query, const FVector& Direction, const ARREnemy** OutRobot = nullptr);
 
 	/**
-	 * Direction of an assisted shot. Returns false (OutDirection = ShotDirection) when MaxAngleDeg <= 0, when the straight shot meets a
-	 * robot or a barrel first, or when no robot qualifies. True: OutDirection points flat at the chosen robot, OutTarget is it.
+	 * Direction of an assisted shot. Returns false (OutDirection = ShotDirection) when Angle is off, when the straight shot meets a
+	 * robot or a barrel first, or when no robot qualifies (a robot qualifies within Angle.MaxDegAt(its distance, Query.Range)).
+	 * True: OutDirection points flat at the chosen robot, OutTarget is it.
 	 */
-	ROGUERIGS_API bool FindAssistedDirection(const UWorld& World, const FShotQuery& Query, const FVector& ShotDirection, float MaxAngleDeg,
+	ROGUERIGS_API bool FindAssistedDirection(const UWorld& World, const FShotQuery& Query, const FVector& ShotDirection, const FAssistAngle& Angle,
 		FVector& OutDirection, const ARREnemy** OutTarget = nullptr);
 }

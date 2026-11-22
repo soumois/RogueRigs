@@ -1854,8 +1854,10 @@ bool FRRWeaponAimAssistTest::RunTest(const FString& Parameters)
 {
 	// task-463: data value per weapon, only the burst rifle assisted.
 	const FRRWeaponStatsRow RifleRow = ReadRifleRow(*this);
+	// task-587 Q1: near angle up to the near distance, growing to the far angle at the range (light: far at least near).
 	TestTrue(TEXT("BurstRifle AimAssistDeg above 0"), RifleRow.AimAssistDeg > 0.f);
-	TestTrue(TEXT("BurstRifle AimAssistDeg at most 8 (task-576 Q5)"), RifleRow.AimAssistDeg <= 8.f + KINDA_SMALL_NUMBER);
+	TestTrue(TEXT("BurstRifle AimAssistFarDeg at least AimAssistDeg"), RifleRow.AimAssistFarDeg >= RifleRow.AimAssistDeg);
+	TestTrue(TEXT("BurstRifle AimAssistNearDistance within the range"), RifleRow.AimAssistNearDistance > 0.f && RifleRow.AimAssistNearDistance < RifleRow.Range);
 	TestEqual(TEXT("Shotgun AimAssistDeg 0"), RRTestStats::WeaponRow(*this, RRTestStats::ShotgunRow).AimAssistDeg, 0.f);
 	TestEqual(TEXT("TurretLauncher AimAssistDeg 0"), RRTestStats::WeaponRow(*this, RRTestStats::TurretLauncherRow).AimAssistDeg, 0.f);
 
@@ -1868,7 +1870,9 @@ bool FRRWeaponAimAssistTest::RunTest(const FString& Parameters)
 	}
 	Rifle->GetAutoFireComponent()->StopFiring();
 	TestEqual(TEXT("rifle AimAssistDeg read from the CSV"), Rifle->GetAimAssistDeg(), RifleRow.AimAssistDeg);
-	const float MaxDeg = Rifle->GetAimAssistDeg();
+	TestEqual(TEXT("rifle AimAssistFarDeg read from the CSV"), Rifle->GetAimAssistFarDeg(), RifleRow.AimAssistFarDeg);
+	TestEqual(TEXT("rifle AimAssistNearDistance read from the CSV"), Rifle->GetAimAssistNearDistance(), RifleRow.AimAssistNearDistance);
+	const float NearDeg = Rifle->GetAimAssistDeg();
 	// No random spread: the shot leaves exactly along the aim, so each case is deterministic.
 	FWeaponAccess::SpreadDegOf(Rifle) = 0.f;
 	for (int32 X = AssistShooterCell.X; X <= AssistTargetCell.X; ++X)
@@ -1883,6 +1887,8 @@ bool FRRWeaponAimAssistTest::RunTest(const FString& Parameters)
 	}
 	const float HitReach = Target->GetHitCapsule()->GetScaledCapsuleRadius() + ARRProjectile::GetDefaultCollisionRadius(Rifle->GetProjectileClass());
 	const float Distance = 4.f * Grid->GetCellSize();
+	// Cone at the target distance (task-587).
+	const float MaxDeg = Rifle->GetAimAssistDegAt(Distance);
 	// Near miss: the straight shot passes HitReach + 15 uu beside the robot centre, inside the cone.
 	const float NearMissYaw = FMath::RadiansToDegrees(FMath::Atan((HitReach + 15.f) / Distance));
 	AddInfo(FString::Printf(TEXT("hit reach %.1f uu, distance %.0f uu, near-miss yaw %.2f deg, cone %.2f deg"), HitReach, Distance, NearMissYaw, MaxDeg));
@@ -1935,7 +1941,7 @@ bool FRRWeaponAimAssistTest::RunTest(const FString& Parameters)
 	// A7: AimAssistDeg 0 turns the assist off.
 	FWeaponAccess::AimAssistDegOf(Rifle) = 0.f;
 	TestEqual(TEXT("A7 AimAssistDeg 0: unchanged"), AssistedYaw(Rifle, NearMissYaw, Chosen), NearMissYaw);
-	FWeaponAccess::AimAssistDegOf(Rifle) = MaxDeg;
+	FWeaponAccess::AimAssistDegOf(Rifle) = NearDeg;
 	Target->Destroy();
 
 	// A3: a robot behind a rock block is not targeted (rock (43, 38), robot on the floor cell (45, 38) behind it).
@@ -1969,9 +1975,186 @@ bool FRRWeaponAimAssistTest::RunTest(const FString& Parameters)
 		AddInfo(FString::Printf(TEXT("A2 barrel case: robot %.2f deg off the shot, cone %.1f deg"), RobotAngle, 15.f));
 		TestEqual(TEXT("A2 shot on a barrel beside a robot: unchanged"), AssistedYaw(Rifle, -90.f, Chosen), -90.f);
 		TestNull(TEXT("A2 barrel shot: no robot chosen"), Chosen);
-		FWeaponAccess::AimAssistDegOf(Rifle) = MaxDeg;
+		FWeaponAccess::AimAssistDegOf(Rifle) = NearDeg;
 		Beside->Destroy();
 	}
+	return true;
+}
+
+namespace RRWeaponTests
+{
+	/**
+	 * Lane of arena_m1 for the distance cases (task-587): from Shooter, Cells cells along Forward all open (the turned shot flies
+	 * there), and no barrel in the Width rows on the Side (the straight shot crosses them; a block there is allowed, a barrel would
+	 * cancel the assist). False when none exists.
+	 */
+	bool FindOpenAssistLane(const ARRArenaGrid* Grid, int32 Cells, int32 Width, FIntPoint& OutShooter, FIntPoint& OutForward, FIntPoint& OutSide)
+	{
+		const FIntPoint Size = Grid->GetGridSize();
+		const FIntPoint Forwards[] = { FIntPoint(1, 0), FIntPoint(-1, 0), FIntPoint(0, 1), FIntPoint(0, -1) };
+		for (const FIntPoint& Forward : Forwards)
+		{
+			for (const int32 SideSign : { 1, -1 })
+			{
+				const FIntPoint Side(-Forward.Y * SideSign, Forward.X * SideSign);
+				// Shooter at least two cells inside the arena edge.
+				for (int32 Y = 2; Y < Size.Y - 2; ++Y)
+				{
+					for (int32 X = 2; X < Size.X - 2; ++X)
+					{
+						bool bOpen = true;
+						for (int32 Along = 0; Along <= Cells && bOpen; ++Along)
+						{
+							for (int32 Across = 0; Across <= Width && bOpen; ++Across)
+							{
+								const FIntPoint Cell(X + Forward.X * Along + Side.X * Across, Y + Forward.Y * Along + Side.Y * Across);
+								const bool bInside = Cell.X >= 0 && Cell.Y >= 0 && Cell.X < Size.X && Cell.Y < Size.Y;
+								bOpen = Across == 0 ? bInside && !Grid->IsBlockCell(Cell) : !bInside || Grid->GetCellType(Cell) != ERRCellType::Barrel;
+							}
+						}
+						if (bOpen)
+						{
+							OutShooter = FIntPoint(X, Y);
+							OutForward = Forward;
+							OutSide = Side;
+							return true;
+						}
+					}
+				}
+			}
+		}
+		return false;
+	}
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRRWeaponAimAssistDistanceTest, "RogueRigs.Weapons.AimAssistDistance",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+
+bool FRRWeaponAimAssistDistanceTest::RunTest(const FString& Parameters)
+{
+	// task-587 Q1: the assist angle (search cone and deflection alike) is AimAssistDeg up to AimAssistNearDistance from the Muzzle,
+	// then linear to AimAssistFarDeg at the Range. Values read from the CSV, never copied (task-420).
+	FTestWorld TestWorld(TEXT("RRWeaponTestWorld"));
+	ARRArenaGrid* Grid = SpawnGrid(*this, TestWorld);
+	ARRWeapon* Rifle = Grid ? SpawnRifle(*this, TestWorld, FVector::ZeroVector) : nullptr;
+	if (!Rifle)
+	{
+		return false;
+	}
+	Rifle->GetAutoFireComponent()->StopFiring();
+	FWeaponAccess::SpreadDegOf(Rifle) = 0.f;
+	const float NearDeg = Rifle->GetAimAssistDeg();
+	const float FarDeg = Rifle->GetAimAssistFarDeg();
+	const float NearDistance = Rifle->GetAimAssistNearDistance();
+	const float Range = Rifle->GetRange();
+	AddInfo(FString::Printf(TEXT("curve: %.2f deg up to %.0f uu, %.2f deg at the range %.0f uu"), NearDeg, NearDistance, FarDeg, Range));
+	if (!TestTrue(TEXT("curve values usable"), NearDeg > 0.f && FarDeg > NearDeg && NearDistance > 0.f && NearDistance < Range))
+	{
+		return false;
+	}
+
+	// A1: the curve.
+	TestNearlyEqual(TEXT("A1 at the Muzzle: near angle"), Rifle->GetAimAssistDegAt(0.f), NearDeg, 0.001f);
+	TestNearlyEqual(TEXT("A1 at the near distance: near angle"), Rifle->GetAimAssistDegAt(NearDistance), NearDeg, 0.001f);
+	TestNearlyEqual(TEXT("A1 halfway: halfway angle"), Rifle->GetAimAssistDegAt(0.5f * (NearDistance + Range)), 0.5f * (NearDeg + FarDeg), 0.001f);
+	TestNearlyEqual(TEXT("A1 at the range: far angle"), Rifle->GetAimAssistDegAt(Range), FarDeg, 0.001f);
+	TestNearlyEqual(TEXT("A1 beyond the range: far angle"), Rifle->GetAimAssistDegAt(2.f * Range), FarDeg, 0.001f);
+	float Previous = 0.f;
+	bool bRising = true;
+	for (int32 Step = 0; Step <= 20; ++Step)
+	{
+		const float Angle = Rifle->GetAimAssistDegAt(Range * Step / 20.f);
+		bRising &= Angle >= Previous - 0.0001f && Angle >= NearDeg - 0.0001f && Angle <= FarDeg + 0.0001f;
+		Previous = Angle;
+	}
+	TestTrue(TEXT("A1 never falls with distance, between near and far"), bRising);
+	TestEqual(TEXT("A1 AimAssistDeg 0: no angle at any distance"), RRAimAssist::FAssistAngle{ 0.f, FarDeg, NearDistance }.MaxDegAt(Range, Range), 0.f);
+
+	// A2: robots at chosen distances in an open lane, the shot turned Angle away from them toward the lane side.
+	const float CellSize = Grid->GetCellSize();
+	FIntPoint Shooter, Forward, Side;
+	const int32 LaneCells = FMath::CeilToInt(Range / CellSize) + 1;
+	const int32 LaneWidth = FMath::CeilToInt(Range * FMath::Tan(FMath::DegreesToRadians(FarDeg + 1.f)) / CellSize) + 1;
+	if (!TestTrue(FString::Printf(TEXT("open lane of %d x %d cells found"), LaneCells + 1, LaneWidth + 2), FindOpenAssistLane(Grid, LaneCells, LaneWidth, Shooter, Forward, Side)))
+	{
+		return false;
+	}
+	const float LaneYaw = static_cast<float>(FVector(static_cast<double>(Forward.X), static_cast<double>(Forward.Y), 0.0).Rotation().Yaw);
+	// Turning toward Side: Side is Forward rotated by +90 or -90 degrees of yaw.
+	const float SideSign = static_cast<float>(FMath::Sign(FVector::CrossProduct(FVector(static_cast<double>(Forward.X), static_cast<double>(Forward.Y), 0.0), FVector(static_cast<double>(Side.X), static_cast<double>(Side.Y), 0.0)).Z));
+	AddInfo(FString::Printf(TEXT("lane from (%d, %d) toward (%d, %d), side (%d, %d)"), Shooter.X, Shooter.Y, Forward.X, Forward.Y, Side.X, Side.Y));
+	const FVector Muzzle = AimRifleFrom(Rifle, Grid, Shooter, LaneYaw);
+	const float FloorZ = Grid->GetCellCenter(Shooter.X, Shooter.Y).Z;
+	const FVector ForwardDir(static_cast<double>(Forward.X), static_cast<double>(Forward.Y), 0.0);
+
+	// One case: a still robot Distance uu along the lane, the shot AngleDeg off it; returns the assisted turn, OutChosen the robot or null.
+	auto RunCase = [&](const TCHAR* Name, float Distance, float AngleDeg, const ARREnemy*& OutChosen) -> float
+	{
+		OutChosen = nullptr;
+		const FVector RobotFloor(Muzzle.X + ForwardDir.X * Distance, Muzzle.Y + ForwardDir.Y * Distance, FloorZ);
+		ARRChaser* Robot = SpawnStillChaser(*this, TestWorld, RobotFloor);
+		if (!Robot)
+		{
+			return 0.f;
+		}
+		const float ShotYaw = LaneYaw + SideSign * AngleDeg;
+		AimRifleFrom(Rifle, Grid, Shooter, ShotYaw);
+		const float Assisted = AssistedYaw(Rifle, ShotYaw, OutChosen);
+		const float Turn = FMath::Abs(FMath::FindDeltaAngleDegrees(ShotYaw, Assisted));
+		AddInfo(FString::Printf(TEXT("%s: robot %.0f uu, shot %.2f deg off, cone there %.2f deg -> %s, turn %.2f deg"), Name, Distance, AngleDeg,
+			Rifle->GetAimAssistDegAt(Distance), OutChosen == Robot ? TEXT("chosen") : TEXT("not chosen"), Turn));
+		if (OutChosen != nullptr && OutChosen != Robot)
+		{
+			AddError(FString::Printf(TEXT("%s: another robot chosen"), Name));
+		}
+		Robot->Destroy();
+		return Turn;
+	};
+
+	// Hit reach of a chaser (its hit capsule plus the shot radius), from a probe spawned and removed at once.
+	float HitReach = 0.f;
+	if (ARRChaser* Probe = SpawnStillChaser(*this, TestWorld, FVector(Muzzle.X + ForwardDir.X * NearDistance, Muzzle.Y + ForwardDir.Y * NearDistance, FloorZ)))
+	{
+		HitReach = Probe->GetHitCapsule()->GetScaledCapsuleRadius() + ARRProjectile::GetDefaultCollisionRadius(Rifle->GetProjectileClass());
+		Probe->Destroy();
+	}
+	if (!TestTrue(TEXT("chaser hit reach read"), HitReach > 0.f))
+	{
+		return false;
+	}
+	const ARREnemy* Chosen = nullptr;
+
+	// Near robot (at the near distance): a shot a quarter of the way from the near to the far angle off it misses it and is
+	// not turned (the near angle bounds it); the same shot with the robot far, where the cone is wider, is turned onto it.
+	const float BetweenDeg = FMath::Max(NearDeg + 0.25f * (FarDeg - NearDeg), FMath::RadiansToDegrees(FMath::Atan((HitReach + 5.f) / NearDistance)));
+	const float FarDistance = NearDistance + (BetweenDeg + 0.25f - NearDeg) / (FarDeg - NearDeg) * (Range - NearDistance);
+	if (!TestTrue(FString::Printf(TEXT("between angle %.2f deg below the far angle, far case at %.0f uu within the range"), BetweenDeg, FarDistance),
+		BetweenDeg + 0.25f < FarDeg && FarDistance < Range - 100.f))
+	{
+		return false;
+	}
+	RunCase(TEXT("A2 near robot beyond the near angle"), NearDistance, BetweenDeg, Chosen);
+	TestNull(TEXT("A2 near robot beyond the near angle: not chosen"), Chosen);
+
+	const float FarTurn = RunCase(TEXT("A2 far robot at the same angle"), FarDistance, BetweenDeg, Chosen);
+	TestNotNull(TEXT("A2 far robot at the same angle: chosen"), Chosen);
+	TestTrue(TEXT("A2 far robot: turned beyond the near angle, within its cone"), FarTurn > NearDeg && FarTurn <= Rifle->GetAimAssistDegAt(FarDistance) + 0.01f);
+
+	RunCase(TEXT("A2 far robot beyond its cone"), FarDistance, Rifle->GetAimAssistDegAt(FarDistance) + 0.3f, Chosen);
+	TestNull(TEXT("A2 far robot beyond its cone: not chosen"), Chosen);
+
+	// Robot near the range: turned up to the far angle.
+	const float EdgeDistance = Range - 100.f;
+	const float EdgeAngle = Rifle->GetAimAssistDegAt(EdgeDistance) - 0.2f;
+	const float EdgeTurn = RunCase(TEXT("A2 robot near the range"), EdgeDistance, EdgeAngle, Chosen);
+	TestNotNull(TEXT("A2 robot near the range: chosen"), Chosen);
+	TestTrue(TEXT("A2 robot near the range: turned close to the far angle, not beyond"), EdgeTurn > FarDeg - 0.5f && EdgeTurn <= FarDeg + 0.01f);
+
+	// A1: AimAssistDeg 0 still turns the assist off, at any distance.
+	FWeaponAccess::AimAssistDegOf(Rifle) = 0.f;
+	RunCase(TEXT("A1 assist off, far robot"), FarDistance, BetweenDeg, Chosen);
+	TestNull(TEXT("A1 assist off: not chosen"), Chosen);
+	FWeaponAccess::AimAssistDegOf(Rifle) = NearDeg;
 	return true;
 }
 

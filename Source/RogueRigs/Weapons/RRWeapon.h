@@ -183,15 +183,27 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Weapon|Stats")
 	float GetSpreadDeg() const { return SpreadDeg; }
 
-	/** Light aim assist: largest yaw turn in degrees toward a robot (CSV constant AimAssistDeg; 0 = no assist). */
+	/** Light aim assist: largest yaw turn in degrees toward a near robot (CSV constant AimAssistDeg; 0 = no assist). */
 	UFUNCTION(BlueprintPure, Category = "Weapon|Stats")
 	float GetAimAssistDeg() const { return AimAssistDeg; }
+
+	/** Aim assist turn in degrees for a robot at Range (CSV constant AimAssistFarDeg, task-587). */
+	UFUNCTION(BlueprintPure, Category = "Weapon|Stats")
+	float GetAimAssistFarDeg() const { return AimAssistFarDeg; }
+
+	/** Distance in uu from the Muzzle up to which the aim assist turn stays AimAssistDeg (CSV constant AimAssistNearDistance, task-587). */
+	UFUNCTION(BlueprintPure, Category = "Weapon|Stats")
+	float GetAimAssistNearDistance() const { return AimAssistNearDistance; }
+
+	/** Largest aim assist turn in degrees toward a robot Distance uu (2D) from the Muzzle (RRAimAssist::FAssistAngle::MaxDegAt; 0 = off). */
+	UFUNCTION(BlueprintPure, Category = "Weapon|Stats")
+	float GetAimAssistDegAt(float Distance) const;
 
 	/**
 	 * Light aim assist (task-463, RRAimAssist): rotation of a shot fired with Placement along ShotRotation. Unchanged when
 	 * AimAssistDeg <= 0, when the straight shot (real capsule, up to Range) meets a living robot or a barrel first, or when no robot
-	 * qualifies; else the flat rotation straight at the current position of the living robot within Range and within AimAssistDeg
-	 * of the shot that needs the smallest turn and whose turned shot meets a robot first (no rock block or barrel in the way).
+	 * qualifies; else the flat rotation straight at the current position of the living robot within Range and within
+	 * GetAimAssistDegAt(its distance from the Muzzle) of the shot that needs the smallest turn and whose turned shot meets a robot first (no rock block or barrel in the way).
 	 * OutTarget (optional) receives that robot, null when unchanged.
 	 */
 	FRotator GetAimAssistedRotation(const FRRShotPlacement& Placement, const FRotator& ShotRotation, const ARREnemy** OutTarget = nullptr) const;
@@ -414,9 +426,17 @@ protected:
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Weapon|Stats")
 	float SpreadDeg = 0.f;
 
-	/** Light aim assist, largest yaw turn in degrees, copied from the CSV column AimAssistDeg at acquisition (0 = none; task-463). */
+	/** Light aim assist, largest yaw turn in degrees near, copied from the CSV column AimAssistDeg at acquisition (0 = none; task-463). */
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Weapon|Stats")
 	float AimAssistDeg = 0.f;
+
+	/** Aim assist turn in degrees at Range, copied from the CSV column AimAssistFarDeg at acquisition (task-587). */
+	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Weapon|Stats")
+	float AimAssistFarDeg = 0.f;
+
+	/** Distance in uu where the aim assist turn starts growing, copied from the CSV column AimAssistNearDistance at acquisition (task-587). */
+	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Weapon|Stats")
+	float AimAssistNearDistance = 0.f;
 
 	/** UI name, copied from the CSV column DisplayName at acquisition. */
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Weapon|Stats")
