@@ -1,9 +1,9 @@
 ---
 id: task-585-split-visual-from-behaviour
 description: "Global task: a request mixing a look to find with new or changed behaviour is planned as two globals, visuel and comportement."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Séparer la partie visuelle de la partie comportement en tâches globales distinctes
 
@@ -15,10 +15,14 @@ status: in-progress
 - family: comportement
 - confirmed_by_owner: yes (2026-11-22, "Q1 120k, le reste par défaut (Q1: trop lourd = contexte du dernier tour au-dessus de 120k tokens, complexe = défaut; Q2, Q3, Q4: défauts)")
 - milestone: M2
-- next_step: task-585-01-planner-rules-split
+- next_step: none
 - started: 2026-11-22T03:51:24Z
 - waiting_for: none
-- result: open
+- executor_tokens: input 14, cache write 40380, cache read 220687, output 4471
+- executor_usage: runs 1, turns 7, context start 17k peak 51k, resumes 0, 1 min, units 0.09 M, USD 0.34
+- planning_tokens: none (no planner run attributed)
+- planning_usage: none
+- result: Done. Done. Split written in request-families (new section Visual and behaviour split, gros morceau row: no split by size, visual part still split off; how both combine), orchestration-protocol step 1, agent-planner (visual_behaviour_split, family per global), orchestrator-lessons Splitting, task-spec family field; task.md step 0 and CLAUDE.md: relay states one family, planner writes the family per global (task.md 'steps 1 to 6' updated to 1 to 7 after task-584 renumbering). Q3 order: comportement first on current mesh or placeholder, visuel first only when behaviour depends on the new asset. task-508 untouched; lint clean (pre-existing warnings only); task-576/577/578 untouched.
 
 ## Questions
 Decided 2026-11-22 (owner "Q1 120k, le reste par défaut (Q1: trop lourd = contexte du dernier tour au-dessus de 120k tokens, complexe = défaut; Q2, Q3, Q4: défauts)"): every default below is accepted; values provisional, owner 2026-11-22.
@@ -28,5 +32,5 @@ Decided 2026-11-22 (owner "Q1 120k, le reste par défaut (Q1: trop lourd = conte
 1. task-585-01-planner-rules-split (vault/reference/tasks/task-585-split-visual-from-behaviour/task-585-01-planner-rules-split.md) — executor: write the visual/behaviour split in the planning rule nodes and Claude files
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-585-01-planner-rules-split]] — step 1, executor.
