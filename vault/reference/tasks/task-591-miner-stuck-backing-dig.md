@@ -27,7 +27,7 @@ status: done
 - executor_usage: runs 1, turns 60, context start 17k peak 155k, resumes 3, 12 min, units 0.97 M, USD 2.63
 - planning_tokens: input 8, cache write 36377, cache read 229172, output 5998
 - planning_usage: a9b9c13b "Plan aim assist and run feedback" 1/5 (tasks 587, 588, 589, 590, 591), units 0.10 M, USD 0.35
-- result: Done. sys-drone-dig RequestArcDig entry: dig whatever the aim, dig side rule (IsPushingIntoRock, push ends a hack, StartHack refused while it lasts, contact without push keeps the hack), cause and test Dig.PushIntoRockAnyAim. Lint clean.
+- result: Done. Cause (video 2:21-2:24): the miner was in the console hack zone; the drone stayed on the hack (RequestArcDig refused in Hack) so backing into rock never dug it. Fix ae5b80c4: a push into rock (any aim) ends the hack and digs; contact without push keeps the hack. Test Dig.PushIntoRockAnyAim; Dig 20/20, Console 6/6; -game capture task591-backdig2 shows the miner backing through rock during a hack. Doc sys-drone-dig.
 
 ## Questions
 Decided 2026-11-22 (owner "Owner answers 2026-11-22 (relayed, verbatim). On Q2: "Q2 : En vrai si je tire à droite du robot ça devrait toucher le coté droit du robot ( ex si c'est le coté droit, il faudrait détecter qu'on voulait viser ce robot et savoir quelle partie et la plus proche, une fois une que tu as le point, le point de visée = point trouver + 10*vector normalisé de la direction du centre par rapport au point, comme ça on touche le bord un peu enfoncé vers le centre )". Then: "le reste par défaut" (Q1, Q3, Q4, Q5 at their defaults)."): every default below is accepted; values provisional, owner 2026-11-22.
