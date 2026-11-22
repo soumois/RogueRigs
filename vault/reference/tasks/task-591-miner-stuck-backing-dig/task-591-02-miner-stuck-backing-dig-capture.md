@@ -3,7 +3,7 @@ id: task-591-02-miner-stuck-backing-dig-capture
 description: "Capture: One -game run of the miner backing into rock while aiming away"
 parent: task-591-miner-stuck-backing-dig
 kind: task
-status: todo
+status: in-progress
 ---
 # Miner backing into rock gets it dug, never stuck: capture
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-22T05:30:38Z
 - waiting_for: none
 - result: open
 
