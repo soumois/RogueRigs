@@ -21,6 +21,8 @@ Write the request as a goal with observable acceptance checks. If a sentence can
 
 One logically separate point of the request = one global task (task-NNN). A play-test message with ten points gives up to ten global tasks, never one task with ten parts (owner 2026-10-06).
 
+A point holding both a look to find (proposals, art or Meshy mesh, import) and new or changed behaviour (system or code) gives two globals, `family: visuel` and `family: comportement`, behaviour first unless it depends on the new asset ([[request-families]] "Visual and behaviour split", owner 2026-11-22). A gros morceau is otherwise not split ([[task-508-workflow-back-to-old]]).
+
 ## 2. GDD check
 Descend to the gdd nodes the request touches. Report to the owner, before any work:
 - conflicts between the request and the GDD;
@@ -61,3 +63,4 @@ Status and defaults file: [[task-spec]].
 - [[verification-levels]] — the level set at step 3 and shown at step 4.
 - [[request-families]] — entry routing that sends a request here or past the Planner.
 - [[task-501-visual-preview-gate]] — owner decision behind the preview gate of step 3.
+- [[task-585-split-visual-from-behaviour]] — owner decision behind the visual and behaviour split of step 1.

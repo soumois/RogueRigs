@@ -16,7 +16,7 @@ module.exports = { edits: [{ file, old, new }], globals: [{
 }] };
 ```
 
-- `family`: `comportement`, `visuel` or `gros`, the family the relay stated ([[request-families]]), written `- family:` on the global; `open` when omitted. `reglage` is written only by `task-reglage.js`.
+- `family`: `comportement`, `visuel` or `gros`, the family the relay stated, or per global when the Planner splits a visual part from a behaviour part ([[request-families]]), written `- family:` on the global; `open` when omitted. `reglage` is written only by `task-reglage.js`.
 - `level`: `light`, `standard` or `exploratory` ([[verification-levels]]), written as `verification_level` on the global; any other value or none is refused.
 - `request`: the owner's words verbatim. `acceptance`: one string, never a list (A1 ...; A2 ...). `gdd_check`: nodes read, conflicts, `open` values and decisions, no copied prose. `edits`: the gdd edits the defaults imply, exact text.
 - Subtask optional fields, only when they say something the Executor cannot decide: `goal` (default `line`), `expected_output`, `editor_state`, `token_ceiling`, `depends_on` (default the previous subtask), `milestone`.
