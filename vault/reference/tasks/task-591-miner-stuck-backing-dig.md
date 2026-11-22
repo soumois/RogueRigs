@@ -3,7 +3,7 @@ id: task-591-miner-stuck-backing-dig
 description: "Global task: a miner walking backward into rock while aiming away gets the drone to dig it and is never stuck."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Miner backing into rock gets it dug, never stuck
 
@@ -21,7 +21,7 @@ status: todo
 - confirmed_by_owner: yes (2026-11-22, "Owner answers 2026-11-22 (relayed, verbatim). On Q2: "Q2 : En vrai si je tire à droite du robot ça devrait toucher le coté droit du robot ( ex si c'est le coté droit, il faudrait détecter qu'on voulait viser ce robot et savoir quelle partie et la plus proche, une fois une que tu as le point, le point de visée = point trouver + 10*vector normalisé de la direction du centre par rapport au point, comme ça on touche le bord un peu enfoncé vers le centre )". Then: "le reste par défaut" (Q1, Q3, Q4, Q5 at their defaults).")
 - milestone: M2
 - next_step: task-591-01-miner-stuck-backing-dig-fix
-- started: open
+- started: 2026-11-22T05:23:37Z
 - waiting_for: none
 - result: open
 

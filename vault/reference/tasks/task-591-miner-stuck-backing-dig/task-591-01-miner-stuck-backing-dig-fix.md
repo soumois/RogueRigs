@@ -3,7 +3,7 @@ id: task-591-01-miner-stuck-backing-dig-fix
 description: "Cpp: Watch the video at 2:21-2:24, reproduce in a test, make backing into rock dig it per Q5"
 parent: task-591-miner-stuck-backing-dig
 kind: task
-status: todo
+status: in-progress
 ---
 # Miner backing into rock gets it dug, never stuck: cpp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-22T05:23:37Z
 - waiting_for: none
 - result: open
 
