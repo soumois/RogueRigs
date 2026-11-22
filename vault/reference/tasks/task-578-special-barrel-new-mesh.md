@@ -18,8 +18,8 @@ status: done
 - next_step: none
 - started: 2026-11-21T17:13:47Z
 - waiting_for: none
-- executor_tokens: input 430, cache write 865535, cache read 43439316, output 151227
-- executor_usage: runs 1, turns 202, context start 17k peak 381k, resumes 8, 886 min, units 6.18 M, USD 16.04
+- executor_tokens: input 436, cache write 868527, cache read 44584506, output 153851
+- executor_usage: runs 1, turns 205, context start 17k peak 384k, resumes 8, 887 min, units 6.31 M, USD 16.34
 - planning_tokens: input 7, cache write 18874, cache read 155568, output 7714
 - planning_usage: ab66ba74 "Plan secondary objectives rework" 1/3 (tasks 577, 578, 579), units 0.08 M, USD 0.28
 - result: A1 four non-barrel proposals, owner picked C (cell pack); A2 his Meshy mesh, corrected per his four points, replaces the special barrel in game; A3 seen next to a normal barrel at the game camera, x2 since 06 (Saved/Captures/t578_06scan/c1_compare.png); A4 rules unchanged (one barrel cell, health 20, 1.5 s fuse, danger circle, blink, 16 per level, 6 to destroy, counter; tests and captures); A5 C1..C3 seen (Saved/Captures/t578_04/, t578_06/). Owner follow-ups, provisional: lamp on its own slot blinking orange; crate x2 with collision and shadow; since 07 every special barrel on walkable open floor with its overhang and FreeCells 2 rings of floor, none in or against rock (0 on 4 layouts and 24 generated levels; Saved/Captures/t578_07scan/contact_sheet.png). GDD objective-variants not updated (white beacon, size, open-floor placement replacing walls and rock masses): to the planner. Budget overrun: about 200 turns / 6 M units against 90 / 1.5 M (standard): proposals with two provider refusals, four resumes (pick, Meshy mesh, x2, placement), mesh corrections, C++ mesh swap, scale and placement rewrite, 10 -game runs.

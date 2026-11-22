@@ -18,8 +18,8 @@ status: done
 - next_step: none
 - started: 2026-11-21T16:44:14Z
 - waiting_for: none
-- executor_tokens: input 490, cache write 1225985, cache read 59285435, output 185506
-- executor_usage: runs 2, turns 241, context start 16k peak 444k, resumes 3, 904 min, units 8.39 M, USD 21.70
+- executor_tokens: input 500, cache write 1228876, cache read 61511561, output 188680
+- executor_usage: runs 2, turns 246, context start 16k peak 447k, resumes 3, 904 min, units 8.63 M, USD 22.22
 - planning_tokens: input 7, cache write 18874, cache read 155568, output 7714
 - planning_usage: ab66ba74 "Plan secondary objectives rework" 1/3 (tasks 577, 578, 579), units 0.08 M, USD 0.28
 - result: A1-A7 pass. A1 150 health (SecondaryObjectives.csv Health), rifle shots and explosions (row Damage) lower it, destroyed at 0, no kamikaze or drone dig (tests BlackBox 3/3, -game). A2 white flash, green impact sparks, damage numbers, red health bar from the first hit (Saved/Captures/t577_06). A3 breaks into teal pieces without exploding, BLACK BOXES +1 at once, magenta chip (8 XP) as reward. A4 open floor with FreeCells 3 rings all around, 12+ cells from the spawn, 8 per level on 24 generated levels and 4 layouts, 3 to destroy; owner 'au moins 2 dalles' kept at 3 cells (decision recorded, provisional). A5 four proposals, owner picked A. A6 owner Meshy pod (SM_BlackBoxPod, 130 cm, 2 x 2) in game: top lamp front fixed from the nozzle side, lamp lens and cap blink white (MI_ObjectiveBeacon), data slots blink magenta (defaults while the owner was away, provisional). A7 C1-C4 seen (owner sheet Saved/Captures/t577_06/owner_sheet.png). Unverified in -game: a barrel or kamikaze blast on a box (tests only). Budget overrun: standard 90 turns / 1.5 M, run well over (about 280 turns): new damage path, world health bar widget, new placement, 6 image runs, Meshy cleanup with two fixes, import, 7 captures, docs, plus an earlier interrupted run.

@@ -18,8 +18,8 @@ status: done
 - next_step: none
 - started: 2026-11-21T01:24:30Z
 - waiting_for: none
-- executor_tokens: input 250, cache write 381203, cache read 15615279, output 96350
-- executor_usage: runs 2, turns 121, context start 16k peak 236k, resumes 3, 34 min, units 2.52 M, USD 6.96
+- executor_tokens: input 262, cache write 385670, cache read 16649731, output 100648
+- executor_usage: runs 2, turns 127, context start 16k peak 236k, resumes 3, 34 min, units 2.65 M, USD 7.27
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
 - result: A1-A2 in subtask 01. A3: RogueRigs.Weapons.PointBlank cursor cases on the chaser and the heavy, contact to 100 uu, 8 bearings including below the miner on screen, body centre, sides and legs: 768/768 hits each (were 131/192 and 120/192); cursor on bare floor aims at the floor point. A4: WeaponStats.csv BurstRifle AimAssistDeg 8 (turn and cone), AimAssist test bound updated only, Q4 kept. A5: RogueRigs.Weapons 17/17, Turret plus PlaceTurretInputKillsRobot 8/8. A6: -game frames Saved/Captures/task576-pointblank2/owner_sheet.png: hits on a chaser in contact and a heavy below the miner, flash at the rifle; the laser line is not visible while the cursor is on a robot in contact (cut at the robot, Q7). Commits f574afc2, 03750f47, 577507d7. Budget overrun: 121 turns, 2.52 M units over the standard 90 / 1.5 M, subtask 01 run counted plus the in-game heavy body defect and its fix.
