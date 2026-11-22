@@ -591,3 +591,4 @@ Archive: it exceeds the index size limits of [[_authoring]] on purpose (owner, 2
 - [[task-581-weapon-offer-upgrade-blue-min]] — In an offer holding a new-weapon card, every upgrade card is at least blue and its rarity is drawn with luck +7, so weapon versus upgrade is a real choice. Status done.
 - [[task-582-gdd-secondary-objectives-catchup]] — GDD update only: objective-variants and color-code brought in line with the built black box and special barrel rules and looks, rare ore colour. Status done.
 - [[task-583-oui-retire-retirer-minerai]] — Réglage (no planner): Oui, retire-le — retirer le minerai rare (RareOre) du tirage des objectifs secondaires en attendant les ... Status done.
+- [[task-584-fresh-executor-after-owner-wait]] — after an owner wait, a new executor resumes the same global from the vault when the task is complex or its context heavy. Status done.

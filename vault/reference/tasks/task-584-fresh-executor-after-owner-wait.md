@@ -1,9 +1,9 @@
 ---
 id: task-584-fresh-executor-after-owner-wait
 description: "Global task: after an owner wait, a new executor resumes the same global from the vault when the task is complex or its context heavy."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Exécuteur neuf après une attente de l'owner (tâche complexe ou contexte trop lourd)
 
@@ -15,10 +15,14 @@ status: in-progress
 - family: comportement
 - confirmed_by_owner: yes (2026-11-22, "Q1 120k, le reste par défaut (Q1: trop lourd = contexte du dernier tour au-dessus de 120k tokens, complexe = défaut; Q2, Q3, Q4: défauts)")
 - milestone: M2
-- next_step: task-584-01-relay-rule-context-command
+- next_step: none
 - started: 2026-11-22T03:48:39Z
 - waiting_for: none
-- result: open
+- executor_tokens: input 46, cache write 81572, cache read 1290140, output 12820
+- executor_usage: runs 1, turns 23, context start 16k peak 82k, resumes 0, 2 min, units 0.30 M, USD 0.92
+- planning_tokens: none (no planner run attributed)
+- planning_usage: none
+- result: Done. Done, commit 0a0f68ec. A1 rule written alike in execution-protocol 5.8, agent-executor (invoked_by, owner_wait), .claude/commands/task.md new step 6, CLAUDE.md Claude-specific, .claude/agents/executor.md step 9: after an owner wait, fresh executor on the same global when complex (family gros or level exploratory) or last-turn context over 120k, else resume; old executor never resumed once a fresh one is launched (provisional, owner 2026-11-22). A2 new vault/scripts/agent-context.js <agent-id> [<global-id>] (transcript, snapshot fallback; thresholds in cost-rates.json freshExecutor). Run on ae0fcb25 with task-577: 'ae0fcb25724a9e808 executor "task-577 black box executor": last turn 447k tokens, peak 447k, 207 turns (transcript) / task-577-black-box-shootable: family gros, level standard / fresh executor (context 447k > 120k; complex: gros/standard)'. A3 owner_wait writes 2-3 sentences of state in the waiting subtask result (task-status.js result=); task-start.js resets a wait-answers global and the brief carries that result. A4 execution-protocol 5.9 and agent-executor budget reworded: no mid-run handover, 120k read only by the relay at an owner wait, not the task-508 handover (no HANDOVER line, task-next.js unchanged). A5 lint clean (pre-existing warnings only), committed by path, task-576/577/578 untouched.
 
 ## Questions
 Decided 2026-11-22 (owner "Q1 120k, le reste par défaut (Q1: trop lourd = contexte du dernier tour au-dessus de 120k tokens, complexe = défaut; Q2, Q3, Q4: défauts)"): Q1 decided as its owner answer says (too heavy = over 120k tokens, not the 200k default; complex = default), Q2 default accepted; values provisional, owner 2026-11-22. Owner words verbatim: "Q1 120k, le reste par défaut"; the parenthesis is the relay's reading.
@@ -29,5 +33,5 @@ Decided 2026-11-22 (owner "Q1 120k, le reste par défaut (Q1: trop lourd = conte
 1. task-584-01-relay-rule-context-command (vault/reference/tasks/task-584-fresh-executor-after-owner-wait/task-584-01-relay-rule-context-command.md) — executor: write the fresh-executor-after-owner-wait rule in the rule nodes and Claude files, with the relay's one-command context reading
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-584-01-relay-rule-context-command]] — step 1, executor.
