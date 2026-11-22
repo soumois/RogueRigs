@@ -12,7 +12,7 @@ status: todo
 - depends_on: task-588-01-aim-laser-raw-aim-fix
 - inputs: aim-indicator (vault/reference/gdd/art-audio/aim-indicator.md)
 - expected_output: see done_when
-- done_when: C1 cursor beside a far robot: laser on the cursor, a shot deflected toward the robot; C2 cursor over a close robot: laser passes under the cursor, no snap, the robot is hit; C3 cursor moved across a robot over a few frames: laser direction continuous; frames sent to the owner, unverified points said.
+- done_when: C1 cursor to the right of a robot (close, then far): laser on the cursor, the shot deflected to the robot hits its right side, impact just inside the edge, not its centre; C2 cursor over a close robot: laser passes under the cursor, no snap, the robot is hit; C3 cursor moved across a robot over a few frames: laser direction continuous; frames sent to the owner, unverified points said.
 - editor_state: decided by the Executor
 - token_ceiling: open
 - model: open

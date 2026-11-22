@@ -12,7 +12,7 @@ status: todo
 - depends_on: none
 - inputs: C:/Users/soumo/Videos/2026-11-22 04-57-39.mp4, miner (vault/reference/gdd/player/miner.md), aim-indicator (vault/reference/gdd/art-audio/aim-indicator.md), sys-aim-indicator (vault/reference/tech/systems/combat/sys-aim-indicator.md), sys-weapons (vault/reference/tech/systems/combat/sys-weapons.md), task-576-point-blank-robot-hits (vault/reference/tasks/task-576-point-blank-robot-hits.md)
 - expected_output: see done_when
-- done_when: A1 to A4 pass; RogueRigs.Weapons tests green, the point-blank cursor test unchanged.
+- done_when: A1 to A4 pass; RogueRigs.Weapons tests green, the point-blank cursor test still 768/768.
 - editor_state: decided by the Executor
 - token_ceiling: open
 - model: open
