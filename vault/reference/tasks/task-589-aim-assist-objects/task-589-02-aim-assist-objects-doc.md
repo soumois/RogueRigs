@@ -3,7 +3,7 @@ id: task-589-02-aim-assist-objects-doc
 description: "Doc: Weapon system doc lists the aim assist targets"
 parent: task-589-aim-assist-objects
 kind: task
-status: todo
+status: in-progress
 ---
 # Aim assist also targets barrels, special barrels and black boxes: doc
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-22T05:12:30Z
 - waiting_for: none
 - result: open
 
