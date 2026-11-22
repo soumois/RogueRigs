@@ -3,7 +3,7 @@ id: task-591-03-miner-stuck-backing-dig-doc
 description: "Doc: Drone dig doc states the dig side rule"
 parent: task-591-miner-stuck-backing-dig
 kind: task
-status: todo
+status: in-progress
 ---
 # Miner backing into rock gets it dug, never stuck: doc
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-22T05:35:19Z
 - waiting_for: none
 - result: open
 

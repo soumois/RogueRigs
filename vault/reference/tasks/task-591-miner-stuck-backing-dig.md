@@ -20,11 +20,11 @@ status: in-progress
 - family: comportement
 - confirmed_by_owner: yes (2026-11-22, "Owner answers 2026-11-22 (relayed, verbatim). On Q2: "Q2 : En vrai si je tire à droite du robot ça devrait toucher le coté droit du robot ( ex si c'est le coté droit, il faudrait détecter qu'on voulait viser ce robot et savoir quelle partie et la plus proche, une fois une que tu as le point, le point de visée = point trouver + 10*vector normalisé de la direction du centre par rapport au point, comme ça on touche le bord un peu enfoncé vers le centre )". Then: "le reste par défaut" (Q1, Q3, Q4, Q5 at their defaults).")
 - milestone: M2
-- next_step: task-591-02-miner-stuck-backing-dig-capture
+- next_step: task-591-03-miner-stuck-backing-dig-doc
 - started: 2026-11-22T05:23:37Z
 - waiting_for: none
-- executor_tokens: input 74, cache write 103204, cache read 2908318, output 20651
-- executor_usage: runs 1, turns 36, context start 17k peak 116k, resumes 2, 7 min, units 0.52 M, USD 1.51
+- executor_tokens: input 120, cache write 140076, cache read 5862752, output 33089
+- executor_usage: runs 1, turns 58, context start 17k peak 153k, resumes 3, 12 min, units 0.93 M, USD 2.54
 - planning_tokens: input 8, cache write 36377, cache read 229172, output 5998
 - planning_usage: a9b9c13b "Plan aim assist and run feedback" 1/5 (tasks 587, 588, 589, 590, 591), units 0.10 M, USD 0.35
 - result: open
