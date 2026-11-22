@@ -3,7 +3,7 @@ id: task-589-01-aim-assist-objects-targets
 description: "Cpp: Barrels, special barrels and black boxes become aim assist candidates per Q3, with tests"
 parent: task-589-aim-assist-objects
 kind: task
-status: todo
+status: in-progress
 ---
 # Aim assist also targets barrels, special barrels and black boxes: cpp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-22T04:56:15Z
 - waiting_for: none
 - result: open
 

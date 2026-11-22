@@ -3,7 +3,7 @@ id: task-589-aim-assist-objects
 description: "Global task: barrels and the shootable secondary objectives join the aim assist candidates, same angles, no priority."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Aim assist also targets barrels, special barrels and black boxes
 
@@ -21,7 +21,7 @@ status: todo
 - confirmed_by_owner: yes (2026-11-22, "Owner answers 2026-11-22 (relayed, verbatim). On Q2: "Q2 : En vrai si je tire à droite du robot ça devrait toucher le coté droit du robot ( ex si c'est le coté droit, il faudrait détecter qu'on voulait viser ce robot et savoir quelle partie et la plus proche, une fois une que tu as le point, le point de visée = point trouver + 10*vector normalisé de la direction du centre par rapport au point, comme ça on touche le bord un peu enfoncé vers le centre )". Then: "le reste par défaut" (Q1, Q3, Q4, Q5 at their defaults).")
 - milestone: M2
 - next_step: task-589-01-aim-assist-objects-targets
-- started: open
+- started: 2026-11-22T04:56:15Z
 - waiting_for: none
 - result: open
 
