@@ -59,6 +59,10 @@ protected:
 	UPROPERTY(BlueprintReadOnly, Category = "Upgrade Tile", meta = (BindWidgetOptional))
 	TObjectPtr<UWidget> SelectedFrame;
 
+	/** Maxed frame (visible when the upgrade is at its max level; look of task-594). */
+	UPROPERTY(BlueprintReadOnly, Category = "Upgrade Tile", meta = (BindWidgetOptional))
+	TObjectPtr<UWidget> MaxedFrame;
+
 	/** Owner screen. */
 	TWeakObjectPtr<URRUpgradesScreenWidget> Screen;
 

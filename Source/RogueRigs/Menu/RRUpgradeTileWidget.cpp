@@ -34,6 +34,10 @@ void URRUpgradeTileWidget::ShowUpgrade(URRUpgradesScreenWidget* InScreen, const 
 		NameText->SetText(Info.DisplayName);
 	}
 	LevelText->SetText(Info.LevelText);
+	if (MaxedFrame)
+	{
+		MaxedFrame->SetVisibility(Info.bMaxed ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Hidden);
+	}
 }
 
 void URRUpgradeTileWidget::SetSelected(bool bSelected)
