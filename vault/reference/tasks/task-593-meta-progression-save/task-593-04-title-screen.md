@@ -3,7 +3,7 @@ id: task-593-04-title-screen
 description: "Bp: Title screen at a launch outside the editor: menu background, "ROGUE RIGS", pulsing "Press any key to continue", any input opens the saves screen."
 parent: task-593-meta-progression-save
 kind: task
-status: todo
+status: in-progress
 ---
 # Meta-progression: 3 save slots, title and saves screens, Riftstone kept between runs, Upgrades screen: bp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-24T15:49:18Z
 - waiting_for: none
 - result: open
 
