@@ -49,7 +49,7 @@ Unrelated: task-579 (rare ore objective) waits for owner answers; the new ore is
 - executor_usage: runs 1, turns 225, context start 17k peak 569k, resumes 2, 77 min, units 9.23 M, USD 22.30
 - planning_tokens: input 16, cache write 49094, cache read 538097, output 16418
 - planning_usage: a15a2793 "Plan meta-progression and save" 1/2 (tasks 593, 594), units 0.20 M, USD 0.68
-- result: Done. New sys-save, sys-meta-upgrades, sys-riftstone (systems-core-index); sys-main-menu (start-up screens, flow, menu settings, rr.Menu.* and rr.Debug.SlateKey), sys-upgrades (meta cards), sys-automation-tests (Save, MetaUpgrades, Riftstone families), build-toolchain (Save/ folder) updated; bp nodes wbp-title, wbp-saves, wbp-save-card, wbp-delete-save, wbp-ui-trash-icon, wbp-upgrades, wbp-upgrade-tile linked from blueprints-ui-index (written at subtasks 04-08). gdd ore-economy and main-menu already match what was built (no edit). Lint clean. Budget overrun: see 04.
+- result: All 10 subtasks done; A1-A13 checked in -game (four-resolution sheets Saved/Captures/T593_Cap_<res>, run won T593_RunWon) and by RogueRigs.Save, MetaUpgrades, Riftstone tests. Not seen: real mouse clicks and a real trash hold (driven by rr.Menu.Saves / rr.Debug.SlateKey). Temporary look kept for task-594: text title, existing stat icons, amber-tinted ore icon for Riftstone, pale amber Riftstone material, drawn trash icon. Budget overrun (225 turns, 9.2 M units vs 90 / 1.5 M): gros task with 3 cpp systems, 8 new widgets and 4-resolution captures in one run.
 
 ## Questions
 Decided 2026-11-24 (owner "Ok, tout par défaut"): every default below is accepted; values provisional, owner 2026-11-24.
