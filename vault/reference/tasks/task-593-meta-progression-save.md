@@ -1,9 +1,9 @@
 ---
 id: task-593-meta-progression-save
 description: "Global task: 3 save slots, title and saves screens with hold-to-delete, Riftstone kept between runs (80 % lost run, x1.2 won), 12 meta upgrades."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Meta-progression: 3 save slots, title and saves screens, Riftstone kept between runs, Upgrades screen
 
@@ -42,14 +42,14 @@ Unrelated: task-579 (rare ore objective) waits for owner answers; the new ore is
 - family: gros
 - confirmed_by_owner: yes (2026-11-24, "Ok, tout par défaut")
 - milestone: M2
-- next_step: task-593-10-meta-progression-doc
+- next_step: none
 - started: 2026-11-24T15:15:49Z
 - waiting_for: none
-- executor_tokens: input 442, cache write 552118, cache read 69182543, output 231326
-- executor_usage: runs 1, turns 218, context start 17k peak 552k, resumes 2, 75 min, units 8.77 M, USD 21.23
+- executor_tokens: input 456, cache write 569170, cache read 73106648, output 241590
+- executor_usage: runs 1, turns 225, context start 17k peak 569k, resumes 2, 77 min, units 9.23 M, USD 22.30
 - planning_tokens: input 16, cache write 49094, cache read 538097, output 16418
 - planning_usage: a15a2793 "Plan meta-progression and save" 1/2 (tasks 593, 594), units 0.20 M, USD 0.68
-- result: open
+- result: Done. New sys-save, sys-meta-upgrades, sys-riftstone (systems-core-index); sys-main-menu (start-up screens, flow, menu settings, rr.Menu.* and rr.Debug.SlateKey), sys-upgrades (meta cards), sys-automation-tests (Save, MetaUpgrades, Riftstone families), build-toolchain (Save/ folder) updated; bp nodes wbp-title, wbp-saves, wbp-save-card, wbp-delete-save, wbp-ui-trash-icon, wbp-upgrades, wbp-upgrade-tile linked from blueprints-ui-index (written at subtasks 04-08). gdd ore-economy and main-menu already match what was built (no edit). Lint clean. Budget overrun: see 04.
 
 ## Questions
 Decided 2026-11-24 (owner "Ok, tout par défaut"): every default below is accepted; values provisional, owner 2026-11-24.
@@ -83,7 +83,7 @@ Decided 2026-11-24 (owner "Ok, tout par défaut"): every default below is accept
 10. task-593-10-meta-progression-doc (vault/reference/tasks/task-593-meta-progression-save/task-593-10-meta-progression-doc.md) — doc: Document the save system, meta upgrades, Riftstone rules and the new widgets.
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-593-01-save-slots-core]] — step 1, cpp.
 - [[task-593-02-meta-upgrades-core]] — step 2, cpp.
 - [[task-593-03-riftstone-ore-and-rules]] — step 3, cpp.
