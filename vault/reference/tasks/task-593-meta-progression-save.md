@@ -3,11 +3,11 @@ id: task-593-meta-progression-save
 description: "Global task: 3 save slots, title and saves screens with hold-to-delete, Riftstone kept between runs (80 % lost run, x1.2 won), 12 meta upgrades."
 parent: tasks-to-do-index
 kind: task
-status: wait-answers
+status: todo
 ---
 # Meta-progression: 3 save slots, title and saves screens, Riftstone kept between runs, Upgrades screen
 
-- request: Owner 2026-11-24, verbatim: "Il faudrait maintenant faire l'évolution entre les différentes run et donc aussi une sauvegarde.
+- request: Owner 2026-11-24, verbatim: "Il faudrait maintenant faire l'évolution entre les différentes run et donc aussi une sauvegarde. Owner answer 2026-11-24 (relayed by the main session, verbatim): "Ok, tout par défaut" = the plan and the defaults of Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10, Q11, Q12, Q13, Q14, Q15, Q16 accepted.
 Pour le main menu, il faudra lorsqu'on lance le jeu arrivé sur un avec le titre du jeu, un bel écran de fond et juste un texte "Appuyez sur n'importe Quelle touche pour continuer" ( mais en anglais ), tu peux voir un exemple sur l'image 1 ( ne t'occupe du coin en haut à droite ) . Puis tu arrives sur un écran qui floute l'ancien écran et vient se poser par dessus avec 3 bloc de sauvegardes, tu peux voir un exemple sur l'image 2 et tu peux même voir que je maintiens le bouton pour supprimer la sauvegarde du milieu ( le bouton est train de remplir une barre ). Lorsque je veux supprimer une sauvegarde ( aprés avoir maintenu le bouton , j'ai l'écran de l'image 3. Pour l'écran qui affiche les sauvegardes, il faut que tu adaptes les informations ( dernières sauvegarde, temps de jeu, nombre run lancé ). Aussi, si un slot n'a pas de sauvegarde, il faut un bouton ( peut être quelque chose comme "Create Save" ou autre chose ) et pas un bloc avec des données vides.
 
 Une fois la sauvegarde selectionnée, on arriverait au main menu où il faudrait rajouter l'écran "Amélioration" ( mais en anglais ) ou on aurait des améliorations possible. Voilà un exemple en image 4, sauf que nous on a pour l'instant qu'une seule ressource et pas de possibilité d'acheter. ( donc retire les catégories et le marchés ). Pour donner un exemple, les améliorations coutent 2/5/10/15/20 ( augmentation de 5 à chaque fois ).
@@ -40,15 +40,15 @@ Scope: milestones end at M3 (2026-11-09 submission); meta-progression was on the
 Unrelated: task-579 (rare ore objective) waits for owner answers; the new ore is kept distinct from its emerald rare ore (Q6).
 - verification_level: standard
 - family: gros
-- confirmed_by_owner: no (plan and questions handed back 2026-11-24)
+- confirmed_by_owner: yes (2026-11-24, "Ok, tout par défaut")
 - milestone: M2
 - next_step: task-593-01-save-slots-core
 - started: open
-- waiting_for: Owner answers to Q1 to Q16 (split, upgrade list, costs, Riftstone, rules, screens, scope, captures, look).
+- waiting_for: none
 - result: open
 
 ## Questions
-Asked 2026-11-24, each with a default; open until the owner answers.
+Decided 2026-11-24 (owner "Ok, tout par défaut"): every default below is accepted; values provisional, owner 2026-11-24.
 - Q1 Two globals: task-593 comportement (save system, new ore, rules, upgrades, all screens working, built in the current house style: existing menu background, text title "ROGUE RIGS", cream plates, temporary upgrade icons) then task-594 visuel (game logo, mockups and final look of the 4 screens, 12 upgrade icons, new ore look), started after 593. Default: yes, this split and order.
 - Q2 Upgrade list: nothing missing among the existing stats; magazine size and piercing (weapon stats of the level-up cards) are not in your list. "Radius" = pickup radius (XP, ore, heal pickups); "Critique +1%" = +1 crit chance point; "Dégats critique +2%" = +2 % crit damage. Default: the 12 upgrades exactly as you listed, magazine and piercing not added, these readings.
 - Q3 "Minerai mauve de base (+3)" = the run starts with 3 Duskite (the violet run ore) per upgrade level, 45 at level 15. Default: yes.

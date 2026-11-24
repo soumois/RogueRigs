@@ -3,11 +3,11 @@ id: task-594-meta-progression-look
 description: "Global task: visual pass after task-593: logo, look of title, saves, modal and upgrades screens, 12 upgrade icons, Riftstone colour, after one mockup round."
 parent: tasks-to-do-index
 kind: task
-status: wait-answers
+status: todo
 ---
 # Meta-progression look: game logo, title, saves, modal and upgrades screen look, upgrade icons, Riftstone look
 
-- request: Owner 2026-11-24, verbatim: "Il faudrait maintenant faire l'évolution entre les différentes run et donc aussi une sauvegarde.
+- request: Owner 2026-11-24, verbatim: "Il faudrait maintenant faire l'évolution entre les différentes run et donc aussi une sauvegarde. Owner answer 2026-11-24 (relayed by the main session, verbatim): "Ok, tout par défaut" = the plan and the defaults of Q1 accepted.
 Pour le main menu, il faudra lorsqu'on lance le jeu arrivé sur un avec le titre du jeu, un bel écran de fond et juste un texte "Appuyez sur n'importe Quelle touche pour continuer" ( mais en anglais ), tu peux voir un exemple sur l'image 1 ( ne t'occupe du coin en haut à droite ) . Puis tu arrives sur un écran qui floute l'ancien écran et vient se poser par dessus avec 3 bloc de sauvegardes, tu peux voir un exemple sur l'image 2 et tu peux même voir que je maintiens le bouton pour supprimer la sauvegarde du milieu ( le bouton est train de remplir une barre ). Lorsque je veux supprimer une sauvegarde ( aprés avoir maintenu le bouton , j'ai l'écran de l'image 3. Pour l'écran qui affiche les sauvegardes, il faut que tu adaptes les informations ( dernières sauvegarde, temps de jeu, nombre run lancé ). Aussi, si un slot n'a pas de sauvegarde, il faut un bouton ( peut être quelque chose comme "Create Save" ou autre chose ) et pas un bloc avec des données vides.
 
 Une fois la sauvegarde selectionnée, on arriverait au main menu où il faudrait rajouter l'écran "Amélioration" ( mais en anglais ) ou on aurait des améliorations possible. Voilà un exemple en image 4, sauf que nous on a pour l'instant qu'une seule ressource et pas de possibilité d'acheter. ( donc retire les catégories et le marchés ). Pour donner un exemple, les améliorations coutent 2/5/10/15/20 ( augmentation de 5 à chaque fois ).
@@ -35,15 +35,15 @@ Owner reference images (DRG Survivor screenshots, layout references only, all te
 - gdd_check: Same check and questions as task-593 (Q1, Q16 concern this global). Nodes read for the look: color-code (colours taken: Duskite violet, rare ore emerald, XP cyan, big XP magenta, heal red, level-up gold), death-screen and pause-menu (house style and Kie.ai mockup process), main-menu (no game logo yet).
 - verification_level: standard
 - family: visuel
-- confirmed_by_owner: no (plan and questions handed back 2026-11-24)
+- confirmed_by_owner: yes (2026-11-24, "Ok, tout par défaut")
 - milestone: M2
 - next_step: task-594-01-look-preview
 - started: open
-- waiting_for: Owner answers to Q1 and Q16 of task-593; then starts after task-593 is done.
+- waiting_for: none
 - result: open
 
 ## Questions
-Asked 2026-11-24, each with a default; open until the owner answers.
+Decided 2026-11-24 (owner "Ok, tout par défaut"): every default below is accepted; values provisional, owner 2026-11-24.
 - Q1 and Q16: see task-593. Default: as written there.
 
 ## Subtasks

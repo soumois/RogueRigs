@@ -8,7 +8,7 @@ kind: note
 
 ## Game design
 - Weapon tags (light, medium, projectile, area…) with tag-targeted upgrades, from DRGS: out of the prototype scope with only 3 weapons (owner 2026-10-05).
-- Meta-progression shop spending ore ([[ore-economy]]).
+- Meta-progression shop: taken into scope 2026-11-24 (owner), paid in Riftstone, [[task-593-meta-progression-save]] ([[ore-economy]]).
 - Per-weapon-type upgrades (laser, physical projectile, light weapon…).
 - Grenades, with limited charges.
 - Glowing weak point on the heavy robot's back (rewards manual aim).
