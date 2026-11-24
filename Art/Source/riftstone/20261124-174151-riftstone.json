@@ -1,0 +1,27 @@
+{
+  "run_id": "20261124-174151-riftstone",
+  "asset": "riftstone",
+  "model": "gpt-image-2-image-to-image",
+  "aspect_ratio": "16:9",
+  "resolution": "1K",
+  "variants": 1,
+  "prompt_file": "Art/Source/riftstone/prompts/01-proposal-a-sapphire.txt",
+  "prompt": "Keep this exact image (Image 1, a frame of the game): same camera, same arena, same lilac rock tops with their orange rim, same violet Duskite crystal clusters, same miner and drone, same HUD with the same layout and the same texts.\n\nOnly change the colour of the Riftstone, the other ore of the game: the crystal cluster growing right beside the miner, now pale yellow-amber, becomes deep saturated sapphire royal blue, with a soft blue glow of the same hue and a lighter royal blue centre, same shape, same size, same place. In the HUD at the top left, the small crystal icon next to the number 7 takes the same sapphire royal blue. Everything else stays exactly the same, including the violet Duskite crystals and the violet Duskite icon next to the 0.\n\nDominant colour of the Riftstone: sapphire royal blue. No cyan, no turquoise, no teal, no white-cyan core, no violet, no red, no pink.",
+  "refs": [
+    "Saved/Captures/T593_Cap_1920x1080/c7_00.png"
+  ],
+  "tasks": [
+    {
+      "task_id": "c6d79508df17cd60760e51ac8c1ee700",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_000000009c88822f8e751d0a235f0739.png"
+      ]
+    }
+  ],
+  "files": [
+    "Art/Source/riftstone/20261124-174151-riftstone-1.png"
+  ]
+}
