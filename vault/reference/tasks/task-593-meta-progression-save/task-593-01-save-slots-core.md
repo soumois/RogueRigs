@@ -3,7 +3,7 @@ id: task-593-01-save-slots-core
 description: "Cpp: Save system: 3 slots per Windows user with create, load, delete, the slot data and the save moments of ore-economy Meta-progression."
 parent: task-593-meta-progression-save
 kind: task
-status: todo
+status: in-progress
 ---
 # Meta-progression: 3 save slots, title and saves screens, Riftstone kept between runs, Upgrades screen: cpp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-24T15:15:49Z
 - waiting_for: none
 - result: open
 

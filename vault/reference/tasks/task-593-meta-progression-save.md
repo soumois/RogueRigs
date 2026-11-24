@@ -3,7 +3,7 @@ id: task-593-meta-progression-save
 description: "Global task: 3 save slots, title and saves screens with hold-to-delete, Riftstone kept between runs (80 % lost run, x1.2 won), 12 meta upgrades."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Meta-progression: 3 save slots, title and saves screens, Riftstone kept between runs, Upgrades screen
 
@@ -43,7 +43,7 @@ Unrelated: task-579 (rare ore objective) waits for owner answers; the new ore is
 - confirmed_by_owner: yes (2026-11-24, "Ok, tout par défaut")
 - milestone: M2
 - next_step: task-593-01-save-slots-core
-- started: open
+- started: 2026-11-24T15:15:49Z
 - waiting_for: none
 - result: open
 
