@@ -149,7 +149,7 @@ public:
 	FRROnMetaUpgradesChangedSignature OnMetaUpgradesChanged;
 
 	/** Uses Save instead of the game instance's save subsystem (tests on a bare game instance). */
-	void SetSaveOverride(URRSaveSubsystem* Save) { SaveOverride = Save; }
+	void SetSaveOverride(URRSaveSubsystem* Save);
 
 protected:
 	/** Save subsystem of the same game instance (or the override). */

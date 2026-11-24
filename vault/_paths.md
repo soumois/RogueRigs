@@ -487,6 +487,7 @@ video-itchio-trailer-v2  reference/communication/video/video-itchio-trailer-v2.m
 video-vertical-social-v1  reference/communication/video/video-vertical-social-v1.md
 visual-style  reference/gdd/art-audio/visual-style.md
 wbp-alert-objectives  reference/tech/blueprints/ui/wbp-alert-objectives.md
+wbp-delete-save  reference/tech/blueprints/ui/wbp-delete-save.md
 wbp-elite-health-bar  reference/tech/blueprints/ui/wbp-elite-health-bar.md
 wbp-health-status  reference/tech/blueprints/ui/wbp-health-status.md
 wbp-hud  reference/tech/blueprints/ui/wbp-hud.md
@@ -498,12 +499,16 @@ wbp-options  reference/tech/blueprints/ui/wbp-options.md
 wbp-ore-counter  reference/tech/blueprints/ui/wbp-ore-counter.md
 wbp-pause-menu  reference/tech/blueprints/ui/wbp-pause-menu.md
 wbp-run-lost  reference/tech/blueprints/ui/wbp-run-lost.md
+wbp-save-card  reference/tech/blueprints/ui/wbp-save-card.md
+wbp-saves  reference/tech/blueprints/ui/wbp-saves.md
 wbp-secondary-objective  reference/tech/blueprints/ui/wbp-secondary-objective.md
 wbp-shop-card  reference/tech/blueprints/ui/wbp-shop-card.md
 wbp-shop-screen  reference/tech/blueprints/ui/wbp-shop-screen.md
 wbp-shop-screen-indicator  reference/tech/blueprints/ui/wbp-shop-screen-indicator.md
 wbp-subtitles  reference/tech/blueprints/ui/wbp-subtitles.md
+wbp-title  reference/tech/blueprints/ui/wbp-title.md
 wbp-ui-bolted-bar  reference/tech/blueprints/ui/wbp-ui-bolted-bar.md
+wbp-ui-trash-icon  reference/tech/blueprints/ui/wbp-ui-trash-icon.md
 wbp-upgrade-choice  reference/tech/blueprints/ui/wbp-upgrade-choice.md
 wbp-weapons  reference/tech/blueprints/ui/wbp-weapons.md
 wbp-xp-status  reference/tech/blueprints/ui/wbp-xp-status.md

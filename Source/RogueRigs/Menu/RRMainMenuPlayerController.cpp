@@ -6,6 +6,9 @@
 #include "Engine/World.h"
 #include "Menu/RRMainMenuGameMode.h"
 #include "Menu/RRMainMenuWidget.h"
+#include "Menu/RRMenuSettings.h"
+#include "Menu/RRTitleScreenWidget.h"
+#include "Save/RRSaveSubsystem.h"
 #include "Player/RRInputModes.h"
 #include "RogueRigs.h"
 #include "Run/RRRunTransitionSubsystem.h"
@@ -32,13 +35,41 @@ void ARRMainMenuPlayerController::BeginPlay()
 		Transition->OnLoadingStarted.AddUniqueDynamic(this, &ARRMainMenuPlayerController::HandleLoadingStarted);
 	}
 
-	if (ARRMainMenuGameMode* GameMode = GetWorld() ? GetWorld()->GetAuthGameMode<ARRMainMenuGameMode>() : nullptr)
+	// A slot already loaded (back from a run) opens the menu; otherwise the title screen, then the saves screen.
+	const URRSaveSubsystem* Save = URRSaveSubsystem::Get(this);
+	if ((Save && Save->HasActiveSlot()) || !ShowTitleScreen())
 	{
-		MainMenuWidget = GameMode->CreateMainMenuWidget(this);
+		ShowMainMenu();
 	}
-
-	RRInputModes::SetUIOnly(*this, MainMenuWidget);
 	SetShowMouseCursor(true);
+}
+
+bool ARRMainMenuPlayerController::ShowTitleScreen()
+{
+	const URRMenuSettings* Settings = GetDefault<URRMenuSettings>();
+	UClass* Class = Settings->TitleScreenWidgetClass.LoadSynchronous();
+	URRTitleScreenWidget* Title = Class ? CreateWidget<URRTitleScreenWidget>(this, Class) : nullptr;
+	if (!Title)
+	{
+		UE_LOG(LogRogueRigs, Warning, TEXT("%s: no title screen (class %s does not load); main menu at once."), *GetName(), *Settings->TitleScreenWidgetClass.ToString());
+		return false;
+	}
+	Title->AddToViewport(Settings->TitleZOrder);
+	RRInputModes::SetUIOnly(*this, Title);
+	UE_LOG(LogRogueRigs, Log, TEXT("title screen shown (%s)."), *Title->GetClass()->GetName());
+	return true;
+}
+
+void ARRMainMenuPlayerController::ShowMainMenu()
+{
+	if (!MainMenuWidget)
+	{
+		if (ARRMainMenuGameMode* GameMode = GetWorld() ? GetWorld()->GetAuthGameMode<ARRMainMenuGameMode>() : nullptr)
+		{
+			MainMenuWidget = GameMode->CreateMainMenuWidget(this);
+		}
+	}
+	RRInputModes::SetUIOnly(*this, MainMenuWidget);
 }
 
 void ARRMainMenuPlayerController::EndPlay(const EEndPlayReason::Type EndPlayReason)

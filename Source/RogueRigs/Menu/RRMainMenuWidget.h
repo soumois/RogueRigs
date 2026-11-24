@@ -41,6 +41,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Menu")
 	bool OpenOptions();
 
+	/** Upgrades button: opens the Upgrades screen over this menu (URRUpgradesScreenWidget::OpenUpgrades). False when refused. */
+	UFUNCTION(BlueprintCallable, Category = "Menu")
+	bool OpenUpgrades();
+
 	/**
 	 * Shared New Run action (widget button and rr.Menu.NewRun): URRRunTransitionSubsystem::StartNewRun on
 	 * URRRunSettings::NewRunMapName (ResetRun, loading phase for level 1 with the loading screen, paint wait, OpenLevel; the arena
@@ -64,6 +68,14 @@ protected:
 	/** OptionsButton click. */
 	UFUNCTION()
 	void HandleOptionsClicked();
+
+	/** Optional Upgrades button (name UpgradesButton, task-593-07): opens the Upgrades screen over this menu. */
+	UPROPERTY(BlueprintReadOnly, Category = "Menu", meta = (BindWidgetOptional))
+	TObjectPtr<UButton> UpgradesButton;
+
+	/** UpgradesButton click. */
+	UFUNCTION()
+	void HandleUpgradesClicked();
 
 	/** True once StartNewRun requested the travel: guards against a double press. */
 	bool bNewRunRequested = false;

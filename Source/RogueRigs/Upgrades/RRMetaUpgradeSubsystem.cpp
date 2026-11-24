@@ -29,6 +29,11 @@ const UDataTable* URRMetaUpgradeSubsystem::GetTable()
 	return FRRBaseStatsLoader::GetCachedTable(MetaUpgradesPath, FRRMetaUpgradeRow::StaticStruct());
 }
 
+void URRMetaUpgradeSubsystem::SetSaveOverride(URRSaveSubsystem* Save)
+{
+	SaveOverride = Save;
+}
+
 URRSaveSubsystem* URRMetaUpgradeSubsystem::GetSave() const
 {
 	if (URRSaveSubsystem* Override = SaveOverride.Get())

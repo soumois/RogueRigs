@@ -13,6 +13,7 @@
 #include "Run/RRRunTransitionSubsystem.h"
 #include "Components/Button.h"
 #include "UI/RROptionsWidget.h"
+#include "Menu/RRUpgradesScreenWidget.h"
 
 void URRMainMenuWidget::NativeOnInitialized()
 {
@@ -25,7 +26,22 @@ void URRMainMenuWidget::NativeOnInitialized()
 		OptionsButton->SetIsEnabled(IsOptionsAvailable());
 		OptionsButton->OnClicked.AddUniqueDynamic(this, &URRMainMenuWidget::HandleOptionsClicked);
 	}
-	URRButtonHoverSubsystem::AttachNamed(this, {TEXT("NewRunButton"), TEXT("OptionsButton"), TEXT("ExitButton")});
+	// Upgrades screen since task-593-07.
+	if (UpgradesButton)
+	{
+		UpgradesButton->OnClicked.AddUniqueDynamic(this, &URRMainMenuWidget::HandleUpgradesClicked);
+	}
+	URRButtonHoverSubsystem::AttachNamed(this, {TEXT("NewRunButton"), TEXT("UpgradesButton"), TEXT("OptionsButton"), TEXT("ExitButton")});
+}
+
+bool URRMainMenuWidget::OpenUpgrades()
+{
+	return URRUpgradesScreenWidget::OpenUpgrades(this) != nullptr;
+}
+
+void URRMainMenuWidget::HandleUpgradesClicked()
+{
+	OpenUpgrades();
 }
 
 bool URRMainMenuWidget::StartNewRun()

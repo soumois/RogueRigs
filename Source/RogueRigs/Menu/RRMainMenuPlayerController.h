@@ -31,6 +31,12 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Menu")
 	URRLoadingScreenWidget* GetLoadingScreenWidget() const { return LoadingScreenWidget; }
 
+	/** Creates the main menu widget (once) and focuses it: at BeginPlay with a slot loaded, or after the saves screen loaded one. */
+	void ShowMainMenu();
+
+	/** Main menu widget (null before ShowMainMenu). */
+	URRMainMenuWidget* GetMainMenuWidget() const { return MainMenuWidget; }
+
 protected:
 	/** Local player only: creates the menu widget through the game mode, sets the UI-only input mode, binds the loading start. */
 	virtual void BeginPlay() override;
@@ -41,6 +47,12 @@ protected:
 	/** OnLoadingStarted callback (New Run): loading screen over the menu, menu input off. */
 	UFUNCTION()
 	void HandleLoadingStarted(int32 LevelIndex, const FString& LayoutName);
+
+	/**
+	 * Title screen first (task-593-04, main-menu gdd): when no save slot is loaded (first arrival in the menu map of the session) and
+	 * URRMenuSettings::TitleScreenWidgetClass loads, the title screen is shown instead of the menu. Returns true when shown.
+	 */
+	bool ShowTitleScreen();
 
 	/** Menu widget created at BeginPlay. */
 	UPROPERTY(Transient)

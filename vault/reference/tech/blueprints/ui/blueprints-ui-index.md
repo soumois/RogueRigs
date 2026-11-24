@@ -32,6 +32,11 @@ WBP_HUD and its eight panels plus the HUD refactor audit.
 - [[wbp-options]] — WBP_Options, the options screen: tabs Sound, Graphics, Gameplay, keep-or-revert dialog, anchors table.
 - [[wbp-pause-menu]] — WBP_PauseMenu, the pause screen: miner stats, weapon blocks, Resume and Exit, anchors table.
 - [[wbp-ui-bolted-bar]] — WBP_UI_BoltedBarV/H, shared divider bars with a round bolt on each end for the framed screens, and their textures.
+- [[wbp-title]] — WBP_Title, the title screen at start-up: background, ROGUE RIGS, pulsing press-any-key prompt.
+- [[wbp-saves]] — WBP_Saves, the saves screen over the blurred title with three slot cards.
+- [[wbp-save-card]] — WBP_SaveCard, one save slot card: values and hold-to-delete trash, or Create Save.
+- [[wbp-delete-save]] — WBP_DeleteSave, the delete save confirmation modal.
+- [[wbp-ui-trash-icon]] — WBP_UI_TrashIcon, temporary trash can icon of the saves screens.
 - [[wbp-run-lost]] — WBP_RunLost, the run-lost screen after a death or a missed shuttle: recap, Retry, Main Menu, appearance, anchors table.
 
 ## Relations
