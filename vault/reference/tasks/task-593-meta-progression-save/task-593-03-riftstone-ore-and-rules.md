@@ -3,7 +3,7 @@ id: task-593-03-riftstone-ore-and-rules
 description: "Cpp: Riftstone deposits in levels, pickup into a run stock, credited to the slot at run end: 80 % lost run, x1.2 won run."
 parent: task-593-meta-progression-save
 kind: task
-status: todo
+status: in-progress
 ---
 # Meta-progression: 3 save slots, title and saves screens, Riftstone kept between runs, Upgrades screen: cpp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-24T15:31:44Z
 - waiting_for: none
 - result: open
 

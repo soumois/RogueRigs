@@ -1486,18 +1486,19 @@ kind: note
 | [[task-591-02-miner-stuck-backing-dig-capture]] | opus | 3 | 0k | 0k | 0k | 0k | 0.00 | 0 | 0 |
 | [[task-591-03-miner-stuck-backing-dig-doc]] | opus | 1 | 0k | 0k | 0k | 0k | 0.00 | 0 | 0 |
 | [[task-593-01-save-slots-core]] | opus | 1 | 0k | 0k | 0k | 0k | 0.00 | 0 | 0 |
+| [[task-593-02-meta-upgrades-core]] | opus | 1 | 0k | 24k | 67k | 4k | 0.06 | 5 | 0 |
 
 ## Totals
 Rebuilt by `record-cost.js` at each closing; do not edit. USD is the API list price of each model (`prices` in `vault/scripts/cost-rates.json`, the API equivalent on a subscription); units are the legacy input-token equivalents that `token_ceiling` and the executor budgets are written in. Subtask rows are rounded to k; the lines below them come from the usage snapshot (exact).
 
 | Scope | USD | Units (M) | Input | Cache write | Cache read | Output |
 |---|---|---|---|---|---|---|
-| All subtask rows above (workers) | 397.96 | 389.60 | 0k | 92.30 M | 1897.03 M | 16917k |
+| All subtask rows above (workers) | 398.18 | 389.66 | 0k | 92.33 M | 1897.10 M | 16921k |
 | model mixed | — | 9.51 | 0k | 3.29 M | 29.11 M | 497k |
 | model none | — | 0.00 | 0k | 0.00 M | 0.00 M | 0k |
-| model opus | — | 211.67 | 0k | 47.63 M | 1050.72 M | 9416k |
+| model opus | — | 211.73 | 0k | 47.65 M | 1050.79 M | 9420k |
 | model sonnet | — | 168.42 | 0k | 41.39 M | 817.20 M | 7004k |
-| Executors and legacy orchestrators that ran a task (pilot) | 659.80 | 254.29 | 26k | 42.19 M | 1594.37 M | 8419k |
+| Executors and legacy orchestrators that ran a task (pilot) | 661.93 | 255.09 | 26k | 42.26 M | 1599.64 M | 8455k |
 | Planning runs (planners and legacy planning passes) | 182.37 | 54.99 | 6k | 16.62 M | 187.86 M | 3085k |
 | Agents without a subtask id (other) | 42.67 | 17.19 | 2k | 3.12 M | 104.59 M | 567k |
 | Main sessions (all of them, also chat outside tasks) | 1094.05 | 324.81 | 86k | 67.30 M | 1980.04 M | 8518k |
