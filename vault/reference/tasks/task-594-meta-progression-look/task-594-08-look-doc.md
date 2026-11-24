@@ -3,7 +3,7 @@ id: task-594-08-look-doc
 description: "Doc: Record the kept assets, the logo and the Riftstone colour."
 parent: task-594-meta-progression-look
 kind: task
-status: todo
+status: in-progress
 ---
 # Meta-progression look: game logo, title, saves, modal and upgrades screen look, upgrade icons, Riftstone look: doc
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-24T18:47:45Z
 - waiting_for: none
 - result: open
 
