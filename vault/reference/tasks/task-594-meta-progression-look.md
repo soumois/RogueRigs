@@ -1,9 +1,9 @@
 ---
 id: task-594-meta-progression-look
 description: "Global task: visual pass after task-593: logo, look of title, saves, modal and upgrades screens, 12 upgrade icons, Riftstone colour, after one mockup round."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Meta-progression look: game logo, title, saves, modal and upgrades screen look, upgrade icons, Riftstone look
 
@@ -37,14 +37,14 @@ Owner reference images (DRG Survivor screenshots, layout references only, all te
 - family: visuel
 - confirmed_by_owner: yes (2026-11-24, "Ok, tout par défaut")
 - milestone: M2
-- next_step: task-594-08-look-doc
+- next_step: none
 - started: 2026-11-24T17:07:07Z
 - waiting_for: none
-- executor_tokens: input 426, cache write 831033, cache read 34792126, output 126408
-- executor_usage: runs 2, turns 201, context start 17k peak 313k, resumes 9, 115 min, units 5.15 M, USD 13.64
+- executor_tokens: input 434, cache write 834088, cache read 36047310, output 128009
+- executor_usage: runs 2, turns 205, context start 17k peak 316k, resumes 9, 115 min, units 5.29 M, USD 13.94
 - planning_tokens: input 16, cache write 49094, cache read 538097, output 16418
 - planning_usage: a15a2793 "Plan meta-progression and save" 1/2 (tasks 593, 594), units 0.20 M, USD 0.68
-- result: open
+- result: Done. Asset list meta-progression-ui-assets (logo, frames, plates, 13 icons, sizes, margins, sources, cut script, credits), color-code Riftstone row, main-menu look line and logo; bp docs updated in subtasks 03 to 06 (wbp-title, wbp-saves, wbp-save-card, wbp-delete-save, wbp-ui-trash-icon removed, wbp-upgrades, wbp-upgrade-tile, wbp-ore-counter, sys-riftstone). Lint clean (4b1eb34d).
 
 ## Questions
 Decided 2026-11-24 (owner "Ok, tout par défaut"): every default below is accepted; values provisional, owner 2026-11-24.
@@ -61,7 +61,7 @@ Decided 2026-11-24 (owner "Ok, tout par défaut"): every default below is accept
 8. task-594-08-look-doc (vault/reference/tasks/task-594-meta-progression-look/task-594-08-look-doc.md) — doc: Record the kept assets, the logo and the Riftstone colour.
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-594-01-look-preview]] — step 1, art.
 - [[task-594-02-logo-and-ui-elements]] — step 2, art.
 - [[task-594-03-title-and-saves-look]] — step 3, bp.
