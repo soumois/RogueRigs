@@ -3,7 +3,7 @@ id: task-593-08-riftstone-hud-and-end-lines
 description: "Bp: Riftstone run stock on the HUD beside Duskite, and the kept or earned line on the run-lost and run-won screens."
 parent: task-593-meta-progression-save
 kind: task
-status: todo
+status: in-progress
 ---
 # Meta-progression: 3 save slots, title and saves screens, Riftstone kept between runs, Upgrades screen: bp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-24T16:16:30Z
 - waiting_for: none
 - result: open
 
