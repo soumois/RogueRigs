@@ -3,7 +3,7 @@ id: task-594-07-look-capture
 description: "Capture: Visual check against the validated mockups, sent to the owner."
 parent: task-594-meta-progression-look
 kind: task
-status: todo
+status: in-progress
 ---
 # Meta-progression look: game logo, title, saves, modal and upgrades screen look, upgrade icons, Riftstone look: capture
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-24T18:43:56Z
 - waiting_for: none
 - result: open
 
