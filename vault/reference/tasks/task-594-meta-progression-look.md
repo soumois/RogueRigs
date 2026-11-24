@@ -3,7 +3,7 @@ id: task-594-meta-progression-look
 description: "Global task: visual pass after task-593: logo, look of title, saves, modal and upgrades screens, 12 upgrade icons, Riftstone colour, after one mockup round."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Meta-progression look: game logo, title, saves, modal and upgrades screen look, upgrade icons, Riftstone look
 
@@ -38,7 +38,7 @@ Owner reference images (DRG Survivor screenshots, layout references only, all te
 - confirmed_by_owner: yes (2026-11-24, "Ok, tout par défaut")
 - milestone: M2
 - next_step: task-594-01-look-preview
-- started: open
+- started: 2026-11-24T16:33:24Z
 - waiting_for: none
 - result: open
 

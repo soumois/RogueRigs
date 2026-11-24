@@ -11,4 +11,4 @@ A global task moves to [[tasks-done-index]] when it is done or cancelled (`vault
 ## Relations
 - [[tasks-index]] — parent index.
 - [[task-579-rare-ore-dig-objective]] — Fourth secondary objective, something dug and picked up: rare ore veins the drone digs, shards the miner picks up, counted on the HUD; proposals and owner Meshy meshes. Status wait-answers.
-- [[task-594-meta-progression-look]] — Visual pass after task-593: a ROGUE RIGS logo, the final look of the title, saves, delete modal and upgrades screens, 12 upgrade icons and the Riftstone colour, from one mockup round and the owner go. Status todo.
+- [[task-594-meta-progression-look]] — Visual pass after task-593: a ROGUE RIGS logo, the final look of the title, saves, delete modal and upgrades screens, 12 upgrade icons and the Riftstone colour, from one mockup round and the owner go. Status in-progress.
