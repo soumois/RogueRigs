@@ -36,6 +36,7 @@ kind: doc
 - owner_agent: agent-bp
 - button_hover (task-485-03, ca37b1da): RetryButton and MainMenuButton attached in URRRunLostWidget::NativeOnInitialized (same runtime brush swap as [[wbp-pause-menu]]); SkipButton not attached; the appearance (button opacity) is unchanged. Asset unchanged. Verified: -game at the four resolutions (Saved/Captures/task485_a1080/rl_crop.png, task485_resA/sheet_rl.png, task485_rl1200). See [[sys-button-hover]]; values of [[ui-button-hover]] (scale 1.05, about +25 %, 0.1 s real time).
 
+- riftstone (task-593-08): `RiftstoneKeptText` (TextBlock, point (0.5,0.692), align (0.5,0.5), auto size, Roboto Bold 28, amber (1, 0.66, 0.16), outline 2) between the recap block and the buttons; C++ `URRRunLostWidget::ShowRunLost` writes "Riftstone kept: N (80 %)" from `FRRRunLostRecap::RiftstoneKept` before OnRunLostShown. Not in the entrance groups (it shows at once). Verified -game 1920 x 1080 after a death with 4 in stock: "Riftstone kept: 3 (80 %)" (`Saved/Captures/T593_Hud2/rc_00.png`).
 ## Relations
 - [[blueprints-ui-index]] — parent index.
 - [[sys-run-lost]] — the C++ base, recap and actions.

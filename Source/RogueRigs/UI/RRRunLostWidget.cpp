@@ -3,6 +3,8 @@
 #include "UI/RRRunLostWidget.h"
 
 #include "Components/Button.h"
+#include "Components/TextBlock.h"
+#include "Run/RRRunSettings.h"
 #include "GameFramework/PlayerController.h"
 #include "RogueRigs.h"
 #include "UI/RRButtonHover.h"
@@ -58,6 +60,12 @@ void URRRunLostWidget::ShowRunLost(const FRRRunLostRecap& InRecap)
 {
 	Recap = InRecap;
 	bAppearanceFinished = false;
+	// Riftstone kept by the lost run (task-593-08): "Riftstone kept: N (80 %)" in the text named RiftstoneKeptText.
+	if (UTextBlock* KeptText = Cast<UTextBlock>(GetWidgetFromName(TEXT("RiftstoneKeptText"))))
+	{
+		const int32 KeptPercent = FMath::RoundToInt32(GetDefault<URRRunSettings>()->RiftstoneKeptOnLoss * 100.0);
+		KeptText->SetText(FText::FromString(FString::Printf(TEXT("Riftstone kept: %d (%d %%)"), Recap.RiftstoneKept, KeptPercent)));
+	}
 	// The widget itself holds the focus during the appearance, so the first key reaches its OnPreviewKeyDown (skip).
 	SetFocus();
 	OnRunLostShown(Recap);

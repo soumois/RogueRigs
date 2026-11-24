@@ -582,6 +582,16 @@ protected:
 	UFUNCTION()
 	void HandleRunEnded(bool bSuccess);
 
+	/**
+	 * Run flow OnRiftstoneChanged callback (task-593-08): writes the run stock into the text named RiftstoneText of the HUD tree
+	 * (WBP_OreCounter), and shows its row.
+	 */
+	UFUNCTION()
+	void HandleRiftstoneChanged(int32 RiftstoneRunStock);
+
+	/** Run won: "Riftstone earned: N (+20 %)" into the text named EndRiftstoneText of the HUD tree (WBP_AlertObjectives). */
+	void ShowRiftstoneEarned();
+
 	/** Run-lost OnRunLost callback (task-484): a death shows the end screen state (bGameOver) now, after the death sequence. */
 	UFUNCTION()
 	void HandleRunLost(const FRRRunLostRecap& Recap);

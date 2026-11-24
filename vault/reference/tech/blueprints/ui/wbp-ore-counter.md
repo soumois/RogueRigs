@@ -20,6 +20,7 @@ kind: doc
 - owner_agent: agent-bp
 - verified: task-457-03: compiled with warnings as errors, saved; PIE `GrantOre 10` logged carried 10 with no script error (text value not read back); not seen on screen (Q26). Earlier: compiled with warnings as errors, saved. PIE (task-183-04, Slate snapshot, not an image): after `GrantOre 10` the OreText showed "10" with the icon at the expected position (layout scale 0.857 in the PIE window, positions matched the slot values times that scale). -game capture task-340-03: level 2 HUD counter 7 after 7 ore secured on level 1, 0 after `rr.Run.Restart` (contact sheet in `Saved/OreRunCarry/`, not committed). Not seen as a render: icon crispness and the keyed edges on screen; the text outline look.
 
+- riftstone (task-593-08): `RiftstoneIcon` (Image, T_Icon_Ore tinted (1, 0.66, 0.16), temporary Riftstone icon until task-594, offsets 500, 119, 44 x 44, align 0,0.5) and `RiftstoneText` (variable, Roboto Bold 32, white, outline 3, offsets 548, 119, align 0,0.5, auto size), right of the radar plate, left of the alert bar (x 660). Written by C++ `URRHUDWidget::HandleRiftstoneChanged` (run flow `OnRiftstoneChanged`, bind-time value read in BindToRunFlow), no graph change. Verified -game 1920 x 1080: 0, then 4 after a Riftstone deposit was broken (`Saved/Captures/T593_Hud2/contact_sheet.png`).
 ## Relations
 - [[blueprints-ui-index]] — parent index.
 - [[wbp-hud]] — places it as a child instance.
