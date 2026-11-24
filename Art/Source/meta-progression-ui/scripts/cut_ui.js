@@ -36,8 +36,8 @@ function quadrants(file) {
 const src = (run) => path.join(SRC, `${run}-1.png`);
 // Logo and plates keep their aspect; --naive on the logo keeps its violet crystal opaque (the difference key eats violet).
 prep(src(RUNS.logo), 'Logo', ['--keep-aspect', '--size', '1024', '--margin', '0.01', ...(RUNS.logoNaive ? ['--naive'] : [])]);
-prep(src(RUNS.panelFrame), 'PanelFrame', ['--keep-aspect', '--size', '1024', '--margin', '0']);
-prep(src(RUNS.tileFrame), 'TileFrame', ['--keep-aspect', '--size', '384', '--margin', '0']);
+prep(src(RUNS.panelFrame), 'PanelFrame', ['--keep-aspect', '--size', '512', '--margin', '0']);
+prep(src(RUNS.tileFrame), 'TileFrame', ['--keep-aspect', '--size', '232', '--margin', '0']);
 prep(src(RUNS.headerPlate), 'HeaderPlate', ['--keep-aspect', '--size', '640', '--margin', '0']);
 prep(src(RUNS.deletePlate), 'ButtonDelete', ['--keep-aspect', '--size', '640', '--margin', '0']);
 for (const [run, names] of RUNS.iconSheets) {

@@ -15,13 +15,14 @@ Sources and run logs in `Art/Source/meta-progression-ui/` (prompts in `prompts/`
 | Texture | Size | Use | 9-slice margins (L, T, R, B) |
 |---|---|---|---|
 | T_Meta_Logo | 1024 x 289 | ROGUE RIGS game logo, title screen | none |
-| T_Meta_PanelFrame | 753 x 1024 | save cards, delete modal, upgrades detail panel | 0.19, 0.13, 0.19, 0.13 |
-| T_Meta_TileFrame | 380 x 384 | upgrade tiles, trash button | 0.24 each |
+| T_Meta_PanelFrame | 377 x 512 | save cards, delete modal, upgrades detail panel | 0.19, 0.13, 0.19, 0.13 |
+| T_Meta_TileFrame | 229 x 232 | upgrade tiles, trash button | 0.24 each |
 | T_Meta_HeaderPlate | 640 x 119 | title plates (screen titles, slot numbers, modal and detail headers) | 0.08, 0, 0.08, 0 |
 | T_Meta_ButtonDelete | 640 x 126 | "Delete save data" plate, red ends as on the validated modal | 0.13, 0, 0.13, 0 |
 | T_Meta_Icon_* (12) | 256 x 256 | Luck, MaxHealth, Damage, ReloadSpeed, MiningSpeed, FireRate, PickupRadius, XPGain, CritChance, CritDamage, MoveSpeed, Trash | none |
 | T_Meta_Icon_Riftstone | 256 x 256 | Riftstone currency icon, sapphire (owner pick A) | none |
 
+- Frame textures are cut at the size their corners are drawn at: a Box brush on a plain texture takes its corner size from the texture (task-594-03, [[wbp-save-card]]).
 - Reused, not redrawn: the cream plate T_Shop_ButtonContinue (Create Save, Upgrade, Refund All, Cancel) and the Duskite icon T_Icon_Ore (Starting Duskite tile).
 - Critic (task-594-02): 9 pass, 0 fail (`Art/Source/meta-progression-ui/task-594-02-logo-and-ui-elements.review.json`); notes: the tile frame has teal plates mid-side (fine at near-square sizes), the red ends of the delete plate are a detail on a cream plate, the Reload Speed magazine reads close to a notepad.
 - Credits: 54 (9 images of 6).
