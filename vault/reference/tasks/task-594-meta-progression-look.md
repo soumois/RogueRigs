@@ -44,7 +44,7 @@ Owner reference images (DRG Survivor screenshots, layout references only, all te
 - executor_usage: runs 2, turns 205, context start 17k peak 316k, resumes 9, 115 min, units 5.29 M, USD 13.94
 - planning_tokens: input 16, cache write 49094, cache read 538097, output 16418
 - planning_usage: a15a2793 "Plan meta-progression and save" 1/2 (tasks 593, 594), units 0.20 M, USD 0.68
-- result: Done. Asset list meta-progression-ui-assets (logo, frames, plates, 13 icons, sizes, margins, sources, cut script, credits), color-code Riftstone row, main-menu look line and logo; bp docs updated in subtasks 03 to 06 (wbp-title, wbp-saves, wbp-save-card, wbp-delete-save, wbp-ui-trash-icon removed, wbp-upgrades, wbp-upgrade-tile, wbp-ore-counter, sys-riftstone). Lint clean (4b1eb34d).
+- result: Built after the owner go ("Go, Riftstone A"): ROGUE RIGS logo on the title screen (main menu title unchanged, not asked), saves screen, delete modal and upgrades screen in the validated mockup look, 12 kept upgrade icons plus trash and Riftstone icons, Riftstone sapphire on deposits, chunks and HUD icon, color-code row. A1-A5 met; checked -game at the four umg-layout resolutions; tests Riftstone and MetaUpgrade pass. Budget over standard (205 turns, 5.29 M units): preview round of the first executor plus this run's 9 generations, 4 screens rebuilt and an investigation of Box brushes on plain textures (corners sized from the texture), about 10 extra captures.
 
 ## Questions
 Decided 2026-11-24 (owner "Ok, tout par défaut"): every default below is accepted; values provisional, owner 2026-11-24.
