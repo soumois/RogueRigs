@@ -594,6 +594,40 @@ bool URRUpgradeComponent::GrantRewardCard(const FRRUpgradeCard& Card)
 	return true;
 }
 
+int32 URRUpgradeComponent::ApplyMetaCards(const TArray<FRRUpgradeCard>& Cards)
+{
+	if (bMetaApplied)
+	{
+		return 0;
+	}
+	bMetaApplied = true;
+	int32 Applied = 0;
+	for (const FRRUpgradeCard& Card : Cards)
+	{
+		if (Card.IsNewWeapon() || Card.Target == ERRUpgradeTarget::Weapon)
+		{
+			continue;
+		}
+		if (Card.Target == ERRUpgradeTarget::Player)
+		{
+			if (UAbilitySystemComponent* ASC = GetOwnerASC())
+			{
+				ApplyCardToASC(Card, *ASC);
+			}
+		}
+		else
+		{
+			for (ARRWeapon* Weapon : GetTargetableWeapons())
+			{
+				ApplyCardToASC(Card, *Weapon->GetAbilitySystemComponent());
+			}
+		}
+		MetaCards.Add(Card);
+		++Applied;
+	}
+	return Applied;
+}
+
 bool URRUpgradeComponent::ApplyNewWeapon(const FRRUpgradeCard& Card)
 {
 	ARRMiner* Miner = Cast<ARRMiner>(GetOwner());
@@ -629,6 +663,14 @@ void URRUpgradeComponent::ReplayGlobalUpgrades(ARRWeapon& Weapon)
 	if (ASC == nullptr)
 	{
 		return;
+	}
+	// Meta upgrade bonuses first (they hold since the run start), then the all-weapons picks in order.
+	for (const FRRUpgradeCard& Card : MetaCards)
+	{
+		if (Card.Target == ERRUpgradeTarget::AllWeapons)
+		{
+			ApplyCardToASC(Card, *ASC);
+		}
 	}
 	for (const FRRUpgradeCard& Card : PickedUpgrades)
 	{

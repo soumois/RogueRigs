@@ -1,0 +1,13 @@
+Name,Stat,Target,Operation,StepValue,MaxLevel,FirstLevelCost,CostStep,DisplayStep,DisplaySuffix,DisplayName,Description,Icon
+Luck,Luck,Player,AddBase,1,15,2,5,1,,"Luck","Better odds of rare upgrade cards.",
+MaxHealth,MaxHealth,Player,AddBase,10,15,2,5,10,,"Max Health","More health to start every run.",
+Damage,Damage,AllWeapons,MultiplyAdditive,0.02,15,2,5,2,%,"Damage","All weapons deal more damage.",
+ReloadSpeed,ReloadSpeed,AllWeapons,MultiplyAdditive,0.01,15,2,5,1,%,"Reload Speed","All weapons reload faster.",
+MiningSpeed,MiningSpeed,Player,MultiplyAdditive,0.01,15,2,5,1,%,"Mining Speed","The drone digs through rock faster.",
+FireRate,FireRate,AllWeapons,MultiplyAdditive,0.01,15,2,5,1,%,"Fire Rate","All weapons fire faster.",
+PickupRadius,PickupRadius,Player,MultiplyAdditive,0.02,15,2,5,2,%,"Pickup Radius","Collect XP, ore and heal pickups from further away.",
+XPGain,XPGain,Player,MultiplyAdditive,0.02,15,2,5,2,%,"XP Gain","Every XP pickup gives more XP.",
+CritChance,CritChance,AllWeapons,AddBase,0.01,15,2,5,1,%,"Critical Chance","All weapons land critical hits more often.",
+CritDamage,CritDamage,AllWeapons,AddBase,0.02,15,2,5,2,%,"Critical Damage","Critical hits deal more damage.",
+StartingDuskite,StartingDuskite,Player,AddBase,3,15,2,5,3,,"Starting Duskite","Start every run with Duskite in hand.",
+MoveSpeed,MoveSpeed,Player,MultiplyAdditive,0.01,15,2,5,1,%,"Move Speed","The miner moves faster.",

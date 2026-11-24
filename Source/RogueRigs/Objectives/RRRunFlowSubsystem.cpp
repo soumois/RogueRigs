@@ -1484,6 +1484,26 @@ bool URRRunFlowSubsystem::SpendOre(int32 Amount)
 	return true;
 }
 
+void URRRunFlowSubsystem::GrantStartingOre(int32 Amount)
+{
+	if (Amount <= 0)
+	{
+		return;
+	}
+	int32 Secured = 0;
+	if (URROreBankSubsystem* Bank = URROreBankSubsystem::Get(this))
+	{
+		Secured = Bank->AddSecuredOre(Amount);
+	}
+	else
+	{
+		LocalSecuredOre += Amount;
+		Secured = LocalSecuredOre;
+	}
+	UE_LOG(LogRogueRigs, Log, TEXT("URRRunFlowSubsystem: starting Duskite %d granted, secured %d."), Amount, Secured);
+	OnOreChanged.Broadcast(CarriedOre, Secured);
+}
+
 void URRRunFlowSubsystem::SecureCarriedOre()
 {
 	bCarriedOreClosed = true;

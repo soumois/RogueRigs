@@ -20,6 +20,7 @@
 #include "Run/RRLayoutProvider.h"
 #include "Run/RRRunSettings.h"
 #include "Save/RRSaveSubsystem.h"
+#include "Upgrades/RRMetaUpgradeSubsystem.h"
 #include "Upgrades/RRUpgradeComponent.h"
 #include "Weapons/RRWeapon.h"
 #include "World/RRWorld.h"
@@ -497,15 +498,26 @@ void URRRunSubsystem::HandleMinerBeginPlay(ARRMiner* Miner)
 	}
 	HandledWorld = World;
 
+	// Meta upgrades of the loaded save slot (task-593-02): every new miner of the run gets them before the snapshot replay, so
+	// weapons added by the replay get the global bonuses and the restored health fits the raised max health.
+	URRMetaUpgradeSubsystem* Meta = GetGameInstance() ? GetGameInstance()->GetSubsystem<URRMetaUpgradeSubsystem>() : nullptr;
 	if (!bRunInProgress)
 	{
 		const ARRArenaGrid* Grid = RRWorld::FindArenaGrid(World);
 		BeginRun(Grid ? Grid->GetLayoutName() : FString());
+		if (Meta)
+		{
+			Meta->ApplyToMiner(*Miner, /*bRunStart*/ true);
+		}
 		return;
 	}
 	if (bSnapshotPending && CaptureWorld.Get() != World)
 	{
 		bSnapshotPending = false;
+		if (Meta)
+		{
+			Meta->ApplyToMiner(*Miner, /*bRunStart*/ false);
+		}
 		ApplySnapshotToMiner(Miner, LastSnapshot);
 	}
 }

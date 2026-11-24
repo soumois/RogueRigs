@@ -494,6 +494,12 @@ public:
 	 */
 	bool SpendOre(int32 Amount);
 
+	/**
+	 * Starting Duskite of the meta upgrades (task-593-02): adds Amount (> 0) to the secured ore (held for the whole run, like
+	 * ore secured by an extraction) and broadcasts OnOreChanged. Called once at the run start by URRMetaUpgradeSubsystem.
+	 */
+	void GrantStartingOre(int32 Amount);
+
 	/** Called by ARRMiner at the end of its BeginPlay: becomes the run's miner when none is valid, then OnMinerRegistered. */
 	void RegisterMiner(ARRMiner* InMiner);
 

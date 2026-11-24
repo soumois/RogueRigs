@@ -90,7 +90,10 @@ FRRPauseMenuStats URRPauseMenuWidget::BuildStats(const ARRMiner* Miner)
 	// Global weapon bonuses (player-stats gdd): the sum of the all-weapons cards picked this run, level-ups and shop alike.
 	if (const URRUpgradeComponent* Upgrades = Miner ? Miner->GetUpgrades() : nullptr)
 	{
-		for (const FRRUpgradeCard& Card : Upgrades->GetPickedUpgrades())
+		// Meta upgrade bonuses of the save slot count like all-weapons cards (task-593-02).
+		TArray<FRRUpgradeCard> GlobalCards = Upgrades->GetMetaCards();
+		GlobalCards.Append(Upgrades->GetPickedUpgrades());
+		for (const FRRUpgradeCard& Card : GlobalCards)
 		{
 			if (Card.CardType != ERRUpgradeCardType::StatUpgrade || Card.Target != ERRUpgradeTarget::AllWeapons)
 			{

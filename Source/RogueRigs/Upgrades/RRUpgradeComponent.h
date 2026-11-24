@@ -124,6 +124,17 @@ public:
 	 */
 	bool GrantRewardCard(const FRRUpgradeCard& Card);
 
+	/**
+	 * Meta upgrade bonuses of the loaded save slot (ore-economy Meta-progression, task-593-02): applies each player or all-weapons
+	 * stat card like a level-up card of the same stat and keeps it in the meta list, which ReplayGlobalUpgrades also replays on
+	 * weapons acquired later. Not added to the picked list (the run snapshot does not replay it; each new miner gets it again).
+	 * Applied once per component: a second call returns 0. Returns the number of cards applied.
+	 */
+	int32 ApplyMetaCards(const TArray<FRRUpgradeCard>& Cards);
+
+	/** Meta upgrade cards applied to this miner (stat sheet). */
+	const TArray<FRRUpgradeCard>& GetMetaCards() const { return MetaCards; }
+
 	/** Upgrades applied this run, in order (replay, stat sheet, run log). */
 	UFUNCTION(BlueprintPure, Category = "Upgrades")
 	const TArray<FRRUpgradeCard>& GetPickedUpgrades() const { return PickedUpgrades; }
@@ -303,6 +314,13 @@ protected:
 	/** Upgrades applied this run, in order. */
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Upgrades")
 	TArray<FRRUpgradeCard> PickedUpgrades;
+
+	/** Meta upgrade cards applied by ApplyMetaCards (replayed on new weapons with the all-weapons picks). */
+	UPROPERTY(VisibleInstanceOnly, Category = "Upgrades")
+	TArray<FRRUpgradeCard> MetaCards;
+
+	/** True once ApplyMetaCards ran on this component. */
+	bool bMetaApplied = false;
 
 	/** Luck the current offer was drawn with (reused by Reroll). */
 	float OfferLuck = 0.f;
