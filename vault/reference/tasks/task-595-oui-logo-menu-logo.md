@@ -22,7 +22,7 @@ status: done
 - executor_usage: runs 1, turns 29, context start 17k peak 66k, resumes 0, 4 min, units 0.27 M, USD 0.80
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: Done. WBP_MainMenu: TitleText removed, LogoImage (T_Meta_Logo at 640 x 181, left, bottom padding 40) first in MenuColumn (c2412e02); docs wbp-main-menu, main-menu, meta-progression-ui-assets updated. A1 seen -game slot 2 at 1920 x 1080, before/after sheet Saved/Captures/T595_Menu/before_after.png, nothing clipped; A2 no new asset or system, existing texture; A3 lint clean. Not captured: other resolutions (light level).
+- result: T_Meta_Logo replaces the ROGUE RIGS text on the main menu (c2412e02); checked -game 1920 x 1080, sheet Saved/Captures/T595_Menu/before_after.png.
 
 ## Subtasks
 1. task-595-01-oui-logo-menu-logo (vault/reference/tasks/task-595-oui-logo-menu-logo/task-595-01-oui-logo-menu-logo.md) — executor: Apply the setting change of the request and check it at light size.
