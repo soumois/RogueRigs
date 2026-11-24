@@ -37,11 +37,11 @@ Owner reference images (DRG Survivor screenshots, layout references only, all te
 - family: visuel
 - confirmed_by_owner: yes (2026-11-24, "Ok, tout par défaut")
 - milestone: M2
-- next_step: task-594-04-delete-modal-look
+- next_step: task-594-05-upgrades-screen-look
 - started: 2026-11-24T17:07:07Z
 - waiting_for: none
-- executor_tokens: input 312, cache write 497755, cache read 21207917, output 96859
-- executor_usage: runs 2, turns 150, context start 17k peak 240k, resumes 1, 49 min, units 3.23 M, USD 8.67
+- executor_tokens: input 330, cache write 508854, cache read 23173017, output 103512
+- executor_usage: runs 2, turns 158, context start 17k peak 251k, resumes 2, 53 min, units 3.47 M, USD 9.25
 - planning_tokens: input 16, cache write 49094, cache read 538097, output 16418
 - planning_usage: a15a2793 "Plan meta-progression and save" 1/2 (tasks 593, 594), units 0.20 M, USD 0.68
 - result: open
