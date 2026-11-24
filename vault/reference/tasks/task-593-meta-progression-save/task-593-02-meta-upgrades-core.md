@@ -3,7 +3,7 @@ id: task-593-02-meta-upgrades-core
 description: "Cpp: The 12 meta upgrades: data table of steps, max levels and costs, buy and refund against the slot balance, bonuses applied at run start."
 parent: task-593-meta-progression-save
 kind: task
-status: todo
+status: in-progress
 ---
 # Meta-progression: 3 save slots, title and saves screens, Riftstone kept between runs, Upgrades screen: cpp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-24T15:23:51Z
 - waiting_for: none
 - result: open
 
