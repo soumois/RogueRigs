@@ -14,7 +14,7 @@ Sources and run logs in `Art/Source/meta-progression-ui/` (prompts in `prompts/`
 
 | Texture | Size | Use | 9-slice margins (L, T, R, B) |
 |---|---|---|---|
-| T_Meta_Logo | 1024 x 289 | ROGUE RIGS game logo, title screen | none |
+| T_Meta_Logo | 1024 x 289 | ROGUE RIGS game logo, title screen and main menu (task-595) | none |
 | T_Meta_PanelFrame | 377 x 512 | save cards, delete modal, upgrades detail panel | 0.19, 0.13, 0.19, 0.13 |
 | T_Meta_TileFrame | 229 x 232 | upgrade tiles, trash button | 0.24 each |
 | T_Meta_HeaderPlate | 640 x 119 | title plates (screen titles, slot numbers, modal and detail headers) | 0.08, 0, 0.08, 0 |

@@ -16,10 +16,9 @@ All values provisional, owner 2026-10-28 ("ok" to Q1 to Q11 of [[task-337-main-m
 - No text, no UI in the image.
 
 ## Layout
-- Full-screen image with a dark gradient behind a left column: title "ROGUE RIGS" (drawn by the widget, never in the image; the game logo of the title screen is not used here: the owner did not ask for it at the go of task-594), then the buttons "New Run", "Options", "Exit".
+- Full-screen image with a dark gradient behind a left column: the ROGUE RIGS game logo of the title screen ([[meta-progression-ui-assets]]; owner 2026-11-24, "Oui, logo au menu", [[task-595-oui-logo-menu-logo]]; drawn by the widget, never in the image; was the text "ROGUE RIGS"), then the buttons "New Run", "Options", "Exit".
 - Labels in English, exactly these words, hardcoded in the widget (not in screen_texts.json).
-- Title font and colours as [[wbp-loading]]: Roboto Bold, white with outline.
-- Buttons (provisional, owner 2026-11-06, [[task-487-main-menu-buttons-plate]]; were bare white text turning orange): the cream rusty plate of the run-lost and pause buttons, dark brown Roboto Bold label, all three the same size, stacked in the left column under the title; Options is active since task-510 ([[options-screen]], provisional, owner 2026-11-12). Mouse hover is the plate hover of [[ui-button-hover]]; keyboard focus shows no outline (owner 2026-11-13, UI batch, provisional; was a thin orange (1, 0.35, 0.1) outline around the plate): focus stays on New Run and Enter starts a run. Title, background image and left gradient unchanged.
+- Buttons (provisional, owner 2026-11-06, [[task-487-main-menu-buttons-plate]]; were bare white text turning orange): the cream rusty plate of the run-lost and pause buttons, dark brown Roboto Bold label, all three the same size, stacked in the left column under the title; Options is active since task-510 ([[options-screen]], provisional, owner 2026-11-12). Mouse hover is the plate hover of [[ui-button-hover]]; keyboard focus shows no outline (owner 2026-11-13, UI batch, provisional; was a thin orange (1, 0.35, 0.1) outline around the plate): focus stays on New Run and Enter starts a run. Logo, background image and left gradient unchanged.
 - No animation, no music.
 
 ## Title, saves and upgrades screens (owner 2026-11-24, provisional, [[task-593-meta-progression-save]])
@@ -43,9 +42,10 @@ All values provisional, owner 2026-10-28 ("ok" to Q1 to Q11 of [[task-337-main-m
 - [[run-index]] — parent index.
 - [[run-structure]] — the run New Run starts.
 - [[art-style-guide]] — rules the background follows.
-- [[wbp-loading]] — font and colour reference.
+- [[wbp-loading]] — the loading screen New Run shows.
 - [[task-337-main-menu-background]] — the task that makes the image.
 - [[task-338-main-menu-screen]] — the task that builds the screen.
 - [[pause-menu]] — the in-run pause menu whose Exit leads here.
 - [[options-screen]] — the screen the Options button opens.
 - [[meta-progression-ui-assets]] — logo, frames and icons of the title, saves and upgrades screens.
+- [[task-595-oui-logo-menu-logo]] — the réglage that put the logo on this menu.
