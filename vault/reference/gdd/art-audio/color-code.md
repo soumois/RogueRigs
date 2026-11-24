@@ -14,6 +14,7 @@ status: approved
 | Ore rock (Duskite) | same base + glowing violet crystals (kept, owner 2026-10-10) |
 | Barrel, special barrel crate | orange (the special barrel crate: owner 2026-11-21, provisional, [[objective-variants]]) |
 | Secondary objective beacon lamps | blinking white on armored crates, black boxes (lens and top cap of the pod lamp) and rare ore veins; blinking orange on the special barrel crate, on its own material (explodes); the black box data slots blink magenta, a detail (special barrel orange: owner 2026-11-21; black box white lamp and magenta slots: main-session defaults 2026-11-21 while the owner was away; provisional, [[objective-variants]]) |
+| Riftstone (meta ore: deposits, chunks, HUD and Upgrades icon) | deep saturated sapphire royal blue with a lighter royal blue centre, on the Duskite crystal meshes; deposit linear Color (0.01, 0.045, 0.6), GlowColor (0.03, 0.09, 0.85), glow 0.6; chunks bright (0.03, 0.09, 0.85) and dark (0.01, 0.045, 0.6); never cyan or teal (owner 2026-11-24, "Go, Riftstone A", provisional, picked at the preview of [[task-594-meta-progression-look]]; the critic flagged it as the blue family of the heavy steel blue, which the owner accepted by picking A; icon in [[meta-progression-ui-assets]]) |
 | Heal ore and heal pickups | red |
 | Ore pickup (Duskite chunk) | glowing Duskite violet crystal cluster, like the HUD ore icon, with a violet trail (owner 2026-10-15, provisional until modelled, task-189); the owner judges it distinct enough from the lilac core of the big XP chip |
 | Rare ore vein and shard (secondary objective) | deep emerald green crystal plates set in a seam in the rock wall and over its top, the shard an emerald tablet with a bright pale mint-white glowing core; darker and bluer than the player shot green and the Shooter acid green (owner 2026-11-21, provisional, proposal C picked knowing the critic's fail on the green family of the Shooter and the player shots, a deviation he chose; [[art-prompts-rare-ore]]) |
@@ -58,3 +59,4 @@ Exception "console state lamps" (owner 2026-10-23, provisional): the command con
 - [[objective-console]] — the console state lamps exception.
 - [[damage-numbers]] — damage and heal number rules.
 - [[task-564-elite-own-colours]] — the task that picked the elite colours.
+- [[meta-progression-ui-assets]] — the Riftstone icon.
