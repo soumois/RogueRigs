@@ -42,11 +42,11 @@ Unrelated: task-579 (rare ore objective) waits for owner answers; the new ore is
 - family: gros
 - confirmed_by_owner: yes (2026-11-24, "Ok, tout par défaut")
 - milestone: M2
-- next_step: task-593-05-saves-screen
+- next_step: task-593-06-delete-save-modal
 - started: 2026-11-24T15:15:49Z
 - waiting_for: none
-- executor_tokens: input 358, cache write 463075, cache read 48381777, output 198081
-- executor_usage: runs 1, turns 177, context start 17k peak 463k, resumes 1, 58 min, units 6.41 M, USD 15.95
+- executor_tokens: input 360, cache write 465825, cache read 48844852, output 198834
+- executor_usage: runs 1, turns 178, context start 17k peak 466k, resumes 1, 58 min, units 6.46 M, USD 16.08
 - planning_tokens: input 16, cache write 49094, cache read 538097, output 16418
 - planning_usage: a15a2793 "Plan meta-progression and save" 1/2 (tasks 593, 594), units 0.20 M, USD 0.68
 - result: open
