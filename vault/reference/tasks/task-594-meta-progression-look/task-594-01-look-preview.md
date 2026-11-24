@@ -3,7 +3,7 @@ id: task-594-01-look-preview
 description: "Art: preview, one Kie.ai mockup round of the four screens with a logo, plus 3 Riftstone colour proposals, ending on the owner go."
 parent: task-594-meta-progression-look
 kind: task
-status: in-progress
+status: done
 ---
 # Meta-progression look: game logo, title, saves, modal and upgrades screen look, upgrade icons, Riftstone look: art
 
@@ -15,14 +15,14 @@ status: in-progress
 - done_when: 4 mockups and 3 Riftstone proposals labelled keep or temporary, credits reported, shown to the owner as links; the owner go (or his change requests) recorded in this node.
 - editor_state: decided by the Executor
 - token_ceiling: open
-- model: open
-- tokens: open
-- usage: open
-- runs: open
+- model: opus
+- tokens: input 28, cache write 79136, cache read 347967, output 14816
+- usage: turns 14, context start 8k peak 49k, resumes 0, 2 min, units 0.21 M, USD 0.76
+- runs: 2
 - milestone: M2
 - started: 2026-11-24T17:07:07Z
 - waiting_for: none
-- result: 4 mockups (Art/Source/meta-progression-look/20261124-173556 title, -173722 saves, -173846 modal, -174012 upgrades, keep) and 3 Riftstone proposals (Art/Source/riftstone/20261124-174151 A sapphire, -174312 B opal, -174419 C obsidian, temporary until the owner picks one) made, 42 credits, critic reviews beside them (title A3 fail on the existing background chasers, modal red warning and context background, Riftstone 0 pass, A closest). Awaited: owner go or change requests on the mockups, the Riftstone pick, and whether the logo also replaces the main menu title. Remains: subtasks 02 to 08.
+- result: 4 mockups (Art/Source/meta-progression-look/20261124-173556 title, -173722 saves, -173846 modal, -174012 upgrades, keep) and 3 Riftstone proposals made, 42 credits, critic reviews beside them. Owner answer 2026-11-24, verbatim: "Go, Riftstone A". Riftstone A (sapphire, Art/Source/riftstone/20261124-174151) kept; B and C moved to Saved/Scratch/riftstone (temporary). Logo on the main menu title not answered: main menu title left as is (A2 only on the owner's say).
 
 ## Relations
 - [[task-594-meta-progression-look]] — parent global task.

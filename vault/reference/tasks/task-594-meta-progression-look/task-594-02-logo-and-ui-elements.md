@@ -3,7 +3,7 @@ id: task-594-02-logo-and-ui-elements
 description: "Art: kept assets from the validated mockups: logo, slot card, trash and bar, modal frame, upgrade tile, 12 upgrade icons, Riftstone icon."
 parent: task-594-meta-progression-look
 kind: task
-status: todo
+status: in-progress
 ---
 # Meta-progression look: game logo, title, saves, modal and upgrades screen look, upgrade icons, Riftstone look: art
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-24T17:07:29Z
 - waiting_for: none
 - result: open
 
