@@ -37,6 +37,8 @@ WBP_HUD and its eight panels plus the HUD refactor audit.
 - [[wbp-save-card]] — WBP_SaveCard, one save slot card: values and hold-to-delete trash, or Create Save.
 - [[wbp-delete-save]] — WBP_DeleteSave, the delete save confirmation modal.
 - [[wbp-ui-trash-icon]] — WBP_UI_TrashIcon, temporary trash can icon of the saves screens.
+- [[wbp-upgrades]] — WBP_Upgrades, the main menu Upgrades screen: Riftstone balance, 12 tiles, detail panel, Upgrade, Refund All.
+- [[wbp-upgrade-tile]] — WBP_UpgradeTile, one tile of the Upgrades grid.
 - [[wbp-run-lost]] — WBP_RunLost, the run-lost screen after a death or a missed shuttle: recap, Retry, Main Menu, appearance, anchors table.
 
 ## Relations

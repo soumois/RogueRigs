@@ -510,6 +510,8 @@ wbp-title  reference/tech/blueprints/ui/wbp-title.md
 wbp-ui-bolted-bar  reference/tech/blueprints/ui/wbp-ui-bolted-bar.md
 wbp-ui-trash-icon  reference/tech/blueprints/ui/wbp-ui-trash-icon.md
 wbp-upgrade-choice  reference/tech/blueprints/ui/wbp-upgrade-choice.md
+wbp-upgrade-tile  reference/tech/blueprints/ui/wbp-upgrade-tile.md
+wbp-upgrades  reference/tech/blueprints/ui/wbp-upgrades.md
 wbp-weapons  reference/tech/blueprints/ui/wbp-weapons.md
 wbp-xp-status  reference/tech/blueprints/ui/wbp-xp-status.md
 weapons-index  reference/gdd/weapons/weapons-index.md
