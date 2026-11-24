@@ -3,7 +3,7 @@ id: task-595-oui-logo-menu-logo
 description: "Global task: Réglage (no planner): Oui, logo au menu (le logo T_Meta_Logo remplace le titre texte ROGUE RIGS du menu principal, ..."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Réglage: Oui, logo au menu (le logo T_Meta_Logo remplace le titre texte ROGUE RIGS du menu principal, ...
 
@@ -16,7 +16,7 @@ status: todo
 - confirmed_by_owner: yes (2026-11-24, the request itself, réglage family)
 - milestone: M2
 - next_step: task-595-01-oui-logo-menu-logo
-- started: open
+- started: 2026-11-24T23:13:39Z
 - waiting_for: none
 - result: open
 

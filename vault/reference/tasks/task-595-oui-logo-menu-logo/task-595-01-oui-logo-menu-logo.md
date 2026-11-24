@@ -3,7 +3,7 @@ id: task-595-01-oui-logo-menu-logo
 description: "Executor: Apply the setting change of the request and check it at light size."
 parent: task-595-oui-logo-menu-logo
 kind: task
-status: todo
+status: in-progress
 ---
 # Réglage: Oui, logo au menu (le logo T_Meta_Logo remplace le titre texte ROGUE RIGS du menu principal, ...: executor
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-24T23:13:39Z
 - waiting_for: none
 - result: open
 
