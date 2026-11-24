@@ -1,0 +1,8 @@
+Image 1 is the validated upgrades screen mockup of the game. Keep the exact icon style of its upgrade tiles: a flat chunky symbol in white with teal accents and a thin dark outline, bold simple shapes, readable at small size, flat-shaded game UI icon.
+
+Draw four such icons alone, in a 2 by 2 grid, each centred in its quarter of the square image with wide empty space around it, on a perfectly flat uniform pure magenta background (#FF00FF), no frames, no tiles, no text, no shadow or glow on the background:
+- top left: a four-leaf clover (Luck),
+- top right: a heart with a plus in it (Max Health),
+- bottom left: an impact burst star with a teal centre (Damage),
+- bottom right: a gun magazine with a circular reload arrow (Reload Speed).
+Same size and same line weight for the four icons, same style as Image 1.

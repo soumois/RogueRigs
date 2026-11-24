@@ -1,0 +1,14 @@
+{
+  "logo": "20261124-180929-meta-progression-ui",
+  "logoNaive": false,
+  "panelFrame": "20261124-181035-meta-progression-ui",
+  "tileFrame": "20261124-181140-meta-progression-ui",
+  "headerPlate": "20261124-181403-meta-progression-ui",
+  "deletePlate": "20261124-181511-meta-progression-ui",
+  "iconSheets": [
+    ["20261124-181618-meta-progression-ui", ["Luck", "MaxHealth", "Damage", "ReloadSpeed"]],
+    ["20261124-181740-meta-progression-ui", ["MiningSpeed", "FireRate", "PickupRadius", "XPGain"]],
+    ["20261124-181845-meta-progression-ui", ["CritChance", "CritDamage", "MoveSpeed", "Trash"]]
+  ],
+  "riftstoneIcon": "20261124-182005-meta-progression-ui"
+}

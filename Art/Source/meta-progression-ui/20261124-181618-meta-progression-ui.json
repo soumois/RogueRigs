@@ -1,0 +1,27 @@
+{
+  "run_id": "20261124-181618-meta-progression-ui",
+  "asset": "meta-progression-ui",
+  "model": "gpt-image-2-image-to-image",
+  "aspect_ratio": "1:1",
+  "resolution": "1K",
+  "variants": 1,
+  "prompt_file": "Art/Source/meta-progression-ui/prompts/06-icons-a.txt",
+  "prompt": "Image 1 is the validated upgrades screen mockup of the game. Keep the exact icon style of its upgrade tiles: a flat chunky symbol in white with teal accents and a thin dark outline, bold simple shapes, readable at small size, flat-shaded game UI icon.\n\nDraw four such icons alone, in a 2 by 2 grid, each centred in its quarter of the square image with wide empty space around it, on a perfectly flat uniform pure magenta background (#FF00FF), no frames, no tiles, no text, no shadow or glow on the background:\n- top left: a four-leaf clover (Luck),\n- top right: a heart with a plus in it (Max Health),\n- bottom left: an impact burst star with a teal centre (Damage),\n- bottom right: a gun magazine with a circular reload arrow (Reload Speed).\nSame size and same line weight for the four icons, same style as Image 1.",
+  "refs": [
+    "Art/Source/meta-progression-look/20261124-174012-meta-progression-look-1.png"
+  ],
+  "tasks": [
+    {
+      "task_id": "da181ccf10da9950b00bde10a7e03267",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000217081f591f8333948c91e9a.png"
+      ]
+    }
+  ],
+  "files": [
+    "Art/Source/meta-progression-ui/20261124-181618-meta-progression-ui-1.png"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "run_id": "20261124-181740-meta-progression-ui",
+  "asset": "meta-progression-ui",
+  "model": "gpt-image-2-image-to-image",
+  "aspect_ratio": "1:1",
+  "resolution": "1K",
+  "variants": 1,
+  "prompt_file": "Art/Source/meta-progression-ui/prompts/07-icons-b.txt",
+  "prompt": "Image 1 is the validated upgrades screen mockup of the game. Keep the exact icon style of its upgrade tiles: a flat chunky symbol in white with teal accents and a thin dark outline, bold simple shapes, readable at small size, flat-shaded game UI icon.\n\nDraw four such icons alone, in a 2 by 2 grid, each centred in its quarter of the square image with wide empty space around it, on a perfectly flat uniform pure magenta background (#FF00FF), no frames, no tiles, no text, no shadow or glow on the background:\n- top left: a pickaxe (Mining Speed),\n- top right: three bullets with speed lines (Fire Rate),\n- bottom left: a horseshoe magnet with a ring around it (Pickup Radius),\n- bottom right: a hex nut with an up arrow (XP Gain).\nSame size and same line weight for the four icons, same style as Image 1.",
+  "refs": [
+    "Art/Source/meta-progression-look/20261124-174012-meta-progression-look-1.png"
+  ],
+  "tasks": [
+    {
+      "task_id": "1505da2880b69242d98b5f59f877ae7d",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000f0f481fd8246a834bdd1f123.png"
+      ]
+    }
+  ],
+  "files": [
+    "Art/Source/meta-progression-ui/20261124-181740-meta-progression-ui-1.png"
+  ]
+}

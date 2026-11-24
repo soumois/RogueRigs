@@ -1,0 +1,77 @@
+{
+  "run_id": "task-594-02-logo-and-ui-elements",
+  "items": [
+    {
+      "file": "Art/Source/meta-progression-ui/20261124-180929-meta-progression-ui-1.png",
+      "label": "logo",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "Spelled ROGUE RIGS exactly, blocky riveted letters in patched white and teal with rust chips (A1, A6), a Duskite violet crystal on top, text on a logo (A14 allows it), no glow on the magenta.",
+      "correction": null
+    },
+    {
+      "file": "Art/Source/meta-progression-ui/20261124-181035-meta-progression-ui-1.png",
+      "label": "panel_frame",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "Empty dark interior, four identical teal corner brackets, grey riveted rails with even rivet spacing on all four sides (9-slice safe), player-side white/teal/rust family, no text, no glow.",
+      "correction": null
+    },
+    {
+      "file": "Art/Source/meta-progression-ui/20261124-181140-meta-progression-ui-1.png",
+      "label": "tile_frame",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "Style passes (teal corner plates, riveted rails, empty interior, no text), but production defect with no style rule behind it: the left and right rails carry a teal bolt plate at mid-height that the top and bottom rails do not, so a vertical 9-slice stretch will smear it; fine only if the tile and trash button are drawn at a fixed square size.",
+      "correction": "Production only: if the frame must stretch, regenerate with plain riveted rails between the corner plates on all four sides, no mid-side plates."
+    },
+    {
+      "file": "Art/Source/meta-progression-ui/20261124-181403-meta-progression-ui-1.png",
+      "label": "header_plate",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "Blank dark plate, teal end caps with matching bolts, evenly spaced rivets along both long rails (width stretch safe), no text, no glow.",
+      "correction": null
+    },
+    {
+      "file": "Art/Source/meta-progression-ui/20261124-181511-meta-progression-ui-1.png",
+      "label": "delete_plate",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "Blank cream plate with red bolted end caps as on the validated modal; red is enemy-fire/heal colour in the arena (A7, readability-rules) but here it is a UI detail on a cream main colour, allowed by the colour principle and matching what a player expects of a destructive button; ends symmetric, rails even, no text.",
+      "correction": null
+    },
+    {
+      "file": "Art/Source/meta-progression-ui/20261124-181618-meta-progression-ui-1.png",
+      "label": "icons_a",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "Clover, heart with plus, burst and magazine with circular arrow in white and teal with dark outline, matching the upgrades mockup; remark without a rule: the magazine reads more as a document or notepad than an ammo magazine, as it already did on the mockup.",
+      "correction": null
+    },
+    {
+      "file": "Art/Source/meta-progression-ui/20261124-181740-meta-progression-ui-1.png",
+      "label": "icons_b",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "Pickaxe, three bullets with speed streaks, magnet (white and teal, no red, so no enemy colour) and hex nut with up arrow (the XP hex nut shape of color-code), clean outlines, no text, no glow.",
+      "correction": null
+    },
+    {
+      "file": "Art/Source/meta-progression-ui/20261124-181845-meta-progression-ui-1.png",
+      "label": "icons_c",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "Crosshair, crosshair with burst, winged-speed boot and trash can in white, black and teal, consistent with the mockup and with the other icon sheets, no red, no text, no glow.",
+      "correction": null
+    },
+    {
+      "file": "Art/Source/meta-progression-ui/20261124-182005-meta-progression-ui-1.png",
+      "label": "riftstone_icon",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "Deep sapphire crystal cluster with large flat cel facets and a dark outline (A1), the owner's colour A, saturated royal blue rather than the enemy steel blue (readability-rules), no glow on the background; remark: color-code has no Riftstone row yet, so the colour is not recorded in the vault.",
+      "correction": null
+    }
+  ]
+}

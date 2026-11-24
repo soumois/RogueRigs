@@ -267,6 +267,7 @@ lore  reference/gdd/lore.md
 m-card-burn  reference/tech/blueprints/ui/m-card-burn.md
 main-menu  reference/gdd/run/main-menu.md
 mesh-fidelity-loop  reference/tech/pipelines/mesh-fidelity-loop.md
+meta-progression-ui-assets  reference/gdd/art-audio/meta-progression-ui-assets.md
 milestones  reference/production/milestones.md
 miner  reference/gdd/player/miner.md
 miner-mixamo-clips  reference/tech/pipelines/miner-mixamo-clips.md

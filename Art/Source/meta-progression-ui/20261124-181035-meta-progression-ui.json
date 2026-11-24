@@ -1,0 +1,27 @@
+{
+  "run_id": "20261124-181035-meta-progression-ui",
+  "asset": "meta-progression-ui",
+  "model": "gpt-image-2-image-to-image",
+  "aspect_ratio": "3:4",
+  "resolution": "1K",
+  "variants": 1,
+  "prompt_file": "Art/Source/meta-progression-ui/prompts/02-panel-frame.txt",
+  "prompt": "Image 1 is the validated saves screen mockup of the game. Keep the exact style of the save slot card frames of Image 1: a riveted dark gunmetal metal frame with a row of small rivets along each bar, rust chips and wear, and a chunky teal metal corner bracket with bolts on each of the four corners, dark charcoal interior plate.\n\nDraw one such frame alone, empty, flat front view, 3:4 portrait, centred, filling about 90 % of the image, on a perfectly flat uniform pure magenta background (#FF00FF). Changes from Image 1: no number tab on the top bar (the top bar is a plain continuous riveted bar like the bottom one), no text, no button, nothing inside. The four bars are straight, the same thickness all around, with evenly spaced rivets, so the frame can be stretched; the four teal corner brackets are identical, mirrored. The interior is a flat dark charcoal plate, almost black, evenly lit. No shadow or glow on the magenta background.",
+  "refs": [
+    "Art/Source/meta-progression-look/20261124-173722-meta-progression-look-1.png"
+  ],
+  "tasks": [
+    {
+      "task_id": "5674502c304b74c6fc6ba4ce3e0c28ae",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000bad081f5986bd69e5abc834a.png"
+      ]
+    }
+  ],
+  "files": [
+    "Art/Source/meta-progression-ui/20261124-181035-meta-progression-ui-1.png"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "run_id": "20261124-181403-meta-progression-ui",
+  "asset": "meta-progression-ui",
+  "model": "gpt-image-2-image-to-image",
+  "aspect_ratio": "16:9",
+  "resolution": "1K",
+  "variants": 1,
+  "prompt_file": "Art/Source/meta-progression-ui/prompts/04-header-plate.txt",
+  "prompt": "Image 1 is the validated delete modal mockup of the game, Image 2 the validated saves screen mockup. Keep the exact style of the title band of Image 1 (the dark plate holding \"Delete save slot?\") and of the number tabs of Image 2: a dark gunmetal metal plate with a riveted gunmetal border, one bolt at each end, rust chips and wear.\n\nDraw one such plate alone, empty, with no text, flat front view, wide horizontal, about 4 times wider than tall, centred, filling about 85 % of the width, on a perfectly flat uniform pure magenta background (#FF00FF), 16:9 image. The plate has short teal metal end caps at its left and right ends; the long middle part is a plain dark gunmetal face with a straight riveted border, evenly lit, so the plate can be stretched in width. No text, no shadow or glow on the magenta background.",
+  "refs": [
+    "Art/Source/meta-progression-look/20261124-173846-meta-progression-look-1.png",
+    "Art/Source/meta-progression-look/20261124-173722-meta-progression-look-1.png"
+  ],
+  "tasks": [
+    {
+      "task_id": "79cb983ee948d7e0b9012635b8a7a742",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_0000000077f081fd9a22beaa3278d5a6.png"
+      ]
+    }
+  ],
+  "files": [
+    "Art/Source/meta-progression-ui/20261124-181403-meta-progression-ui-1.png"
+  ]
+}

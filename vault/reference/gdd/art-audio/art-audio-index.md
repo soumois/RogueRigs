@@ -21,6 +21,7 @@ kind: note
 - [[kessler-voss-logo]] — the retained company logo: look, file, legibility, usage rules.
 - [[ui-button-hover]] — mouse hover effect of every button on every screen; open for button or menu work.
 - [[rock-look-reference]] — owner DRG Survivor captures of wall tops (cracked = weaker rock, slab look); open for rock or ore look work.
+- [[meta-progression-ui-assets]] — kept ROGUE RIGS game logo, meta-progression screen frames, plates, upgrade, trash and Riftstone icons.
 
 ## Relations
 - [[gdd-index]] — parent index.

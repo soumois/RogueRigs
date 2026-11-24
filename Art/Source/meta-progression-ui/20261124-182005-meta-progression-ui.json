@@ -1,0 +1,28 @@
+{
+  "run_id": "20261124-182005-meta-progression-ui",
+  "asset": "meta-progression-ui",
+  "model": "gpt-image-2-image-to-image",
+  "aspect_ratio": "1:1",
+  "resolution": "1K",
+  "variants": 1,
+  "prompt_file": "Art/Source/meta-progression-ui/prompts/09-riftstone-icon.txt",
+  "prompt": "Image 1 is a frame of the game: the cluster of deep saturated sapphire royal blue crystals beside the miner is the Riftstone, with the small sapphire crystal icon next to the number at the top left of the HUD. Image 2 is the Duskite ore icon of the game (violet crystal cluster): keep its exact icon style, shape language, outline and shading.\n\nDraw one icon in the style of Image 2: a small cluster of faceted crystals in the Riftstone colour of Image 1, deep saturated sapphire royal blue with a lighter royal blue centre, a thin dark outline, flat-shaded, solid and opaque, no glow halo. Alone, centred, filling about 70 % of the square image, on a perfectly flat uniform pure magenta background (#FF00FF), no text, no shadow on the background. No cyan, no turquoise, no teal, no violet, no white-cyan core.",
+  "refs": [
+    "Art/Source/riftstone/20261124-174151-riftstone-1.png",
+    "Art/UI/Icons/T_Icon_Ore.png"
+  ],
+  "tasks": [
+    {
+      "task_id": "07fc28f6030d0c8e7696905371c81fc4",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_000000006dd081f5897c9f684a017517.png"
+      ]
+    }
+  ],
+  "files": [
+    "Art/Source/meta-progression-ui/20261124-182005-meta-progression-ui-1.png"
+  ]
+}

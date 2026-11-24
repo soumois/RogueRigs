@@ -1,0 +1,27 @@
+{
+  "run_id": "20261124-180929-meta-progression-ui",
+  "asset": "meta-progression-ui",
+  "model": "gpt-image-2-image-to-image",
+  "aspect_ratio": "16:9",
+  "resolution": "1K",
+  "variants": 1,
+  "prompt_file": "Art/Source/meta-progression-ui/prompts/01-logo.txt",
+  "prompt": "Image 1 is the validated title screen mockup of the game. Keep this exact game logo from Image 1: the words \"ROGUE RIGS\" in thick chunky blocky capital letters made of patched white and teal metal plates with rust chips and rivets, thick dark gunmetal outline, the riveted gunmetal and teal banner plate with corner brackets behind the words, and the small violet crystal accent on top. Same letters, same plates, same colours, same proportions, spelled exactly \"ROGUE RIGS\".\n\nDraw only this logo, alone, flat front view, centred, filling about 90 % of the width, on a perfectly flat uniform pure magenta background (#FF00FF) with no gradient, no shadow on the background, no glow spilling on the background, no vignette. The violet crystal accent is solid and opaque, with no soft glow halo. Nothing else in the image: no characters, no landscape, no planet, no other text.",
+  "refs": [
+    "Art/Source/meta-progression-look/20261124-173556-meta-progression-look-1.png"
+  ],
+  "tasks": [
+    {
+      "task_id": "1c5ba107c136b07040ef95512409cb62",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_0000000087bc8212a93324ba05b62103.png"
+      ]
+    }
+  ],
+  "files": [
+    "Art/Source/meta-progression-ui/20261124-180929-meta-progression-ui-1.png"
+  ]
+}

@@ -1,0 +1,8 @@
+Image 1 is the validated upgrades screen mockup of the game. Keep the exact icon style of its upgrade tiles: a flat chunky symbol in white with teal accents and a thin dark outline, bold simple shapes, readable at small size, flat-shaded game UI icon.
+
+Draw four such icons alone, in a 2 by 2 grid, each centred in its quarter of the square image with wide empty space around it, on a perfectly flat uniform pure magenta background (#FF00FF), no frames, no tiles, no text, no shadow or glow on the background:
+- top left: a crosshair (Critical Chance),
+- top right: a crosshair with a small impact burst at its corner (Critical Damage),
+- bottom left: a boot with speed lines (Move Speed),
+- bottom right: a trash can with a lid and three vertical slots, plain white (Delete save).
+Same size and same line weight for the four icons, same style as Image 1.
