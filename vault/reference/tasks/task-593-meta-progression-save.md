@@ -42,11 +42,11 @@ Unrelated: task-579 (rare ore objective) waits for owner answers; the new ore is
 - family: gros
 - confirmed_by_owner: yes (2026-11-24, "Ok, tout par défaut")
 - milestone: M2
-- next_step: task-593-08-riftstone-hud-and-end-lines
+- next_step: task-593-09-meta-progression-capture
 - started: 2026-11-24T15:15:49Z
 - waiting_for: none
-- executor_tokens: input 374, cache write 477524, cache read 52129786, output 206686
-- executor_usage: runs 1, turns 185, context start 17k peak 478k, resumes 1, 61 min, units 6.84 M, USD 16.95
+- executor_tokens: input 416, cache write 526498, cache read 62724907, output 224014
+- executor_usage: runs 1, turns 206, context start 17k peak 527k, resumes 1, 68 min, units 8.05 M, USD 19.66
 - planning_tokens: input 16, cache write 49094, cache read 538097, output 16418
 - planning_usage: a15a2793 "Plan meta-progression and save" 1/2 (tasks 593, 594), units 0.20 M, USD 0.68
 - result: open

@@ -3,7 +3,7 @@ id: task-593-09-meta-progression-capture
 description: "Capture: Visual check of the new screens and Riftstone in a -game run, sent to the owner."
 parent: task-593-meta-progression-save
 kind: task
-status: todo
+status: in-progress
 ---
 # Meta-progression: 3 save slots, title and saves screens, Riftstone kept between runs, Upgrades screen: capture
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-24T16:23:33Z
 - waiting_for: none
 - result: open
 
