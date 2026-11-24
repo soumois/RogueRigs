@@ -3,7 +3,7 @@ id: task-593-07-upgrades-screen
 description: "Bp: Main menu Upgrades button and the Upgrades screen: balance, 12 tiles with levels, detail panel, Upgrade and Refund All, temporary icons."
 parent: task-593-meta-progression-save
 kind: task
-status: todo
+status: in-progress
 ---
 # Meta-progression: 3 save slots, title and saves screens, Riftstone kept between runs, Upgrades screen: bp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-24T16:14:04Z
 - waiting_for: none
 - result: open
 
