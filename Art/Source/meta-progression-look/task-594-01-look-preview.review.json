@@ -1,0 +1,47 @@
+{
+  "run_id": "task-594-01-look-preview",
+  "items": [
+    {
+      "file": "title = Art/Source/meta-progression-look/20261124-173556-meta-progression-look-1.png",
+      "verdict": "fail",
+      "rule": "A3",
+      "reason": "The three yellow chasers are squat, hunched, ape-like crouchers with short legs, not the lanky biped with arms forward that the chaser silhouette requires.",
+      "correction": "Make the three yellow robots lanky upright bipeds with long thin legs and both arms reaching forward, red eye in a boxy head, clean unworn panels."
+    },
+    {
+      "file": "title = Art/Source/meta-progression-look/20261124-173556-meta-progression-look-1.png",
+      "verdict": "pass",
+      "rule": "",
+      "reason": "Logo 'ROGUE RIGS' is spelled right in white, teal, rust and gunmetal with a violet crystal, no red or yellow, and shares nothing with the third-party logo; 'Press any key to continue' is exact English; miner and drone are white + teal + rust with pouches and backpack (A6); note: the lilac ground has no thin orange rim on its edges (color-code breakable rock), acceptable for key art that is not arena rock.",
+      "correction": ""
+    },
+    {
+      "file": "saves = Art/Source/meta-progression-look/20261124-173722-meta-progression-look-1.png",
+      "verdict": "pass",
+      "rule": "",
+      "reason": "All texts are English and exact (SAVES, 1-3, Last Save, Play Time, Runs Started, + Create Save), house frames with teal riveted corners, title side bars and a cream rusty button with teal ends, no reference text copied; note: the field labels are amber where the pause menu house style uses white or cream, an echo of the reference orange the owner may want to see.",
+      "correction": ""
+    },
+    {
+      "file": "modal = Art/Source/meta-progression-look/20261124-173846-meta-progression-look-1.png",
+      "verdict": "fail",
+      "rule": "readability-rules",
+      "reason": "'This action is irreversible!' is red text and the 'Delete save data' button has red ends, while red is reserved for enemy fire and healing (a player-expected danger cue the 'not rigid' clause may cover: owner's call).",
+      "correction": "Keep the red if the owner accepts it as a danger cue; otherwise render the warning line in white or cream and give the delete button rust-brown ends instead of red."
+    },
+    {
+      "file": "modal = Art/Source/meta-progression-look/20261124-173846-meta-progression-look-1.png",
+      "verdict": "fail",
+      "rule": "brief: house UI style / no reference design copied (no rule id in A1-A18)",
+      "reason": "The blurred saves screen behind the modal does not match the saves mockup: amber-orange number tabs like the reference, cards 1 and 3 both showing 'Create Save', empty card contents, and a stray amber and teal bar at the bottom centre.",
+      "correction": "Behind the modal, show the saves mockup itself darkened and blurred: gunmetal number tabs, cards 1 and 2 filled, only card 3 with 'Create Save', nothing at the bottom."
+    },
+    {
+      "file": "upgrades = Art/Source/meta-progression-look/20261124-174012-meta-progression-look-1.png",
+      "verdict": "pass",
+      "rule": "",
+      "reason": "All 12 tile names and n/15 values, UPGRADES, back arrow, 83 Riftstone with a grey placeholder crystal, Damage '+6% => +8%', cost 15, Upgrade and Refund All are exact English in the house frames and buttons; icons are generic symbols, not copies of the reference; note: the panel adds 'All weapons deal more damage.', which the brief does not list, so check it was requested.",
+      "correction": ""
+    }
+  ]
+}

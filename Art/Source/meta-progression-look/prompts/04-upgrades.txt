@@ -1,0 +1,15 @@
+Image 1 is the current upgrades screen of the game (built, plain, with temporary icons). Image 2 is a layout reference only (another game's upgrades screen): take only its layout ideas, a back arrow and the screen name at the top left, the currency balance at the top, a grid of upgrade tiles each with one big clear icon, a detail panel on the right with a title band, the icon, a description, the current => next value and the cost, a refund button under it; never its texts, categories, tabs, mineral market, key hints or colours. Image 3 is the house UI style of the game (the pause menu mockup): riveted teal and gunmetal frames with corner brackets, title with riveted side bars, cream rusty buttons with teal ends, rust and wear, flat-shaded low-poly game UI look.
+
+Make the UPGRADES screen of the game in the style of Image 3, 16:9. Background: the key art of Image 1 (asteroid, planet, violet nebula) darkened to about 70 % black.
+
+Layout:
+- Top left: a riveted teal back arrow button, then the title "UPGRADES" with one riveted side bar of Image 3.
+- Top centre: the balance, one small faceted crystal icon in a neutral pale grey-white placeholder colour (its colour is chosen separately) then "83", with the small label "Riftstone" under it.
+- Left two thirds: a grid of 12 upgrade tiles, 4 columns by 3 rows, same size, evenly spaced. Each tile is a compact square riveted teal and gunmetal frame with a dark plate, one big centred icon drawn as a white and teal flat chunky symbol with a thin dark outline, the upgrade name under it in small white letters and the level "n/15" in cream-gold. Tiles in this order:
+  Row 1: "Luck" (four-leaf clover), "Max Health" (heart with a plus), "Damage" (impact burst), "Reload Speed" (magazine with a circular arrow).
+  Row 2: "Mining Speed" (pickaxe), "Fire Rate" (three bullets with speed lines), "Pickup Radius" (magnet with a ring), "XP Gain" (hex nut with an up arrow).
+  Row 3: "Critical Chance" (crosshair), "Critical Damage" (crosshair with a burst), "Starting Duskite" (violet crystal cluster), "Move Speed" (boot with speed lines).
+  Levels: Damage "3/15", Luck "15/15" shown maxed with a cream-gold frame glow, the others "0/15". The Damage tile is selected: its frame outline glows teal and slightly brighter.
+- Right third: the detail panel, one riveted teal and gunmetal frame of Image 3 with a riveted title band "Damage"; inside: the Damage icon large, the line "All weapons deal more damage.", the value line "+6% => +8%" in cream-gold, the cost "15" with the small placeholder crystal icon. Under the panel, a wide cream rusty button with teal ends "Upgrade", and under it a smaller one "Refund All".
+
+All text in English, crisp, spelled exactly, same font family as Image 3, sizes consistent, every tile aligned. No categories, no tabs, no market, no key hints, no HUD, no characters.

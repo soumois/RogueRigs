@@ -1,0 +1,12 @@
+Image 1 is the current saves screen of the game (built, plain). Image 2 is a layout reference only (another game's saves screen, its middle trash button held and filling): take only its layout ideas, three tall slot cards side by side, a small number tab on top of each card, thin vertical lines between the cards, a square trash button under each used card, label and value pairs stacked and centred inside each card; never its texts or orange colour scheme. Image 3 is the house UI style of the game (the pause menu mockup): riveted teal and gunmetal frames with corner brackets, title with riveted side bars, thin divider lines, cream rusty buttons with teal ends, rust and wear, flat-shaded low-poly game UI look.
+
+Make the SAVES screen of the game in the style of Image 3, 16:9. Background: the key art of Image 1 (miner on the asteroid, planet, violet nebula) strongly blurred and darkened to about 70 % black, so the cards stand out.
+
+Layout:
+- Top centre: title "SAVES" with the riveted side bars of Image 3.
+- Centre: three tall slot cards side by side, same size, evenly spaced, thin vertical divider lines between them. Each card is a riveted teal and gunmetal frame of Image 3 with a dark plate inside and a small riveted number tab on its top edge: "1", "2", "3".
+- Card 1 (used): three label and value pairs stacked and centred, labels in a warm cream-gold, values in white: "Last Save" / "24-11-2026 17:24:10", "Play Time" / "3:42", "Runs Started" / "17". Under the card, a small square riveted button with a white trash can icon.
+- Card 2 (used): "Last Save" / "23-11-2026 09:05:51", "Play Time" / "0:48", "Runs Started" / "4". Under it the same trash button, shown held: a teal fill bar rises inside the button, about half full, the button outline glowing teal.
+- Card 3 (empty slot): no data, no empty rows; the card place holds one centred cream rusty button with teal ends, "Create Save", with a small "+" before the label; a faint dashed outline of the card around it.
+
+All text in English, crisp, spelled exactly, same font family as Image 3, sizes consistent, every pair aligned. No other text, no HUD, no key hints, no characters in front of the cards.

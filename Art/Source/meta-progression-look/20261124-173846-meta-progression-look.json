@@ -1,0 +1,29 @@
+{
+  "run_id": "20261124-173846-meta-progression-look",
+  "asset": "meta-progression-look",
+  "model": "gpt-image-2-image-to-image",
+  "aspect_ratio": "16:9",
+  "resolution": "1K",
+  "variants": 1,
+  "prompt_file": "Art/Source/meta-progression-look/prompts/03-delete-modal.txt",
+  "prompt": "Image 1 is the current delete confirmation of the game (built, plain). Image 2 is a layout reference only (another game's delete confirmation): take only its layout, a centred modal panel over a dimmed screen with a title band on top, a big icon, the question, a warning line in a strong colour and two buttons side by side; never its texts or colours. Image 3 is the house UI style of the game (the pause menu mockup): riveted teal and gunmetal frames with corner brackets, title with riveted side bars, cream rusty buttons with teal ends, rust and wear, flat-shaded low-poly game UI look.\n\nMake the delete save modal of the game in the style of Image 3, 16:9. Background: the saves screen of Image 1 (three slot cards, title SAVES) dimmed to about 80 % black and slightly blurred behind the modal.\n\nModal, centred, about 45 % of the screen width: one riveted teal and gunmetal frame of Image 3 with a dark plate inside.\n- Top: a riveted title band across the frame with \"Delete save slot?\" in white.\n- Below: one large white trash can icon in flat chunky style, centred.\n- Then \"Are you sure you want to delete this save?\" in white, centred.\n- Then \"This action is irreversible!\" in a dark rust red, centred.\n- Bottom: two buttons side by side: \"Delete save data\" as a cream rusty plate with rust red ends instead of teal (the dangerous action), and \"Cancel\" as the cream rusty button with teal ends of Image 3, highlighted (keyboard focus, slightly brighter with a thin teal glow).\n\nAll text in English, crisp, spelled exactly, same font family as Image 3, sizes consistent. Nothing else: no extra icons, no key hints, no HUD.",
+  "refs": [
+    "Saved/Captures/T593_Cap_1920x1080/c4_00.png",
+    "Saved/Planner/refs-task-593/3.webp",
+    "Art/Source/pause-menu/20261102-223354-pause-menu-1.png"
+  ],
+  "tasks": [
+    {
+      "task_id": "69c98315cbcf0c9754d20e0f9260fe39",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_000000000e0081f5bf316518a48e50bc.png"
+      ]
+    }
+  ],
+  "files": [
+    "Art/Source/meta-progression-look/20261124-173846-meta-progression-look-1.png"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "run_id": "20261124-173556-meta-progression-look",
+  "asset": "meta-progression-look",
+  "model": "gpt-image-2-image-to-image",
+  "aspect_ratio": "16:9",
+  "resolution": "1K",
+  "variants": 1,
+  "prompt_file": "Art/Source/meta-progression-look/prompts/01-title-logo.txt",
+  "prompt": "Image 1 is the current title screen of the game. Image 2 is a layout reference only (another game's title screen): take only its idea of a big centred game logo over the key art with one short line of text at the bottom, never its texts, logo, characters or the overlay in its top right corner. Image 3 is the house UI style of the game (the pause menu mockup): riveted teal and gunmetal plates, rust and wear, cream rusty plates with teal ends, flat-shaded low-poly game UI look.\n\nKeep from Image 1: the same background art, the miner in white and teal armour standing on the asteroid edge, his drone, the yellow robots behind, the violet crystals, the planet and the nebula, same framing, 16:9.\n\nChange one thing: replace the plain white text title \"ROGUE RIGS\" by a proper game logo, large, centred horizontally in the upper third, over a soft dark vignette so it reads.\nThe logo: the two words \"ROGUE RIGS\" spelled exactly so, in thick chunky blocky capital letters built like salvaged mining-rig armour: patched mismatched white and teal metal plates with rust chips, rivets and welded seams, a thick dark gunmetal outline and a slight 3D bevel, the letters slightly uneven as if bolted together by hand. Behind or under the words a riveted gunmetal and teal banner plate with corner brackets in the style of Image 3, and one small glowing violet crystal accent. Player-side colours only: white, teal, rust, gunmetal, a touch of violet crystal glow. No red, no yellow, no hazard stripes, no corporate logo.\n\nBottom centre: one line of small pale text \"Press any key to continue\", soft white with a faint glow, nothing else.\n\nAll text in English, crisp, spelled exactly. No other text, no buttons, no HUD, no menu, no corner overlay.",
+  "refs": [
+    "Saved/Captures/T593_Cap_1920x1080/c1_00.png",
+    "Saved/Planner/refs-task-593/1.webp",
+    "Art/Source/pause-menu/20261102-223354-pause-menu-1.png"
+  ],
+  "tasks": [
+    {
+      "task_id": "3c08d8a02b70efeda5f632c50a2275ee",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000c848822f8e9fda39b17b6c90.png"
+      ]
+    }
+  ],
+  "files": [
+    "Art/Source/meta-progression-look/20261124-173556-meta-progression-look-1.png"
+  ]
+}

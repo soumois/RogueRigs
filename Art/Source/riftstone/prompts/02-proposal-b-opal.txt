@@ -1,0 +1,5 @@
+Keep this exact image (Image 1, a frame of the game): same camera, same arena, same lilac rock tops with their orange rim, same violet Duskite crystal clusters, same miner and drone, same HUD with the same layout and the same texts.
+
+Only change the colour of the Riftstone, the other ore of the game: the crystal cluster growing right beside the miner, now pale yellow-amber, becomes iridescent opal: a pearly white base with strong shifting rainbow sheens across its facets (pale blue, mint, gold and rose bands changing from facet to facet), glowing softly, same shape, same size, same place. In the HUD at the top left, the small crystal icon next to the number 7 takes the same iridescent opal look. Everything else stays exactly the same, including the violet Duskite crystals and the violet Duskite icon next to the 0.
+
+Dominant look of the Riftstone: iridescent pearly opal, several hues per crystal, never one flat colour. No solid violet, no solid red, no solid cyan.

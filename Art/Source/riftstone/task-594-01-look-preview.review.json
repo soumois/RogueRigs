@@ -1,0 +1,54 @@
+{
+  "run_id": "task-594-01-look-preview",
+  "items": [
+    {
+      "file": "A-sapphire: C:\\Workspace\\RogueRigs\\Art\\Source\\riftstone\\20261124-174151-riftstone-1.png",
+      "verdict": "fail",
+      "rule": "readability-rules",
+      "reason": "Reminder, not a clash of the same colour: a saturated glowing royal blue on terrain sits in the blue family the rule reserves for enemies (heavy steel blue). Otherwise it reads clearly apart from Duskite violet, XP cyan, big XP magenta, rare ore emerald, red, gold, orange, yellow, both greens, lilac rock and white, on the rock top and as the HUD icon next to 7; no other part of the frame changed.",
+      "correction": "Keep the saturated glowing sapphire but lean it toward deep ultramarine with a pale ice-white inner core, never greyed or desaturated toward steel blue."
+    },
+    {
+      "file": "B-opal: C:\\Workspace\\RogueRigs\\Art\\Source\\riftstone\\20261124-174312-riftstone-1.png",
+      "verdict": "fail",
+      "rule": "color-code",
+      "reason": "The near-white pearly body reads as the white family reserved for beacon lamps on armored crates, black boxes and rare ore veins and the pulsing white outline of console marked rocks.",
+      "correction": "Drop opal: give Riftstone one saturated main hue that no color-code row holds instead of a near-white body."
+    },
+    {
+      "file": "B-opal: C:\\Workspace\\RogueRigs\\Art\\Source\\riftstone\\20261124-174312-riftstone-1.png",
+      "verdict": "fail",
+      "rule": "color-code",
+      "reason": "Its iridescent tints are cyan and pink, the XP cyan and big XP magenta-pink pickup colours, and the HUD icon next to 7 reads pale cyan like an XP item.",
+      "correction": "If opal is kept, remove the cyan and pink play of colour and use a single tint that no pickup holds."
+    },
+    {
+      "file": "B-opal: C:\\Workspace\\RogueRigs\\Art\\Source\\riftstone\\20261124-174312-riftstone-1.png",
+      "verdict": "fail",
+      "rule": "color-code",
+      "reason": "Edit damage: the Duskite cluster with the sparkle left of the miner was also recoloured to opal, and the Duskite HUD icon next to 0 was paled from violet-magenta to pale pink, against the Duskite glowing violet row.",
+      "correction": "Ask the edit to recolour only the cluster touching the miner and the icon next to 7, and leave every other crystal and the icon next to 0 unchanged."
+    },
+    {
+      "file": "C-obsidian: C:\\Workspace\\RogueRigs\\Art\\Source\\riftstone\\20261124-174419-riftstone-1.png",
+      "verdict": "fail",
+      "rule": "readability-rules",
+      "reason": "Ore must glow and terrain separates by brightness, but this ore is a dark body lit only on its cracks: it reads on the lilac rock top, yet a black chunk on the dark red-violet floor and the near-black HUD icon next to 7 on the dark panel are barely visible.",
+      "correction": "Make the cracks and the glow the dominant part, for example a dark body with wide glowing seams of one saturated hue no color-code row holds, so the chunk and the icon glow on dark backgrounds."
+    },
+    {
+      "file": "C-obsidian: C:\\Workspace\\RogueRigs\\Art\\Source\\riftstone\\20261124-174419-riftstone-1.png",
+      "verdict": "fail",
+      "rule": "color-code",
+      "reason": "Black with white glowing lines and a white halo matches the secondary objective black boxes with blinking white lamps and the white outline of marked rocks.",
+      "correction": "Replace the white-hot cracks and halo with a coloured glow that no color-code row holds."
+    },
+    {
+      "file": "C-obsidian: C:\\Workspace\\RogueRigs\\Art\\Source\\riftstone\\20261124-174419-riftstone-1.png",
+      "verdict": "fail",
+      "rule": "color-code",
+      "reason": "Edit damage: a stray dark crystal glyph was added right after the Duskite count 0 in the HUD, which should hold only the violet Duskite icon and its number.",
+      "correction": "Ask the edit to change only the icon next to 7 and to add nothing else to the HUD."
+    }
+  ]
+}
