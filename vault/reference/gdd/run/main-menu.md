@@ -16,14 +16,15 @@ All values provisional, owner 2026-10-28 ("ok" to Q1 to Q11 of [[task-337-main-m
 - No text, no UI in the image.
 
 ## Layout
-- Full-screen image with a dark gradient behind a left column: title "ROGUE RIGS" (drawn by the widget, never in the image; no game logo yet), then the buttons "New Run", "Options", "Exit".
+- Full-screen image with a dark gradient behind a left column: title "ROGUE RIGS" (drawn by the widget, never in the image; the game logo of the title screen is not used here: the owner did not ask for it at the go of task-594), then the buttons "New Run", "Options", "Exit".
 - Labels in English, exactly these words, hardcoded in the widget (not in screen_texts.json).
 - Title font and colours as [[wbp-loading]]: Roboto Bold, white with outline.
 - Buttons (provisional, owner 2026-11-06, [[task-487-main-menu-buttons-plate]]; were bare white text turning orange): the cream rusty plate of the run-lost and pause buttons, dark brown Roboto Bold label, all three the same size, stacked in the left column under the title; Options is active since task-510 ([[options-screen]], provisional, owner 2026-11-12). Mouse hover is the plate hover of [[ui-button-hover]]; keyboard focus shows no outline (owner 2026-11-13, UI batch, provisional; was a thin orange (1, 0.35, 0.1) outline around the plate): focus stays on New Run and Enter starts a run. Title, background image and left gradient unchanged.
 - No animation, no music.
 
 ## Title, saves and upgrades screens (owner 2026-11-24, provisional, [[task-593-meta-progression-save]])
-- Title screen first, at a launch outside the editor: the menu background image, the game title (text "ROGUE RIGS" until the logo of [[task-594-meta-progression-look]]), "Press any key to continue" at the bottom centre, slowly pulsing. Any key, mouse button or gamepad button opens the saves screen.
+- Look (owner go on the mockups 2026-11-24, "Go, Riftstone A", provisional, [[task-594-meta-progression-look]]): house riveted teal and gunmetal frames with corner brackets and gunmetal title plates with teal ends; amber field labels with thin dividers on the slot cards; teal trash hold bar; red warning line and red-ended "Delete save data" plate in the modal; upgrade tiles with white and teal icons, teal outline on the selected tile, gold on a maxed one; Riftstone icon sapphire. Assets: [[meta-progression-ui-assets]].
+- Title screen first, at a launch outside the editor: the menu background image, the ROGUE RIGS game logo ([[meta-progression-ui-assets]], since [[task-594-meta-progression-look]]), "Press any key to continue" at the bottom centre, slowly pulsing. Any key, mouse button or gamepad button opens the saves screen.
 - Saves screen over the blurred, darkened title screen: title "SAVES", three slot cards 1 to 3. A used slot shows "Last Save" (dd-mm-yyyy HH:MM:SS), "Play Time" (h:mm) and "Runs Started", with a trash button under it; an empty slot is a "Create Save" button, no trash. A card or Create Save loads or creates the slot and opens this menu; Escape returns to the title screen.
 - Delete: holding the trash 1.5 s fills a bar on it, an early release empties it; then a modal "Delete save slot?", trash icon, "Are you sure you want to delete this save?", "This action is irreversible!", buttons "Delete save data" and "Cancel", focus and Escape on Cancel. The deleted slot shows Create Save.
 - Upgrades button, second in the column (New Run, Upgrades, Options, Exit); no change-slot button. Upgrades screen: title "UPGRADES", back arrow, Riftstone balance at the top, 12 upgrade tiles in a 4 x 3 grid with their level "n/15"; the selected tile fills a right panel: name, one-line description, current => next value, cost, "Upgrade" button (greyed when short, "MAX" at max level); "Refund All", no confirmation; Back or Escape returns here. No categories, no market. Values: [[ore-economy]] Meta-progression.
@@ -47,3 +48,4 @@ All values provisional, owner 2026-10-28 ("ok" to Q1 to Q11 of [[task-337-main-m
 - [[task-338-main-menu-screen]] — the task that builds the screen.
 - [[pause-menu]] — the in-run pause menu whose Exit leads here.
 - [[options-screen]] — the screen the Options button opens.
+- [[meta-progression-ui-assets]] — logo, frames and icons of the title, saves and upgrades screens.
