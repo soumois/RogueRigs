@@ -347,11 +347,7 @@ void ARRArenaGrid::BuildDeposits()
 		{
 			if (Row.Value->CellType == Type)
 			{
-				Deposit.OreId = Row.Key;
-				Deposit.ChunkValue = Row.Value->ChunkValue;
-				Deposit.HealValue = Row.Value->HealValue;
-				Deposit.Color = Row.Value->Color;
-				Deposit.bHasColor = Row.Value->Color.A > 0.f;
+				ApplyOreTypeToDeposit(Deposit, Row.Key, *Row.Value);
 				break;
 			}
 		}
@@ -389,6 +385,22 @@ void ARRArenaGrid::BuildDeposits()
 		const int32 Size = FMath::Max(1, Row.Value->GroupSize);
 		UE_LOG(LogRogueRigs, Log, TEXT("ARRArenaGrid %s: %d %s veins, %d deposits of %d x %d (%d blocks, target %d) placed on layout %s (seed %d)."),
 			*GetName(), Veins, *Row.Key.ToString(), Placed, Size, Size, Placed * Size * Size, Row.Value->VeinBlockTarget, *LayoutName, OreSeed);
+	}
+}
+
+void ARRArenaGrid::ApplyOreTypeToDeposit(FRRGridDeposit& Deposit, FName OreId, const FRROreTypeRow& Row)
+{
+	Deposit.OreId = OreId;
+	Deposit.ChunkValue = Row.ChunkValue;
+	Deposit.HealValue = Row.HealValue;
+	Deposit.Color = Row.Color;
+	Deposit.bHasColor = Row.Color.A > 0.f;
+	Deposit.PickupClass = Row.PickupClass.IsValid() ? Row.PickupClass.TryLoadClass<ARRPickup>() : nullptr;
+	Deposit.CrystalMaterial = Row.DepositMaterial.IsValid() ? Cast<UMaterialInterface>(Row.DepositMaterial.TryLoad()) : nullptr;
+	if ((Row.PickupClass.IsValid() && !Deposit.PickupClass) || (Row.DepositMaterial.IsValid() && !Deposit.CrystalMaterial))
+	{
+		UE_LOG(LogRogueRigs, Warning, TEXT("ARRArenaGrid: ore type %s: pickup class %s or deposit material %s did not load; the grid defaults are used."),
+			*OreId.ToString(), *Row.PickupClass.ToString(), *Row.DepositMaterial.ToString());
 	}
 }
 
@@ -615,12 +627,8 @@ int32 ARRArenaGrid::PlaceOreVeins(FName OreId, const FRROreTypeRow& Row, int32& 
 			{
 				const int32 DepositId = Deposits.AddDefaulted();
 				FRRGridDeposit& Deposit = Deposits[DepositId];
-				Deposit.OreId = OreId;
 				Deposit.CellType = Row.CellType;
-				Deposit.ChunkValue = Row.ChunkValue;
-				Deposit.HealValue = Row.HealValue;
-				Deposit.Color = Row.Color;
-				Deposit.bHasColor = Row.Color.A > 0.f;
+				ApplyOreTypeToDeposit(Deposit, OreId, Row);
 				Deposit.bPlacedFromTable = true;
 				Deposit.VeinId = VeinId;
 				for (int32 DY = 0; DY < Size; ++DY)
@@ -2057,9 +2065,11 @@ void ARRArenaGrid::BuildDepositCrystals()
 			continue;
 		}
 
-		// Gather per variant, then add each batch at once: instance i of a batch gets index i (fresh ISM).
+		// Gather per (variant, crystal material), then add each batch at once: instance i of a batch gets index i (fresh ISM). An ore
+		// type row with its own deposit material (task-593-03, Riftstone) gets its own ISMs on the same meshes.
+		TArray<UMaterialInterface*> BatchMaterials;
+		TArray<int32> BatchVariants;
 		TArray<TArray<int32>> BatchDeposits;
-		BatchDeposits.SetNum(Meshes.Num());
 		for (int32 DepositId = 0; DepositId < Deposits.Num(); ++DepositId)
 		{
 			const FRRGridDeposit& Deposit = Deposits[DepositId];
@@ -2067,16 +2077,30 @@ void ARRArenaGrid::BuildDepositCrystals()
 			{
 				continue;
 			}
-			BatchDeposits[GetDepositCrystalHash(DepositId) % static_cast<uint32>(Meshes.Num())].Add(DepositId);
+			const int32 DepositVariant = static_cast<int32>(GetDepositCrystalHash(DepositId) % static_cast<uint32>(Meshes.Num()));
+			UMaterialInterface* DepositMaterial = Deposit.CrystalMaterial ? Deposit.CrystalMaterial.Get() : GetDepositMaterial(Type);
+			int32 Batch = INDEX_NONE;
+			for (int32 Index = 0; Index < BatchDeposits.Num(); ++Index)
+			{
+				if (BatchVariants[Index] == DepositVariant && BatchMaterials[Index] == DepositMaterial)
+				{
+					Batch = Index;
+					break;
+				}
+			}
+			if (Batch == INDEX_NONE)
+			{
+				Batch = BatchDeposits.AddDefaulted();
+				BatchVariants.Add(DepositVariant);
+				BatchMaterials.Add(DepositMaterial);
+			}
+			BatchDeposits[Batch].Add(DepositId);
 		}
 
-		UMaterialInterface* Material = GetDepositMaterial(Type);
-		for (int32 Variant = 0; Variant < Meshes.Num(); ++Variant)
+		for (int32 Batch = 0; Batch < BatchDeposits.Num(); ++Batch)
 		{
-			if (BatchDeposits[Variant].IsEmpty())
-			{
-				continue;
-			}
+			const int32 Variant = BatchVariants[Batch];
+			UMaterialInterface* Material = BatchMaterials[Batch];
 			// Template settings (shadow, visibility, distance fields, custom data floats sized for marked and ore colour), own mesh
 			// and material. Plain ISM, remove at swap (task-230-14 lesson: no HISM render slot gap after a removal).
 			UInstancedStaticMeshComponent* Component = CreateChunkComponent(UInstancedStaticMeshComponent::StaticClass(), Template, FIntPoint(Variant, 0), /*bRegister*/ false);
@@ -2109,8 +2133,8 @@ void ARRArenaGrid::BuildDepositCrystals()
 			}
 
 			TArray<FTransform> Transforms;
-			Transforms.Reserve(BatchDeposits[Variant].Num());
-			for (const int32 DepositId : BatchDeposits[Variant])
+			Transforms.Reserve(BatchDeposits[Batch].Num());
+			for (const int32 DepositId : BatchDeposits[Batch])
 			{
 				Transforms.Add(GetDepositCrystalTransform(DepositId));
 			}
@@ -2121,7 +2145,7 @@ void ARRArenaGrid::BuildDepositCrystals()
 			Visual.CellType = Type;
 			Visual.Variant = Variant;
 			Visual.Render = Component;
-			Visual.InstanceDeposits = BatchDeposits[Variant];
+			Visual.InstanceDeposits = BatchDeposits[Batch];
 			Visual.bPulseData = bPulseData;
 			for (int32 Instance = 0; Instance < Visual.InstanceDeposits.Num(); ++Instance)
 			{
@@ -3206,7 +3230,8 @@ void ARRArenaGrid::SpawnDigDrops(FIntPoint Cell, ERRCellType Type)
 		CellDigDrops[Index] = Crossed;
 		const int32 DepositId = GetDepositId(Cell);
 		SpawnPickups(Cell, Type, NewDrops, DepositId != INDEX_NONE ? Deposits[DepositId].ChunkValue : 1,
-			DepositId != INDEX_NONE ? Deposits[DepositId].HealValue : 0.f);
+			DepositId != INDEX_NONE ? Deposits[DepositId].HealValue : 0.f, /*bAtRest*/ false,
+			DepositId != INDEX_NONE ? Deposits[DepositId].PickupClass : nullptr);
 	}
 }
 
@@ -3233,7 +3258,7 @@ void ARRArenaGrid::PopDepositPickups(int32 DepositId, int32 Target, float Progre
 		// Pickup k belongs to block k / PerBlock and pops from its centre (destroyed or not: the centre stays valid).
 		const int32 Pickup = Deposit.PoppedPickups++;
 		const FIntPoint FromCell = Deposit.Cells[Pickup / PerBlock];
-		SpawnPickups(FromCell, Deposit.CellType, 1, Deposit.ChunkValue, Deposit.HealValue, bAtRest);
+		SpawnPickups(FromCell, Deposit.CellType, 1, Deposit.ChunkValue, Deposit.HealValue, bAtRest, Deposit.PickupClass);
 		if (bDig)
 		{
 			UE_LOG(LogRogueRigs, Log, TEXT("ARRArenaGrid: deposit %d (%s) pickup %d/%d popped at %.3f s, progress %.3f (%s) from (%d, %d)."), DepositId,
@@ -3247,10 +3272,11 @@ void ARRArenaGrid::PopDepositPickups(int32 DepositId, int32 Target, float Progre
 	}
 }
 
-void ARRArenaGrid::SpawnPickups(FIntPoint Cell, ERRCellType Type, int32 Count, int32 OreValue, float HealValue, bool bAtRest)
+void ARRArenaGrid::SpawnPickups(FIntPoint Cell, ERRCellType Type, int32 Count, int32 OreValue, float HealValue, bool bAtRest,
+	TSubclassOf<ARRPickup> ClassOverride)
 {
 	UWorld* World = GetWorld();
-	const TSubclassOf<ARRPickup> PickupClass = GetPickupClass(Type);
+	const TSubclassOf<ARRPickup> PickupClass = ClassOverride ? ClassOverride : GetPickupClass(Type);
 	if (Count <= 0 || !PickupClass || !World || !World->IsGameWorld())
 	{
 		return;

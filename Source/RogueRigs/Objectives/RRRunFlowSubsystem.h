@@ -99,6 +99,9 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FRROnMinerRegisteredSignature, ARRMi
 /** Fired when the carried or the secured ore count changed (ore-economy): both current counts. */
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FRROnOreChangedSignature, int32, CarriedOre, int32, SecuredOre);
 
+/** Broadcast when the Riftstone run stock changed (task-593-03): the new stock. */
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FRROnRiftstoneChangedSignature, int32, RiftstoneRunStock);
+
 /** Fired when an enemy spawner registered at its BeginPlay and became the run's spawner. */
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FRROnSpawnerRegisteredSignature, ARREnemySpawner*, Spawner);
 
@@ -500,6 +503,31 @@ public:
 	 */
 	void GrantStartingOre(int32 Amount);
 
+	/** Riftstone picked up this run (URROreBankSubsystem, or a world-local stock without a game instance); the HUD shows it. */
+	UFUNCTION(BlueprintPure, Category = "RunFlow|Riftstone")
+	int32 GetRiftstoneRunStock() const;
+
+	/** Adds Amount (> 0) to the Riftstone run stock and broadcasts OnRiftstoneChanged. Called by a Riftstone pickup. */
+	void AddRiftstone(int32 Amount);
+
+	/**
+	 * Run end credit (ore-economy Meta-progression): floor(RiftstoneKeptOnLoss x stock) on a lost run, floor(RiftstoneWonMultiplier x
+	 * stock) on a won run, added to the loaded save slot (URRSaveSubsystem::RecordRunEnd, once per run). Returns the credit
+	 * (computed even without a slot), or the credit already recorded for this run.
+	 */
+	int32 CreditRiftstoneAtRunEnd(bool bRunWon, const TCHAR* Reason);
+
+	/** Credit computed for a stock and an outcome (rules above). */
+	static int32 ComputeRiftstoneCredit(int32 Stock, bool bRunWon);
+
+	/** Riftstone credited by the last run end of this world (run-won and run-lost screens); INDEX_NONE before. */
+	UFUNCTION(BlueprintPure, Category = "RunFlow|Riftstone")
+	int32 GetLastRiftstoneCredit() const { return LastRiftstoneCredit; }
+
+	/** See FRROnRiftstoneChangedSignature. */
+	UPROPERTY(BlueprintAssignable, Category = "RunFlow|Riftstone")
+	FRROnRiftstoneChangedSignature OnRiftstoneChanged;
+
 	/** Called by ARRMiner at the end of its BeginPlay: becomes the run's miner when none is valid, then OnMinerRegistered. */
 	void RegisterMiner(ARRMiner* InMiner);
 
@@ -561,6 +589,12 @@ protected:
 
 	/** Secured total used when the world has no ore bank (bare test worlds without an initialized game instance). */
 	int32 LocalSecuredOre = 0;
+
+	/** Riftstone run stock of a world without a game instance (tests). */
+	int32 LocalRiftstone = 0;
+
+	/** Credit of the last run end in this world (INDEX_NONE before). */
+	int32 LastRiftstoneCredit = INDEX_NONE;
 
 	/** Ore secured by this level's extraction (SecureCarriedOre); cleared by ResetForNextLevel. */
 	int32 ExtractionSecuredOre = 0;

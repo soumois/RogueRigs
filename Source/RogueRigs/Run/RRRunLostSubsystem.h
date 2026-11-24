@@ -56,6 +56,14 @@ struct ROGUERIGS_API FRRRunLostRecap
 	/** "61". */
 	UPROPERTY(BlueprintReadOnly, Category = "Run Lost")
 	FText DuskiteText;
+
+	/** Riftstone added to the save slot by this lost run (floor of 80 % of the run stock, task-593-03). */
+	UPROPERTY(BlueprintReadOnly, Category = "Run Lost")
+	int32 RiftstoneKept = 0;
+
+	/** RiftstoneKept as text. */
+	UPROPERTY(BlueprintReadOnly, Category = "Run Lost")
+	FText RiftstoneKeptText;
 };
 
 /** Fired once per world when the run-lost screen must show (after the death sequence, or at once for a missed shuttle). */

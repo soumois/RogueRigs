@@ -309,6 +309,8 @@ namespace RRTestAccess
 		static FVector2f PulseRateRangeOf(const ARRPickup* Pickup) { return FVector2f(Pickup->*(&FPickupAccess::PulseRateMin), Pickup->*(&FPickupAccess::PulseRateMax)); }
 		static int32 PulsePhaseIndexOf(const ARRPickup* Pickup) { return Pickup->*(&FPickupAccess::PulsePhaseDataIndex); }
 		static int32 PulseRateIndexOf(const ARRPickup* Pickup) { return Pickup->*(&FPickupAccess::PulseRateDataIndex); }
+		/** Runs the protected collection of Pickup by Miner (task-593-03). */
+		static void CollectBy(ARRPickup* Pickup, ARRMiner* Miner) { (Pickup->*(&FPickupAccess::Collect))(Miner); }
 	};
 
 	/** ARRMiner: loadout lists (RRTestHarness::KeepRifleOnly) and weapon attachment settings. */

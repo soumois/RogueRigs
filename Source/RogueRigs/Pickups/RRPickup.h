@@ -202,6 +202,10 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Pickup")
 	int32 GetOreValue() const { return OreValue; }
 
+	/** True for a Riftstone chunk (see bRiftstone). */
+	UFUNCTION(BlueprintPure, Category = "Pickup")
+	bool IsRiftstone() const { return bRiftstone; }
+
 	/** Health restored on collection by a Heal pickup (0 = none). */
 	UFUNCTION(BlueprintPure, Category = "Pickup")
 	float GetHealAmount() const { return HealAmount; }
@@ -438,6 +442,13 @@ protected:
 	/** Ore value of an Ore pickup (ore-economy, owner 2026-10-10: 1 per chunk); the grid sets it from OreTypes.csv ChunkValue. Ignored by other types. */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Pickup", meta = (ClampMin = 0))
 	int32 OreValue = 1;
+
+	/**
+	 * Riftstone chunk (ore-economy Meta-progression, task-593-03): an Ore pickup of this class adds its OreValue to the Riftstone
+	 * run stock (URRRunFlowSubsystem::AddRiftstone) instead of the carried Duskite, with no Duskite number. Set on BP_PickupRiftstone.
+	 */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Pickup")
+	bool bRiftstone = false;
 
 	/**
 	 * Health a Heal pickup restores on collection, through HealEffectClass (SetByCaller Data.Heal, clamped to MaxHealth).

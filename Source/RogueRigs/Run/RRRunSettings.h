@@ -66,6 +66,14 @@ public:
 	UPROPERTY(Config, EditAnywhere, Category = "Run|Menu")
 	FString MainMenuMapName = TEXT("/Game/RogueRigs/Maps/L_MainMenu");
 
+	/** Share of the Riftstone run stock added to the save slot when a run is lost (ore-economy Meta-progression, owner 2026-11-24: 0.8, rounded down). */
+	UPROPERTY(Config, EditAnywhere, Category = "Run|Riftstone", meta = (ClampMin = "0"))
+	double RiftstoneKeptOnLoss = 0.8;
+
+	/** Multiplier of the Riftstone run stock added to the save slot when a run is won (owner 2026-11-24: 1.2, rounded down). */
+	UPROPERTY(Config, EditAnywhere, Category = "Run|Riftstone", meta = (ClampMin = "0"))
+	double RiftstoneWonMultiplier = 1.2;
+
 	/**
 	 * Safety limit of the loading hold after the map travel (task-206-03): when the pool prewarm has not reported its end
 	 * within this many seconds of real time, the level is released anyway, with a warning. 0 = no limit. Provisional value.

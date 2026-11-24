@@ -14,7 +14,6 @@
 #include "Run/RRRunSettings.h"
 #include "Run/RRRunSubsystem.h"
 #include "Run/RRRunTransitionSubsystem.h"
-#include "Save/RRSaveSubsystem.h"
 #include "RunLog/RRRunLogSubsystem.h"
 #include "Text/RRScreenText.h"
 #include "Text/RRTextContentSubsystem.h"
@@ -126,10 +125,11 @@ void URRRunLostSubsystem::ShowRunLost(const FRRRunLostRecap& InRecap)
 {
 	Recap = InRecap;
 	bRunLostShown = true;
-	// Run end of a lost run (death or missed shuttle): the save slot is written (task-593-01).
-	if (URRSaveSubsystem* Save = URRSaveSubsystem::Get(GetWorld()))
+	// Run end of a lost run (death or missed shuttle): 80 % of the Riftstone run stock kept, save slot written (task-593-01, -03).
+	if (URRRunFlowSubsystem* RunFlow = GetWorld() ? GetWorld()->GetSubsystem<URRRunFlowSubsystem>() : nullptr)
 	{
-		Save->RecordRunEnd(/*bRunWon*/ false, /*RiftstoneCredit*/ 0, Recap.bMinerDied ? TEXT("miner died") : TEXT("shuttle missed"));
+		Recap.RiftstoneKept = RunFlow->CreditRiftstoneAtRunEnd(/*bRunWon*/ false, Recap.bMinerDied ? TEXT("miner died") : TEXT("shuttle missed"));
+		Recap.RiftstoneKeptText = FText::AsNumber(Recap.RiftstoneKept, &FNumberFormattingOptions::DefaultNoGrouping());
 	}
 	UE_LOG(LogRogueRigs, Log, TEXT("URRRunLostSubsystem: run lost (%s): '%s' / '%s', %s, robots destroyed %d, Duskite held %d."),
 		Recap.bMinerDied ? TEXT("miner died") : TEXT("shuttle missed"), *Recap.Title.ToString(), *Recap.Subtitle.ToString(),

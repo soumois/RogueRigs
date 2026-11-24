@@ -300,6 +300,14 @@ struct FRRGridDeposit
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Deposit")
 	bool bHasColor = false;
 
+	/** Pickup class of the ore type row (null = the grid's class of CellType). */
+	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Deposit")
+	TSubclassOf<ARRPickup> PickupClass;
+
+	/** Crystal slot material of the ore type row (null = the grid's material of CellType). */
+	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Deposit")
+	TObjectPtr<UMaterialInterface> CrystalMaterial;
+
 	/** True when the deposit came from the ore table placement (not from the layout file). */
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Deposit")
 	bool bPlacedFromTable = false;
@@ -1327,7 +1335,11 @@ protected:
 	 * MaxSpawnsPerFrame per frame, the rest queued). bAtRest (source Extractor, task-372-01): each pickup starts its life at rest
 	 * on that floor (ARRPickup::SetSpawnAtRest) instead of popping. Adds Count to PickupRequestCount when it requests.
 	 */
-	void SpawnPickups(FIntPoint Cell, ERRCellType Type, int32 Count, int32 OreValue = 1, float HealValue = 0.f, bool bAtRest = false);
+	void SpawnPickups(FIntPoint Cell, ERRCellType Type, int32 Count, int32 OreValue = 1, float HealValue = 0.f, bool bAtRest = false,
+		TSubclassOf<ARRPickup> ClassOverride = nullptr);
+
+	/** Copies the values of ore type row OreId (chunk, heal, colour, pickup class, crystal material) into Deposit. */
+	static void ApplyOreTypeToDeposit(FRRGridDeposit& Deposit, FName OreId, const FRROreTypeRow& Row);
 
 	/** True for the explosion terrain sources (Barrel, Kamikaze): they break a touched deposit whole (DestroyCell). */
 	static bool IsExplosionSource(ERRTerrainDamageSource Source);

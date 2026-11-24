@@ -814,7 +814,15 @@ void ARRPickup::Collect(ARRMiner* Miner)
 		{
 			ApplyHeal(Miner);
 		}
-		if (PickupType == ERRPickupType::Ore && OreValue > 0)
+		if (PickupType == ERRPickupType::Ore && OreValue > 0 && bRiftstone)
+		{
+			// Riftstone (task-593-03): the run stock, credited to the save slot at the run end.
+			if (URRRunFlowSubsystem* RunFlow = GetWorld() ? GetWorld()->GetSubsystem<URRRunFlowSubsystem>() : nullptr)
+			{
+				RunFlow->AddRiftstone(OreValue);
+			}
+		}
+		else if (PickupType == ERRPickupType::Ore && OreValue > 0)
 		{
 			// Ore counter (ore-economy): the run flow owns the carried count.
 			if (URRRunFlowSubsystem* RunFlow = GetWorld() ? GetWorld()->GetSubsystem<URRRunFlowSubsystem>() : nullptr)

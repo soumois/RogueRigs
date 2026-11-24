@@ -42,3 +42,16 @@ int32 URROreBankSubsystem::ResetSecuredOre()
 	UE_LOG(LogRogueRigs, Log, TEXT("URROreBankSubsystem: run ended, %d secured ore cleared, session total 0."), Cleared);
 	return Cleared;
 }
+
+int32 URROreBankSubsystem::AddRiftstone(int32 Amount)
+{
+	RiftstoneRunStock += FMath::Max(0, Amount);
+	return RiftstoneRunStock;
+}
+
+int32 URROreBankSubsystem::ResetRiftstone()
+{
+	const int32 Cleared = RiftstoneRunStock;
+	RiftstoneRunStock = 0;
+	return Cleared;
+}

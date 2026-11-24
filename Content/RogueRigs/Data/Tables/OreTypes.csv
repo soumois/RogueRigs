@@ -1,3 +1,4 @@
-Name,CellType,VeinBlockTarget,VeinCountMax,VeinLengthMin,VeinLengthMax,GroupSize,ChunkValue,HealValue,Color
-Duskite,Ore,300,16,3,8,2,1,0,"(R=0.000000,G=0.000000,B=0.000000,A=0.000000)"
-Heal,HealOre,0,0,3,8,2,0,30,"(R=0.000000,G=0.000000,B=0.000000,A=0.000000)"
+Name,CellType,VeinBlockTarget,VeinCountMax,VeinLengthMin,VeinLengthMax,GroupSize,ChunkValue,HealValue,Color,PickupClass,DepositMaterial
+Duskite,Ore,300,16,3,8,2,1,0,"(R=0.000000,G=0.000000,B=0.000000,A=0.000000)",,
+Heal,HealOre,0,0,3,8,2,0,30,"(R=0.000000,G=0.000000,B=0.000000,A=0.000000)",,
+Riftstone,Ore,20,5,1,1,2,1,0,"(R=0.000000,G=0.000000,B=0.000000,A=0.000000)",/Game/RogueRigs/Blueprints/Pickups/BP_PickupRiftstone.BP_PickupRiftstone_C,/Game/RogueRigs/Art/OreDeposit/MI_RiftstoneDeposit_Crystal_Temp.MI_RiftstoneDeposit_Crystal_Temp

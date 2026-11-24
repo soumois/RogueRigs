@@ -484,6 +484,8 @@ void URRRunSubsystem::ResetRun()
 	if (URROreBankSubsystem* Bank = GameInstance ? GameInstance->GetSubsystem<URROreBankSubsystem>() : nullptr)
 	{
 		Bank->ResetSecuredOre();
+		// The Riftstone run stock was credited to the save slot at the run end (task-593-03); the next run starts at 0.
+		Bank->ResetRiftstone();
 	}
 	UE_LOG(LogRogueRigs, Log, TEXT("URRRunSubsystem: run reset; the next map begins level 1, secured ore %d."), GetBankSecuredOre());
 	OnRunReset.Broadcast();

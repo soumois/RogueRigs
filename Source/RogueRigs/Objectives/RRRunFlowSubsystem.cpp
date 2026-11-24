@@ -1208,11 +1208,8 @@ bool URRRunFlowSubsystem::ShowRunWonEndScreen()
 	// The end screen ore line reads GetSecuredOre, the balance held, the same figure as the stats screen Total Ore (task-391-04).
 	UE_LOG(LogRogueRigs, Log, TEXT("URRRunFlowSubsystem: run ended, miner extracted, run won (after the stats screen): secured ore balance %d (ore secured by this extraction %d), console marked rocks %d/%d."),
 		GetSecuredOre(), ExtractionSecuredOre, Console ? Console->GetMarkedRockCount() : -1, Console ? Console->GetInitialMarkedRockCount() : -1);
-	// Run end of a won run: the save slot is written (task-593-01).
-	if (URRSaveSubsystem* Save = URRSaveSubsystem::Get(this))
-	{
-		Save->RecordRunEnd(/*bRunWon*/ true, /*RiftstoneCredit*/ 0, TEXT("run won"));
-	}
+	// Run end of a won run: Riftstone credit x 1.2, save slot written (task-593-01, task-593-03).
+	CreditRiftstoneAtRunEnd(/*bRunWon*/ true, TEXT("run won"));
 	OnRunEnded.Broadcast(true);
 	return true;
 }
@@ -1253,9 +1250,9 @@ bool URRRunFlowSubsystem::ReturnToMainMenu()
 	{
 		// Pause menu Exit ends a run still in progress as a lost run; after the run-lost or run-won screen the end is already recorded.
 		URRSaveSubsystem* Save = URRSaveSubsystem::Get(this);
-		if (Save && Run->IsRunInProgress())
+		if (Save && Run->IsRunInProgress() && !Save->IsRunEndRecorded())
 		{
-			Save->RecordRunEnd(/*bRunWon*/ false, /*RiftstoneCredit*/ 0, TEXT("back to the main menu"));
+			CreditRiftstoneAtRunEnd(/*bRunWon*/ false, TEXT("pause menu Exit"));
 		}
 		Run->ResetRun();
 	}
@@ -1502,6 +1499,55 @@ void URRRunFlowSubsystem::GrantStartingOre(int32 Amount)
 	}
 	UE_LOG(LogRogueRigs, Log, TEXT("URRRunFlowSubsystem: starting Duskite %d granted, secured %d."), Amount, Secured);
 	OnOreChanged.Broadcast(CarriedOre, Secured);
+}
+
+int32 URRRunFlowSubsystem::GetRiftstoneRunStock() const
+{
+	const URROreBankSubsystem* Bank = URROreBankSubsystem::Get(this);
+	return Bank ? Bank->GetRiftstoneRunStock() : LocalRiftstone;
+}
+
+void URRRunFlowSubsystem::AddRiftstone(int32 Amount)
+{
+	if (Amount <= 0)
+	{
+		return;
+	}
+	int32 Stock = 0;
+	if (URROreBankSubsystem* Bank = URROreBankSubsystem::Get(this))
+	{
+		Stock = Bank->AddRiftstone(Amount);
+	}
+	else
+	{
+		LocalRiftstone += Amount;
+		Stock = LocalRiftstone;
+	}
+	UE_LOG(LogRogueRigs, Verbose, TEXT("URRRunFlowSubsystem: +%d Riftstone, run stock %d."), Amount, Stock);
+	OnRiftstoneChanged.Broadcast(Stock);
+}
+
+int32 URRRunFlowSubsystem::ComputeRiftstoneCredit(int32 Stock, bool bRunWon)
+{
+	const URRRunSettings* Settings = GetDefault<URRRunSettings>();
+	const double Factor = bRunWon ? Settings->RiftstoneWonMultiplier : Settings->RiftstoneKeptOnLoss;
+	return FMath::Max(0, FMath::FloorToInt32(static_cast<double>(FMath::Max(0, Stock)) * Factor + 1e-6));
+}
+
+int32 URRRunFlowSubsystem::CreditRiftstoneAtRunEnd(bool bRunWon, const TCHAR* Reason)
+{
+	URRSaveSubsystem* Save = URRSaveSubsystem::Get(this);
+	if (LastRiftstoneCredit != INDEX_NONE && (!Save || Save->IsRunEndRecorded()))
+	{
+		return LastRiftstoneCredit;
+	}
+	const int32 Stock = GetRiftstoneRunStock();
+	const int32 Credit = ComputeRiftstoneCredit(Stock, bRunWon);
+	const bool bRecorded = Save && Save->RecordRunEnd(bRunWon, Credit, Reason);
+	LastRiftstoneCredit = Credit;
+	UE_LOG(LogRogueRigs, Log, TEXT("URRRunFlowSubsystem: run end (%s, %s): Riftstone run stock %d, credit %d (%s)."), bRunWon ? TEXT("won") : TEXT("lost"),
+		Reason, Stock, Credit, bRecorded ? TEXT("added to the save slot") : TEXT("no save slot loaded or already recorded"));
+	return Credit;
 }
 
 void URRRunFlowSubsystem::SecureCarriedOre()
