@@ -390,6 +390,7 @@ sys-layout-generator  reference/tech/systems/world/sys-grid/sys-layout-generator
 sys-layout-loader  reference/tech/systems/world/sys-grid/sys-layout-loader.md
 sys-level-up  reference/tech/systems/core/sys-level-up.md
 sys-main-menu  reference/tech/systems/ui/sys-main-menu.md
+sys-meta-upgrades  reference/tech/systems/core/sys-meta-upgrades.md
 sys-music  reference/tech/systems/core/sys-music.md
 sys-objectives  reference/tech/systems/world/sys-objectives.md
 sys-objectives-black-boxes  reference/tech/systems/world/sys-objectives/sys-objectives-black-boxes.md
@@ -411,6 +412,7 @@ sys-player-classes  reference/tech/systems/core/sys-player/sys-player-classes.md
 sys-player-input-aim  reference/tech/systems/core/sys-player/sys-player-input-aim.md
 sys-progression  reference/tech/systems/core/sys-progression.md
 sys-projectiles  reference/tech/systems/combat/sys-projectiles.md
+sys-riftstone  reference/tech/systems/core/sys-riftstone.md
 sys-run  reference/tech/systems/world/sys-run.md
 sys-run-layout  reference/tech/systems/world/sys-run/sys-run-layout.md
 sys-run-log  reference/tech/systems/world/sys-run-log.md
@@ -420,6 +422,7 @@ sys-run-shop  reference/tech/systems/world/sys-run/sys-run-shop.md
 sys-run-transition  reference/tech/systems/world/sys-run/sys-run-transition.md
 sys-run-transition-fade  reference/tech/systems/world/sys-run/sys-run-transition-fade.md
 sys-run-transition-preload  reference/tech/systems/world/sys-run/sys-run-transition-preload.md
+sys-save  reference/tech/systems/core/sys-save.md
 sys-screen-entrance  reference/tech/systems/ui/sys-screen-entrance.md
 sys-spawner  reference/tech/systems/enemies/sys-spawner.md
 sys-spawner-cells-heading  reference/tech/systems/enemies/sys-spawner/sys-spawner-cells-heading.md

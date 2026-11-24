@@ -8,7 +8,7 @@ kind: doc
 
 - asset_path: /Game/RogueRigs/UI/WBP_Upgrades
 - parent_class: `URRUpgradesScreenWidget` ([[sys-main-menu]])
-- purpose: the Upgrades screen of [[main-menu]], opened over [[wbp-main-menu]] (menu collapsed, z 45); values from `MetaUpgrades.csv` through [[sys-upgrades]].
+- purpose: the Upgrades screen of [[main-menu]], opened over [[wbp-main-menu]] (menu collapsed, z 45); values from `MetaUpgrades.csv` through [[sys-meta-upgrades]].
 - components (Root CanvasPanel, direct children):
 
 | Widget | Anchors / slot | Notes |
@@ -42,6 +42,6 @@ kind: doc
 ## Relations
 - [[blueprints-ui-index]] — parent index.
 - [[sys-main-menu]] — C++ base.
-- [[sys-upgrades]] — levels, costs and balance.
+- [[sys-meta-upgrades]] — levels, costs and balance.
 - [[wbp-upgrade-tile]] — its tiles.
 - [[wbp-main-menu]] — the menu its Back returns to.

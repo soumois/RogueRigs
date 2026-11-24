@@ -20,6 +20,9 @@ Player, GAS, damage, progression, upgrades, cheats: the miner and its numbers.
 - [[sys-progression]] — miner XP and level: XPCurve.csv, XPGain scaling, carry-over, XP and level-up events.
 - [[sys-level-up]] — level-up flow: heal, effect event, delayed pause on the upgrade cards, chained screens, Blueprint API to bind.
 - [[sys-upgrades]] — fixed value table, luck-weighted rarity draw, targeted vs global application.
+- [[sys-save]] — 3 save slots per Windows user: slot data, save moments, rr.Save commands.
+- [[sys-meta-upgrades]] — the 12 meta upgrades bought with Riftstone: table, buy, Refund All, bonuses in every run.
+- [[sys-riftstone]] — Riftstone ore: deposits, pickup, run stock, run end credit, HUD and end lines.
 - [[sys-difficulty]] — alert and threat counters, enemy difficulty GE at spawn.
 - [[sys-cheats]] — cheats (XP, invulnerable, cards, alert speed, console, extraction): polled URRCheatSettings properties for MCP, plus rr.Cheat.* console variables.
 - [[sys-world-queries]] — RRWorld lookups: the arena grid and the (living) miner of a world.
