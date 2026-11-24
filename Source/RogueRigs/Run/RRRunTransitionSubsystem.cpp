@@ -32,6 +32,7 @@
 #include "Run/RRIntermissionShopSubsystem.h"
 #include "Run/RRRunSettings.h"
 #include "Run/RRRunSubsystem.h"
+#include "Save/RRSaveSubsystem.h"
 #include "RunLog/RRRunLogSubsystem.h"
 #include "UObject/UObjectGlobals.h"
 #include "Weapons/RRTurret.h"
@@ -294,6 +295,11 @@ bool URRRunTransitionSubsystem::StartNewRun(UWorld* MenuWorld, const FString& Ma
 	}
 	// ResetRun drops any transition through HandleRunReset; the loading below starts from a clean state.
 	Run->ResetRun();
+	// New Run or Retry: runs started + 1 on the loaded save slot, written (ore-economy Meta-progression, task-593-01).
+	if (URRSaveSubsystem* Save = GetGameInstance() ? GetGameInstance()->GetSubsystem<URRSaveSubsystem>() : nullptr)
+	{
+		Save->NotifyRunStarted();
+	}
 
 	Recap = FRRIntermissionRecap();
 	IntermissionWorld = MenuWorld;

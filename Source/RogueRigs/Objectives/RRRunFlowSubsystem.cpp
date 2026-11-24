@@ -7,6 +7,7 @@
 #include "Run/RRRunSettings.h"
 #include "Run/RRRunSubsystem.h"
 #include "Run/RRRunTransitionSubsystem.h"
+#include "Save/RRSaveSubsystem.h"
 #include "RunLog/RRRunLogSubsystem.h"
 
 #include "Debug/RRCheatSettings.h"
@@ -1207,6 +1208,11 @@ bool URRRunFlowSubsystem::ShowRunWonEndScreen()
 	// The end screen ore line reads GetSecuredOre, the balance held, the same figure as the stats screen Total Ore (task-391-04).
 	UE_LOG(LogRogueRigs, Log, TEXT("URRRunFlowSubsystem: run ended, miner extracted, run won (after the stats screen): secured ore balance %d (ore secured by this extraction %d), console marked rocks %d/%d."),
 		GetSecuredOre(), ExtractionSecuredOre, Console ? Console->GetMarkedRockCount() : -1, Console ? Console->GetInitialMarkedRockCount() : -1);
+	// Run end of a won run: the save slot is written (task-593-01).
+	if (URRSaveSubsystem* Save = URRSaveSubsystem::Get(this))
+	{
+		Save->RecordRunEnd(/*bRunWon*/ true, /*RiftstoneCredit*/ 0, TEXT("run won"));
+	}
 	OnRunEnded.Broadcast(true);
 	return true;
 }
@@ -1245,6 +1251,12 @@ bool URRRunFlowSubsystem::ReturnToMainMenu()
 	// Run won (task-390-01), run lost (task-484) or pause menu Exit: the run ends here, so the next New Run begins level 1 with no secured ore.
 	if (URRRunSubsystem* Run = URRRunSubsystem::Get(this))
 	{
+		// Pause menu Exit ends a run still in progress as a lost run; after the run-lost or run-won screen the end is already recorded.
+		URRSaveSubsystem* Save = URRSaveSubsystem::Get(this);
+		if (Save && Run->IsRunInProgress())
+		{
+			Save->RecordRunEnd(/*bRunWon*/ false, /*RiftstoneCredit*/ 0, TEXT("back to the main menu"));
+		}
 		Run->ResetRun();
 	}
 	UE_LOG(LogRogueRigs, Log, TEXT("URRRunFlowSubsystem: run ended: back to the main menu, opening %s."), *MapName);

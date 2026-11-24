@@ -19,6 +19,7 @@
 #include "RogueRigs.h"
 #include "Run/RRLayoutProvider.h"
 #include "Run/RRRunSettings.h"
+#include "Save/RRSaveSubsystem.h"
 #include "Upgrades/RRUpgradeComponent.h"
 #include "Weapons/RRWeapon.h"
 #include "World/RRWorld.h"
@@ -342,6 +343,11 @@ void URRRunSubsystem::BeginRun(const FString& Level1LayoutName)
 	const bool bPrepared = HasNewRunLayout();
 	bNewRunPrepared = false;
 	bRunInProgress = true;
+	// A new run: its end will be recorded on the loaded save slot (task-593-01).
+	if (URRSaveSubsystem* Save = GetGameInstance() ? GetGameInstance()->GetSubsystem<URRSaveSubsystem>() : nullptr)
+	{
+		Save->NotifyDirectRunStarted();
+	}
 	LevelIndex = 1;
 	Level1LayoutOverride = Level1LayoutName;
 	LastSnapshot = FRRRunMinerSnapshot();
