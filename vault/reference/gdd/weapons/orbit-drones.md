@@ -1,0 +1,28 @@
+---
+id: orbit-drones
+description: "Escort drones (orbit drones): a passive weapon, 3 drones circling the miner and damaging the robots they touch; values provisional."
+parent: weapons-index
+kind: spec
+status: provisional
+---
+# Escort drones (orbit drones)
+
+Decided in [[task-604-orbit-drones]] (owner 2026-11-26: "3 drones qui tournes autour de toi et qui font des dégats"; defaults of Q1 and Q2 accepted: "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là."); every value provisional, owner 2026-11-26.
+
+- fire_mode: passive; never fires, no aim, no reload; not a click weapon ([[weapons-index]]).
+- drones: `MagazineSize` drones (3), evenly spaced on a circle of `Radius` (orbit radius) around the miner, following him; one full turn every 2 s (Q1, `OrbitPeriod` on the class, not in the CSV).
+- touch: a robot within the touch radius 30 uu of a drone (Q1, `TouchRadius` on the class), measured on the ground plane from its hit body, takes `Damage` once, crit rolled per hit; the same drone hits the same robot at most once per `1 / FireRate` s (0.5 s).
+- rock: the drones are bodies, not shots: they fly over rock blocks and hit robots behind them, are never hit or blocked (Q2). The helper drone ([[drone]]) is unchanged.
+- stats: `WeaponStats.csv` row `OrbitDrones`: `Damage`, `FireRate`, `MagazineSize`, `Radius` (Q1), `CritChance` and `CritDamage` as the burst rifle row, `ReloadTime`, `Range`, `ProjectileSpeed` 0 (unused). In-game name `DisplayName` "Escort drones" (owner name "Drones d'escorte").
+- upgradable_stats: targeted cards only for damage, fire rate, crit chance, crit damage and magazine size (one more drone; no magazine-size card exists in M1); no reload or piercing card targets it (Q1); all-weapons cards apply to it; `Radius` is never upgraded.
+- vfx_sfx: placeholder: each drone a flat white disc 60 uu wide (player-side white), flying above the rock height; no hit effect beyond the damage number; sound: open (no asset).
+- look: not shown in the hand; 2D HUD and card icon, [[placeholder-weapon-icons]].
+- texts: card description "Three drones circle you and strike every robot they touch."; card lore line `wpn_orbit_drones` ([[text-content-events]]).
+- milestone: M2
+
+## Relations
+- [[weapons-index]] — parent index.
+- [[sys-weapons]] — the C++ class `ARROrbitDrones`.
+- [[bp-orbit-drones]] — the Blueprint and the placeholder drones.
+- [[drone]] — the helper drone, a different unit, unchanged.
+- [[task-604-orbit-drones]] — the task that decided it.

@@ -1,6 +1,6 @@
 ---
 id: weapons-index
-description: "Weapons (burst rifle, shotgun, turrets, carbine, homing SMG, flamethrower, grenade launcher), upgrades, rarities and damage numbers. Open for combat tuning, upgrade logic or weapon implementation."
+description: "Weapons (rifle, shotgun, turrets, carbine, homing SMG, flamethrower, grenade launcher, orbit drones), upgrades, rarities, damage numbers. Open for combat tuning or weapon implementation."
 parent: gdd-index
 kind: note
 ---
@@ -18,6 +18,7 @@ All weapons fire automatically toward the aim, except click weapons (provisional
 - [[flamethrower]] — auto weapon, short flame cone toward the aim, damage ticks on every robot inside.
 - [[flame-turret]] — click weapon placing a turret that turns the flamethrower cone on the nearest robot.
 - [[grenade-launcher]] — auto weapon lobbing the grenade toward the aim, weaker than the grenade.
+- [[orbit-drones]] — passive weapon, 3 escort drones circling the miner and damaging the robots they touch.
 - [[upgrades]] — the level-up pool: targeted and global upgrades, effects, stacking.
 - [[rarities]] — 5 tiers, fixed values, luck, UI-only colors.
 - [[damage-numbers]] — floating hit numbers.

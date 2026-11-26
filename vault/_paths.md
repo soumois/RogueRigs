@@ -151,6 +151,7 @@ bp-mcp-lessons  reference/agents/bp-mcp-lessons.md
 bp-miner  reference/tech/blueprints/player/bp-miner.md
 bp-muzzle-flash  reference/tech/blueprints/fx/bp-muzzle-flash.md
 bp-objective-console  reference/tech/blueprints/world/bp-objective-console.md
+bp-orbit-drones  reference/tech/blueprints/player/bp-orbit-drones.md
 bp-pickup-heal  reference/tech/blueprints/fx/bp-pickup-heal.md
 bp-pickup-ore  reference/tech/blueprints/fx/bp-pickup-ore.md
 bp-pickup-sparkle  reference/tech/blueprints/fx/bp-pickup-sparkle.md
@@ -289,6 +290,7 @@ objective-bonus-chest  reference/gdd/run/objective-bonus-chest.md
 objective-console  reference/gdd/run/objective-console.md
 objective-variants  reference/gdd/run/objective-variants.md
 options-screen  reference/gdd/run/options-screen.md
+orbit-drones  reference/gdd/weapons/orbit-drones.md
 orchestration-protocol  reference/agents/orchestration-protocol.md
 orchestrator-lessons  reference/agents/orchestrator-lessons.md
 orchestrator-runbook  reference/agents/orchestrator-runbook.md
