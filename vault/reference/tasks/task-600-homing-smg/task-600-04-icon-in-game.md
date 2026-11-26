@@ -3,7 +3,7 @@ id: task-600-04-icon-in-game
 description: "Bp: Import the homing SMG icon and map it wherever weapon icons are mapped (HUD slot and cards)."
 parent: task-600-homing-smg
 kind: task
-status: todo
+status: in-progress
 ---
 # Homing SMG: locks the 5 nearest robots, empties 15 rounds in one salvo: bp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-26T12:35:04Z
 - waiting_for: none
 - result: open
 
