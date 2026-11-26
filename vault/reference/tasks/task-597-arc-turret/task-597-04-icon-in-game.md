@@ -3,7 +3,7 @@ id: task-597-04-icon-in-game
 description: "Bp: Import the arc turret icon and map it wherever weapon icons are mapped (HUD slot and cards)."
 parent: task-597-arc-turret
 kind: task
-status: todo
+status: in-progress
 ---
 # Arc turret: placed turret dealing area damage, electric look: bp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-26T08:17:58Z
 - waiting_for: none
 - result: open
 
