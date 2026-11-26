@@ -3,7 +3,7 @@ id: task-602-04-icon-in-game
 description: "Bp: Import the flame turret icon and map it wherever weapon icons are mapped (HUD slot and cards)."
 parent: task-602-flame-turret
 kind: task
-status: todo
+status: in-progress
 ---
 # Flame turret: placed turret with a flamethrower: bp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-26T13:23:00Z
 - waiting_for: none
 - result: open
 

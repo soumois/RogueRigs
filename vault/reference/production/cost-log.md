@@ -1534,18 +1534,19 @@ kind: note
 | [[task-601-06-doc]] | opus | 1 | 0k | 0k | 0k | 0k | 0.00 | 0 | 0 |
 | [[task-602-01-behaviour]] | opus | 1 | 0k | 0k | 0k | 0k | 0.00 | 0 | 0 |
 | [[task-602-02-placeholder-blueprint]] | opus | 1 | 0k | 0k | 0k | 0k | 0.00 | 0 | 0 |
+| [[task-602-03-icon-image]] | opus | 1 | 0k | 36k | 97k | 4k | 0.07 | 5 | 1 |
 
 ## Totals
 Rebuilt by `record-cost.js` at each closing; do not edit. USD is the API list price of each model (`prices` in `vault/scripts/cost-rates.json`, the API equivalent on a subscription); units are the legacy input-token equivalents that `token_ceiling` and the executor budgets are written in. Subtask rows are rounded to k; the lines below them come from the usage snapshot (exact).
 
 | Scope | USD | Units (M) | Input | Cache write | Cache read | Output |
 |---|---|---|---|---|---|---|
-| All subtask rows above (workers) | 400.90 | 390.38 | 0k | 92.64 M | 1897.93 M | 16971k |
+| All subtask rows above (workers) | 401.17 | 390.45 | 0k | 92.68 M | 1898.03 M | 16975k |
 | model mixed | — | 9.51 | 0k | 3.29 M | 29.11 M | 497k |
 | model none | — | 0.00 | 0k | 0.00 M | 0.00 M | 0k |
-| model opus | — | 212.45 | 0k | 47.97 M | 1051.63 M | 9470k |
+| model opus | — | 212.52 | 0k | 48.00 M | 1051.72 M | 9474k |
 | model sonnet | — | 168.42 | 0k | 41.39 M | 817.20 M | 7004k |
-| Executors and legacy orchestrators that ran a task (pilot) | 743.50 | 287.46 | 28k | 45.52 M | 1839.17 M | 9323k |
+| Executors and legacy orchestrators that ran a task (pilot) | 744.05 | 287.69 | 28k | 45.53 M | 1841.04 M | 9329k |
 | Planning runs (planners and legacy planning passes) | 183.56 | 55.31 | 6k | 16.71 M | 188.43 M | 3115k |
 | Agents without a subtask id (other) | 42.67 | 17.19 | 2k | 3.12 M | 104.59 M | 567k |
 | Main sessions (all of them, also chat outside tasks) | 1099.97 | 326.84 | 86k | 67.83 M | 1990.35 M | 8585k |
