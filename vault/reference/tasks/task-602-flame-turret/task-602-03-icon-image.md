@@ -22,7 +22,7 @@ status: done
 - milestone: M2
 - started: 2026-11-26T13:19:51Z
 - waiting_for: none
-- result: GPT Image 2 image-to-image (style ref: turret launcher icon), 4 requested, 4 delivered, none refused. style-guide: c1-c3 pass, c4 fail A4 (slab base, not the tripod); pick c1 (owner away). Kept Art/Source/flame-turret-icon/20261126-142007-flame-turret-icon-1.png + prompt + run log + review; keyed Art/UI/Icons/T_Icon_flame_turret.png 256x166, no pink spill; listed in placeholder-weapon-icons; c2-c4 in Saved/Scratch/flame-turret-icon only.
+- result: GPT Image 2 image-to-image (style ref: turret launcher icon), 4 requested, 4 delivered, none refused. style-guide: c1-c3 pass, c4 fail A4 (slab base, not the tripod); pick c1 (owner away). Kept Art/Source/flame-turret-icon/20261126-142007-flame-turret-icon-1.png + prompt + run log + review; keyed Art/UI/Icons/T_Icon_flame_turret.png 256x166, no pink spill; listed in placeholder-weapon-icons; c2-c4 in Saved/Scratch/flame-turret-icon only. ALERT resumed x1: the style-guide hand-back arrived as a message, no extra executor work.
 
 ## Relations
 - [[task-602-flame-turret]] — parent global task.
