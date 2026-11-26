@@ -26,3 +26,4 @@ kind: doc
 - [[bp-shot-impact-burst]] — its green impact burst.
 - [[bp-shot-impact-spark]] — its former impact sparks.
 - [[bp-carbine]] — BP_CarbineBullet, a copy of it with a longer, brighter tracer.
+- [[bp-homing-smg]] — BP_HomingSmgBullet, a smaller homing copy of it.

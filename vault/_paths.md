@@ -139,6 +139,7 @@ bp-heal-ring  reference/tech/blueprints/fx/bp-heal-ring.md
 bp-heavy  reference/tech/blueprints/enemies/bp-heavy.md
 bp-heavy-death-puff  reference/tech/blueprints/fx/bp-heavy-death-puff.md
 bp-heavy-slam-impact  reference/tech/blueprints/fx/bp-heavy-slam-impact.md
+bp-homing-smg  reference/tech/blueprints/player/bp-homing-smg.md
 bp-kamikaze  reference/tech/blueprints/enemies/bp-kamikaze.md
 bp-kamikaze-death-puff  reference/tech/blueprints/fx/bp-kamikaze-death-puff.md
 bp-level-up-burst  reference/tech/blueprints/fx/bp-level-up-burst.md
@@ -241,6 +242,7 @@ handover-2026-10-18-rock-slab  reference/production/handover-2026-10-18-rock-sla
 handover-2026-10-21-lighting-floor  reference/production/handover-2026-10-21-lighting-floor.md
 handover-2026-10-29-shop-screen  reference/production/handover-2026-10-29-shop-screen.md
 heal-ore  reference/gdd/terrain/heal-ore.md
+homing-smg  reference/gdd/weapons/homing-smg.md
 hud-refactor-audit  reference/tech/blueprints/ui/hud-refactor-audit.md
 hud-refactor-audit-core  reference/tech/blueprints/ui/hud-refactor-audit-core.md
 hud-refactor-audit-run  reference/tech/blueprints/ui/hud-refactor-audit-run.md

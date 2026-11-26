@@ -20,7 +20,7 @@ kind: doc
 - If the magazine empties mid-burst, the burst stops and the burst counter resets to 0.
 
 ## Implementation
-- `Configure(ASC, BurstCount, BurstDuty, ReloadTime)` (ASC must own `URRWeaponAttributeSet`), `SetShotHandler` (owner's `FireOnce`), `StartFiring` / `StopFiring` (pause; cooldown and reload resume), `RefillAmmo`. `FireRate`, `Ammo`, `MagazineSize`, `ReloadSpeed` are read live on the ASC.
+- `Configure(ASC, BurstCount, BurstDuty, ReloadTime)` (ASC must own `URRWeaponAttributeSet`), `SetShotHandler` (owner's `FireOnce`), `StartFiring` / `StopFiring` (pause; cooldown and reload resume), `RefillAmmo`, `RestartReload` (task-600: while reloading, the reload starts over at its full duration; the homing SMG lock restarts while no robot is in range, [[homing-smg]]). `FireRate`, `Ammo`, `MagazineSize`, `ReloadSpeed` are read live on the ASC.
 - Accumulator: `TickComponent` calls `AdvanceTime(Delta)` (public, for fixed-step tests); every shot and reload end due in the frame is processed in order and leftover time is carried, so timing is frame-rate independent. Intervals use the `FireRate` read at the previous shot. Events within 1 µs past the frame end fire in that frame.
 - First shot as soon as firing starts. `BurstCount` 1 = one shot per period.
 - Magazine: each shot applies `ConsumeAmmoEffect`. When `Ammo` < 1 the burst stops, the counter resets and a reload of `ReloadTime` / `ReloadSpeed` starts at once, replacing the pause; at its end `RefillAmmoEffect` fills the magazine and the next burst starts immediately. Unset effect class = direct base write. `ReloadSpeed` <= 0: reload never ends; `FireRate` <= 0: holds.
