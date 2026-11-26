@@ -3,7 +3,7 @@ id: task-602-01-behaviour
 description: "Cpp: Flame turret weapon and placed turret using the flamethrower cone per the decided values."
 parent: task-602-flame-turret
 kind: task
-status: todo
+status: in-progress
 ---
 # Flame turret: placed turret with a flamethrower: cpp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-26T13:09:41Z
 - waiting_for: none
 - result: open
 

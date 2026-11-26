@@ -3,7 +3,7 @@ id: task-602-flame-turret
 description: "Global task: New click weapon: places a turret that flames the nearest robot, reusing the flamethrower cone."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Flame turret: placed turret with a flamethrower
 
@@ -28,7 +28,7 @@ Relay: famille gros morceau; owner away, questions answered by defaults.
 - confirmed_by_owner: yes (2026-11-26, "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là.")
 - milestone: M2
 - next_step: task-602-01-behaviour
-- started: open
+- started: 2026-11-26T13:09:41Z
 - waiting_for: none
 - result: open
 
