@@ -3,7 +3,7 @@ id: task-597-06-doc
 description: "Doc: Gdd node of the arc turret under weapons-index with the decided values, and the sys/bp nodes changed."
 parent: task-597-arc-turret
 kind: task
-status: todo
+status: in-progress
 ---
 # Arc turret: placed turret dealing area damage, electric look: doc
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-26T08:25:03Z
 - waiting_for: none
 - result: open
 
