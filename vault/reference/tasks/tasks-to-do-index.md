@@ -11,7 +11,6 @@ A global task moves to [[tasks-done-index]] when it is done or cancelled (`vault
 ## Relations
 - [[tasks-index]] — parent index.
 - [[task-579-rare-ore-dig-objective]] — Fourth secondary objective, something dug and picked up: rare ore veins the drone digs, shards the miner picks up, counted on the HUD; proposals and owner Meshy meshes. Status wait-answers.
-- [[task-596-click-weapons-groundwork]] — Shared groundwork for the new weapons: at most two click weapons bound to left and right click, card filter, Radius weapon stat. Status in-progress.
 - [[task-597-arc-turret]] — New click weapon: places a turret that damages every robot around it, electric look, normal damage. Status todo.
 - [[task-598-grenade]] — New click weapon: throws a grenade at the aimed spot that explodes, damaging robots in Radius. Status todo.
 - [[task-599-carbine]] — New auto weapon: slow heavy carbine, 5-round magazine, pierces 10 robots. Status todo.

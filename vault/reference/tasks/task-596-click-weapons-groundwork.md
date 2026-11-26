@@ -1,9 +1,9 @@
 ---
 id: task-596-click-weapons-groundwork
 description: "Global task: Shared groundwork for the new weapons: at most two click weapons bound to left and right click, card filter, Radius weapon stat."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Click weapons: two mouse-click slots, card filter, Radius stat
 
@@ -27,14 +27,14 @@ Relay: famille gros morceau; owner away, questions answered by defaults.
 - family: comportement
 - confirmed_by_owner: yes (2026-11-26, "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là.")
 - milestone: M2
-- next_step: task-596-02-doc
+- next_step: none
 - started: 2026-11-26T07:37:55Z
 - waiting_for: none
-- executor_tokens: input 142, cache write 231700, cache read 10407901, output 65007
-- executor_usage: runs 1, turns 70, context start 17k peak 232k, resumes 1, 16 min, units 1.66 M, USD 4.54
+- executor_tokens: input 156, cache write 244370, cache read 12073475, output 74773
+- executor_usage: runs 1, turns 77, context start 17k peak 244k, resumes 1, 17 min, units 1.89 M, USD 5.13
 - planning_tokens: input 3, cache write 10512, cache read 63613, output 3346
 - planning_usage: a17c4af5 "Plan weapons system" 1/9 (tasks 596, 597, 598, 599, 600, 601, 602, 603, 604), units 0.04 M, USD 0.13
-- result: open
+- result: Done. Done (commit after 47ee375e): sys-weapons (ARRClickWeapon, Radius column), sys-turret (launcher as click weapon, OnClickChargesChanged), sys-player and sys-player-classes (click slots, MaxClickWeapons, left/right click and trigger keys, place-turret action removed), sys-upgrades (card filter at two click weapons); lint clean. Budget ALERT at the previous closing: standard level exceeded (1.66 M units at 70 turns) by the refactor of the launcher charges into a shared base plus a game capture run.
 
 ## Questions
 Decided 2026-11-26 (owner "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là."): every default below is accepted; values provisional, owner 2026-11-26.
@@ -55,6 +55,6 @@ Decided 2026-11-26 (owner "Je te laisse utiliser chatgpt pour les images, par su
 2. task-596-02-doc (vault/reference/tasks/task-596-click-weapons-groundwork/task-596-02-doc.md) — doc: Update sys nodes for click weapons, binding, card filter and Radius.
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-596-01-click-slots]] — step 1, cpp.
 - [[task-596-02-doc]] — step 2, doc.

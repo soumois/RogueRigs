@@ -603,3 +603,4 @@ Archive: it exceeds the index size limits of [[_authoring]] on purpose (owner, 2
 - [[task-593-meta-progression-save]] — Save system with 3 slots, title screen, saves screen with hold-to-delete and modal, a persistent ore Riftstone with its 80 % / x1.2 rules, and 12 meta upgrades bought on a main menu Upgrades screen. Status done.
 - [[task-594-meta-progression-look]] — Visual pass after task-593: a ROGUE RIGS logo, the final look of the title, saves, delete modal and upgrades screens, 12 upgrade icons and the Riftstone colour, from one mockup round and the owner go. Status done.
 - [[task-595-oui-logo-menu-logo]] — Réglage (no planner): Oui, logo au menu (le logo T_Meta_Logo remplace le titre texte ROGUE RIGS du menu principal, ... Status done.
+- [[task-596-click-weapons-groundwork]] — Shared groundwork for the new weapons: at most two click weapons bound to left and right click, card filter, Radius weapon stat. Status done.
