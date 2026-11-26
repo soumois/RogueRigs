@@ -17,6 +17,7 @@
 #include "Weapons/RRAutoFireComponent.h"
 #include "Weapons/RRCarbine.h"
 #include "Weapons/RRFlamethrower.h"
+#include "Weapons/RRFlameTurretLauncher.h"
 #include "Weapons/RRHomingSmg.h"
 #include "Weapons/RRShotgun.h"
 #include "Weapons/RRArcTurretLauncher.h"
@@ -146,12 +147,12 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRRWeaponCardsDefaultsTest, "RogueRigs.Upgrades
 
 bool FRRWeaponCardsDefaultsTest::RunTest(const FString& Parameters)
 {
-	// Native miner: no starting weapon (the rifle comes from the BP_Miner StartingWeapons), catalogue shotgun + turret launcher + arc turret + grenade + carbine + homing SMG + flamethrower, limit 4.
+	// Native miner: no starting weapon (the rifle comes from the BP_Miner StartingWeapons), catalogue shotgun + turret launcher + arc turret + grenade + carbine + homing SMG + flamethrower + flame turret, limit 4.
 	ARRMiner* NativeMiner = GetMutableDefault<ARRMiner>();
 	TestEqual(TEXT("native StartingWeapons empty"), FMinerAccess::StartingWeaponsOf(NativeMiner).Num(), 0);
 	TestEqual(TEXT("MaxWeapons 4"), NativeMiner->GetMaxWeapons(), 4);
 	const TArray<FRRWeaponCatalogueEntry>& Catalogue = NativeMiner->GetWeaponCatalogue();
-	if (!TestEqual(TEXT("native catalogue holds 7 weapons"), Catalogue.Num(), 7))
+	if (!TestEqual(TEXT("native catalogue holds 8 weapons"), Catalogue.Num(), 8))
 	{
 		return false;
 	}
@@ -172,6 +173,9 @@ bool FRRWeaponCardsDefaultsTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("catalogue 6 is the native flamethrower"), Catalogue[6].WeaponClass.Get() == ARRFlamethrower::StaticClass());
 	TestFalse(TEXT("flamethrower description set"), Catalogue[6].Description.IsEmpty());
 	TestFalse(TEXT("the flamethrower is an auto weapon, not a click weapon"), ARRWeapon::IsClickWeaponClass(ARRFlamethrower::StaticClass()));
+	TestTrue(TEXT("catalogue 7 is the native flame turret launcher"), Catalogue[7].WeaponClass.Get() == ARRFlameTurretLauncher::StaticClass());
+	TestFalse(TEXT("flame turret description set"), Catalogue[7].Description.IsEmpty());
+	TestTrue(TEXT("the flame turret is a click weapon"), ARRWeapon::IsClickWeaponClass(ARRFlameTurretLauncher::StaticClass()));
 
 	const URRUpgradeComponent* NativeUpgrades = NativeMiner->GetUpgrades();
 	if (!TestNotNull(TEXT("native miner upgrade component"), NativeUpgrades))

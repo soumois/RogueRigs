@@ -41,6 +41,7 @@
 #include "Weapons/RRAutoFireComponent.h"
 #include "Weapons/RRCarbine.h"
 #include "Weapons/RRFlamethrower.h"
+#include "Weapons/RRFlameTurretLauncher.h"
 #include "Weapons/RRGrenadeWeapon.h"
 #include "Weapons/RRHomingSmg.h"
 #include "Weapons/RRShotgun.h"
@@ -71,6 +72,8 @@ ARRMiner::ARRMiner(const FObjectInitializer& ObjectInitializer)
 		NSLOCTEXT("RRMiner", "Catalogue_HomingSmg", "Locks onto the five nearest robots, then empties its magazine in one homing salvo.") });
 	WeaponCatalogue.Add({ ARRFlamethrower::StaticClass(),
 		NSLOCTEXT("RRMiner", "Catalogue_Flamethrower", "Sprays a short cone of flame that scorches every robot in front of you.") });
+	WeaponCatalogue.Add({ ARRFlameTurretLauncher::StaticClass(),
+		NSLOCTEXT("RRMiner", "Catalogue_FlameTurret", "Places a turret that turns its flame on the nearest robot.") });
 
 	PrimaryActorTick.bCanEverTick = true;
 
@@ -447,9 +450,9 @@ ARRTurretLauncher* ARRMiner::FindTurretLauncher() const
 {
 	for (ARRWeapon* Weapon : Weapons)
 	{
-		// The arc turret launcher (task-597) is a launcher subclass with its own slot; this finds the bullet turret launcher only.
+		// The arc (task-597) and flame (task-602) turret launchers are launcher subclasses with their own slots; this finds the bullet turret launcher only.
 		ARRTurretLauncher* Launcher = Cast<ARRTurretLauncher>(Weapon);
-		if (Launcher && !Launcher->IsA<ARRArcTurretLauncher>())
+		if (Launcher && !Launcher->IsA<ARRArcTurretLauncher>() && !Launcher->IsA<ARRFlameTurretLauncher>())
 		{
 			return Launcher;
 		}
