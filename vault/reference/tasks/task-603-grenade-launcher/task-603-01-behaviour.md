@@ -3,7 +3,7 @@ id: task-603-01-behaviour
 description: "Cpp: Grenade launcher weapon reusing the grenade projectile and explosion per the decided values."
 parent: task-603-grenade-launcher
 kind: task
-status: todo
+status: in-progress
 ---
 # Grenade launcher: automatic, a bit weaker than the grenade: cpp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-26T13:28:55Z
 - waiting_for: none
 - result: open
 

@@ -3,7 +3,7 @@ id: task-603-grenade-launcher
 description: "Global task: New auto weapon: fires grenades toward the aim automatically, smaller damage and radius than the grenade."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Grenade launcher: automatic, a bit weaker than the grenade
 
@@ -28,7 +28,7 @@ Relay: famille gros morceau; owner away, questions answered by defaults.
 - confirmed_by_owner: yes (2026-11-26, "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là.")
 - milestone: M2
 - next_step: task-603-01-behaviour
-- started: open
+- started: 2026-11-26T13:28:55Z
 - waiting_for: none
 - result: open
 
