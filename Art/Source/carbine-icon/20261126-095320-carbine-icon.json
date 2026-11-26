@@ -1,0 +1,51 @@
+{
+  "run_id": "20261126-095320-carbine-icon",
+  "asset": "carbine-icon",
+  "model": "gpt-image-2-image-to-image",
+  "aspect_ratio": "16:9",
+  "resolution": "1K",
+  "variants": 4,
+  "prompt_file": "Art/Source/carbine-icon/prompts/01-carbine.txt",
+  "prompt": "Image 1 is a style reference only: the existing burst rifle icon of the same game. Draw a new icon in exactly the same style, palette, lighting, facet size and magenta background, but a different object.\nIcon of a heavy mining carbine, seen in strict side view, pointing right: a long thick barrel ending in a chunky block-shaped muzzle brake, a short boxy receiver, a small box magazine under it, a short stock, and a stubby rectangular sight on top. It looks slower and heavier than the burst rifle of Image 1: fewer parts, one long heavy barrel, a bigger muzzle. A thin bright green glowing line runs along the barrel, the same green as the game's player laser shots. White body with teal plates and rust chips, like Image 1. Flat-shaded low-poly game UI icon, visible facets, chunky blocky volumes with large flat facets, flat colour per material, no textures, no gradients except the green glow. A single object, centred with a wide empty margin on all sides, filling about 80 percent of the frame width. Patched, mismatched white and teal plates with a few rust chips, repaired, bolted and improvised, rigid mechanical parts only, bold readable silhouette that reads at 64 pixels. Strong directional light with lifted shadows so everything stays readable. The background is one perfectly flat plain magenta colour (#FF00FF) with nothing else on it: no shadow, no floor, no glow on the background, no gradient, and no magenta or pink anywhere on the object. No text, no letters, no numbers, no UI frame, no hands, no characters.",
+  "refs": [
+    "Art/Source/weapon-icons/20261012-170141-weapon-icons-2.png"
+  ],
+  "tasks": [
+    {
+      "task_id": "b67fe7a6876c2b29b54cc5ece02c1515",
+      "state": "fail",
+      "credits": null,
+      "error": "Sorry, but the image we created may violate OpenAI's content policies.",
+      "result_urls": []
+    },
+    {
+      "task_id": "b9720dbae8c20c824dcc030a60ab462e",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000f01081f5a6743830948768d3.png"
+      ]
+    },
+    {
+      "task_id": "e2c11988de6c109fbc0b04ca502ede25",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000c48c81f5beb2fbe1df236cd8.png"
+      ]
+    },
+    {
+      "task_id": "29a0aeb6c15bcee10e3e8f8d589781dd",
+      "state": "fail",
+      "credits": null,
+      "error": "Sorry, but the image we created may violate OpenAI's content policies.",
+      "result_urls": []
+    }
+  ],
+  "files": [
+    "Art/Source/carbine-icon/20261126-095320-carbine-icon-1.png",
+    "Art/Source/carbine-icon/20261126-095320-carbine-icon-2.png"
+  ]
+}

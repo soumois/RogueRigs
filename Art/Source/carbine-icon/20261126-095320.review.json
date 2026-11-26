@@ -1,0 +1,20 @@
+{
+  "run_id": "20261126-095320",
+  "items": [
+    {
+      "file": "Art/Source/carbine-icon/20261126-095320-carbine-icon-1.png",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "c1: side view of chunky white and teal plates with bolts and rust chips at most edges, matching the kept rifle (A1, A2, A6); the faceted shading of the plates stays visible; the thick dark barrel shroud with a player-laser-green core strip and the big boxed muzzle brake read heavier and slower than the slim burst rifle at slot size; no enemy colour (A7, color-code); no text (A14).",
+      "correction": null
+    },
+    {
+      "file": "Art/Source/carbine-icon/20261126-095320-carbine-icon-2.png",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "c2: same build as c1 with an even longer, thicker barrel and a wider green core strip, so it also reads heavier than the burst rifle; white and teal bolted plates with rust (A1, A2, A6), green is the player shot green, no enemy colour (A7, color-code), no text (A14); it has less rust than the kept rifle and a small green glow wisp leaks off the top of the muzzle brake onto the magenta, a minor keying risk, not a rule breach.",
+      "correction": null
+    }
+  ],
+  "pick": "c1"
+}
