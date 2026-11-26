@@ -3,7 +3,7 @@ id: task-596-01-click-slots
 description: "Cpp: Click-weapon kind, left/right click and trigger binding by acquisition order, turret launcher as click weapon, card filter, Radius column; input assets included."
 parent: task-596-click-weapons-groundwork
 kind: task
-status: todo
+status: in-progress
 ---
 # Click weapons: two mouse-click slots, card filter, Radius stat: cpp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-26T07:37:55Z
 - waiting_for: none
 - result: open
 

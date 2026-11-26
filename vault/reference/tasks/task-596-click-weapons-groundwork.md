@@ -3,7 +3,7 @@ id: task-596-click-weapons-groundwork
 description: "Global task: Shared groundwork for the new weapons: at most two click weapons bound to left and right click, card filter, Radius weapon stat."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Click weapons: two mouse-click slots, card filter, Radius stat
 
@@ -28,7 +28,7 @@ Relay: famille gros morceau; owner away, questions answered by defaults.
 - confirmed_by_owner: yes (2026-11-26, "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là.")
 - milestone: M2
 - next_step: task-596-01-click-slots
-- started: open
+- started: 2026-11-26T07:37:55Z
 - waiting_for: none
 - result: open
 
