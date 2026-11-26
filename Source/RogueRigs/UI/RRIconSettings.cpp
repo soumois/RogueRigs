@@ -43,6 +43,7 @@ URRIconSettings::URRIconSettings()
 	WeaponIcons.Add(TEXT("Grenade"), IconPath(TEXT("T_Icon_grenade")));
 	WeaponIcons.Add(TEXT("Carbine"), IconPath(TEXT("T_Icon_carbine")));
 	WeaponIcons.Add(TEXT("Homing SMG"), IconPath(TEXT("T_Icon_homing_smg")));
+	WeaponIcons.Add(TEXT("Flamethrower"), IconPath(TEXT("T_Icon_flamethrower")));
 
 	LockedSlotIcon = IconPath(TEXT("T_Icon_padlock"));
 }

@@ -558,8 +558,8 @@ protected:
 	TArray<TSubclassOf<ARRWeapon>> StartingWeapons;
 
 	/**
-	 * Weapons of the run (burst rifle, shotgun, turret launcher, arc turret, grenade, carbine, homing SMG), offered by new-weapon cards while not owned and fewer than
-	 * MaxWeapons are owned (sys-upgrades). Code defaults: native ARRShotgun, ARRTurretLauncher, ARRArcTurretLauncher, ARRGrenadeWeapon, ARRCarbine and ARRHomingSmg (the burst rifle has no
+	 * Weapons of the run (burst rifle, shotgun, turret launcher, arc turret, grenade, carbine, homing SMG, flamethrower), offered by new-weapon cards while not owned and fewer than
+	 * MaxWeapons are owned (sys-upgrades). Code defaults: native ARRShotgun, ARRTurretLauncher, ARRArcTurretLauncher, ARRGrenadeWeapon, ARRCarbine, ARRHomingSmg and ARRFlamethrower (the burst rifle has no
 	 * native class); BP_Miner lists the Blueprint classes.
 	 */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Miner|Weapons")

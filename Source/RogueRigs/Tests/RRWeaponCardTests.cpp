@@ -16,6 +16,7 @@
 #include "Upgrades/RRUpgradeComponent.h"
 #include "Weapons/RRAutoFireComponent.h"
 #include "Weapons/RRCarbine.h"
+#include "Weapons/RRFlamethrower.h"
 #include "Weapons/RRHomingSmg.h"
 #include "Weapons/RRShotgun.h"
 #include "Weapons/RRArcTurretLauncher.h"
@@ -145,12 +146,12 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRRWeaponCardsDefaultsTest, "RogueRigs.Upgrades
 
 bool FRRWeaponCardsDefaultsTest::RunTest(const FString& Parameters)
 {
-	// Native miner: no starting weapon (the rifle comes from the BP_Miner StartingWeapons), catalogue shotgun + turret launcher + arc turret + grenade + carbine + homing SMG, limit 4.
+	// Native miner: no starting weapon (the rifle comes from the BP_Miner StartingWeapons), catalogue shotgun + turret launcher + arc turret + grenade + carbine + homing SMG + flamethrower, limit 4.
 	ARRMiner* NativeMiner = GetMutableDefault<ARRMiner>();
 	TestEqual(TEXT("native StartingWeapons empty"), FMinerAccess::StartingWeaponsOf(NativeMiner).Num(), 0);
 	TestEqual(TEXT("MaxWeapons 4"), NativeMiner->GetMaxWeapons(), 4);
 	const TArray<FRRWeaponCatalogueEntry>& Catalogue = NativeMiner->GetWeaponCatalogue();
-	if (!TestEqual(TEXT("native catalogue holds 6 weapons"), Catalogue.Num(), 6))
+	if (!TestEqual(TEXT("native catalogue holds 7 weapons"), Catalogue.Num(), 7))
 	{
 		return false;
 	}
@@ -168,6 +169,9 @@ bool FRRWeaponCardsDefaultsTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("catalogue 5 is the native homing SMG"), Catalogue[5].WeaponClass.Get() == ARRHomingSmg::StaticClass());
 	TestFalse(TEXT("homing SMG description set"), Catalogue[5].Description.IsEmpty());
 	TestFalse(TEXT("the homing SMG is an auto weapon, not a click weapon"), ARRWeapon::IsClickWeaponClass(ARRHomingSmg::StaticClass()));
+	TestTrue(TEXT("catalogue 6 is the native flamethrower"), Catalogue[6].WeaponClass.Get() == ARRFlamethrower::StaticClass());
+	TestFalse(TEXT("flamethrower description set"), Catalogue[6].Description.IsEmpty());
+	TestFalse(TEXT("the flamethrower is an auto weapon, not a click weapon"), ARRWeapon::IsClickWeaponClass(ARRFlamethrower::StaticClass()));
 
 	const URRUpgradeComponent* NativeUpgrades = NativeMiner->GetUpgrades();
 	if (!TestNotNull(TEXT("native miner upgrade component"), NativeUpgrades))
@@ -217,6 +221,12 @@ bool FRRWeaponCardsDefaultsTest::RunTest(const FString& Parameters)
 		TestEqual(TEXT("homing SMG name = CSV DisplayName"), HomingSmg.TargetText.ToString(), RRTestStats::WeaponRow(*this, RRTestStats::HomingSmgRow).DisplayName);
 		const UTexture2D* HomingSmgIcon = URRIconLibrary::GetWeaponIconByName(HomingSmg.TargetText);
 		TestTrue(TEXT("homing SMG card icon is T_Icon_homing_smg"), HomingSmgIcon && HomingSmgIcon->GetName() == TEXT("T_Icon_homing_smg"));
+	}
+	// task-601: the flamethrower card is named by its CSV DisplayName.
+	FRRUpgradeCard Flamethrower;
+	if (TestTrue(TEXT("flamethrower card builds"), URRUpgradeComponent::MakeWeaponCard(Catalogue[6], Flamethrower)))
+	{
+		TestEqual(TEXT("flamethrower name = CSV DisplayName"), Flamethrower.TargetText.ToString(), RRTestStats::WeaponRow(*this, RRTestStats::FlamethrowerRow).DisplayName);
 	}
 	FRRWeaponCatalogueEntry Empty;
 	FRRUpgradeCard Unused;

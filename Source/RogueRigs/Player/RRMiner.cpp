@@ -40,6 +40,7 @@
 #include "Weapons/RRArcTurretLauncher.h"
 #include "Weapons/RRAutoFireComponent.h"
 #include "Weapons/RRCarbine.h"
+#include "Weapons/RRFlamethrower.h"
 #include "Weapons/RRGrenadeWeapon.h"
 #include "Weapons/RRHomingSmg.h"
 #include "Weapons/RRShotgun.h"
@@ -68,6 +69,8 @@ ARRMiner::ARRMiner(const FObjectInitializer& ObjectInitializer)
 		NSLOCTEXT("RRMiner", "Catalogue_Carbine", "Slow heavy rounds that punch through a whole line of robots.") });
 	WeaponCatalogue.Add({ ARRHomingSmg::StaticClass(),
 		NSLOCTEXT("RRMiner", "Catalogue_HomingSmg", "Locks onto the five nearest robots, then empties its magazine in one homing salvo.") });
+	WeaponCatalogue.Add({ ARRFlamethrower::StaticClass(),
+		NSLOCTEXT("RRMiner", "Catalogue_Flamethrower", "Sprays a short cone of flame that burns every robot in front of you.") });
 
 	PrimaryActorTick.bCanEverTick = true;
 
