@@ -3,7 +3,7 @@ id: task-604-05-capture
 description: "Capture: -game capture of the orbit drones in play."
 parent: task-604-orbit-drones
 kind: task
-status: todo
+status: in-progress
 ---
 # Orbit drones: 3 drones circling the miner and damaging robots: capture
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-26T14:11:17Z
 - waiting_for: none
 - result: open
 

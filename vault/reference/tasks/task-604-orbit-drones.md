@@ -27,11 +27,11 @@ Relay: famille gros morceau; owner away, questions answered by defaults.
 - family: gros
 - confirmed_by_owner: yes (2026-11-26, "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là.")
 - milestone: M2
-- next_step: task-604-04-icon-in-game
+- next_step: task-604-05-capture
 - started: 2026-11-26T13:50:04Z
 - waiting_for: none
-- executor_tokens: input 136, cache write 200653, cache read 9838495, output 51499
-- executor_usage: runs 1, turns 67, context start 18k peak 214k, resumes 0, 15 min, units 1.49 M, USD 4.00
+- executor_tokens: input 172, cache write 219063, cache read 13644540, output 58427
+- executor_usage: runs 1, turns 84, context start 18k peak 232k, resumes 0, 21 min, units 1.93 M, USD 4.99
 - planning_tokens: input 3, cache write 10512, cache read 63613, output 3346
 - planning_usage: a17c4af5 "Plan weapons system" 1/9 (tasks 596, 597, 598, 599, 600, 601, 602, 603, 604), units 0.04 M, USD 0.13
 - result: open
