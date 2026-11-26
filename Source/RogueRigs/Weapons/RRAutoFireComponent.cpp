@@ -178,6 +178,14 @@ void URRAutoFireComponent::StartReload()
 	OnReloadStarted.Broadcast(Duration);
 }
 
+void URRAutoFireComponent::RestartReload()
+{
+	if (bReloading)
+	{
+		ReloadTimeRemaining = GetReloadDuration();
+	}
+}
+
 void URRAutoFireComponent::FinishReload()
 {
 	bReloading = false;

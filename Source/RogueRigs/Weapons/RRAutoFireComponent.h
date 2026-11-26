@@ -67,6 +67,12 @@ public:
 	/** Fills the magazine now (RefillAmmoEffect, or a direct base write when it is unset). */
 	void RefillAmmo();
 
+	/**
+	 * While reloading, starts the reload over: ReloadTimeRemaining = GetReloadDuration() (task-600: the homing SMG lock restarts
+	 * while no robot is in range). Does nothing when not reloading.
+	 */
+	void RestartReload();
+
 	/** Turns the magazine on or off at runtime (off: infinite ammo, no reload; e.g. a placed turret, whose MagazineSize is the launcher's charges). */
 	void SetUseMagazine(bool bInUseMagazine) { bUseMagazine = bInUseMagazine; }
 

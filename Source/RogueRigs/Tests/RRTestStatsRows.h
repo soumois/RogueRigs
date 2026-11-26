@@ -46,6 +46,9 @@ namespace RRTestStats
 	/** Row name of the carbine in WeaponStats.csv. */
 	constexpr const TCHAR* CarbineRow = TEXT("Carbine");
 
+	/** Row name of the homing SMG in WeaponStats.csv. */
+	constexpr const TCHAR* HomingSmgRow = TEXT("HomingSmg");
+
 	/** Row name of the chaser in EnemyStats.csv. */
 	constexpr const TCHAR* ChaserRow = TEXT("Chaser");
 

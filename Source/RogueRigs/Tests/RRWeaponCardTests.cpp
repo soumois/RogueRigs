@@ -16,6 +16,7 @@
 #include "Upgrades/RRUpgradeComponent.h"
 #include "Weapons/RRAutoFireComponent.h"
 #include "Weapons/RRCarbine.h"
+#include "Weapons/RRHomingSmg.h"
 #include "Weapons/RRShotgun.h"
 #include "Weapons/RRArcTurretLauncher.h"
 #include "Weapons/RRGrenadeWeapon.h"
@@ -144,12 +145,12 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRRWeaponCardsDefaultsTest, "RogueRigs.Upgrades
 
 bool FRRWeaponCardsDefaultsTest::RunTest(const FString& Parameters)
 {
-	// Native miner: no starting weapon (the rifle comes from the BP_Miner StartingWeapons), catalogue shotgun + turret launcher + arc turret + grenade + carbine, limit 4.
+	// Native miner: no starting weapon (the rifle comes from the BP_Miner StartingWeapons), catalogue shotgun + turret launcher + arc turret + grenade + carbine + homing SMG, limit 4.
 	ARRMiner* NativeMiner = GetMutableDefault<ARRMiner>();
 	TestEqual(TEXT("native StartingWeapons empty"), FMinerAccess::StartingWeaponsOf(NativeMiner).Num(), 0);
 	TestEqual(TEXT("MaxWeapons 4"), NativeMiner->GetMaxWeapons(), 4);
 	const TArray<FRRWeaponCatalogueEntry>& Catalogue = NativeMiner->GetWeaponCatalogue();
-	if (!TestEqual(TEXT("native catalogue holds 5 weapons"), Catalogue.Num(), 5))
+	if (!TestEqual(TEXT("native catalogue holds 6 weapons"), Catalogue.Num(), 6))
 	{
 		return false;
 	}
@@ -164,6 +165,9 @@ bool FRRWeaponCardsDefaultsTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("catalogue 4 is the native carbine"), Catalogue[4].WeaponClass.Get() == ARRCarbine::StaticClass());
 	TestFalse(TEXT("carbine description set"), Catalogue[4].Description.IsEmpty());
 	TestFalse(TEXT("the carbine is an auto weapon, not a click weapon"), ARRWeapon::IsClickWeaponClass(ARRCarbine::StaticClass()));
+	TestTrue(TEXT("catalogue 5 is the native homing SMG"), Catalogue[5].WeaponClass.Get() == ARRHomingSmg::StaticClass());
+	TestFalse(TEXT("homing SMG description set"), Catalogue[5].Description.IsEmpty());
+	TestFalse(TEXT("the homing SMG is an auto weapon, not a click weapon"), ARRWeapon::IsClickWeaponClass(ARRHomingSmg::StaticClass()));
 
 	const URRUpgradeComponent* NativeUpgrades = NativeMiner->GetUpgrades();
 	if (!TestNotNull(TEXT("native miner upgrade component"), NativeUpgrades))

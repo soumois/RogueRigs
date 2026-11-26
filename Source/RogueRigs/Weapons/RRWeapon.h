@@ -91,9 +91,9 @@ public:
 	 * Acquisition, after spawn and attach: stores InOwnerMiner, initializes the ASC actor info, applies the CSV
 	 * row StatsRowName as base values, replays the miner's global upgrades, fills the magazine, configures the auto-fire (ticks after the miner) and
 	 * starts it if bStartFiringOnAcquire. Returns false (logged) if the stats could not be loaded; the weapon then
-	 * does not fire.
+	 * does not fire. Virtual so a weapon can change its first state after acquisition (task-600: the homing SMG starts with a lock).
 	 */
-	bool Acquire(ARRMiner* InOwnerMiner);
+	virtual bool Acquire(ARRMiner* InOwnerMiner);
 
 	/** Miner that owns this weapon (null before Acquire). */
 	UFUNCTION(BlueprintPure, Category = "Weapon")
