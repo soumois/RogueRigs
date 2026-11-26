@@ -1,0 +1,34 @@
+{
+  "run_id": "20261126-142007",
+  "items": [
+    {
+      "file": "Art/Source/flame-turret-icon/20261126-142007-flame-turret-icon-1.png",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "Faceted white, teal and rust turret on a low, wide splayed tripod like the kept turret launcher, with a strapped fuel tank, a hose and an orange nozzle firing a flat cartoon flame; it reads clearly as a flame-spraying turret at 64 px, has no magenta on the object and no text. The orange nozzle is a small detail, allowed by the colour principle.",
+      "correction": null
+    },
+    {
+      "file": "Art/Source/flame-turret-icon/20261126-142007-flame-turret-icon-2.png",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "Same family as c1: chunky faceted Rigs plates, a tripod with splayed legs and centre foot matching the launcher and arc turret icons, a side tank, a hose and the vent slots of the launcher; the flame reads at 64 px and there is no magenta on the object. The body and tank sit a little more crowded than in c1.",
+      "correction": null
+    },
+    {
+      "file": "Art/Source/flame-turret-icon/20261126-142007-flame-turret-icon-3.png",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "Faceted white, teal and rust turret with a tripod and a big rear tank, and the flame reads well; the dark pedestal column makes it taller and less low-and-wide than the kept launcher, which is acceptable but a weaker match than c1 and c2.",
+      "correction": null
+    },
+    {
+      "file": "Art/Source/flame-turret-icon/20261126-142007-flame-turret-icon-4.png",
+      "verdict": "fail",
+      "rule": "A4",
+      "reason": "The base is a solid trapezoid slab on a tall column with only three flat pads under it, not the splayed tripod legs of the kept turret launcher and arc turret icons, so the turret does not sit low and wide on a tripod base and the slot loses its family silhouette.",
+      "correction": "Replace the solid slab base and tall column with the short hub and three splayed white-and-teal tripod legs with dark feet of the turret launcher reference icon."
+    }
+  ],
+  "pick": "c1"
+}

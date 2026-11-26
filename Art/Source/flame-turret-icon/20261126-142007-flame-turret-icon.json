@@ -1,0 +1,57 @@
+{
+  "run_id": "20261126-142007-flame-turret-icon",
+  "asset": "flame-turret-icon",
+  "model": "gpt-image-2-image-to-image",
+  "aspect_ratio": "1:1",
+  "resolution": "1K",
+  "variants": 4,
+  "prompt_file": "Art/Source/flame-turret-icon/prompts/01-flame-turret.txt",
+  "prompt": "Image 1 is a style reference only: the existing turret launcher icon of the same game. Draw a new icon in exactly the same style, palette, lighting, facet size and magenta background, but a different object.\nIcon of a flame turret: a squat standing post turret seen in strict side view, facing right: a short wide boxy base with a folded tripod foot, a thick short column, and on top a blocky turret head carrying a short wide nozzle with a flared square tip pointing right, a round fuel canister strapped to the back of the head, and a thin bent fuel pipe from the canister to the nozzle. A short cartoon flame of flat yellow and orange shapes comes out of the nozzle tip and stays close to it, no smoke. White body with teal plates and rust chips, like Image 1; the nozzle tip dark orange. Flat-shaded low-poly game UI icon, visible facets, chunky blocky volumes with large flat facets, flat colour per material, no textures, no gradients except the flame. A single object, centred with a wide empty margin on all sides, filling about 60 percent of the frame height. Patched, mismatched white and teal plates with a few rust chips, repaired, bolted and improvised, rigid mechanical parts only, bold readable silhouette that reads at 64 pixels. Strong directional light with lifted shadows so everything stays readable. The background is one perfectly flat plain magenta colour (#FF00FF) with nothing else on it: no shadow, no floor, no glow on the background, no gradient, and no magenta or pink anywhere on the object or the flame. No text, no letters, no numbers, no UI frame, no hands, no characters.",
+  "refs": [
+    "Art/Source/weapon-icons/20261012-170401-weapon-icons-2.png"
+  ],
+  "tasks": [
+    {
+      "task_id": "4342c3bb9569eeae0493999c091a51c4",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000030481f5a9ddbf705e619db1.png"
+      ]
+    },
+    {
+      "task_id": "ded3b711646f2fac2dd022492bcc753b",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000880081f5b5b38a1885db0793.png"
+      ]
+    },
+    {
+      "task_id": "e963ff7561c60d73f0bdd6a1c850b3f6",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_0000000099fc81f591b5e164fd03dae3.png"
+      ]
+    },
+    {
+      "task_id": "940ceb30520e0a76c114017be4e96076",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_000000005f5081f5a874b21820382ad3.png"
+      ]
+    }
+  ],
+  "files": [
+    "Art/Source/flame-turret-icon/20261126-142007-flame-turret-icon-1.png",
+    "Art/Source/flame-turret-icon/20261126-142007-flame-turret-icon-2.png",
+    "Art/Source/flame-turret-icon/20261126-142007-flame-turret-icon-3.png",
+    "Art/Source/flame-turret-icon/20261126-142007-flame-turret-icon-4.png"
+  ]
+}
