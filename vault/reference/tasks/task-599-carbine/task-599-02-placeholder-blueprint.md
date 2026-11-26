@@ -3,7 +3,7 @@ id: task-599-02-placeholder-blueprint
 description: "Bp: Carbine weapon Blueprint and its bullet look (tracer placeholder)."
 parent: task-599-carbine
 kind: task
-status: todo
+status: in-progress
 ---
 # Carbine: slow, 5 rounds, heavy damage, pierce 10: bp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-26T08:49:50Z
 - waiting_for: none
 - result: open
 
