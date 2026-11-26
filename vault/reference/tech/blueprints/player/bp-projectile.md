@@ -25,3 +25,4 @@ kind: doc
 - [[bp-player-shot-trail-material]] — its green trail.
 - [[bp-shot-impact-burst]] — its green impact burst.
 - [[bp-shot-impact-spark]] — its former impact sparks.
+- [[bp-carbine]] — BP_CarbineBullet, a copy of it with a longer, brighter tracer.

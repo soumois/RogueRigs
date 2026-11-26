@@ -20,6 +20,7 @@ Miner, drone, controller, game mode and the weapon Blueprints: the player side.
 - [[bp-shotgun]] — BP_Shotgun and BP_ShotgunPellet, the shotgun weapon and its pellet.
 - [[bp-turret]] — BP_TurretLauncher, BP_Turret and BP_TurretBullet, the turret weapon.
 - [[bp-arc-turret]] — BP_ArcTurretLauncher, BP_ArcTurret and their arc and ring effects.
+- [[bp-carbine]] — BP_Carbine and BP_CarbineBullet, the carbine and its tracer.
 - [[bp-turret-materials]] — M_TurretMeshy, its two instances, turret textures and meshes.
 - [[bp-projectile]] — BP_Projectile, the rifle bullet.
 

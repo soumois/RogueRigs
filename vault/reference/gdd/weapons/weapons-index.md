@@ -1,6 +1,6 @@
 ---
 id: weapons-index
-description: "Weapons (burst rifle, shotgun wave, turret launcher, arc turret), level-up upgrades, rarities and damage numbers. Open for combat tuning, upgrade logic or weapon implementation."
+description: "Weapons (burst rifle, shotgun wave, turret launcher, arc turret, carbine), level-up upgrades, rarities and damage numbers. Open for combat tuning, upgrade logic or weapon implementation."
 parent: gdd-index
 kind: note
 ---
@@ -13,6 +13,7 @@ All weapons fire automatically toward the aim, except click weapons (provisional
 - [[shotgun]] — instant conical wave with knockback.
 - [[turret]] — the turret launcher and the turrets it places.
 - [[arc-turret]] — click weapon placing a turret that pulses damage on every robot in its radius.
+- [[carbine]] — auto weapon, slow heavy single bullets piercing a line of robots.
 - [[upgrades]] — the level-up pool: targeted and global upgrades, effects, stacking.
 - [[rarities]] — 5 tiers, fixed values, luck, UI-only colors.
 - [[damage-numbers]] — floating hit numbers.

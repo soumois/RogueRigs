@@ -113,6 +113,7 @@ bp-blob-shadow-material  reference/tech/blueprints/fx/bp-blob-shadow-material.md
 bp-bonus-chest  reference/tech/blueprints/world/bp-bonus-chest.md
 bp-bonus-chest-open  reference/tech/blueprints/fx/bp-bonus-chest-open.md
 bp-burst-rifle  reference/tech/blueprints/player/bp-burst-rifle.md
+bp-carbine  reference/tech/blueprints/player/bp-carbine.md
 bp-chaser  reference/tech/blueprints/enemies/bp-chaser.md
 bp-chaser-v2  reference/tech/blueprints/enemies/bp-chaser-v2.md
 bp-console-hack-complete  reference/tech/blueprints/fx/bp-console-hack-complete.md
@@ -177,6 +178,7 @@ bp-turret-materials  reference/tech/blueprints/player/bp-turret-materials.md
 build-toolchain  reference/tech/pipelines/build-toolchain.md
 burst-rifle  reference/gdd/weapons/burst-rifle.md
 burst-rifle-mesh  reference/gdd/art-audio/burst-rifle-mesh.md
+carbine  reference/gdd/weapons/carbine.md
 chaser-meshy-pipeline  reference/tech/pipelines/chaser-meshy-pipeline.md
 chaser-model-pipeline  reference/tech/pipelines/chaser-model-pipeline.md
 cloud-session-git  reference/agents/cloud-session-git.md
