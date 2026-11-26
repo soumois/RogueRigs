@@ -24,6 +24,7 @@ kind: doc
 - unverified: the following wave in game (task-449 A7); the look in game (no capture, the owner judges it, task-441 A7): text size and legibility, the wave lying flat on the floor, its strength, and whether it reads as what pushes the robots. Shards can pass 300 uu by about 7 %.
 
 ## Relations
+- [[bp-arc-turret]] — NS_ArcRing and M_ArcRing are blue copies of the wave.
 - [[blueprints-fx-index]] — parent index.
 - [[sys-level-up]] — the C++ that plays both and pushes the robots.
 - [[bp-miner]] — sets both systems on its LevelUp component.

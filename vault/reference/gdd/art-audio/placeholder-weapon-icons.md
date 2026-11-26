@@ -27,3 +27,4 @@ kind: note
 - [[agent-art]] — the agent that produced the candidates.
 - [[wbp-weapons]] — the HUD widget that shows them.
 - [[color-code]] — the colours the icons follow.
+- [[arc-turret]] — the weapon of the arc turret icon.

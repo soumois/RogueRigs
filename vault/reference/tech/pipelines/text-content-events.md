@@ -42,6 +42,7 @@ The acquirable weapons, offered as new-weapon cards ([[sys-upgrades]]); the star
 |---|---|
 | `wpn_shotgun` | `URRUpgradeComponent::MakeWeaponCard` (Shotgun card `LoreText`) |
 | `wpn_turret_launcher` | `URRUpgradeComponent::MakeWeaponCard` (Turret launcher card `LoreText`) |
+| `wpn_arc_turret` | `URRUpgradeComponent::MakeWeaponCard` (Arc turret card `LoreText`; task-597-04, also in `FRRTextContentLibrary::GetWeaponTextIds`) |
 
 ## Relations
 - [[text-content-schema]] — parent: the pipeline contract.

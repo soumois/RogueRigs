@@ -27,6 +27,7 @@ agent-style-guide  reference/agents/agent-style-guide.md
 agent-text  reference/agents/agent-text.md
 agents-index  reference/agents/agents-index.md
 aim-indicator  reference/gdd/art-audio/aim-indicator.md
+arc-turret  reference/gdd/weapons/arc-turret.md
 arena-grid  reference/gdd/terrain/arena-grid.md
 armored-crate-asset  reference/tech/pipelines/armored-crate-asset.md
 art-3d-lessons  reference/agents/art-3d-lessons.md
@@ -101,6 +102,7 @@ blueprints-player-index  reference/tech/blueprints/player/blueprints-player-inde
 blueprints-ui-index  reference/tech/blueprints/ui/blueprints-ui-index.md
 blueprints-world-index  reference/tech/blueprints/world/blueprints-world-index.md
 bp-aim-laser-material  reference/tech/blueprints/fx/bp-aim-laser-material.md
+bp-arc-turret  reference/tech/blueprints/player/bp-arc-turret.md
 bp-arena-grid  reference/tech/blueprints/world/bp-arena-grid.md
 bp-armored-crate  reference/tech/blueprints/world/bp-armored-crate.md
 bp-asteroid-field  reference/tech/blueprints/world/bp-asteroid-field.md
