@@ -1,0 +1,51 @@
+{
+  "run_id": "20261126-140034-flamethrower-icon",
+  "asset": "flamethrower-icon",
+  "model": "gpt-image-2-image-to-image",
+  "aspect_ratio": "16:9",
+  "resolution": "1K",
+  "variants": 4,
+  "prompt_file": "Art/Source/flamethrower-icon/prompts/01-flamethrower.txt",
+  "prompt": "Image 1 is a style reference only: the existing burst rifle icon of the same game. Draw a new icon in exactly the same style, palette, lighting, facet size and magenta background, but a different object.\nIcon of a handheld flamethrower for a space miner, seen in strict side view, pointing right: a chunky boxy body with a pistol grip, a short wide nozzle with a flared square tip, a round fuel canister mounted under the body like a drum, a thin bent fuel pipe from the canister to the nozzle, and a small pilot flame at the nozzle tip: a short cartoon flame of flat yellow and orange shapes, no smoke. It looks shorter and bulkier than the burst rifle of Image 1. White body with teal plates and rust chips, like Image 1; the canister white with a teal band. Flat-shaded low-poly game UI icon, visible facets, chunky blocky volumes with large flat facets, flat colour per material, no textures, no gradients except the pilot flame. A single object, centred with a wide empty margin on all sides, filling about 80 percent of the frame width. Patched, mismatched white and teal plates with a few rust chips, repaired, bolted and improvised, rigid mechanical parts only, bold readable silhouette that reads at 64 pixels. Strong directional light with lifted shadows so everything stays readable. The background is one perfectly flat plain magenta colour (#FF00FF) with nothing else on it: no shadow, no floor, no glow on the background, no gradient, and no magenta or pink anywhere on the object. No text, no letters, no numbers, no UI frame, no hands, no characters.",
+  "refs": [
+    "Art/Source/weapon-icons/20261012-170141-weapon-icons-2.png"
+  ],
+  "tasks": [
+    {
+      "task_id": "3e998a447367ace55dda98fe89930ba2",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000da9881fd8081d08e285995d4.png"
+      ]
+    },
+    {
+      "task_id": "42775bc67abfb9cbb9a7320a3f9aab1b",
+      "state": "fail",
+      "credits": null,
+      "error": "Sorry, but the image we created may violate OpenAI's content policies.",
+      "result_urls": []
+    },
+    {
+      "task_id": "66aa8938a3267844994fbde0deb7402b",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000281c81fdb4bf3fb3c4c74161.png"
+      ]
+    },
+    {
+      "task_id": "94f4022c6f1506120cdeef7ba95c9d96",
+      "state": "fail",
+      "credits": null,
+      "error": "Sorry, but the image we created may violate OpenAI's content policies.",
+      "result_urls": []
+    }
+  ],
+  "files": [
+    "Art/Source/flamethrower-icon/20261126-140034-flamethrower-icon-1.png",
+    "Art/Source/flamethrower-icon/20261126-140034-flamethrower-icon-2.png"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "run_id": "20261126-140034",
+  "items": [
+    {
+      "file": "Art/Source/flamethrower-icon/20261126-140034-flamethrower-icon-1.png",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "Chunky faceted white and teal plates with rust chips, hex bolts and gunmetal straps match the burst rifle icon (A1, A2, A6, A7); the under-slung tank, feed hose and flared nozzle with a cel-shaded yellow-orange jet read as a flamethrower; no text (A14); the orange flame is a small detail that fits the in-game yellow-orange-red flame, so it does not claim the 'explodes' meaning (colour principle).",
+      "correction": null
+    },
+    {
+      "file": "Art/Source/flamethrower-icon/20261126-140034-flamethrower-icon-2.png",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "Same family as the burst rifle icon, with faceted white and teal plates, heavier rust chips, bolts and straps (A1, A2, A6, A7), a tank, hose and flared nozzle that read as a flamethrower, and no text (A14); its flame jet is smaller and its body bulkier than c1's, so at 64 px it reads slightly less clearly.",
+      "correction": null
+    }
+  ],
+  "pick": "c1"
+}
