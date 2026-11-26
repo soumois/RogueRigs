@@ -41,9 +41,9 @@ public:
 	/**
 	 * Copies Launcher's stats (see the class comment), sets the life span to Launcher's TurretLifetime, finds the arena grid,
 	 * configures the auto-fire without magazine and arms it (it fires once a target is locked). Returns false (logged) when the
-	 * auto-fire cannot be configured; the turret then never fires.
+	 * auto-fire cannot be configured; the turret then never fires. Virtual: the arc turret sets its reach after it.
 	 */
-	bool InitFromLauncher(const ARRTurretLauncher& Launcher);
+	virtual bool InitFromLauncher(const ARRTurretLauncher& Launcher);
 
 	/**
 	 * Direction from the shot origin to the locked robot (flat, unit); from the targeting origin when the robot is not ahead of the

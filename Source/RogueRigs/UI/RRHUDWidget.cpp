@@ -29,6 +29,7 @@
 #include "Text/RRTextContentSubsystem.h"
 #include "UI/RRHUDPanelWidget.h"
 #include "Weapons/RRAutoFireComponent.h"
+#include "Weapons/RRArcTurretLauncher.h"
 #include "Weapons/RRTurretLauncher.h"
 #include "World/RRWorld.h"
 
@@ -212,7 +213,8 @@ void URRHUDWidget::HandleWeaponAdded(ARRWeapon* Weapon)
 {
 	if (!BoundTurretLauncher.IsValid())
 	{
-		if (ARRTurretLauncher* Launcher = Cast<ARRTurretLauncher>(Weapon))
+		ARRTurretLauncher* Launcher = Cast<ARRTurretLauncher>(Weapon);
+		if (Launcher && !Launcher->IsA<ARRArcTurretLauncher>())
 		{
 			BindToTurretLauncher(Launcher);
 		}

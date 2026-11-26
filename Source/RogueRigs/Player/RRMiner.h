@@ -227,7 +227,7 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Miner|Weapons")
 	TArray<FRRWeaponCatalogueEntry> GetAcquirableWeapons() const;
 
-	/** First turret launcher of GetWeapons, or null. */
+	/** First turret launcher of GetWeapons that is not an arc turret launcher (task-597), or null. */
 	UFUNCTION(BlueprintPure, Category = "Miner|Weapons")
 	ARRTurretLauncher* FindTurretLauncher() const;
 
@@ -558,8 +558,8 @@ protected:
 	TArray<TSubclassOf<ARRWeapon>> StartingWeapons;
 
 	/**
-	 * Weapons of the run (burst rifle, shotgun, turret launcher), offered by new-weapon cards while not owned and fewer than
-	 * MaxWeapons are owned (sys-upgrades). Code defaults: native ARRShotgun and ARRTurretLauncher (the burst rifle has no
+	 * Weapons of the run (burst rifle, shotgun, turret launcher, arc turret), offered by new-weapon cards while not owned and fewer than
+	 * MaxWeapons are owned (sys-upgrades). Code defaults: native ARRShotgun, ARRTurretLauncher and ARRArcTurretLauncher (the burst rifle has no
 	 * native class); BP_Miner lists the Blueprint classes.
 	 */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Miner|Weapons")

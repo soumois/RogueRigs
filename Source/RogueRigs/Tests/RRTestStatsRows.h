@@ -40,6 +40,9 @@ namespace RRTestStats
 	/** Row name of the turret launcher in WeaponStats.csv. */
 	constexpr const TCHAR* TurretLauncherRow = TEXT("TurretLauncher");
 
+	/** Row name of the arc turret (launcher and its turrets) in WeaponStats.csv. */
+	constexpr const TCHAR* ArcTurretRow = TEXT("ArcTurret");
+
 	/** Row name of the chaser in EnemyStats.csv. */
 	constexpr const TCHAR* ChaserRow = TEXT("Chaser");
 

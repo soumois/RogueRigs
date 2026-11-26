@@ -37,6 +37,7 @@
 #include "Telegraph/RRGroundTelegraphComponent.h"
 #include "Run/RRRunSubsystem.h"
 #include "RunLog/RRRunLogSubsystem.h"
+#include "Weapons/RRArcTurretLauncher.h"
 #include "Weapons/RRAutoFireComponent.h"
 #include "Weapons/RRShotgun.h"
 #include "Weapons/RRTurretLauncher.h"
@@ -56,6 +57,8 @@ ARRMiner::ARRMiner(const FObjectInitializer& ObjectInitializer)
 		NSLOCTEXT("RRMiner", "Catalogue_Shotgun", "A short-range spray of pellets that knocks robots back.") });
 	WeaponCatalogue.Add({ ARRTurretLauncher::StaticClass(),
 		NSLOCTEXT("RRMiner", "Catalogue_TurretLauncher", "Places turrets that fire at nearby robots on their own.") });
+	WeaponCatalogue.Add({ ARRArcTurretLauncher::StaticClass(),
+		NSLOCTEXT("RRMiner", "Catalogue_ArcTurret", "Places a turret that shocks every robot around it.") });
 
 	PrimaryActorTick.bCanEverTick = true;
 
@@ -432,7 +435,9 @@ ARRTurretLauncher* ARRMiner::FindTurretLauncher() const
 {
 	for (ARRWeapon* Weapon : Weapons)
 	{
-		if (ARRTurretLauncher* Launcher = Cast<ARRTurretLauncher>(Weapon))
+		// The arc turret launcher (task-597) is a launcher subclass with its own slot; this finds the bullet turret launcher only.
+		ARRTurretLauncher* Launcher = Cast<ARRTurretLauncher>(Weapon);
+		if (Launcher && !Launcher->IsA<ARRArcTurretLauncher>())
 		{
 			return Launcher;
 		}

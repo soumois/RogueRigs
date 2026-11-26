@@ -2,3 +2,4 @@ Name,Damage,FireRate,BurstCount,BurstDuty,CritChance,CritDamage,MagazineSize,Rel
 BurstRifle,10,1.25,3,0.2,0.05,1.5,30,1.5,1,3000,2000,2,Burst rifle,1,0,4,0,7,10,300,0
 Shotgun,10,2,1,0,0.05,1.5,2,2.5,1,3000,700,15,Shotgun,7,250,3,0,0,0,0,0
 TurretLauncher,6,2.22,1,0,0.05,1.5,2,12,1,3000,1500,0,Turret launcher,1,0,4,10,0,0,0,0
+ArcTurret,8,2,1,0,0.05,1.5,2,8,1,3000,300,0,Arc turret,1,0,1,12,0,0,0,300
