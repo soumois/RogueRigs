@@ -12,7 +12,6 @@ A global task moves to [[tasks-done-index]] when it is done or cancelled (`vault
 - [[tasks-index]] — parent index.
 - [[task-579-rare-ore-dig-objective]] — Fourth secondary objective, something dug and picked up: rare ore veins the drone digs, shards the miner picks up, counted on the HUD; proposals and owner Meshy meshes. Status wait-answers.
 - [[task-598-grenade]] — New click weapon: throws a grenade at the aimed spot that explodes, damaging robots in Radius. Status wait-answers.
-- [[task-600-homing-smg]] — New auto weapon: 3 s lock on the 5 nearest robots, then a staggered 15-round homing salvo. Status in-progress.
 - [[task-601-flamethrower]] — New auto weapon: short flame cone toward the aim damaging every robot inside, normal damage. Status todo.
 - [[task-602-flame-turret]] — New click weapon: places a turret that flames the nearest robot, reusing the flamethrower cone. Status todo.
 - [[task-603-grenade-launcher]] — New auto weapon: fires grenades toward the aim automatically, smaller damage and radius than the grenade. Status todo.

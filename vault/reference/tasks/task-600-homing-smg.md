@@ -1,9 +1,9 @@
 ---
 id: task-600-homing-smg
 description: "Global task: New auto weapon: 3 s lock on the 5 nearest robots, then a staggered 15-round homing salvo."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Homing SMG: locks the 5 nearest robots, empties 15 rounds in one salvo
 
@@ -27,14 +27,14 @@ Relay: famille gros morceau; owner away, questions answered by defaults.
 - family: gros
 - confirmed_by_owner: yes (2026-11-26, "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là.")
 - milestone: M2
-- next_step: task-600-06-doc
+- next_step: none
 - started: 2026-11-26T09:11:35Z
 - waiting_for: none
-- executor_tokens: input 192, cache write 439022, cache read 18159806, output 80504
-- executor_usage: runs 1, turns 93, context start 18k peak 275k, resumes 2, 211 min, units 2.77 M, USD 7.44
+- executor_tokens: input 212, cache write 460772, cache read 21042518, output 93870
+- executor_usage: runs 1, turns 103, context start 18k peak 297k, resumes 2, 213 min, units 3.15 M, USD 8.39
 - planning_tokens: input 3, cache write 10512, cache read 63613, output 3346
 - planning_usage: a17c4af5 "Plan weapons system" 1/9 (tasks 596, 597, 598, 599, 600, 601, 602, 603, 604), units 0.04 M, USD 0.13
-- result: open
+- result: Done. Created homing-smg (gdd, provisional, owner 2026-11-26, under weapons-index Children; values cited by CSV row HomingSmg, non-CSV values 5 targets, 540 deg/s, lifetime x1.5 listed) and bp-homing-smg (under blueprints-player-index). Updated sys-weapons (ARRHomingSmg, virtual Acquire, row HomingSmg, loadout), sys-projectiles (ARRHomingBullet, URRHomingMovementComponent), sys-auto-fire (RestartReload), sys-upgrades (icon mapping), bp-miner, bp-projectile, wbp-weapons (Homing SMG branch), text-content-events (wpn_homing_smg). Lint clean (one pre-existing weapons-index prose warning). ALERT cause: see 03.
 
 ## Questions
 Decided 2026-11-26 (owner "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là."): every default below is accepted; values provisional, owner 2026-11-26.
@@ -50,7 +50,7 @@ Decided 2026-11-26 (owner "Je te laisse utiliser chatgpt pour les images, par su
 6. task-600-06-doc (vault/reference/tasks/task-600-homing-smg/task-600-06-doc.md) — doc: Gdd node of the homing SMG under weapons-index with the decided values, and the sys/bp nodes changed.
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-600-01-behaviour]] — step 1, cpp.
 - [[task-600-02-placeholder-blueprint]] — step 2, bp.
 - [[task-600-03-icon-image]] — step 3, art.
