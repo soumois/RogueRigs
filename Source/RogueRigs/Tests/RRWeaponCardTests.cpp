@@ -11,6 +11,8 @@
 #include "Progression/RRProgressionComponent.h"
 #include "Tests/RRTestHarness.h"
 #include "Tests/RRTestStatsRows.h"
+#include "UI/RRIconLibrary.h"
+#include "Engine/Texture2D.h"
 #include "Upgrades/RRUpgradeComponent.h"
 #include "Weapons/RRAutoFireComponent.h"
 #include "Weapons/RRCarbine.h"
@@ -196,6 +198,14 @@ bool FRRWeaponCardsDefaultsTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("weapon class kept"), Shotgun.WeaponClass.Get() == ARRShotgun::StaticClass());
 	TestFalse(TEXT("two weapons are different choices"), Shotgun.IsSameChoice(Launcher));
 	TestTrue(TEXT("same weapon is the same choice"), Shotgun.IsSameChoice(Shotgun));
+	// task-599: the carbine card is named by its CSV DisplayName and that name maps to its own icon (card and HUD slot, not the name fallback).
+	FRRUpgradeCard Carbine;
+	if (TestTrue(TEXT("carbine card builds"), URRUpgradeComponent::MakeWeaponCard(Catalogue[4], Carbine)))
+	{
+		TestEqual(TEXT("carbine name = CSV DisplayName"), Carbine.TargetText.ToString(), RRTestStats::WeaponRow(*this, RRTestStats::CarbineRow).DisplayName);
+		const UTexture2D* CarbineIcon = URRIconLibrary::GetWeaponIconByName(Carbine.TargetText);
+		TestTrue(TEXT("carbine card icon is T_Icon_carbine"), CarbineIcon && CarbineIcon->GetName() == TEXT("T_Icon_carbine"));
+	}
 	FRRWeaponCatalogueEntry Empty;
 	FRRUpgradeCard Unused;
 	TestFalse(TEXT("entry without class gives no card"), URRUpgradeComponent::MakeWeaponCard(Empty, Unused));
