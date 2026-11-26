@@ -1,4 +1,4 @@
-// Rogue Rigs - automation tests of the weapon rules (RogueRigs.Weapons.*): burst timing, magazine and reload, projectile stop on rock, GAS damage and crits on a still chaser, miner starting weapon and shot origin, miner moving while firing, miner shots hitting a still chaser, projectile hit filter, pierce (robots per bullet, rock stop, no double hit, piercing upgrade), light aim assist (task-463; barrels, special barrels and black boxes as targets, task-589).
+// Rogue Rigs - automation tests of the weapon rules (RogueRigs.Weapons.*): burst timing, magazine and reload, projectile stop on rock, GAS damage and crits on a still chaser, miner starting weapon and shot origin, miner moving while firing, miner shots hitting a still chaser, projectile hit filter, pierce (robots per bullet, rock stop, no double hit, piercing upgrade), light aim assist (task-463; barrels, special barrels and black boxes as targets, task-589), carbine (task-599: single slow shots, 5-round magazine, pierce 10, rock stop).
 
 #include "CoreMinimal.h"
 #include "Misc/AutomationTest.h"
@@ -28,6 +28,7 @@
 #include "NiagaraSystemInstanceController.h"
 #include "Objectives/RRSecondaryObjectiveSubsystem.h"
 #include "Pool/RRNiagaraPoolSubsystem.h"
+#include "Projectiles/RRCarbineBullet.h"
 #include "Projectiles/RRCollisionChannels.h"
 #include "Projectiles/RREnemyProjectile.h"
 #include "Projectiles/RRProjectile.h"
@@ -43,6 +44,7 @@
 #include "UObject/StrongObjectPtr.h"
 #include "Weapons/RRAimAssist.h"
 #include "Weapons/RRAutoFireComponent.h"
+#include "Weapons/RRCarbine.h"
 #include "Weapons/RRWeapon.h"
 #include "Weapons/RRWeaponAttributeSet.h"
 
@@ -2610,6 +2612,219 @@ bool FRRWeaponAimAssistObjectsTest::RunTest(const FString& Parameters)
 		TestTrue(TEXT("an armored crate with a shooting spot"), bDone);
 		CrateGrid->Destroy();
 	}
+	return true;
+}
+
+namespace RRWeaponTests
+{
+	/** Carbine row of WeaponStats.csv (test error when missing). */
+	FRRWeaponStatsRow ReadCarbineRow(FAutomationTestBase& Test)
+	{
+		return RRTestStats::WeaponRow(Test, RRTestStats::CarbineRow);
+	}
+
+	/** Spawns the native ARRCarbine at Location facing +X and acquires it without miner (aim = its forward vector). */
+	ARRWeapon* SpawnCarbine(FAutomationTestBase& Test, const FTestWorld& TestWorld, const FVector& Location)
+	{
+		ARRWeapon* Carbine = TestWorld.Spawn<ARRWeapon>(ARRCarbine::StaticClass(), Location);
+		if (!Test.TestNotNull(TEXT("carbine spawned"), Carbine))
+		{
+			return nullptr;
+		}
+		Test.TestTrue(TEXT("carbine acquired (CSV row Carbine loaded)"), Carbine->Acquire(nullptr));
+		return Carbine;
+	}
+
+	/** Grid + native carbine, firing stopped, CritChance 0, no spread, turned to Yaw with its muzzle at half block height above Floor. */
+	ARRWeapon* SpawnPierceCarbine(FAutomationTestBase& Test, const FTestWorld& TestWorld, ARRArenaGrid*& OutGrid, const FVector& Floor, float Yaw)
+	{
+		OutGrid = SpawnGrid(Test, TestWorld);
+		ARRWeapon* Carbine = OutGrid ? SpawnCarbine(Test, TestWorld, FVector::ZeroVector) : nullptr;
+		if (!Carbine)
+		{
+			return nullptr;
+		}
+		Carbine->GetAutoFireComponent()->StopFiring();
+		Carbine->GetAbilitySystemComponent()->SetNumericAttributeBase(URRWeaponAttributeSet::GetCritChanceAttribute(), 0.f);
+		RRTestAccess::FWeaponAccess::SpreadDegOf(Carbine) = 0.f;
+		Carbine->SetActorRotation(FRotator(0.f, Yaw, 0.f), ETeleportType::TeleportPhysics);
+		PlaceMuzzleAt(Carbine, Floor + FVector(0.f, 0.f, 0.5f * OutGrid->GetBlockHeight()));
+		return Carbine;
+	}
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRRWeaponCarbineFireTest, "RogueRigs.Weapons.Carbine.Fire",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+
+bool FRRWeaponCarbineFireTest::RunTest(const FString& Parameters)
+{
+	FTestWorld TestWorld(TEXT("RRWeaponCarbineWorld"));
+	ARRWeapon* Carbine = SpawnCarbine(*this, TestWorld, FVector(0.f, 0.f, 100.f));
+	if (!Carbine)
+	{
+		return false;
+	}
+	URRAutoFireComponent* AutoFire = Carbine->GetAutoFireComponent();
+	AutoFire->StopFiring();
+
+	// A1 / Ax1: every stat from CSV row Carbine; an auto weapon (not a click weapon) firing single bullets of ARRCarbineBullet.
+	const FRRWeaponStatsRow Row = ReadCarbineRow(*this);
+	TestFalse(TEXT("auto weapon, not a click weapon"), Carbine->IsClickWeapon());
+	TestEqual(TEXT("display name from the CSV"), Carbine->GetDisplayName().ToString(), Row.DisplayName);
+	TestTrue(TEXT("fires ARRCarbineBullet"), Carbine->GetProjectileClass().Get() == ARRCarbineBullet::StaticClass());
+	TestNearlyEqual(TEXT("Damage from the CSV"), WeaponAttribute(Carbine, URRWeaponAttributeSet::GetDamageAttribute()), Row.Damage);
+	TestNearlyEqual(TEXT("FireRate from the CSV"), WeaponAttribute(Carbine, URRWeaponAttributeSet::GetFireRateAttribute()), Row.FireRate);
+	TestNearlyEqual(TEXT("MagazineSize from the CSV"), WeaponAttribute(Carbine, URRWeaponAttributeSet::GetMagazineSizeAttribute()), Row.MagazineSize);
+	TestNearlyEqual(TEXT("Pierce from the CSV"), WeaponAttribute(Carbine, URRWeaponAttributeSet::GetPierceAttribute()), Row.Pierce);
+	TestNearlyEqual(TEXT("CritChance from the CSV"), WeaponAttribute(Carbine, URRWeaponAttributeSet::GetCritChanceAttribute()), Row.CritChance);
+	TestNearlyEqual(TEXT("CritDamage from the CSV"), WeaponAttribute(Carbine, URRWeaponAttributeSet::GetCritDamageAttribute()), Row.CritDamage);
+	TestEqual(TEXT("BurstCount from the CSV"), Carbine->GetBurstCount(), Row.BurstCount);
+	TestNearlyEqual(TEXT("Range from the CSV"), Carbine->GetRange(), Row.Range);
+	TestNearlyEqual(TEXT("ProjectileSpeed from the CSV"), Carbine->GetProjectileSpeed(), Row.ProjectileSpeed);
+	TestNearlyEqual(TEXT("AimAssistDeg from the CSV"), Carbine->GetAimAssistDeg(), Row.AimAssistDeg);
+
+	// A1: one bullet per shot every 1 / FireRate, MagazineSize shots, then ReloadTime / ReloadSpeed before the next one.
+	const int32 Magazine = FMath::RoundToInt32(Row.MagazineSize);
+	const double Reload = Row.ReloadTime / Row.ReloadSpeed;
+	if (!TestEqual(TEXT("CSV: one bullet per shot"), Row.BurstCount, 1) || !TestTrue(TEXT("CSV: a magazine of at least 2 bullets"), Magazine >= 2))
+	{
+		return false;
+	}
+	AutoFire->Configure(Carbine->GetAbilitySystemComponent(), Carbine->GetBurstCount(), Carbine->GetBurstDuty(), Carbine->GetReloadTime());
+	TStrongObjectPtr<URRTestEventRecorder> Recorder(NewObject<URRTestEventRecorder>());
+	AutoFire->OnShotFired.AddDynamic(Recorder.Get(), &URRTestEventRecorder::HandleShotFired);
+	AutoFire->OnReloadStarted.AddDynamic(Recorder.Get(), &URRTestEventRecorder::HandleReloadStarted);
+	AutoFire->StartFiring();
+	const double LastShotTime = (Magazine - 1) / static_cast<double>(Row.FireRate);
+	const int32 MaxFrames = FMath::CeilToInt32((LastShotTime + Reload + 1.0) / FrameSeconds);
+	const TArray<FShotSample> Shots = RecordShots(*this, Carbine, Recorder.Get(), Magazine + 1, MaxFrames);
+	if (!TestEqual(TEXT("a magazine and one shot recorded"), Shots.Num(), Magazine + 1))
+	{
+		return false;
+	}
+	for (int32 Shot = 0; Shot < Magazine; ++Shot)
+	{
+		CheckShotTime(*this, TEXT("carbine"), Shot + 1, Shots[Shot], Shot / static_cast<double>(Row.FireRate));
+	}
+	CheckShotTime(*this, TEXT("carbine after reload"), Magazine + 1, Shots[Magazine], LastShotTime + Reload);
+	TestEqual(TEXT("one reload after MagazineSize shots"), Recorder->GetReloadDurations().Num(), 1);
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRRWeaponCarbinePierceTest, "RogueRigs.Weapons.Carbine.Pierce",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+
+bool FRRWeaponCarbinePierceTest::RunTest(const FString& Parameters)
+{
+	FTestWorld TestWorld(TEXT("RRWeaponCarbinePierceWorld"));
+	ARRArenaGrid* Grid = nullptr;
+	ARRWeapon* Carbine = SpawnPierceCarbine(*this, TestWorld, Grid, FVector::ZeroVector, 0.f);
+	if (!Carbine)
+	{
+		return false;
+	}
+	const FVector ShooterFloor = Grid->GetCellCenter(PierceShooterCell.X, PierceShooterCell.Y);
+	PlaceMuzzleAt(Carbine, ShooterFloor + FVector(0.f, 0.f, 0.5f * Grid->GetBlockHeight()));
+
+	const FRRWeaponStatsRow Row = ReadCarbineRow(*this);
+	const int32 Pierce = FMath::RoundToInt32(Row.Pierce);
+	TestEqual(TEXT("carbine pierce count = CSV Pierce"), Carbine->GetPierceCount(), Pierce);
+
+	// A2: Pierce + 1 robots in a line on open floor (row 42 from x 32), Spacing apart, the last one within Range; each survives two bullets.
+	const int32 RobotCount = Pierce + 1;
+	const float FirstOffset = 150.f;
+	const float Spacing = FMath::Min(80.f, (Row.Range - FirstOffset - 100.f) / FMath::Max(RobotCount - 1, 1));
+	const float LastOffset = FirstOffset + Spacing * (RobotCount - 1);
+	const int32 LastCellX = PierceShooterCell.X + FMath::CeilToInt32((LastOffset + 100.f) / Grid->GetCellSize());
+	for (int32 X = PierceShooterCell.X; X <= LastCellX; ++X)
+	{
+		if (!TestFalse(FString::Printf(TEXT("(%d, %d) is open floor"), X, PierceShooterCell.Y), Grid->IsBlockCell(FIntPoint(X, PierceShooterCell.Y))))
+		{
+			return false;
+		}
+	}
+	TArray<ARRChaser*> Robots;
+	for (int32 Index = 0; Index < RobotCount; ++Index)
+	{
+		ARRChaser* Robot = SpawnFrozenChaser(*this, TestWorld, ShooterFloor + FVector(FirstOffset + Spacing * Index, 0.f, 0.f));
+		if (!Robot)
+		{
+			return false;
+		}
+		Robots.Add(Robot);
+	}
+	const float StartHealth = 3.f * Row.Damage;
+	for (ARRChaser* Robot : Robots)
+	{
+		SetRobotHealth(Robot, StartHealth);
+	}
+
+	// One bullet: the first Pierce robots take Damage each, the last one is untouched.
+	ARRProjectile* Shot = FireSingleShot(*this, Carbine);
+	if (!Shot)
+	{
+		return false;
+	}
+	TestEqual(TEXT("bullet carries CSV Pierce hits"), Shot->GetMaxHits(), Pierce);
+	FVector LastLocation;
+	const int32 Frame = TickUntilDestroyed(TestWorld, Shot, 60, LastLocation);
+	FString Healths;
+	for (const ARRChaser* Robot : Robots)
+	{
+		Healths += FString::Printf(TEXT("%.0f "), RobotHealth(Robot));
+	}
+	AddInfo(FString::Printf(TEXT("carbine pierce %d, spacing %.0f uu: bullet destroyed at frame %d near %s; health %s"), Pierce, Spacing, Frame,
+		*LastLocation.ToCompactString(), *Healths));
+	TestTrue(TEXT("bullet destroyed"), Frame != INDEX_NONE);
+	for (int32 Index = 0; Index < Pierce; ++Index)
+	{
+		TestNearlyEqual(FString::Printf(TEXT("robot %d hit once for the CSV Damage"), Index + 1), RobotHealth(Robots[Index]), StartHealth - Row.Damage);
+	}
+	TestNearlyEqual(FString::Printf(TEXT("robot %d untouched"), RobotCount), RobotHealth(Robots.Last()), StartHealth);
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRRWeaponCarbineRockTest, "RogueRigs.Weapons.Carbine.StopsOnRock",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+
+bool FRRWeaponCarbineRockTest::RunTest(const FString& Parameters)
+{
+	FTestWorld TestWorld(TEXT("RRWeaponCarbineRockWorld"));
+	ARRArenaGrid* Grid = nullptr;
+	ARRWeapon* Carbine = SpawnPierceCarbine(*this, TestWorld, Grid, FVector::ZeroVector, 180.f);
+	if (!Carbine)
+	{
+		return false;
+	}
+	const FVector ShooterFloor = Grid->GetCellCenter(PierceRockShooterCell.X, PierceRockShooterCell.Y);
+	PlaceMuzzleAt(Carbine, ShooterFloor + FVector(60.f, 0.f, 0.5f * Grid->GetBlockHeight()));
+	TestTrue(TEXT("(34, 40) is a block"), Grid->IsBlockCell(PierceRockCell));
+	TestFalse(TEXT("(33, 40) is open floor"), Grid->IsBlockCell(PierceBehindRockCell));
+
+	ARRChaser* Near = SpawnFrozenChaser(*this, TestWorld, Grid->GetCellCenter(35, 40));
+	ARRChaser* Behind = SpawnFrozenChaser(*this, TestWorld, Grid->GetCellCenter(PierceBehindRockCell.X, PierceBehindRockCell.Y));
+	if (!Near || !Behind)
+	{
+		return false;
+	}
+	const FRRWeaponStatsRow Row = ReadCarbineRow(*this);
+	const float StartHealth = 2.f * Row.Damage;
+	SetRobotHealth(Near, StartHealth);
+	SetRobotHealth(Behind, StartHealth);
+
+	ARRProjectile* Shot = FireSingleShot(*this, Carbine);
+	if (!Shot)
+	{
+		return false;
+	}
+	FVector LastLocation;
+	const int32 Frame = TickUntilDestroyed(TestWorld, Shot, 60, LastLocation);
+	AddInfo(FString::Printf(TEXT("carbine rock: bullet destroyed at frame %d near %s"), Frame, *LastLocation.ToCompactString()));
+	TestTrue(TEXT("bullet stopped"), Frame != INDEX_NONE);
+	const float RockEastFace = Grid->GetCellCenter(PierceRockCell.X, PierceRockCell.Y).X + 100.f;
+	TestTrue(TEXT("bullet stopped at the rock, not beyond"), LastLocation.X >= RockEastFace - 60.f);
+	TestNearlyEqual(TEXT("robot before the rock hit"), RobotHealth(Near), StartHealth - Row.Damage);
+	TestNearlyEqual(TEXT("robot behind the rock untouched"), RobotHealth(Behind), StartHealth);
 	return true;
 }
 
