@@ -1,0 +1,33 @@
+{
+  "run_id": "20261126-091506",
+  "items": [
+    {
+      "file": "Art/Source/arc-turret-icon/20261126-091506-arc-turret-icon-1.png",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "c1: chunky faceted white, teal and rust plates with bolts (A1, A2, A6), blue-white faceted orb held by claws with arcs, four splayed legs giving the widest, lowest stance of the set and the nearest to the kept turret launcher tripod (A4), no enemy colour (A7), no text (A14); reads as an electric turret at slot size.",
+      "correction": null
+    },
+    {
+      "file": "Art/Source/arc-turret-icon/20261126-091506-arc-turret-icon-2.png",
+      "verdict": "fail",
+      "rule": "A4",
+      "reason": "c2: a tall narrow pillar standing on a flat ring of stubby feet, not a turret that sits low and wide on a tripod base.",
+      "correction": "Shorten the column and stand it on three or four long splayed tripod legs so the turret sits low and wide."
+    },
+    {
+      "file": "Art/Source/arc-turret-icon/20261126-091506-arc-turret-icon-3.png",
+      "verdict": "fail",
+      "rule": "A4",
+      "reason": "c3: a tall stacked pillar on a short flat foot ring, not low and wide on a tripod base; the claws also hide part of the orb, which weakens the read at 64 px.",
+      "correction": "Shorten the column, use long splayed tripod legs, and open the claws so the whole orb shows."
+    },
+    {
+      "file": "Art/Source/arc-turret-icon/20261126-091506-arc-turret-icon-4.png",
+      "verdict": "fail",
+      "rule": "A4",
+      "reason": "c4: the tallest, narrowest body of the set, a pillar on a flat foot ring rather than a low wide tripod turret.",
+      "correction": "Shorten the column and stand it on long splayed tripod legs so the turret sits low and wide."
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "run_id": "20261126-091506-arc-turret-icon",
+  "asset": "arc-turret-icon",
+  "model": "gpt-image-2-image-to-image",
+  "aspect_ratio": "4:3",
+  "resolution": "1K",
+  "variants": 4,
+  "prompt_file": "Art/Source/arc-turret-icon/prompts/01-arc-turret.txt",
+  "prompt": "Image 1 is a style reference only: the existing turret launcher icon of the same game. Draw a new icon in exactly the same style, palette, lighting, facet size and magenta background, but a different object.\nIcon of an arc turret: a squat standing post turret seen in strict side view, a short wide cylindrical base with a folded tripod foot, a thick column, and on top a round glowing orb held by three short claw prongs. Two or three thin jagged electric arcs, bright blue-white, crackle out from the orb a short way, staying close to it. The orb glows pale electric blue with a white core. White body with teal plates and rust chips, like Image 1. Flat-shaded low-poly game UI icon, visible facets, chunky blocky volumes with large flat facets, flat colour per material, no textures, no gradients except the orb glow. A single object, centred with a wide empty margin on all sides, filling about 60 percent of the frame height. Patched, mismatched white and teal plates with a few rust chips, repaired, bolted and improvised, rigid mechanical parts only, bold readable silhouette that reads at 64 pixels. Strong directional light with lifted shadows so everything stays readable. The background is one perfectly flat plain magenta colour (#FF00FF) with nothing else on it: no shadow, no floor, no glow on the background, no gradient, and no magenta or pink anywhere on the object or the arcs. No text, no letters, no numbers, no UI frame, no hands, no characters.",
+  "refs": [
+    "Art/Source/weapon-icons/20261012-170401-weapon-icons-2.png"
+  ],
+  "tasks": [
+    {
+      "task_id": "7c23c2e099b4f7067a813cc2ccd2a1f1",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_000000007c8482128cfa951fdd575cf4.png"
+      ]
+    },
+    {
+      "task_id": "3b875628b12a57dfe68d0bcdb696f9ab",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_000000005cf882129a803e3589581285.png"
+      ]
+    },
+    {
+      "task_id": "88c4f1e3d07bf6d3b841881f65798fa6",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000e86481f5a9a7f473f1ee2f0e.png"
+      ]
+    },
+    {
+      "task_id": "519aa5598e9de43b331bccd77801d33b",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000f6a081f594d3a82d350cd759.png"
+      ]
+    }
+  ],
+  "files": [
+    "Art/Source/arc-turret-icon/20261126-091506-arc-turret-icon-1.png",
+    "Art/Source/arc-turret-icon/20261126-091506-arc-turret-icon-2.png",
+    "Art/Source/arc-turret-icon/20261126-091506-arc-turret-icon-3.png",
+    "Art/Source/arc-turret-icon/20261126-091506-arc-turret-icon-4.png"
+  ]
+}

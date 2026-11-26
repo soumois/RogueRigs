@@ -1,6 +1,6 @@
 ---
 id: placeholder-weapon-icons
-description: "TEMPORARY placeholder HUD icons (padlock, burst rifle, shotgun, turret launcher) validated by the owner on 2026-10-12; replace when the final weapons are decided."
+description: "TEMPORARY placeholder HUD icons (padlock, burst rifle, shotgun, turret launcher, arc turret): sources, picks and keying; replace when the final weapons are decided."
 parent: art-audio-index
 kind: note
 ---
@@ -14,10 +14,12 @@ kind: note
 | Burst rifle | `placeholder-icon-burst-rifle.png` | `20261012-170141-weapon-icons-2.png` |
 | Shotgun | `placeholder-icon-shotgun.png` | `20261012-170244-weapon-icons-1.png` |
 | Turret launcher | `placeholder-icon-turret-launcher.png` | `20261012-170401-weapon-icons-2.png` |
+| Arc turret (task-597, keep) | none (owner away, not copied) | `Art/Source/arc-turret-icon/20261126-091506-arc-turret-icon-1.png`, prompt `prompts/01-arc-turret.txt` |
 
 - Made by the art agent ([[agent-art]]) on a flat magenta background; reviewed by the critic (8 of 8 pass, `Tools/content/logs/20261012-weapon-icons.review.json`); the owner chose the padlock variant 1, the others follow the critic's picks. The Orchestrator copied them to `vault/assets/` on the owner's instruction.
 - The weapon shapes are generic gun anatomy chosen by the agent: the weapon nodes give no visual detail beyond colours.
 - Where to replace: textures /Game/RogueRigs/UI/Icons/T_Icon_* (imported from Art/UI/Icons/); the weapon-name to texture mapping is the function GetWeaponIcon in WBP_Weapons (the padlock is the brush of LockImage0..3). A new weapon needs a new branch in GetWeaponIcon. Since task-168-04 the same mapping also exists in C++ (`URRIconSettings` `WeaponIcons` / `LockedSlotIcon`, read by `URRIconLibrary`, [[sys-upgrades]]), meant to become the single place once WBP_Weapons calls it; until then, a change goes in both.
+- Arc turret (task-597-03, 2026-11-26): GPT Image 2 image-to-image with the turret launcher candidate as style reference, 4 candidates; the critic passed c1 only (c2 to c4 fail A4, review `Art/Source/arc-turret-icon/20261126-091506.review.json`); executor pick c1 (owner away), front view where the others are side views. Keyed with `Tools/art/ui_icon_prepare.js --keep-aspect` to `Art/UI/Icons/T_Icon_arc_turret.png` (235 x 256, no pink spill); rejected candidates in `Saved/Scratch/` only.
 - Use: the padlock is a 256 x 256 transparent PNG (task-108-02); the three weapon icons are trimmed PNGs that keep their aspect ratio (task-109-01, longest side 256: rifle 256 x 105, shotgun 256 x 98, launcher 256 x 170), no longer square and shown in the weapon slots (task-106-02, [[wbp-weapons]]). When the final weapons exist, replace the icons in the single mapping place of WBP_Weapons and delete these files.
 
 ## Relations
