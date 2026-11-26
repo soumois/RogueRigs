@@ -3,7 +3,7 @@ id: task-600-02-placeholder-blueprint
 description: "Bp: Homing SMG weapon Blueprint, its bullet look and the simple lock marker."
 parent: task-600-homing-smg
 kind: task
-status: todo
+status: in-progress
 ---
 # Homing SMG: locks the 5 nearest robots, empties 15 rounds in one salvo: bp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-26T12:27:42Z
 - waiting_for: none
 - result: open
 
