@@ -34,7 +34,7 @@ Relay: famille gros morceau; owner away, questions answered by defaults.
 - executor_usage: runs 1, turns 81, context start 18k peak 235k, resumes 0, 19 min, units 1.85 M, USD 4.85
 - planning_tokens: input 3, cache write 10512, cache read 63613, output 3346
 - planning_usage: a17c4af5 "Plan weapons system" 1/9 (tasks 596, 597, 598, 599, 600, 601, 602, 603, 604), units 0.04 M, USD 0.13
-- result: Done. Created flame-turret (gdd, provisional owner 2026-11-26, linked from weapons-index Children) and bp-flame-turret (blueprints-player-index). Updated sys-turret (flame turret classes, FlameTurret row, tests), sys-weapons, sys-upgrades (icon mapping), bp-miner (catalogue), wbp-weapons (GetWeaponIcon branch), text-content-events (wpn_flame_turret). Lint clean (warnings pre-existing). Sound left open in the gdd.
+- result: All 6 subtasks done. A1/A2 by tests RogueRigs.Turret.Flame (launcher, cone) and -game frames; A3 placeholder grey box + orange nozzle + flamethrower puffs seen; Ax1 catalogue entry (native + BP_Miner), card tests; Ax2 T_Icon_flame_turret in HUD slot (frame) and on the card (test); Ax3 stats copied from the launcher ASC (targeted and all-weapons cards apply, no per-weapon filter); Ax4 gdd flame-turret; Ax5 Turret 11/11, Weapons 40/40, WeaponCards 5/5, Integration.StartLoadout pass. ALERT budget standard exceeded (about 81 turns, 1.85 M units): cause = six-subtask gros task with C++, headless BP, image generation, two critic runs, WBP edit and two -game captures in one context.
 
 ## Questions
 Decided 2026-11-26 (owner "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là."): every default below is accepted; values provisional, owner 2026-11-26.
