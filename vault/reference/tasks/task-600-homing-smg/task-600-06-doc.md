@@ -3,7 +3,7 @@ id: task-600-06-doc
 description: "Doc: Gdd node of the homing SMG under weapons-index with the decided values, and the sys/bp nodes changed."
 parent: task-600-homing-smg
 kind: task
-status: todo
+status: in-progress
 ---
 # Homing SMG: locks the 5 nearest robots, empties 15 rounds in one salvo: doc
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-26T12:43:01Z
 - waiting_for: none
 - result: open
 
