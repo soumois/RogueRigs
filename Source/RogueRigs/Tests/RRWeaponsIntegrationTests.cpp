@@ -201,13 +201,14 @@ bool FRRIntegrationStartLoadoutRifleOnlyTest::RunTest(const FString& Parameters)
 	UClass* RifleClass = LoadTestClass<ARRWeapon>(*this, BurstRifleClassPath);
 	UClass* ShotgunClass = LoadTestClass<ARRShotgun>(*this, ShotgunClassPath);
 	UClass* LauncherClass = LoadTestClass<ARRTurretLauncher>(*this, TurretLauncherClassPath);
-	if (!Miner || !RifleClass || !ShotgunClass || !LauncherClass)
+	UClass* ArcClass = LoadTestClass<ARRTurretLauncher>(*this, TEXT("/Game/RogueRigs/Blueprints/Weapons/BP_ArcTurretLauncher.BP_ArcTurretLauncher_C"));
+	if (!Miner || !RifleClass || !ShotgunClass || !LauncherClass || !ArcClass)
 	{
 		return false;
 	}
 	StopMinerWeapons(Miner);
 
-	// The Blueprint loadout as saved: the burst rifle alone, nothing guaranteed, three catalogue weapons, four slots.
+	// The Blueprint loadout as saved: the burst rifle alone, nothing guaranteed, four catalogue weapons, four slots.
 	if (TestEqual(TEXT("BP_Miner starts with one weapon"), Miner->GetWeapons().Num(), 1))
 	{
 		TestTrue(TEXT("the starting weapon is BP_BurstRifle"), Miner->GetWeapons()[0] && Miner->GetWeapons()[0]->GetClass() == RifleClass);
@@ -222,20 +223,22 @@ bool FRRIntegrationStartLoadoutRifleOnlyTest::RunTest(const FString& Parameters)
 		CatalogueClasses.Add(Entry.WeaponClass.Get());
 		TestFalse(FString::Printf(TEXT("catalogue entry %s has a description"), *GetNameSafe(Entry.WeaponClass.Get())), Entry.Description.IsEmpty());
 	}
-	TestEqual(TEXT("catalogue holds three weapons"), CatalogueClasses.Num(), 3);
+	TestEqual(TEXT("catalogue holds four weapons"), CatalogueClasses.Num(), 4);
 	TestTrue(TEXT("catalogue lists BP_BurstRifle"), CatalogueClasses.Contains(RifleClass));
 	TestTrue(TEXT("catalogue lists BP_Shotgun"), CatalogueClasses.Contains(ShotgunClass));
 	TestTrue(TEXT("catalogue lists BP_TurretLauncher"), CatalogueClasses.Contains(LauncherClass));
+	TestTrue(TEXT("catalogue lists BP_ArcTurretLauncher"), CatalogueClasses.Contains(ArcClass));
 
-	// Acquirable now: the shotgun and the launcher (the rifle is owned).
+	// Acquirable now: the shotgun, the launcher and the arc turret (the rifle is owned).
 	TArray<UClass*> Acquirable;
 	for (const FRRWeaponCatalogueEntry& Entry : Miner->GetAcquirableWeapons())
 	{
 		Acquirable.Add(Entry.WeaponClass.Get());
 	}
-	TestEqual(TEXT("two acquirable weapons"), Acquirable.Num(), 2);
+	TestEqual(TEXT("three acquirable weapons"), Acquirable.Num(), 3);
 	TestTrue(TEXT("BP_Shotgun acquirable"), Acquirable.Contains(ShotgunClass));
 	TestTrue(TEXT("BP_TurretLauncher acquirable"), Acquirable.Contains(LauncherClass));
+	TestTrue(TEXT("BP_ArcTurretLauncher acquirable"), Acquirable.Contains(ArcClass));
 	return true;
 }
 

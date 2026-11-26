@@ -7,6 +7,7 @@
 #include "RRArcTurret.generated.h"
 
 class ARREnemy;
+class UNiagaraSystem;
 
 /**
  * Arc turret placed by ARRArcTurretLauncher (task-597, arc-turret gdd). Same rules as ARRTurret (stat copy at placement, fixed
@@ -15,7 +16,9 @@ class ARREnemy;
  * pulse: every robot valid now (alive, within Radius 2D of the targeting origin, in grid line of sight: none behind a rock block)
  * takes one application of the damage spec (crit rolled per robot by the damage execution; instigator and causer the turret). No
  * projectile. After each pulse OnArcPulse gives the Blueprint the arc origin (the Muzzle), the hit robots' locations and the
- * Radius for the electric look (arcs and ring).
+ * Radius for the electric look. Look (task-597-02): after each pulse, without rendering skipped, one ArcSystem per hit robot is
+ * spawned at the arc origin with its ArcEndParameter (vector, world) set to the robot, and one RingSystem at the actor location
+ * with its RingRadiusParameter (float) set to the Radius; both auto-destroy. BP_ArcTurret sets the systems and the body.
  */
 UCLASS(Blueprintable)
 class ROGUERIGS_API ARRArcTurret : public ARRTurret
@@ -50,6 +53,29 @@ protected:
 	 */
 	UFUNCTION(BlueprintImplementableEvent, Category = "Turret|Arc")
 	void OnArcPulse(FVector ArcOrigin, const TArray<FVector>& HitLocations, float Radius);
+
+	/** Spawns ArcSystem per hit location and RingSystem once (no-op without rendering or without the systems). */
+	void SpawnPulseLook(const FVector& ArcOrigin, const TArray<FVector>& HitLocations) const;
+
+	/** Electric arc of one hit, spawned at the arc origin; ArcEndParameter receives the robot location (world). Set in BP_ArcTurret. */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Turret|Arc")
+	TObjectPtr<UNiagaraSystem> ArcSystem;
+
+	/** User vector parameter of ArcSystem holding the arc end (world). */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Turret|Arc")
+	FName ArcEndParameter = TEXT("User.BeamEnd");
+
+	/** Short ring at Radius, spawned once per pulse at the actor location (floor top); RingRadiusParameter receives the Radius. */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Turret|Arc")
+	TObjectPtr<UNiagaraSystem> RingSystem;
+
+	/** User float parameter of RingSystem holding the ring radius in uu. */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Turret|Arc")
+	FName RingRadiusParameter = TEXT("User.WaveRadius");
+
+	/** Height of the ring above the actor location (floor top), in uu. */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Turret|Arc", meta = (Units = "cm"))
+	float RingHeight = 3.f;
 
 	/** Robot hits since placement. */
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Turret|Arc")

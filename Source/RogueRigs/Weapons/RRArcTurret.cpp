@@ -5,6 +5,10 @@
 #include "AbilitySystemComponent.h"
 #include "Enemies/RREnemy.h"
 #include "EngineUtils.h"
+#include "Misc/App.h"
+#include "NiagaraComponent.h"
+#include "NiagaraFunctionLibrary.h"
+#include "NiagaraSystem.h"
 #include "RogueRigs.h"
 #include "Weapons/RRTurretLauncher.h"
 
@@ -78,5 +82,38 @@ void ARRArcTurret::FireOnce()
 		++PulseHitCount;
 	}
 	++ShotCount;
-	OnArcPulse(Muzzle->GetComponentLocation(), HitLocations, Range);
+	const FVector ArcOrigin = Muzzle->GetComponentLocation();
+	SpawnPulseLook(ArcOrigin, HitLocations);
+	OnArcPulse(ArcOrigin, HitLocations, Range);
+}
+
+void ARRArcTurret::SpawnPulseLook(const FVector& ArcOrigin, const TArray<FVector>& HitLocations) const
+{
+	// Niagara never runs without rendering (-nullrhi, commandlets).
+	UWorld* World = GetWorld();
+	if (!World || !FApp::CanEverRender())
+	{
+		return;
+	}
+	if (ArcSystem)
+	{
+		for (const FVector& End : HitLocations)
+		{
+			if (UNiagaraComponent* Arc = UNiagaraFunctionLibrary::SpawnSystemAtLocation(World, ArcSystem, ArcOrigin, FRotator::ZeroRotator,
+				FVector::OneVector, true, false))
+			{
+				Arc->SetVariableVec3(ArcEndParameter, End);
+				Arc->Activate(true);
+			}
+		}
+	}
+	if (RingSystem)
+	{
+		if (UNiagaraComponent* Ring = UNiagaraFunctionLibrary::SpawnSystemAtLocation(World, RingSystem,
+			GetActorLocation() + FVector(0.f, 0.f, RingHeight), FRotator::ZeroRotator, FVector::OneVector, true, false))
+		{
+			Ring->SetVariableFloat(RingRadiusParameter, Range);
+			Ring->Activate(true);
+		}
+	}
 }
