@@ -3,7 +3,7 @@ id: task-599-01-behaviour
 description: "Cpp: Carbine weapon row and class per the decided values."
 parent: task-599-carbine
 kind: task
-status: todo
+status: in-progress
 ---
 # Carbine: slow, 5 rounds, heavy damage, pierce 10: cpp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-26T08:44:33Z
 - waiting_for: none
 - result: open
 
