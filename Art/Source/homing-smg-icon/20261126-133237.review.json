@@ -1,0 +1,27 @@
+{
+  "run_id": "20261126-133237",
+  "items": [
+    {
+      "file": "Art/Source/homing-smg-icon/20261126-133237-homing-smg-icon-1.png",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "c1: side view of a compact SMG in chunky white and teal bolted plates with rust chips on the edges and grip, matching the kept burst rifle (A1, A2, A6); the large boxy lock scope on top with a row of five green lamps and a green lens reads as 'locks onto 5 targets', and the skeleton folding stock, short barrel and boxed muzzle make a silhouette clearly shorter and stubbier than the rifle at slot size; green is the player shot green, no enemy colour (A7, color-code); no text (A14); the weapon fills more of the frame than the ref, so it must be scaled to the ref's margins at import, not a rule breach.",
+      "correction": null
+    },
+    {
+      "file": "Art/Source/homing-smg-icon/20261126-133237-homing-smg-icon-2.png",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "c2: same build with a solid block stock, white and teal bolted plates and rust (A1, A2, A6); the lock module is a round green lens beside a bar of five green lamps, readable at slot size, though the round glowing lens alone looks a bit like an eye; player green only, no enemy colour (A7, color-code); no text (A14); the solid stock and longer receiver bring its outline closer to the burst rifle than c1.",
+      "correction": null
+    },
+    {
+      "file": "Art/Source/homing-smg-icon/20261126-133237-homing-smg-icon-3.png",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "c3: compact SMG in white and teal bolted plates with rust (A1, A2, A6), no text (A14), no enemy colour as main colour (A7, color-code); its lock scope is the smallest of the three, so the five lamps will be barely a few pixels at 64 px, and the lens leans yellow-green, closer to the Shooter acid green than the player shot green (a small detail, tolerated by the colour principle, but the weakest of the three).",
+      "correction": null
+    }
+  ],
+  "pick": "c1"
+}

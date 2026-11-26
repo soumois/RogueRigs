@@ -1,0 +1,54 @@
+{
+  "run_id": "20261126-133237-homing-smg-icon",
+  "asset": "homing-smg-icon",
+  "model": "gpt-image-2-image-to-image",
+  "aspect_ratio": "16:9",
+  "resolution": "1K",
+  "variants": 4,
+  "prompt_file": "Art/Source/homing-smg-icon/prompts/01-homing-smg.txt",
+  "prompt": "Image 1 is a style reference only: the existing burst rifle icon of the same game. Draw a new icon in exactly the same style, palette, lighting, facet size and magenta background, but a different object.\nIcon of a compact homing submachine gun for a space miner, seen in strict side view, pointing right: a short boxy body, a short barrel with a small square muzzle, a long straight magazine under the middle, a folded stub stock, and on top a small round targeting sensor with a lens, its sign of a weapon that locks onto targets by itself. A row of five small bright green lights runs along the side of the sensor, the same green as the game's player laser shots. It looks shorter and more compact than the burst rifle of Image 1. White body with teal plates and rust chips, like Image 1. Flat-shaded low-poly game UI icon, visible facets, chunky blocky volumes with large flat facets, flat colour per material, no textures, no gradients except the green glow. A single object, centred with a wide empty margin on all sides, filling about 80 percent of the frame width. Patched, mismatched white and teal plates with a few rust chips, repaired, bolted and improvised, rigid mechanical parts only, bold readable silhouette that reads at 64 pixels. Strong directional light with lifted shadows so everything stays readable. The background is one perfectly flat plain magenta colour (#FF00FF) with nothing else on it: no shadow, no floor, no glow on the background, no gradient, and no magenta or pink anywhere on the object. No text, no letters, no numbers, no UI frame, no hands, no characters.",
+  "refs": [
+    "Art/Source/weapon-icons/20261012-170141-weapon-icons-2.png"
+  ],
+  "tasks": [
+    {
+      "task_id": "d01ee3cb0a239bd1cd96e7affdbebf76",
+      "state": "fail",
+      "credits": null,
+      "error": "Sorry, but the image we created may violate OpenAI's content policies.",
+      "result_urls": []
+    },
+    {
+      "task_id": "78b38ba297f84a37e73dab07b9c97241",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000c82482129172db5b1156351c.png"
+      ]
+    },
+    {
+      "task_id": "f7d36285c0815ce82f452e809e45b782",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_000000002ce481f68fabfc1a47c9ea2d.png"
+      ]
+    },
+    {
+      "task_id": "9232ed4a9796f501203ff320a055e127",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_0000000002dc823087f7a4f2cc00e977.png"
+      ]
+    }
+  ],
+  "files": [
+    "Art/Source/homing-smg-icon/20261126-133237-homing-smg-icon-1.png",
+    "Art/Source/homing-smg-icon/20261126-133237-homing-smg-icon-2.png",
+    "Art/Source/homing-smg-icon/20261126-133237-homing-smg-icon-3.png"
+  ]
+}
