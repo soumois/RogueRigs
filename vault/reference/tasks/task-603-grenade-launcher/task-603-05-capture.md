@@ -3,7 +3,7 @@ id: task-603-05-capture
 description: "Capture: -game capture of the grenade launcher in play."
 parent: task-603-grenade-launcher
 kind: task
-status: todo
+status: in-progress
 ---
 # Grenade launcher: automatic, a bit weaker than the grenade: capture
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-26T13:47:24Z
 - waiting_for: none
 - result: open
 
