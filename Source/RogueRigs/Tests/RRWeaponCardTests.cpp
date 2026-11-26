@@ -234,6 +234,14 @@ bool FRRWeaponCardsDefaultsTest::RunTest(const FString& Parameters)
 		const UTexture2D* FlamethrowerIcon = URRIconLibrary::GetWeaponIconByName(Flamethrower.TargetText);
 		TestTrue(TEXT("flamethrower card icon is T_Icon_flamethrower"), FlamethrowerIcon && FlamethrowerIcon->GetName() == TEXT("T_Icon_flamethrower"));
 	}
+	// task-602: the flame turret card is named by its CSV DisplayName and that name maps to its own icon (card and HUD slot).
+	FRRUpgradeCard FlameTurret;
+	if (TestTrue(TEXT("flame turret card builds"), URRUpgradeComponent::MakeWeaponCard(Catalogue[7], FlameTurret)))
+	{
+		TestEqual(TEXT("flame turret name = CSV DisplayName"), FlameTurret.TargetText.ToString(), RRTestStats::WeaponRow(*this, RRTestStats::FlameTurretRow).DisplayName);
+		const UTexture2D* FlameTurretIcon = URRIconLibrary::GetWeaponIconByName(FlameTurret.TargetText);
+		TestTrue(TEXT("flame turret card icon is T_Icon_flame_turret"), FlameTurretIcon && FlameTurretIcon->GetName() == TEXT("T_Icon_flame_turret"));
+	}
 	FRRWeaponCatalogueEntry Empty;
 	FRRUpgradeCard Unused;
 	TestFalse(TEXT("entry without class gives no card"), URRUpgradeComponent::MakeWeaponCard(Empty, Unused));
