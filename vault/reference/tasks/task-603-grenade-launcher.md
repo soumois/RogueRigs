@@ -1,9 +1,9 @@
 ---
 id: task-603-grenade-launcher
 description: "Global task: New auto weapon: fires grenades toward the aim automatically, smaller damage and radius than the grenade."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Grenade launcher: automatic, a bit weaker than the grenade
 
@@ -27,14 +27,14 @@ Relay: famille gros morceau; owner away, questions answered by defaults.
 - family: gros
 - confirmed_by_owner: yes (2026-11-26, "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là.")
 - milestone: M2
-- next_step: task-603-06-doc
+- next_step: none
 - started: 2026-11-26T13:28:55Z
 - waiting_for: none
-- executor_tokens: input 158, cache write 217410, cache read 12295781, output 52741
-- executor_usage: runs 1, turns 77, context start 18k peak 230k, resumes 0, 18 min, units 1.77 M, USD 4.60
+- executor_tokens: input 180, cache write 246893, cache read 14996148, output 66362
+- executor_usage: runs 1, turns 88, context start 18k peak 260k, resumes 0, 20 min, units 2.14 M, USD 5.56
 - planning_tokens: input 3, cache write 10512, cache read 63613, output 3346
 - planning_usage: a17c4af5 "Plan weapons system" 1/9 (tasks 596, 597, 598, 599, 600, 601, 602, 603, 604), units 0.04 M, USD 0.13
-- result: open
+- result: Done. commit 52d9aed2: new gdd node grenade-launcher (provisional, owner 2026-11-26, values cited from WeaponStats.csv row GrenadeLauncher; shot sound open) linked from weapons-index; new bp-grenade-launcher; sys-weapons (ARRGrenadeLauncher, shared RRGrenadeThrow, CSV row, loadout), sys-upgrades, bp-miner, wbp-weapons, text-content-events, blueprints-player-index updated; grenade nodes untouched; lint clean (the weapons-index prose warning predates this task). ALERT (budget standard 90 turns / 1.5 M units exceeded at 77 turns, 1.77 M units): cause: six subtasks in one run with 4 -game captures (one to retint the placeholder, two to catch the flight and compare both blasts), two critic runs and a C++ refactor of the grenade throw.
 
 ## Questions
 Decided 2026-11-26 (owner "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là."): every default below is accepted; values provisional, owner 2026-11-26.
@@ -49,7 +49,7 @@ Decided 2026-11-26 (owner "Je te laisse utiliser chatgpt pour les images, par su
 6. task-603-06-doc (vault/reference/tasks/task-603-grenade-launcher/task-603-06-doc.md) — doc: Gdd node of the grenade launcher under weapons-index with the decided values, and the sys/bp nodes changed.
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-603-01-behaviour]] — step 1, cpp.
 - [[task-603-02-placeholder-blueprint]] — step 2, bp.
 - [[task-603-03-icon-image]] — step 3, art.
