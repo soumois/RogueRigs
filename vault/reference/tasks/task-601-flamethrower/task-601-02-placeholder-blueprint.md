@@ -3,7 +3,7 @@ id: task-601-02-placeholder-blueprint
 description: "Bp: Flamethrower weapon Blueprint and its placeholder flame effect."
 parent: task-601-flamethrower
 kind: task
-status: todo
+status: in-progress
 ---
 # Flamethrower: short continuous cone toward the aim: bp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-26T12:54:38Z
 - waiting_for: none
 - result: open
 
