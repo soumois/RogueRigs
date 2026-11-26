@@ -3,7 +3,7 @@ id: task-604-04-icon-in-game
 description: "Bp: Import the orbit drones icon and map it wherever weapon icons are mapped (HUD slot and cards)."
 parent: task-604-orbit-drones
 kind: task
-status: todo
+status: in-progress
 ---
 # Orbit drones: 3 drones circling the miner and damaging robots: bp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-26T14:04:44Z
 - waiting_for: none
 - result: open
 
