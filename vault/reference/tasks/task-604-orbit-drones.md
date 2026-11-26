@@ -27,7 +27,7 @@ Relay: famille gros morceau; owner away, questions answered by defaults.
 - family: gros
 - confirmed_by_owner: yes (2026-11-26, "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là.")
 - milestone: M2
-- next_step: task-604-05-capture
+- next_step: task-604-06-doc
 - started: 2026-11-26T13:50:04Z
 - waiting_for: none
 - executor_tokens: input 172, cache write 219063, cache read 13644540, output 58427

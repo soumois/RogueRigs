@@ -1548,6 +1548,7 @@ kind: note
 | [[task-604-02-placeholder-blueprint]] | opus | 1 | 0k | 0k | 0k | 0k | 0.00 | 0 | 0 |
 | [[task-604-03-icon-image]] | opus | 1 | 0k | 31k | 91k | 5k | 0.07 | 5 | 0 |
 | [[task-604-04-icon-in-game]] | opus | 1 | 0k | 14k | 12k | 2k | 0.03 | 2 | 0 |
+| [[task-604-05-capture]] | opus | 1 | 0k | 0k | 0k | 0k | 0.00 | 0 | 0 |
 
 ## Totals
 Rebuilt by `record-cost.js` at each closing; do not edit. USD is the API list price of each model (`prices` in `vault/scripts/cost-rates.json`, the API equivalent on a subscription); units are the legacy input-token equivalents that `token_ceiling` and the executor budgets are written in. Subtask rows are rounded to k; the lines below them come from the usage snapshot (exact).

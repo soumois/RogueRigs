@@ -3,7 +3,7 @@ id: task-604-06-doc
 description: "Doc: Gdd node of the orbit drones under weapons-index with the decided values, and the sys/bp nodes changed."
 parent: task-604-orbit-drones
 kind: task
-status: todo
+status: in-progress
 ---
 # Orbit drones: 3 drones circling the miner and damaging robots: doc
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-26T14:11:22Z
 - waiting_for: none
 - result: open
 
