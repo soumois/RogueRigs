@@ -22,7 +22,7 @@ status: done
 - milestone: M2
 - started: 2026-11-26T08:53:03Z
 - waiting_for: none
-- result: GPT Image 2 image-to-image (burst rifle icon as style ref, side view), 4 requested: 2 refused by the provider content policy (not reworded), 2 delivered; style-guide passed both, pick c1 (review Art/Source/carbine-icon/20261126-095320.review.json). Kept Art/Source/carbine-icon/20261126-095320-carbine-icon-1.png + prompts/01-carbine.txt, keyed to Art/UI/Icons/T_Icon_carbine.png (256 x 84, no pink spill), listed in placeholder-weapon-icons; c2 in Saved/Scratch/task599-icon only. Slot-size read checked in-game in 04/05.
+- result: GPT Image 2 image-to-image (burst rifle icon as style ref, side view), 4 requested: 2 refused by the provider content policy (not reworded), 2 delivered; style-guide passed both, pick c1 (review Art/Source/carbine-icon/20261126-095320.review.json). Kept Art/Source/carbine-icon/20261126-095320-carbine-icon-1.png + prompts/01-carbine.txt, keyed to Art/UI/Icons/T_Icon_carbine.png (256 x 84), listed in placeholder-weapon-icons; c2 in Saved/Scratch/task599-icon only. ALERT resumed x1: the style-guide hand-back arrived as a message turn, no extra work.
 
 ## Relations
 - [[task-599-carbine]] — parent global task.
