@@ -1,9 +1,9 @@
 ---
 id: task-604-orbit-drones
 description: "Global task: New passive weapon: 3 drones orbit the miner and damage the robots they touch."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Orbit drones: 3 drones circling the miner and damaging robots
 
@@ -27,14 +27,14 @@ Relay: famille gros morceau; owner away, questions answered by defaults.
 - family: gros
 - confirmed_by_owner: yes (2026-11-26, "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là.")
 - milestone: M2
-- next_step: task-604-06-doc
+- next_step: none
 - started: 2026-11-26T13:50:04Z
 - waiting_for: none
-- executor_tokens: input 172, cache write 219063, cache read 13644540, output 58427
-- executor_usage: runs 1, turns 84, context start 18k peak 232k, resumes 0, 21 min, units 1.93 M, USD 4.99
+- executor_tokens: input 190, cache write 252409, cache read 15913692, output 66362
+- executor_usage: runs 1, turns 93, context start 18k peak 265k, resumes 0, 23 min, units 2.24 M, USD 5.77
 - planning_tokens: input 3, cache write 10512, cache read 63613, output 3346
 - planning_usage: a17c4af5 "Plan weapons system" 1/9 (tasks 596, 597, 598, 599, 600, 601, 602, 603, 604), units 0.04 M, USD 0.13
-- result: open
+- result: Done. Created orbit-drones (gdd, under weapons-index Children, every decided value provisional owner 2026-11-26, CSV row OrbitDrones cited) and bp-orbit-drones (under blueprints-player-index). Updated sys-weapons (ARROrbitDrones, ARRWeapon::UsesUpgradeStat, OrbitDrones row), sys-upgrades (targeted card filter, Escort drones icon), bp-miner (catalogue), wbp-weapons (Escort drones branch), text-content-events (wpn_orbit_drones), weapons-index description shortened to 25 words. Lint OK (weapons-index prose 121 words warning pre-existing). Budget: ALERT at closing of 04/05, executor run over the standard budget (84 turns, 1.93 M units at that point): cause = six subtasks in one run including a C++ weapon with a new upgrade filter, a Blueprint built headless, an image generation with critic review, a widget edit through MCP, two -game captures and the doc set.
 
 ## Questions
 Decided 2026-11-26 (owner "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là."): every default below is accepted; values provisional, owner 2026-11-26.
@@ -50,7 +50,7 @@ Decided 2026-11-26 (owner "Je te laisse utiliser chatgpt pour les images, par su
 6. task-604-06-doc (vault/reference/tasks/task-604-orbit-drones/task-604-06-doc.md) — doc: Gdd node of the orbit drones under weapons-index with the decided values, and the sys/bp nodes changed.
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-604-01-behaviour]] — step 1, cpp.
 - [[task-604-02-placeholder-blueprint]] — step 2, bp.
 - [[task-604-03-icon-image]] — step 3, art.
