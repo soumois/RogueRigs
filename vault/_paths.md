@@ -133,6 +133,7 @@ bp-explosion-wall-debris  reference/tech/blueprints/fx/bp-explosion-wall-debris.
 bp-extraction-shuttle  reference/tech/blueprints/world/bp-extraction-shuttle.md
 bp-extractor-ground-wind  reference/tech/blueprints/fx/bp-extractor-ground-wind.md
 bp-extractor-rotor-wash  reference/tech/blueprints/fx/bp-extractor-rotor-wash.md
+bp-flame-turret  reference/tech/blueprints/player/bp-flame-turret.md
 bp-flamethrower  reference/tech/blueprints/player/bp-flamethrower.md
 bp-floor-plates-material  reference/tech/blueprints/world/bp-floor-plates-material.md
 bp-gen-test-game-mode  reference/tech/blueprints/player/bp-gen-test-game-mode.md
@@ -227,6 +228,7 @@ external-tools-index  reference/external-tools/external-tools-index.md
 extraction  reference/gdd/run/extraction.md
 extractor-blast-references  reference/tech/blueprints/fx/extractor-blast-references.md
 fictional-films  reference/gdd/fictional-films.md
+flame-turret  reference/gdd/weapons/flame-turret.md
 flamethrower  reference/gdd/weapons/flamethrower.md
 gas-api-notes  reference/tech/systems/core/gas-api-notes.md
 gas-engine-facts  reference/tech/systems/core/gas-engine-facts.md

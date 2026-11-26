@@ -1,0 +1,30 @@
+---
+id: flame-turret
+description: "Flame turret: a click weapon placing a turret that turns a flamethrower cone on the nearest robot; placeholder look; values provisional."
+parent: weapons-index
+kind: spec
+status: provisional
+---
+# Flame turret
+
+Decided in [[task-602-flame-turret]] (owner 2026-11-26: defaults accepted, "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut"); every value provisional, owner 2026-11-26.
+
+- fire_mode: deployable click weapon ([[weapons-index]]): its mouse click places a turret on the aimed spot under the [[turret]] rules: charges, one recharge at a time, fixed lifetime, invincible, no collision, 100 uu spacing, stats copied at placement.
+- targeting: locks the nearest robot within `Range` in line of sight, like the turret launcher turret, and keeps it while valid; its head turns toward it.
+- projectile: none; it sprays the [[flamethrower]] cone at the locked robot, continuously while a robot is locked: each tick hits every robot inside the cone at once, with no rock block between.
+- effect_on_hit: normal damage per tick, each hit rolls its own crit; no burn after leaving the cone.
+- blocked_by_rock: yes.
+- stats: `WeaponStats.csv` row `FlameTurret`: `Damage` (per tick per robot), `FireRate` (ticks per second), `CritChance`, `CritDamage`, `MagazineSize` (charges), `ReloadTime` (recharge per charge), `TurretLifetime`, `Range` (cone reach and lock range), `SpreadDeg` (cone half angle). Cone and tick values as the flamethrower row. In-game name `DisplayName` "Flame turret" (owner name "Tourelle lance-flammes").
+- upgradable_stats: damage, fire rate, reload speed, crit chance, crit damage, magazine size (targeted and all-weapons cards, copied at placement); `Range` and `SpreadDeg` are not upgraded.
+- vfx_sfx: the flamethrower placeholder flame puffs from the nozzle tip; placeholder body = grey box base with an orange cylinder nozzle on the turning head; sound open.
+- icon: 2D HUD and card icon, [[placeholder-weapon-icons]].
+- texts: card description "Places a turret that turns its flame on the nearest robot."; card lore line `wpn_flame_turret` ([[text-content-events]]).
+- milestone: M2
+
+## Relations
+- [[weapons-index]] — parent index.
+- [[turret]] — the placement, charge and lifetime rules it reuses.
+- [[flamethrower]] — the cone and tick rule it reuses.
+- [[sys-turret]] — the C++ classes.
+- [[bp-flame-turret]] — the Blueprints.
+- [[task-602-flame-turret]] — the task that decided it.

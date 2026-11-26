@@ -16,6 +16,7 @@ All weapons fire automatically toward the aim, except click weapons (provisional
 - [[carbine]] — auto weapon, slow heavy single bullets piercing a line of robots.
 - [[homing-smg]] — auto weapon, locks the 5 nearest robots, then a staggered homing salvo.
 - [[flamethrower]] — auto weapon, short flame cone toward the aim, damage ticks on every robot inside.
+- [[flame-turret]] — click weapon placing a turret that turns the flamethrower cone on the nearest robot.
 - [[upgrades]] — the level-up pool: targeted and global upgrades, effects, stacking.
 - [[rarities]] — 5 tiers, fixed values, luck, UI-only colors.
 - [[damage-numbers]] — floating hit numbers.
