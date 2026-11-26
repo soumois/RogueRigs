@@ -210,6 +210,14 @@ bool FRRWeaponCardsDefaultsTest::RunTest(const FString& Parameters)
 		const UTexture2D* CarbineIcon = URRIconLibrary::GetWeaponIconByName(Carbine.TargetText);
 		TestTrue(TEXT("carbine card icon is T_Icon_carbine"), CarbineIcon && CarbineIcon->GetName() == TEXT("T_Icon_carbine"));
 	}
+	// task-600: the homing SMG card is named by its CSV DisplayName and that name maps to its own icon (card and HUD slot).
+	FRRUpgradeCard HomingSmg;
+	if (TestTrue(TEXT("homing SMG card builds"), URRUpgradeComponent::MakeWeaponCard(Catalogue[5], HomingSmg)))
+	{
+		TestEqual(TEXT("homing SMG name = CSV DisplayName"), HomingSmg.TargetText.ToString(), RRTestStats::WeaponRow(*this, RRTestStats::HomingSmgRow).DisplayName);
+		const UTexture2D* HomingSmgIcon = URRIconLibrary::GetWeaponIconByName(HomingSmg.TargetText);
+		TestTrue(TEXT("homing SMG card icon is T_Icon_homing_smg"), HomingSmgIcon && HomingSmgIcon->GetName() == TEXT("T_Icon_homing_smg"));
+	}
 	FRRWeaponCatalogueEntry Empty;
 	FRRUpgradeCard Unused;
 	TestFalse(TEXT("entry without class gives no card"), URRUpgradeComponent::MakeWeaponCard(Empty, Unused));

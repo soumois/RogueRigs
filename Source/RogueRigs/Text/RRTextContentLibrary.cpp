@@ -76,7 +76,7 @@ const TArray<FName>& FRRTextContentLibrary::GetBarkTriggerIds()
 
 const TArray<FName>& FRRTextContentLibrary::GetWeaponTextIds()
 {
-	static const TArray<FName> Ids = { FName(TEXT("wpn_shotgun")), FName(TEXT("wpn_turret_launcher")), FName(TEXT("wpn_arc_turret")), FName(TEXT("wpn_carbine")) };
+	static const TArray<FName> Ids = { FName(TEXT("wpn_shotgun")), FName(TEXT("wpn_turret_launcher")), FName(TEXT("wpn_arc_turret")), FName(TEXT("wpn_carbine")), FName(TEXT("wpn_homing_smg")) };
 	return Ids;
 }
 
