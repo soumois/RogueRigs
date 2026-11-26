@@ -3,11 +3,11 @@ id: task-604-orbit-drones
 description: "Global task: New passive weapon: 3 drones orbit the miner and damage the robots they touch."
 parent: tasks-to-do-index
 kind: task
-status: wait-answers
+status: todo
 ---
 # Orbit drones: 3 drones circling the miner and damaging robots
 
-- request: "On va travaillé à l'ajout d'arme, on ne pourra avoir que deux armes qui demande un click souris ( click gauche/droit ). Dans cette liste que j'ai déjà en tête :
+- request: "On va travaillé à l'ajout d'arme, on ne pourra avoir que deux armes qui demande un click souris ( click gauche/droit ). Dans cette liste que j'ai déjà en tête :. Owner answer 2026-11-26 (relayed by the main session, verbatim): "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là." = the plan and the defaults of Q1, Q2 accepted.
 * Tourelle qui fait des dégats autour d'elle ( rendu electrique, même si pour l'instant ça sera des dégats normaux )
 * Grenade
 * Carabine ( lent/5 balles, beaucoup de dégat, 10 de perforation )
@@ -25,15 +25,15 @@ Relay: famille gros morceau; owner away, questions answered by defaults.
 - gdd_check: Read weapons-index (no shot over rock: drones are bodies, not shots, so they fly over blocks, Q2), drone (helper drone, unchanged, name only). Depends on task-596.
 - verification_level: standard
 - family: gros
-- confirmed_by_owner: no (plan and questions handed back 2026-11-26)
+- confirmed_by_owner: yes (2026-11-26, "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là.")
 - milestone: M2
 - next_step: task-604-01-behaviour
 - started: open
-- waiting_for: Owner away: defaults to accept.
+- waiting_for: none
 - result: open
 
 ## Questions
-Asked 2026-11-26, each with a default; open until the owner answers.
+Decided 2026-11-26 (owner "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là."): every default below is accepted; values provisional, owner 2026-11-26.
 - Q1 Values (provisional): 3 drones (MagazineSize, upgradable by magazine-size cards), orbit radius 180 uu, one turn every 2 s, Damage 15 per touch, FireRate 2 (one hit per drone per robot every 0.5 s), touch radius 30 uu, no reload card, crit as the burst rifle row. Default: ok.
 - Q2 They fly over rock blocks and hit robots behind them (bodies, not shots). Default: ok.
 

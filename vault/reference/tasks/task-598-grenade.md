@@ -3,11 +3,11 @@ id: task-598-grenade
 description: "Global task: New click weapon: throws a grenade at the aimed spot that explodes, damaging robots in Radius."
 parent: tasks-to-do-index
 kind: task
-status: wait-answers
+status: todo
 ---
 # Grenade: click-thrown grenade exploding in a radius
 
-- request: "On va travaillé à l'ajout d'arme, on ne pourra avoir que deux armes qui demande un click souris ( click gauche/droit ). Dans cette liste que j'ai déjà en tête :
+- request: "On va travaillé à l'ajout d'arme, on ne pourra avoir que deux armes qui demande un click souris ( click gauche/droit ). Dans cette liste que j'ai déjà en tête :. Owner answer 2026-11-26 (relayed by the main session, verbatim): "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là." = the plan and the defaults of Q1, Q2 accepted.
 * Tourelle qui fait des dégats autour d'elle ( rendu electrique, même si pour l'instant ça sera des dégats normaux )
 * Grenade
 * Carabine ( lent/5 balles, beaucoup de dégat, 10 de perforation )
@@ -25,15 +25,15 @@ Relay: famille gros morceau; owner away, questions answered by defaults.
 - gdd_check: Read explosions (radius, look; block destruction exception decided in task-596 Q7), weapons-index (no shot over rock). Depends on task-596. Values proposed below.
 - verification_level: standard
 - family: gros
-- confirmed_by_owner: no (plan and questions handed back 2026-11-26)
+- confirmed_by_owner: yes (2026-11-26, "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là.")
 - milestone: M2
 - next_step: task-598-01-behaviour
 - started: open
-- waiting_for: Owner away: defaults to accept.
+- waiting_for: none
 - result: open
 
 ## Questions
-Asked 2026-11-26, each with a default; open until the owner answers.
+Decided 2026-11-26 (owner "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là."): every default below is accepted; values provisional, owner 2026-11-26.
 - Q1 Values (provisional): Damage 60, Radius 200 uu, Range 900 uu, flight about 0.6 s, charges 3, ReloadTime 4 s per charge, crit as the burst rifle row. Default: ok.
 - Q2 Path: the grenade stops and explodes on the first rock block in its path, keeping the rule that no shot passes over a rock block. Alternative: it flies over blocks. Default: stops on rock.
 

@@ -3,11 +3,11 @@ id: task-596-click-weapons-groundwork
 description: "Global task: Shared groundwork for the new weapons: at most two click weapons bound to left and right click, card filter, Radius weapon stat."
 parent: tasks-to-do-index
 kind: task
-status: wait-answers
+status: todo
 ---
 # Click weapons: two mouse-click slots, card filter, Radius stat
 
-- request: "On va travaillé à l'ajout d'arme, on ne pourra avoir que deux armes qui demande un click souris ( click gauche/droit ). Dans cette liste que j'ai déjà en tête :
+- request: "On va travaillé à l'ajout d'arme, on ne pourra avoir que deux armes qui demande un click souris ( click gauche/droit ). Dans cette liste que j'ai déjà en tête :. Owner answer 2026-11-26 (relayed by the main session, verbatim): "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là." = the plan and the defaults of Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10, Q11 accepted.
 * Tourelle qui fait des dégats autour d'elle ( rendu electrique, même si pour l'instant ça sera des dégats normaux )
 * Grenade
 * Carabine ( lent/5 balles, beaucoup de dégat, 10 de perforation )
@@ -25,15 +25,15 @@ Relay: famille gros morceau; owner away, questions answered by defaults.
 - gdd_check: Read weapons-index, miner, turret, burst-rifle, shotgun, upgrades, explosions, placeholder-weapon-icons, sys-weapons (tech, read because Q4 and Q6 depend on MaxWeapons and on an existing radius name), wbp-weapons. Conflict: weapons-index "All weapons fire automatically toward the aim" vs click weapons -> edit. Turret launcher placement "a button" (miner, turret) -> becomes its click. Existing radius stat: `Radius` column of ExplosionStats.csv (barrel, kamikaze), none in WeaponStats.csv -> same name reused. No value marked open is needed. Milestone: weapons beyond the prototype three are not in a milestone node read; owner request pulls them in. Unrelated: task-579 is wait-answers.
 - verification_level: standard
 - family: comportement
-- confirmed_by_owner: no (plan and questions handed back 2026-11-26)
+- confirmed_by_owner: yes (2026-11-26, "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là.")
 - milestone: M2
 - next_step: task-596-01-click-slots
 - started: open
-- waiting_for: Owner away: defaults to accept ("tout par défaut").
+- waiting_for: none
 - result: open
 
 ## Questions
-Asked 2026-11-26, each with a default; open until the owner answers.
+Decided 2026-11-26 (owner "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là."): every default below is accepted; values provisional, owner 2026-11-26.
 - Q1 "on ne pourra avoir que deux armes qui demande un click souris": read as at most two click weapons owned at once (one per mouse button), the other weapons stay automatic and the 4 weapon slots stay. Other reading: only two weapons in total. Default: at most two click weapons, 4 slots.
 - Q2 Click weapons: turret launcher (existing), arc turret, grenade, flame turret. Automatic: carbine, homing SMG, flamethrower, grenade launcher ("se tire auto"); the 3 drones are passive. Default: ok.
 - Q3 Binding: first click weapon acquired = left click, second = right click; the turret launcher loses its current key for its click; gamepad: right trigger = left-click weapon, left trigger = right-click weapon; no HUD mark of the button (not requested). Default: ok.

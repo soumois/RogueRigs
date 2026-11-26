@@ -3,11 +3,11 @@ id: task-599-carbine
 description: "Global task: New auto weapon: slow heavy carbine, 5-round magazine, pierces 10 robots."
 parent: tasks-to-do-index
 kind: task
-status: wait-answers
+status: todo
 ---
 # Carbine: slow, 5 rounds, heavy damage, pierce 10
 
-- request: "On va travaillé à l'ajout d'arme, on ne pourra avoir que deux armes qui demande un click souris ( click gauche/droit ). Dans cette liste que j'ai déjà en tête :
+- request: "On va travaillé à l'ajout d'arme, on ne pourra avoir que deux armes qui demande un click souris ( click gauche/droit ). Dans cette liste que j'ai déjà en tête :. Owner answer 2026-11-26 (relayed by the main session, verbatim): "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là." = the plan and the defaults of Q1 accepted.
 * Tourelle qui fait des dégats autour d'elle ( rendu electrique, même si pour l'instant ça sera des dégats normaux )
 * Grenade
 * Carabine ( lent/5 balles, beaucoup de dégat, 10 de perforation )
@@ -25,15 +25,15 @@ Relay: famille gros morceau; owner away, questions answered by defaults.
 - gdd_check: Read burst-rifle (shot origin, capsule, pierce), weapons-index. Owner values: 5 rounds, Pierce 10, slow, high damage. No 3D needed (only the burst rifle is shown in hand). Depends on task-596 (card filter only).
 - verification_level: standard
 - family: gros
-- confirmed_by_owner: no (plan and questions handed back 2026-11-26)
+- confirmed_by_owner: yes (2026-11-26, "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là.")
 - milestone: M2
 - next_step: task-599-01-behaviour
 - started: open
-- waiting_for: Owner away: defaults to accept.
+- waiting_for: none
 - result: open
 
 ## Questions
-Asked 2026-11-26, each with a default; open until the owner answers.
+Decided 2026-11-26 (owner "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là."): every default below is accepted; values provisional, owner 2026-11-26.
 - Q1 Values (provisional): MagazineSize 5, Pierce 10 (owner), Damage 60 per bullet, FireRate 0.8 (1.25 s between shots), ReloadTime 3 s, Range 1200 uu, SpreadDeg 0, ProjectileSpeed 4000, crit chance 0.10, crit damage 2.0, aim assist as the burst rifle. Default: ok.
 
 ## Subtasks

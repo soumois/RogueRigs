@@ -3,11 +3,11 @@ id: task-600-homing-smg
 description: "Global task: New auto weapon: 3 s lock on the 5 nearest robots, then a staggered 15-round homing salvo."
 parent: tasks-to-do-index
 kind: task
-status: wait-answers
+status: todo
 ---
 # Homing SMG: locks the 5 nearest robots, empties 15 rounds in one salvo
 
-- request: "On va travaillé à l'ajout d'arme, on ne pourra avoir que deux armes qui demande un click souris ( click gauche/droit ). Dans cette liste que j'ai déjà en tête :
+- request: "On va travaillé à l'ajout d'arme, on ne pourra avoir que deux armes qui demande un click souris ( click gauche/droit ). Dans cette liste que j'ai déjà en tête :. Owner answer 2026-11-26 (relayed by the main session, verbatim): "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là." = the plan and the defaults of Q1, Q2 accepted.
 * Tourelle qui fait des dégats autour d'elle ( rendu electrique, même si pour l'instant ça sera des dégats normaux )
 * Grenade
 * Carabine ( lent/5 balles, beaucoup de dégat, 10 de perforation )
@@ -25,15 +25,15 @@ Relay: famille gros morceau; owner away, questions answered by defaults.
 - gdd_check: Read burst-rifle (shot origin), weapons-index. Owner values: 15 rounds, 5 nearest targets, 3 s lock, staggered shots, retarget on death only. Not given: damage, range, stagger, homing turn, reload vs lock -> defaults below. Depends on task-596.
 - verification_level: standard
 - family: gros
-- confirmed_by_owner: no (plan and questions handed back 2026-11-26)
+- confirmed_by_owner: yes (2026-11-26, "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là.")
 - milestone: M2
 - next_step: task-600-01-behaviour
 - started: open
-- waiting_for: Owner away: defaults to accept.
+- waiting_for: none
 - result: open
 
 ## Questions
-Asked 2026-11-26, each with a default; open until the owner answers.
+Decided 2026-11-26 (owner "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là."): every default below is accepted; values provisional, owner 2026-11-26.
 - Q1 Cycle: the 3 s lock is the reload (ReloadTime 3 s, so reload-speed upgrades shorten it); after the salvo the next lock starts. Default: ok.
 - Q2 Values (provisional): MagazineSize 15, Damage 12 per bullet, Pierce 1, Range 900 uu, 0.06 s between bullets (salvo about 0.9 s), ProjectileSpeed 2000, homing strong enough to hit a walking robot, crit as the burst rifle row; it ignores the aim. Default: ok.
 

@@ -6,7 +6,7 @@ kind: note
 ---
 # Weapons and upgrades
 
-All weapons fire automatically toward the aim. No shot passes over a rock block. Only the player's first weapon (the burst rifle; the demo always starts with it) is shown in the hand; the shots of every other player weapon leave from its Muzzle (owner 2026-10-31, task-412: "on affiche que la première arme du joueur, les autres armes partent de ce muzzle").
+All weapons fire automatically toward the aim, except click weapons (provisional, owner 2026-11-26, [[task-596-click-weapons-groundwork]]): a click weapon is used by a mouse click; the miner owns at most two, the first acquired on the left click, the second on the right click. Click weapons: turret launcher, arc turret, grenade, flame turret. Weapon data has a `Radius` column (uu, area of effect, not upgradable). No shot passes over a rock block. Only the player's first weapon (the burst rifle; the demo always starts with it) is shown in the hand; the shots of every other player weapon leave from its Muzzle (owner 2026-10-31, task-412: "on affiche que la première arme du joueur, les autres armes partent de ce muzzle").
 
 ## Children
 - [[burst-rifle]] — default weapon, fires projectile bursts.

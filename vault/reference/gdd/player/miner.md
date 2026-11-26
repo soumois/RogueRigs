@@ -9,7 +9,7 @@ status: approved
 
 - Moves freely; aims with the mouse or the right stick.
 - Every equipped weapon fires automatically toward the aim, each at its own rate ([[upgrades]] change the rates).
-- A button places a turret on the aimed spot, using the turret launcher ([[turret]]).
+- A button places a turret on the aimed spot, using the turret launcher ([[turret]]). Since owner 2026-11-26 ([[task-596-click-weapons-groundwork]], provisional) that button is the mouse click the launcher holds as a click weapon (left or right, [[weapons-index]]); gamepad: right trigger for the left-click weapon, left trigger for the right-click weapon.
 - Cannot shoot through or over rock blocks ([[destruction-rules]]).
 - Standing against a block makes the [[drone]] dig it.
 - Explosions never one-shot the miner ([[explosions]]).

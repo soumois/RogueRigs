@@ -3,11 +3,11 @@ id: task-602-flame-turret
 description: "Global task: New click weapon: places a turret that flames the nearest robot, reusing the flamethrower cone."
 parent: tasks-to-do-index
 kind: task
-status: wait-answers
+status: todo
 ---
 # Flame turret: placed turret with a flamethrower
 
-- request: "On va travaillé à l'ajout d'arme, on ne pourra avoir que deux armes qui demande un click souris ( click gauche/droit ). Dans cette liste que j'ai déjà en tête :
+- request: "On va travaillé à l'ajout d'arme, on ne pourra avoir que deux armes qui demande un click souris ( click gauche/droit ). Dans cette liste que j'ai déjà en tête :. Owner answer 2026-11-26 (relayed by the main session, verbatim): "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là." = the plan and the defaults of Q1 accepted.
 * Tourelle qui fait des dégats autour d'elle ( rendu electrique, même si pour l'instant ça sera des dégats normaux )
 * Grenade
 * Carabine ( lent/5 balles, beaucoup de dégat, 10 de perforation )
@@ -25,15 +25,15 @@ Relay: famille gros morceau; owner away, questions answered by defaults.
 - gdd_check: Read turret (rules reused). Depends on task-596 and task-601 (cone).
 - verification_level: standard
 - family: gros
-- confirmed_by_owner: no (plan and questions handed back 2026-11-26)
+- confirmed_by_owner: yes (2026-11-26, "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là.")
 - milestone: M2
 - next_step: task-602-01-behaviour
 - started: open
-- waiting_for: Owner away: defaults to accept.
+- waiting_for: none
 - result: open
 
 ## Questions
-Asked 2026-11-26, each with a default; open until the owner answers.
+Decided 2026-11-26 (owner "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là."): every default below is accepted; values provisional, owner 2026-11-26.
 - Q1 Values (provisional): charges 2, ReloadTime 10 s, TurretLifetime 12 s, cone and tick values as the flamethrower (Range 350, 20 degrees, Damage 4, 8 ticks/s), continuous while a target is in range. Placeholder body: grey box base with an orange cylinder nozzle. Default: ok.
 
 ## Subtasks

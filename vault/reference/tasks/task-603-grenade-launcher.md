@@ -3,11 +3,11 @@ id: task-603-grenade-launcher
 description: "Global task: New auto weapon: fires grenades toward the aim automatically, smaller damage and radius than the grenade."
 parent: tasks-to-do-index
 kind: task
-status: wait-answers
+status: todo
 ---
 # Grenade launcher: automatic, a bit weaker than the grenade
 
-- request: "On va travaillé à l'ajout d'arme, on ne pourra avoir que deux armes qui demande un click souris ( click gauche/droit ). Dans cette liste que j'ai déjà en tête :
+- request: "On va travaillé à l'ajout d'arme, on ne pourra avoir que deux armes qui demande un click souris ( click gauche/droit ). Dans cette liste que j'ai déjà en tête :. Owner answer 2026-11-26 (relayed by the main session, verbatim): "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là." = the plan and the defaults of Q1 accepted.
 * Tourelle qui fait des dégats autour d'elle ( rendu electrique, même si pour l'instant ça sera des dégats normaux )
 * Grenade
 * Carabine ( lent/5 balles, beaucoup de dégat, 10 de perforation )
@@ -25,15 +25,15 @@ Relay: famille gros morceau; owner away, questions answered by defaults.
 - gdd_check: Owner: "un peu moins puissant que la grenade, mais se tire auto". Depends on task-596 (Radius) and task-598 (grenade).
 - verification_level: standard
 - family: gros
-- confirmed_by_owner: no (plan and questions handed back 2026-11-26)
+- confirmed_by_owner: yes (2026-11-26, "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là.")
 - milestone: M2
 - next_step: task-603-01-behaviour
 - started: open
-- waiting_for: Owner away: defaults to accept.
+- waiting_for: none
 - result: open
 
 ## Questions
-Asked 2026-11-26, each with a default; open until the owner answers.
+Decided 2026-11-26 (owner "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là."): every default below is accepted; values provisional, owner 2026-11-26.
 - Q1 Values (provisional): Damage 40 (grenade 60), Radius 150 uu (grenade 200), Range 800 uu, FireRate 0.5 (2 s between shots), MagazineSize 3, ReloadTime 3 s, crit as the burst rifle row; same placeholder sphere as the grenade, tinted to tell them apart. Default: ok.
 
 ## Subtasks

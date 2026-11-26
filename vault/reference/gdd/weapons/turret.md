@@ -9,7 +9,7 @@ status: approved
 
 ## Turret launcher (the weapon)
 - A weapon of the miner with its own stats and its own targeted upgrades; "all weapons" upgrades apply to it.
-- fire_mode: deployable; a button places a turret on the aimed spot.
+- fire_mode: deployable; a button places a turret on the aimed spot. It is a click weapon (provisional, owner 2026-11-26, [[task-596-click-weapons-groundwork]]): its mouse click, left or right by acquisition order ([[weapons-index]]).
 - Charges = magazine size. Placing a turret starts recharging that charge at the launcher's reload speed; one charge recharges at a time.
 - No cap on active turrets for now.
 - Placement is always a player button, never automatic when standing still (owner 2026-10-05: auto-placement in DRGS was a frustration).

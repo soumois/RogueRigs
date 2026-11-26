@@ -3,11 +3,11 @@ id: task-601-flamethrower
 description: "Global task: New auto weapon: short flame cone toward the aim damaging every robot inside, normal damage."
 parent: tasks-to-do-index
 kind: task
-status: wait-answers
+status: todo
 ---
 # Flamethrower: short continuous cone toward the aim
 
-- request: "On va travaillé à l'ajout d'arme, on ne pourra avoir que deux armes qui demande un click souris ( click gauche/droit ). Dans cette liste que j'ai déjà en tête :
+- request: "On va travaillé à l'ajout d'arme, on ne pourra avoir que deux armes qui demande un click souris ( click gauche/droit ). Dans cette liste que j'ai déjà en tête :. Owner answer 2026-11-26 (relayed by the main session, verbatim): "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là." = the plan and the defaults of Q1, Q2 accepted.
 * Tourelle qui fait des dégats autour d'elle ( rendu electrique, même si pour l'instant ça sera des dégats normaux )
 * Grenade
 * Carabine ( lent/5 balles, beaucoup de dégat, 10 de perforation )
@@ -25,15 +25,15 @@ Relay: famille gros morceau; owner away, questions answered by defaults.
 - gdd_check: Read weapons-index (shot origin, no shot over rock), upgrades (burn deferred) -> no burn (task-596 Q8). Depends on task-596.
 - verification_level: standard
 - family: gros
-- confirmed_by_owner: no (plan and questions handed back 2026-11-26)
+- confirmed_by_owner: yes (2026-11-26, "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là.")
 - milestone: M2
 - next_step: task-601-01-behaviour
 - started: open
-- waiting_for: Owner away: defaults to accept.
+- waiting_for: none
 - result: open
 
 ## Questions
-Asked 2026-11-26, each with a default; open until the owner answers.
+Decided 2026-11-26 (owner "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là."): every default below is accepted; values provisional, owner 2026-11-26.
 - Q1 Values (provisional): Range 350 uu, cone half-angle 20 degrees (SpreadDeg), Damage 4 per tick, FireRate 8 ticks/s, MagazineSize 40 ticks (5 s), ReloadTime 2.5 s, no pierce limit inside the cone, crit as the burst rifle row. Default: ok.
 - Q2 Look: orange-yellow cartoon flame particles filling the cone, simple placeholder effect to refine later. Default: ok.
 
