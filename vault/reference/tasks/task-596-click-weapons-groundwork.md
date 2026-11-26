@@ -34,7 +34,7 @@ Relay: famille gros morceau; owner away, questions answered by defaults.
 - executor_usage: runs 1, turns 77, context start 17k peak 244k, resumes 1, 17 min, units 1.89 M, USD 5.13
 - planning_tokens: input 3, cache write 10512, cache read 63613, output 3346
 - planning_usage: a17c4af5 "Plan weapons system" 1/9 (tasks 596, 597, 598, 599, 600, 601, 602, 603, 604), units 0.04 M, USD 0.13
-- result: Done. Done (commit after 47ee375e): sys-weapons (ARRClickWeapon, Radius column), sys-turret (launcher as click weapon, OnClickChargesChanged), sys-player and sys-player-classes (click slots, MaxClickWeapons, left/right click and trigger keys, place-turret action removed), sys-upgrades (card filter at two click weapons); lint clean. Budget ALERT at the previous closing: standard level exceeded (1.66 M units at 70 turns) by the refactor of the launcher charges into a shared base plus a game capture run.
+- result: Click-weapon groundwork done (47ee375e code, c8361163 docs). ARRClickWeapon base with charges and recharge; turret launcher is one and places only on its click; first click weapon = left click / right trigger, second = right click / left trigger; no click-weapon card at two owned; WeaponStats.csv Radius column. Tests and game capture task596_click pass. Budget over standard (1.89 M units, 77 turns): shared-base refactor of the launcher charges plus one capture run.
 
 ## Questions
 Decided 2026-11-26 (owner "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là."): every default below is accepted; values provisional, owner 2026-11-26.
