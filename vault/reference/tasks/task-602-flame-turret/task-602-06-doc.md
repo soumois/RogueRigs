@@ -3,7 +3,7 @@ id: task-602-06-doc
 description: "Doc: Gdd node of the flame turret under weapons-index with the decided values, and the sys/bp nodes changed."
 parent: task-602-flame-turret
 kind: task
-status: todo
+status: in-progress
 ---
 # Flame turret: placed turret with a flamethrower: doc
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-26T13:27:06Z
 - waiting_for: none
 - result: open
 
