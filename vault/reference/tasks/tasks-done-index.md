@@ -604,3 +604,4 @@ Archive: it exceeds the index size limits of [[_authoring]] on purpose (owner, 2
 - [[task-594-meta-progression-look]] — Visual pass after task-593: a ROGUE RIGS logo, the final look of the title, saves, delete modal and upgrades screens, 12 upgrade icons and the Riftstone colour, from one mockup round and the owner go. Status done.
 - [[task-595-oui-logo-menu-logo]] — Réglage (no planner): Oui, logo au menu (le logo T_Meta_Logo remplace le titre texte ROGUE RIGS du menu principal, ... Status done.
 - [[task-596-click-weapons-groundwork]] — Shared groundwork for the new weapons: at most two click weapons bound to left and right click, card filter, Radius weapon stat. Status done.
+- [[task-597-arc-turret]] — New click weapon: places a turret that damages every robot around it, electric look, normal damage. Status done.

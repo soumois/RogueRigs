@@ -1,9 +1,9 @@
 ---
 id: task-597-arc-turret
 description: "Global task: New click weapon: places a turret that damages every robot around it, electric look, normal damage."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Arc turret: placed turret dealing area damage, electric look
 
@@ -27,14 +27,14 @@ Relay: famille gros morceau; owner away, questions answered by defaults.
 - family: gros
 - confirmed_by_owner: yes (2026-11-26, "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là.")
 - milestone: M2
-- next_step: task-597-06-doc
+- next_step: none
 - started: 2026-11-26T07:55:24Z
 - waiting_for: none
-- executor_tokens: input 320, cache write 314947, cache read 33053821, output 90942
-- executor_usage: runs 1, turns 156, context start 17k peak 328k, resumes 1, 30 min, units 4.15 M, USD 10.01
+- executor_tokens: input 334, cache write 328767, cache read 35389894, output 98638
+- executor_usage: runs 1, turns 163, context start 17k peak 342k, resumes 1, 31 min, units 4.44 M, USD 10.70
 - planning_tokens: input 3, cache write 10512, cache read 63613, output 3346
 - planning_usage: a17c4af5 "Plan weapons system" 1/9 (tasks 596, 597, 598, 599, 600, 601, 602, 603, 604), units 0.04 M, USD 0.13
-- result: open
+- result: Done. e60b5491: new gdd node arc-turret (spec, provisional owner 2026-11-26, values cited from WeaponStats.csv row ArcTurret) in weapons-index Children; new bp-arc-turret in blueprints-player-index; updated sys-turret (arc classes, pulse, look, row values, tests), sys-weapons, sys-upgrades (icon map), bp-miner (catalogue), wbp-weapons (GetWeaponIcon branch), text-content-events (wpn_arc_turret), placeholder-weapon-icons, bp-level-up-burst relations. Lint OK (warnings only). Budget ALERT carried (causes in 02 and 04).
 
 ## Questions
 Decided 2026-11-26 (owner "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là."): every default below is accepted; values provisional, owner 2026-11-26.
@@ -50,7 +50,7 @@ Decided 2026-11-26 (owner "Je te laisse utiliser chatgpt pour les images, par su
 6. task-597-06-doc (vault/reference/tasks/task-597-arc-turret/task-597-06-doc.md) — doc: Gdd node of the arc turret under weapons-index with the decided values, and the sys/bp nodes changed.
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-597-01-behaviour]] — step 1, cpp.
 - [[task-597-02-placeholder-blueprint]] — step 2, bp.
 - [[task-597-03-icon-image]] — step 3, art.
