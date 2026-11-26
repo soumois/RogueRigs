@@ -3,7 +3,7 @@ id: task-603-02-placeholder-blueprint
 description: "Bp: Grenade launcher weapon Blueprint with its tinted placeholder grenade."
 parent: task-603-grenade-launcher
 kind: task
-status: todo
+status: in-progress
 ---
 # Grenade launcher: automatic, a bit weaker than the grenade: bp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-26T13:35:14Z
 - waiting_for: none
 - result: open
 

@@ -3,7 +3,7 @@ id: task-603-01-behaviour
 description: "Cpp: Grenade launcher weapon reusing the grenade projectile and explosion per the decided values."
 parent: task-603-grenade-launcher
 kind: task
-status: in-progress
+status: done
 ---
 # Grenade launcher: automatic, a bit weaker than the grenade: cpp
 
@@ -15,14 +15,14 @@ status: in-progress
 - done_when: Build clean; A1 to A3 hold in PIE; existing tests pass.
 - editor_state: decided by the Executor
 - token_ceiling: open
-- model: open
-- tokens: open
-- usage: open
-- runs: open
+- model: opus
+- tokens: included in the executor run of task-603
+- usage: included in the executor run of task-603
+- runs: 1
 - milestone: M2
 - started: 2026-11-26T13:28:55Z
 - waiting_for: none
-- result: open
+- result: fb08c198: ARRGrenadeLauncher auto weapon (FireOnce throws ARRGrenadeShell with the grenade throw rules, now shared in Projectiles/RRGrenadeThrow, grenade refactored onto it), CSV row GrenadeLauncher (provisional values of Q1, projectile speed 1500 as the grenade), native catalogue entry, icon mapping Grenade launcher -> T_Icon_grenade_launcher; build clean; tests RogueRigs.Weapons 42/42 (GrenadeLauncher.AutoThrow and .Magazine cover A1-A3, grenade tests unchanged pass), Upgrades.WeaponCards 5/5. PIE look checked in 02 with the Blueprint.
 
 ## Relations
 - [[task-603-grenade-launcher]] — parent global task.
