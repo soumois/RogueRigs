@@ -1,0 +1,39 @@
+{
+  "run_id": "20261126-150214",
+  "items": [
+    {
+      "file": "Art/Source/orbit-drones-icon/20261126-150214-orbit-drones-icon-1.png",
+      "label": "c1",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "Three chunky faceted disc drones in patched white and teal with rust chips, gunmetal domes, bolt strips and side pods on a teal ring, in the same look as the kept burst rifle and turret launcher icons (A1, A2, A6, A7 respected, no red, yellow or orange eye, no text); it reads as three drones on an orbit, but the ring is the thinnest of the four and carries no rust, so at 64 px it nearly vanishes into a 2 to 3 px line; the small warm glint at the top drones' pod joints is a lit bevel, not a yellow corporate detail.",
+      "correction": null
+    },
+    {
+      "file": "Art/Source/orbit-drones-icon/20261126-150214-orbit-drones-icon-2.png",
+      "label": "c2",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "Same Rigs white, teal and rust look with large flat facets as the kept icons (A1, A2, A6, A7 respected, no enemy colour, no text); the biggest drones and the thickest rusted teal ring give the strongest 'three drones on an orbit' read at 64 px, and the plain gunmetal domes with no orange eye keep it apart from the helper drone and from any red-eyed robot; the front drone is much larger than the back two, which still reads as three but makes it the most front-heavy.",
+      "correction": null
+    },
+    {
+      "file": "Art/Source/orbit-drones-icon/20261126-150214-orbit-drones-icon-3.png",
+      "label": "c3",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "Consistent Rigs look with the kept icons (A1, A2, A6, A7 respected, no text), with open square thruster pods that add a 'flying unit' cue; the drones are the smallest and the bodies the softest-shaded of the four, and the ring is thin with little rust, so at 64 px the drones turn into small white blobs and the orbit reads weaker than c2 and c4.",
+      "correction": null
+    },
+    {
+      "file": "Art/Source/orbit-drones-icon/20261126-150214-orbit-drones-icon-4.png",
+      "label": "c4",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "Crispest facets of the set, octagonal bodies, teal faceted gem domes and a rusted teal ring in the white, teal and rust Rigs palette (A1, A2, A6, A7 respected, no text, no orange eye, no enemy colour); reads as three drones on an orbit at 64 px, a close second to c2, with slightly smaller drones and a busier pod silhouette.",
+      "correction": null
+    }
+  ],
+  "best": "c2",
+  "notes": "No rule is broken by any candidate. No entity node was named in the brief, so design details were not checked against one; the prompt was not read (critic reads the output only). Non-rule concern for all four: the camera is low, so the orbit is a flat ellipse about 4:1 and the subject is much wider and flatter than the kept icons (about 2:1); keyed and fitted to a 64 px slot, the whole icon is only about 15 to 18 px tall, smaller in the slot than the other weapons. If the owner finds it too small at slot size, the one change for the next prompt is a higher three-quarter camera so the ring reads as a rounder ellipse and the icon fills a frame closer to 2:1. Runner-up: c4. c1 was opened on its own file to check the warm glint at the pod joints (a lit bevel, not a yellow detail)."
+}
