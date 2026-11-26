@@ -39,6 +39,7 @@
 #include "Weapons/RRGrenadeLauncher.h"
 #include "Projectiles/RRGrenadeShell.h"
 #include "Weapons/RRHomingSmg.h"
+#include "Weapons/RROrbitDrones.h"
 #include "Weapons/RRLockMarker.h"
 #include "Weapons/RRShotgun.h"
 #include "Weapons/RRTurret.h"
@@ -219,8 +220,9 @@ bool FRRIntegrationStartLoadoutRifleOnlyTest::RunTest(const FString& Parameters)
 	UClass* FlamethrowerClass = LoadTestClass<ARRFlamethrower>(*this, TEXT("/Game/RogueRigs/Blueprints/Weapons/BP_Flamethrower.BP_Flamethrower_C"));
 	UClass* FlameTurretClass = LoadTestClass<ARRFlameTurretLauncher>(*this, TEXT("/Game/RogueRigs/Blueprints/Weapons/BP_FlameTurretLauncher.BP_FlameTurretLauncher_C"));
 	UClass* GrenadeLauncherClass = LoadTestClass<ARRGrenadeLauncher>(*this, TEXT("/Game/RogueRigs/Blueprints/Weapons/BP_GrenadeLauncher.BP_GrenadeLauncher_C"));
+	UClass* OrbitDronesClass = LoadTestClass<ARROrbitDrones>(*this, TEXT("/Game/RogueRigs/Blueprints/Weapons/BP_OrbitDrones.BP_OrbitDrones_C"));
 	if (!Miner || !RifleClass || !ShotgunClass || !LauncherClass || !ArcClass || !GrenadeClass || !CarbineClass || !HomingSmgClass || !FlamethrowerClass
-		|| !FlameTurretClass || !GrenadeLauncherClass)
+		|| !FlameTurretClass || !GrenadeLauncherClass || !OrbitDronesClass)
 	{
 		return false;
 	}
@@ -239,9 +241,12 @@ bool FRRIntegrationStartLoadoutRifleOnlyTest::RunTest(const FString& Parameters)
 	const UClass* LauncherShell = GrenadeLauncherClass->GetDefaultObject<ARRGrenadeLauncher>()->GetGrenadeClass().Get();
 	TestTrue(TEXT("BP_GrenadeLauncher throws a grenade Blueprint"), LauncherShell && LauncherShell->IsChildOf(ARRGrenadeShell::StaticClass())
 		&& LauncherShell != ARRGrenadeShell::StaticClass());
+	// task-604: BP_OrbitDrones gives its drones a simple placeholder shape and material.
+	const ARROrbitDrones* DronesCdo = OrbitDronesClass->GetDefaultObject<ARROrbitDrones>();
+	TestTrue(TEXT("BP_OrbitDrones sets a drone mesh and material"), DronesCdo->GetDroneMesh() != nullptr && DronesCdo->GetDroneMaterial() != nullptr);
 	StopMinerWeapons(Miner);
 
-	// The Blueprint loadout as saved: the burst rifle alone, nothing guaranteed, ten catalogue weapons, four slots.
+	// The Blueprint loadout as saved: the burst rifle alone, nothing guaranteed, eleven catalogue weapons, four slots.
 	if (TestEqual(TEXT("BP_Miner starts with one weapon"), Miner->GetWeapons().Num(), 1))
 	{
 		TestTrue(TEXT("the starting weapon is BP_BurstRifle"), Miner->GetWeapons()[0] && Miner->GetWeapons()[0]->GetClass() == RifleClass);
@@ -256,7 +261,7 @@ bool FRRIntegrationStartLoadoutRifleOnlyTest::RunTest(const FString& Parameters)
 		CatalogueClasses.Add(Entry.WeaponClass.Get());
 		TestFalse(FString::Printf(TEXT("catalogue entry %s has a description"), *GetNameSafe(Entry.WeaponClass.Get())), Entry.Description.IsEmpty());
 	}
-	TestEqual(TEXT("catalogue holds ten weapons"), CatalogueClasses.Num(), 10);
+	TestEqual(TEXT("catalogue holds eleven weapons"), CatalogueClasses.Num(), 11);
 	TestTrue(TEXT("catalogue lists BP_BurstRifle"), CatalogueClasses.Contains(RifleClass));
 	TestTrue(TEXT("catalogue lists BP_Shotgun"), CatalogueClasses.Contains(ShotgunClass));
 	TestTrue(TEXT("catalogue lists BP_TurretLauncher"), CatalogueClasses.Contains(LauncherClass));
@@ -267,14 +272,15 @@ bool FRRIntegrationStartLoadoutRifleOnlyTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("catalogue lists BP_Flamethrower"), CatalogueClasses.Contains(FlamethrowerClass));
 	TestTrue(TEXT("catalogue lists BP_FlameTurretLauncher"), CatalogueClasses.Contains(FlameTurretClass));
 	TestTrue(TEXT("catalogue lists BP_GrenadeLauncher"), CatalogueClasses.Contains(GrenadeLauncherClass));
+	TestTrue(TEXT("catalogue lists BP_OrbitDrones"), CatalogueClasses.Contains(OrbitDronesClass));
 
-	// Acquirable now: the shotgun, the launcher, the arc turret, the grenade, the carbine, the homing SMG, the flamethrower, the flame turret and the grenade launcher (the rifle is owned).
+	// Acquirable now: the shotgun, the launcher, the arc turret, the grenade, the carbine, the homing SMG, the flamethrower, the flame turret, the grenade launcher and the orbit drones (the rifle is owned).
 	TArray<UClass*> Acquirable;
 	for (const FRRWeaponCatalogueEntry& Entry : Miner->GetAcquirableWeapons())
 	{
 		Acquirable.Add(Entry.WeaponClass.Get());
 	}
-	TestEqual(TEXT("nine acquirable weapons"), Acquirable.Num(), 9);
+	TestEqual(TEXT("ten acquirable weapons"), Acquirable.Num(), 10);
 	TestTrue(TEXT("BP_Shotgun acquirable"), Acquirable.Contains(ShotgunClass));
 	TestTrue(TEXT("BP_TurretLauncher acquirable"), Acquirable.Contains(LauncherClass));
 	TestTrue(TEXT("BP_ArcTurretLauncher acquirable"), Acquirable.Contains(ArcClass));
@@ -284,6 +290,7 @@ bool FRRIntegrationStartLoadoutRifleOnlyTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("BP_Flamethrower acquirable"), Acquirable.Contains(FlamethrowerClass));
 	TestTrue(TEXT("BP_FlameTurretLauncher acquirable"), Acquirable.Contains(FlameTurretClass));
 	TestTrue(TEXT("BP_GrenadeLauncher acquirable"), Acquirable.Contains(GrenadeLauncherClass));
+	TestTrue(TEXT("BP_OrbitDrones acquirable"), Acquirable.Contains(OrbitDronesClass));
 
 	// task-602: BP_FlameTurretLauncher places BP_FlameTurret (placeholder body, nozzle on the turning head, flame material).
 	ARRFlameTurretLauncher* FlameLauncher = Cast<ARRFlameTurretLauncher>(Miner->AddWeapon(FlameTurretClass));
@@ -307,6 +314,17 @@ bool FRRIntegrationStartLoadoutRifleOnlyTest::RunTest(const FString& Parameters)
 		}
 		TestEqual(TEXT("base and nozzle meshes"), BodyMeshes, 2);
 		TestTrue(TEXT("the nozzle turns with the head"), bNozzleOnHead);
+	}
+
+	// task-604: BP_OrbitDrones once owned shows one drone mesh per drone, without collision.
+	ARROrbitDrones* OwnedDrones = Cast<ARROrbitDrones>(Miner->AddWeapon(OrbitDronesClass));
+	if (TestNotNull(TEXT("BP_OrbitDrones acquired"), OwnedDrones))
+	{
+		TestEqual(TEXT("one drone mesh per drone"), OwnedDrones->GetDroneMeshes().Num(), OwnedDrones->GetDroneCount());
+		for (const UStaticMeshComponent* DroneMesh : OwnedDrones->GetDroneMeshes())
+		{
+			TestTrue(TEXT("drone mesh without collision"), DroneMesh && DroneMesh->GetCollisionEnabled() == ECollisionEnabled::NoCollision);
+		}
 	}
 	return true;
 }
