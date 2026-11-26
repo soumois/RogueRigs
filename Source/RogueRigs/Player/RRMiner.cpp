@@ -39,6 +39,7 @@
 #include "RunLog/RRRunLogSubsystem.h"
 #include "Weapons/RRArcTurretLauncher.h"
 #include "Weapons/RRAutoFireComponent.h"
+#include "Weapons/RRGrenadeWeapon.h"
 #include "Weapons/RRShotgun.h"
 #include "Weapons/RRTurretLauncher.h"
 #include "Weapons/RRWeapon.h"
@@ -59,6 +60,8 @@ ARRMiner::ARRMiner(const FObjectInitializer& ObjectInitializer)
 		NSLOCTEXT("RRMiner", "Catalogue_TurretLauncher", "Places turrets that fire at nearby robots on their own.") });
 	WeaponCatalogue.Add({ ARRArcTurretLauncher::StaticClass(),
 		NSLOCTEXT("RRMiner", "Catalogue_ArcTurret", "Places a turret that shocks every robot around it.") });
+	WeaponCatalogue.Add({ ARRGrenadeWeapon::StaticClass(),
+		NSLOCTEXT("RRMiner", "Catalogue_Grenade", "Throws a grenade that blasts every robot around where it lands.") });
 
 	PrimaryActorTick.bCanEverTick = true;
 

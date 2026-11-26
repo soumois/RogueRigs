@@ -4,7 +4,7 @@
 
 #include "AbilitySystemComponent.h"
 #include "Weapons/RRAutoFireComponent.h"
-#include "Weapons/RRTurretLauncher.h"
+#include "Weapons/RRClickWeapon.h"
 #include "Weapons/RRWeapon.h"
 #include "Weapons/RRWeaponAttributeSet.h"
 
@@ -36,15 +36,16 @@ FRRWeaponSlotHUD FRRWeaponSlotHUD::Make(const ARRWeapon* InWeapon)
 	Slot.bOwned = true;
 	Slot.Weapon = const_cast<ARRWeapon*>(InWeapon);
 
-	if (const ARRTurretLauncher* Launcher = Cast<ARRTurretLauncher>(InWeapon))
+	// Every click weapon (turret launchers, grenade: task-598) shows its charges and recharge like the turret launcher.
+	if (const ARRClickWeapon* ClickWeapon = Cast<ARRClickWeapon>(InWeapon))
 	{
 		Slot.bIsTurretLauncher = true;
-		Slot.Charges = Launcher->GetCharges();
-		Slot.MaxCharges = Launcher->GetMaxCharges();
+		Slot.Charges = ClickWeapon->GetCharges();
+		Slot.MaxCharges = ClickWeapon->GetMaxCharges();
 		Slot.Rounds = Slot.Charges;
 		Slot.MagazineSize = Slot.MaxCharges;
-		Slot.bRecharging = Launcher->IsRecharging();
-		Slot.RechargeProgress = Launcher->GetRechargeProgress();
+		Slot.bRecharging = ClickWeapon->IsRecharging();
+		Slot.RechargeProgress = ClickWeapon->GetRechargeProgress();
 		return Slot;
 	}
 

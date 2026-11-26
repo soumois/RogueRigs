@@ -15,6 +15,7 @@
 #include "Weapons/RRAutoFireComponent.h"
 #include "Weapons/RRShotgun.h"
 #include "Weapons/RRArcTurretLauncher.h"
+#include "Weapons/RRGrenadeWeapon.h"
 #include "Weapons/RRTurretLauncher.h"
 #include "Weapons/RRWeapon.h"
 #include "Weapons/RRWeaponAttributeSet.h"
@@ -140,12 +141,12 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRRWeaponCardsDefaultsTest, "RogueRigs.Upgrades
 
 bool FRRWeaponCardsDefaultsTest::RunTest(const FString& Parameters)
 {
-	// Native miner: no starting weapon (the rifle comes from the BP_Miner StartingWeapons), catalogue shotgun + turret launcher + arc turret, limit 4.
+	// Native miner: no starting weapon (the rifle comes from the BP_Miner StartingWeapons), catalogue shotgun + turret launcher + arc turret + grenade, limit 4.
 	ARRMiner* NativeMiner = GetMutableDefault<ARRMiner>();
 	TestEqual(TEXT("native StartingWeapons empty"), FMinerAccess::StartingWeaponsOf(NativeMiner).Num(), 0);
 	TestEqual(TEXT("MaxWeapons 4"), NativeMiner->GetMaxWeapons(), 4);
 	const TArray<FRRWeaponCatalogueEntry>& Catalogue = NativeMiner->GetWeaponCatalogue();
-	if (!TestEqual(TEXT("native catalogue holds 3 weapons"), Catalogue.Num(), 3))
+	if (!TestEqual(TEXT("native catalogue holds 4 weapons"), Catalogue.Num(), 4))
 	{
 		return false;
 	}
@@ -155,6 +156,8 @@ bool FRRWeaponCardsDefaultsTest::RunTest(const FString& Parameters)
 	TestFalse(TEXT("turret launcher description set"), Catalogue[1].Description.IsEmpty());
 	TestTrue(TEXT("catalogue 2 is the native arc turret launcher"), Catalogue[2].WeaponClass.Get() == ARRArcTurretLauncher::StaticClass());
 	TestFalse(TEXT("arc turret description set"), Catalogue[2].Description.IsEmpty());
+	TestTrue(TEXT("catalogue 3 is the native grenade"), Catalogue[3].WeaponClass.Get() == ARRGrenadeWeapon::StaticClass());
+	TestFalse(TEXT("grenade description set"), Catalogue[3].Description.IsEmpty());
 
 	const URRUpgradeComponent* NativeUpgrades = NativeMiner->GetUpgrades();
 	if (!TestNotNull(TEXT("native miner upgrade component"), NativeUpgrades))

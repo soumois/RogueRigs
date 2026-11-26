@@ -115,7 +115,7 @@ struct ROGUERIGS_API FRRWeaponSlotHUD
 	UPROPERTY(BlueprintReadOnly, Category = "HUD|Weapons")
 	TObjectPtr<ARRWeapon> Weapon = nullptr;
 
-	/** True when the weapon is a turret launcher: draw Charges, MaxCharges and RechargeProgress instead of the magazine. */
+	/** True when the weapon is a click weapon (turret launchers, grenade; name kept from the turret launcher): draw Charges, MaxCharges and RechargeProgress instead of the magazine. */
 	UPROPERTY(BlueprintReadOnly, Category = "HUD|Weapons")
 	bool bIsTurretLauncher = false;
 

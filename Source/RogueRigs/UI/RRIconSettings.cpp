@@ -40,6 +40,7 @@ URRIconSettings::URRIconSettings()
 	WeaponIcons.Add(TEXT("Shotgun"), IconPath(TEXT("T_Icon_shotgun")));
 	WeaponIcons.Add(TEXT("Turret launcher"), IconPath(TEXT("T_Icon_turret_launcher")));
 	WeaponIcons.Add(TEXT("Arc turret"), IconPath(TEXT("T_Icon_arc_turret")));
+	WeaponIcons.Add(TEXT("Grenade"), IconPath(TEXT("T_Icon_grenade")));
 
 	LockedSlotIcon = IconPath(TEXT("T_Icon_padlock"));
 }
