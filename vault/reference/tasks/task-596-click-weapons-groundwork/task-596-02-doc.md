@@ -1,0 +1,28 @@
+---
+id: task-596-02-doc
+description: "Doc: Update sys nodes for click weapons, binding, card filter and Radius."
+parent: task-596-click-weapons-groundwork
+kind: task
+status: todo
+---
+# Click weapons: two mouse-click slots, card filter, Radius stat: doc
+
+- goal: Update sys nodes for click weapons, binding, card filter and Radius.
+- agent: doc
+- depends_on: task-596-01-click-slots
+- inputs: sys-weapons (vault/reference/tech/systems/combat/sys-weapons.md), sys-turret (vault/reference/tech/systems/combat/sys-turret.md), sys-upgrades (vault/reference/tech/systems/core/sys-upgrades.md), sys-player (vault/reference/tech/systems/core/sys-player.md), agent-doc (vault/reference/agents/agent-doc.md)
+- expected_output: see done_when
+- done_when: sys-* nodes touched describe the click-weapon kind, binding, card filter and Radius column; lint clean.
+- editor_state: decided by the Executor
+- token_ceiling: open
+- model: open
+- tokens: open
+- usage: open
+- runs: open
+- milestone: M2
+- started: open
+- waiting_for: none
+- result: open
+
+## Relations
+- [[task-596-click-weapons-groundwork]] — parent global task.
