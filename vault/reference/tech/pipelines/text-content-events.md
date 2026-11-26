@@ -47,6 +47,7 @@ The acquirable weapons, offered as new-weapon cards ([[sys-upgrades]]); the star
 | `wpn_homing_smg` | `URRUpgradeComponent::MakeWeaponCard` (Homing SMG card `LoreText`; task-600-04, also in `FRRTextContentLibrary::GetWeaponTextIds`) |
 | `wpn_flamethrower` | `URRUpgradeComponent::MakeWeaponCard` (Flamethrower card `LoreText`; task-601-04, also in `FRRTextContentLibrary::GetWeaponTextIds`) |
 | `wpn_flame_turret` | `URRUpgradeComponent::MakeWeaponCard` (Flame turret card `LoreText`; task-602-04, also in `FRRTextContentLibrary::GetWeaponTextIds`) |
+| `wpn_grenade_launcher` | `URRUpgradeComponent::MakeWeaponCard` (Grenade launcher card `LoreText`; task-603-04, also in `FRRTextContentLibrary::GetWeaponTextIds`) |
 
 ## Relations
 - [[text-content-schema]] — parent: the pipeline contract.

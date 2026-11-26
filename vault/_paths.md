@@ -137,6 +137,7 @@ bp-flame-turret  reference/tech/blueprints/player/bp-flame-turret.md
 bp-flamethrower  reference/tech/blueprints/player/bp-flamethrower.md
 bp-floor-plates-material  reference/tech/blueprints/world/bp-floor-plates-material.md
 bp-gen-test-game-mode  reference/tech/blueprints/player/bp-gen-test-game-mode.md
+bp-grenade-launcher  reference/tech/blueprints/player/bp-grenade-launcher.md
 bp-heal-ring  reference/tech/blueprints/fx/bp-heal-ring.md
 bp-heavy  reference/tech/blueprints/enemies/bp-heavy.md
 bp-heavy-death-puff  reference/tech/blueprints/fx/bp-heavy-death-puff.md
@@ -236,6 +237,7 @@ gas-scope  reference/production/gas-scope.md
 gdd-glossary  reference/gdd/gdd-glossary.md
 gdd-index  reference/gdd/gdd-index.md
 gdd-pillars  reference/gdd/gdd-pillars.md
+grenade-launcher  reference/gdd/weapons/grenade-launcher.md
 ground-telegraph  reference/gdd/art-audio/ground-telegraph.md
 handover-2026-10-06  reference/production/handover-2026-10-06.md
 handover-2026-10-09  reference/production/handover-2026-10-09.md
