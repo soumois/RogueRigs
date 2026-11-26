@@ -222,11 +222,13 @@ bool FRRWeaponCardsDefaultsTest::RunTest(const FString& Parameters)
 		const UTexture2D* HomingSmgIcon = URRIconLibrary::GetWeaponIconByName(HomingSmg.TargetText);
 		TestTrue(TEXT("homing SMG card icon is T_Icon_homing_smg"), HomingSmgIcon && HomingSmgIcon->GetName() == TEXT("T_Icon_homing_smg"));
 	}
-	// task-601: the flamethrower card is named by its CSV DisplayName.
+	// task-601: the flamethrower card is named by its CSV DisplayName and that name maps to its own icon (card and HUD slot).
 	FRRUpgradeCard Flamethrower;
 	if (TestTrue(TEXT("flamethrower card builds"), URRUpgradeComponent::MakeWeaponCard(Catalogue[6], Flamethrower)))
 	{
 		TestEqual(TEXT("flamethrower name = CSV DisplayName"), Flamethrower.TargetText.ToString(), RRTestStats::WeaponRow(*this, RRTestStats::FlamethrowerRow).DisplayName);
+		const UTexture2D* FlamethrowerIcon = URRIconLibrary::GetWeaponIconByName(Flamethrower.TargetText);
+		TestTrue(TEXT("flamethrower card icon is T_Icon_flamethrower"), FlamethrowerIcon && FlamethrowerIcon->GetName() == TEXT("T_Icon_flamethrower"));
 	}
 	FRRWeaponCatalogueEntry Empty;
 	FRRUpgradeCard Unused;
