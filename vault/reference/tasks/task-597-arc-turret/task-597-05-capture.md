@@ -3,7 +3,7 @@ id: task-597-05-capture
 description: "Capture: -game capture of the arc turret in play."
 parent: task-597-arc-turret
 kind: task
-status: todo
+status: in-progress
 ---
 # Arc turret: placed turret dealing area damage, electric look: capture
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-26T08:24:22Z
 - waiting_for: none
 - result: open
 
