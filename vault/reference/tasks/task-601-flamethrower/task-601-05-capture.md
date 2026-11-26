@@ -3,7 +3,7 @@ id: task-601-05-capture
 description: "Capture: -game capture of the flamethrower in play."
 parent: task-601-flamethrower
 kind: task
-status: todo
+status: in-progress
 ---
 # Flamethrower: short continuous cone toward the aim: capture
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-26T13:07:18Z
 - waiting_for: none
 - result: open
 
