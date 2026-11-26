@@ -3,7 +3,7 @@ id: task-600-01-behaviour
 description: "Cpp: Homing SMG weapon: lock, staggered round-robin salvo, homing bullets, retarget on death, per the decided values."
 parent: task-600-homing-smg
 kind: task
-status: todo
+status: in-progress
 ---
 # Homing SMG: locks the 5 nearest robots, empties 15 rounds in one salvo: cpp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-26T09:11:35Z
 - waiting_for: none
 - result: open
 
