@@ -3,7 +3,7 @@ id: task-599-05-capture
 description: "Capture: -game capture of the carbine in play."
 parent: task-599-carbine
 kind: task
-status: todo
+status: in-progress
 ---
 # Carbine: slow, 5 rounds, heavy damage, pierce 10: capture
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-26T09:09:41Z
 - waiting_for: none
 - result: open
 
