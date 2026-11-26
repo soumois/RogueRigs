@@ -1,9 +1,9 @@
 ---
 id: task-601-flamethrower
 description: "Global task: New auto weapon: short flame cone toward the aim damaging every robot inside, normal damage."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Flamethrower: short continuous cone toward the aim
 
@@ -27,14 +27,14 @@ Relay: famille gros morceau; owner away, questions answered by defaults.
 - family: gros
 - confirmed_by_owner: yes (2026-11-26, "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là.")
 - milestone: M2
-- next_step: task-601-06-doc
+- next_step: none
 - started: 2026-11-26T12:45:36Z
 - waiting_for: none
-- executor_tokens: input 164, cache write 232237, cache read 13948248, output 70333
-- executor_usage: runs 1, turns 80, context start 18k peak 245k, resumes 0, 22 min, units 2.04 M, USD 5.36
+- executor_tokens: input 182, cache write 257672, cache read 16279219, output 82296
+- executor_usage: runs 1, turns 89, context start 18k peak 271k, resumes 0, 23 min, units 2.36 M, USD 6.19
 - planning_tokens: input 3, cache write 10512, cache read 63613, output 3346
 - planning_usage: a17c4af5 "Plan weapons system" 1/9 (tasks 596, 597, 598, 599, 600, 601, 602, 603, 604), units 0.04 M, USD 0.13
-- result: open
+- result: Done. Gdd node flamethrower (provisional, owner 2026-11-26, values cited from WeaponStats.csv row Flamethrower; shot sound left open) linked from weapons-index; bp-flamethrower created (blueprints-player-index); sys-weapons (ARRFlamethrower, RRFlameCone, URRFlameLookComponent, CSV row, loadout), sys-upgrades (icon map), bp-miner (catalogue), wbp-weapons (GetWeaponIcon branch), text-content-events (wpn_flamethrower) updated; lint clean. ALERT cause (run over budget): see 03.
 
 ## Questions
 Decided 2026-11-26 (owner "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là."): every default below is accepted; values provisional, owner 2026-11-26.
@@ -50,7 +50,7 @@ Decided 2026-11-26 (owner "Je te laisse utiliser chatgpt pour les images, par su
 6. task-601-06-doc (vault/reference/tasks/task-601-flamethrower/task-601-06-doc.md) — doc: Gdd node of the flamethrower under weapons-index with the decided values, and the sys/bp nodes changed.
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-601-01-behaviour]] — step 1, cpp.
 - [[task-601-02-placeholder-blueprint]] — step 2, bp.
 - [[task-601-03-icon-image]] — step 3, art.

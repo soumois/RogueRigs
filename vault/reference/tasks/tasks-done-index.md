@@ -607,3 +607,4 @@ Archive: it exceeds the index size limits of [[_authoring]] on purpose (owner, 2
 - [[task-597-arc-turret]] — New click weapon: places a turret that damages every robot around it, electric look, normal damage. Status done.
 - [[task-599-carbine]] — New auto weapon: slow heavy carbine, 5-round magazine, pierces 10 robots. Status done.
 - [[task-600-homing-smg]] — New auto weapon: 3 s lock on the 5 nearest robots, then a staggered 15-round homing salvo. Status done.
+- [[task-601-flamethrower]] — New auto weapon: short flame cone toward the aim damaging every robot inside, normal damage. Status done.
