@@ -3,7 +3,7 @@ id: task-601-flamethrower
 description: "Global task: New auto weapon: short flame cone toward the aim damaging every robot inside, normal damage."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Flamethrower: short continuous cone toward the aim
 
@@ -28,7 +28,7 @@ Relay: famille gros morceau; owner away, questions answered by defaults.
 - confirmed_by_owner: yes (2026-11-26, "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là.")
 - milestone: M2
 - next_step: task-601-01-behaviour
-- started: open
+- started: 2026-11-26T12:45:36Z
 - waiting_for: none
 - result: open
 
