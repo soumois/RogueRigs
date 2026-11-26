@@ -3,7 +3,7 @@ id: task-596-02-doc
 description: "Doc: Update sys nodes for click weapons, binding, card filter and Radius."
 parent: task-596-click-weapons-groundwork
 kind: task
-status: todo
+status: in-progress
 ---
 # Click weapons: two mouse-click slots, card filter, Radius stat: doc
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-26T07:53:28Z
 - waiting_for: none
 - result: open
 

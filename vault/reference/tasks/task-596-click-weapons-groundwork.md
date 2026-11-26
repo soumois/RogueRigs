@@ -27,9 +27,13 @@ Relay: famille gros morceau; owner away, questions answered by defaults.
 - family: comportement
 - confirmed_by_owner: yes (2026-11-26, "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là.")
 - milestone: M2
-- next_step: task-596-01-click-slots
+- next_step: task-596-02-doc
 - started: 2026-11-26T07:37:55Z
 - waiting_for: none
+- executor_tokens: input 142, cache write 231700, cache read 10407901, output 65007
+- executor_usage: runs 1, turns 70, context start 17k peak 232k, resumes 1, 16 min, units 1.66 M, USD 4.54
+- planning_tokens: input 3, cache write 10512, cache read 63613, output 3346
+- planning_usage: a17c4af5 "Plan weapons system" 1/9 (tasks 596, 597, 598, 599, 600, 601, 602, 603, 604), units 0.04 M, USD 0.13
 - result: open
 
 ## Questions
