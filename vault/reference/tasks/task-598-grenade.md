@@ -3,7 +3,7 @@ id: task-598-grenade
 description: "Global task: New click weapon: throws a grenade at the aimed spot that explodes, damaging robots in Radius."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Grenade: click-thrown grenade exploding in a radius
 
@@ -28,7 +28,7 @@ Relay: famille gros morceau; owner away, questions answered by defaults.
 - confirmed_by_owner: yes (2026-11-26, "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là.")
 - milestone: M2
 - next_step: task-598-01-behaviour
-- started: open
+- started: 2026-11-26T08:26:59Z
 - waiting_for: none
 - result: open
 

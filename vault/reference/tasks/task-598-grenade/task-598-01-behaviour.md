@@ -3,7 +3,7 @@ id: task-598-01-behaviour
 description: "Cpp: Grenade weapon and its thrown projectile with the radius explosion per the decided values and task-596 Q7."
 parent: task-598-grenade
 kind: task
-status: todo
+status: in-progress
 ---
 # Grenade: click-thrown grenade exploding in a radius: cpp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-26T08:26:59Z
 - waiting_for: none
 - result: open
 
