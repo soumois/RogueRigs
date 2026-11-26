@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Projectiles/RRGrenadeThrow.h"
 #include "Weapons/RRClickWeapon.h"
 #include "RRGrenadeWeapon.generated.h"
 
@@ -38,6 +39,9 @@ public:
 
 	/** Last grenade thrown (null before the first or once it exploded). */
 	ARRGrenadeShell* GetLastGrenade() const { return LastGrenade.Get(); }
+
+	/** Throw shape of this weapon (ApexHeight, MinFlightTime, BlockStopMargin, LandingHeight) for RRGrenadeThrow. */
+	FRRGrenadeThrowShape GetThrowShape() const;
 
 	/** Grenade thrown by each press. */
 	TSubclassOf<ARRGrenadeShell> GetGrenadeClass() const { return GrenadeClass; }
