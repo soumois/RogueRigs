@@ -3,7 +3,7 @@ id: task-598-grenade
 description: "Global task: New click weapon: throws a grenade at the aimed spot that explodes, damaging robots in Radius."
 parent: tasks-to-do-index
 kind: task
-status: in-progress
+status: wait-answers
 ---
 # Grenade: click-thrown grenade exploding in a radius
 
@@ -29,12 +29,12 @@ Relay: famille gros morceau; owner away, questions answered by defaults.
 - milestone: M2
 - next_step: task-598-03-icon-image
 - started: 2026-11-26T08:26:59Z
-- waiting_for: none
+- waiting_for: owner decision on the grenade icon: the image provider (Kie.ai GPT Image 2) refused all 4 candidates of the grenade prompt for OpenAI content policy; the executor did not reword the subject to get around the filter. Options: owner approves a reworded prompt (e.g. a stylised sci-fi throwable charge), another image route, or keep the name fallback for now
 - executor_tokens: input 162, cache write 236973, cache read 13301677, output 58379
 - executor_usage: runs 1, turns 81, context start 17k peak 250k, resumes 0, 15 min, units 1.92 M, USD 5.01
 - planning_tokens: input 3, cache write 10512, cache read 63613, output 3346
 - planning_usage: a17c4af5 "Plan weapons system" 1/9 (tasks 596, 597, 598, 599, 600, 601, 602, 603, 604), units 0.04 M, USD 0.13
-- result: open
+- result: Subtasks 01 and 02 done (code 8aa2db53, Blueprints d8ed5d29, in-game check Saved/Captures/Grenade02b). Icon run 20261126-094226 failed 4/4 on content policy (prompt and log in Saved/Scratch/task-598/, nothing kept in Art/Source). Remaining: icon (03), import and mapping in WBP_Weapons/text (04), capture C1-C4 (05), docs (06). Budget ALERT at 02: 81 turns, 1.92 M units over standard (two new classes with tests, Blueprint script, two captures).
 
 ## Questions
 Decided 2026-11-26 (owner "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là."): every default below is accepted; values provisional, owner 2026-11-26.
