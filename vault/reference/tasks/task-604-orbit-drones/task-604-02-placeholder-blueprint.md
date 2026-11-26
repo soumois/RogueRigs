@@ -3,7 +3,7 @@ id: task-604-02-placeholder-blueprint
 description: "Bp: Orbit drones weapon Blueprint and the simple-shape drone placeholder."
 parent: task-604-orbit-drones
 kind: task
-status: todo
+status: in-progress
 ---
 # Orbit drones: 3 drones circling the miner and damaging robots: bp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-26T13:58:04Z
 - waiting_for: none
 - result: open
 
