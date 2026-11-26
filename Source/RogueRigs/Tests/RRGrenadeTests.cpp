@@ -29,16 +29,16 @@ namespace RRGrenadeTests
 	constexpr const TCHAR* GrenadeRow = TEXT("Grenade");
 
 	/** Rock row 40 of the legacy layout (cells of 200 uu): rock (34, 40), floor from x 35 to 45 (same layout as the arc turret tests). */
-	const FIntPoint MinerCell(36, 40);
-	const FIntPoint LandingCell(35, 40);
+	const FIntPoint GrenadeMinerCell(36, 40);
+	const FIntPoint GrenadeLandingCell(35, 40);
 	const FIntPoint ThrowRockCell(34, 40);
 
 	/** Single barrel of arena_m1 with open floor to its west. */
-	const FIntPoint BarrelCell(43, 6);
-	const FIntPoint BesideBarrelCell(42, 6);
+	const FIntPoint GrenadeBarrelCell(43, 6);
+	const FIntPoint GrenadeBesideBarrelCell(42, 6);
 
 	/** Spawns a native ARRChaser with its feet at FloorLocation, ticking off, with Health health (it neither moves nor attacks). */
-	ARRChaser* SpawnFrozenChaser(FAutomationTestBase& Test, const FTestWorld& TestWorld, const FVector& FloorLocation, float Health)
+	ARRChaser* SpawnGrenadeTestChaser(FAutomationTestBase& Test, const FTestWorld& TestWorld, const FVector& FloorLocation, float Health)
 	{
 		const float HalfHeight = GetDefault<ARRChaser>()->GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
 		const FTransform SpawnTransform(FloorLocation + FVector(0.f, 0.f, HalfHeight + 2.f));
@@ -58,11 +58,11 @@ namespace RRGrenadeTests
 		return Chaser;
 	}
 
-	/** Grid, BP_Miner on MinerCell with its weapons stopped, stick aim -X (toward the rock), and a native grenade (AddWeapon). */
+	/** Grid, BP_Miner on GrenadeMinerCell with its weapons stopped, stick aim -X (toward the rock), and a native grenade (AddWeapon). */
 	ARRGrenadeWeapon* SetUpMiner(FAutomationTestBase& Test, const FTestWorld& TestWorld, ARRArenaGrid*& OutGrid, ARRMiner*& OutMiner)
 	{
 		OutGrid = SpawnGrid(Test, TestWorld);
-		OutMiner = OutGrid ? SpawnMiner(Test, TestWorld, OutGrid, MinerCell) : nullptr;
+		OutMiner = OutGrid ? SpawnMiner(Test, TestWorld, OutGrid, GrenadeMinerCell) : nullptr;
 		if (!OutMiner)
 		{
 			return nullptr;
@@ -98,7 +98,7 @@ namespace RRGrenadeTests
 		});
 	}
 
-	float HealthOf(const AActor* Actor)
+	float GrenadeTestHealthOf(const AActor* Actor)
 	{
 		const UAbilitySystemComponent* ASC = Actor ? UAbilitySystemGlobals::GetAbilitySystemComponentFromActor(Actor) : nullptr;
 		return ASC ? ASC->GetNumericAttribute(URRHealthAttributeSet::GetHealthAttribute()) : -1.f;
@@ -139,14 +139,14 @@ bool FRRGrenadeThrowTest::RunTest(const FString& Parameters)
 		return false;
 	}
 	TestTrue(TEXT("stopped by the rock block"), bStopped);
-	TestEqual(TEXT("lands on the floor cell before the rock"), Grid->GetCellAtWorld(Landing), LandingCell);
+	TestEqual(TEXT("lands on the floor cell before the rock"), Grid->GetCellAtWorld(Landing), GrenadeLandingCell);
 	TestTrue(TEXT("never beyond Range"), FVector::Dist2D(Miner->GetActorLocation(), Landing) <= Row.Range + 1.f);
 
 	// A robot beside the landing point and one beyond Radius; the rock block must stay whole.
 	const float Health = 10000.f;
-	const FVector FloorLanding(Landing.X, Landing.Y, Grid->GetCellCenter(LandingCell.X, LandingCell.Y).Z);
-	ARRChaser* Near = SpawnFrozenChaser(*this, TestWorld, FloorLanding + FVector(0.f, 120.f, 0.f), Health);
-	ARRChaser* Far = SpawnFrozenChaser(*this, TestWorld, FloorLanding + FVector(0.f, Row.Radius + 120.f, 0.f), Health);
+	const FVector FloorLanding(Landing.X, Landing.Y, Grid->GetCellCenter(GrenadeLandingCell.X, GrenadeLandingCell.Y).Z);
+	ARRChaser* Near = SpawnGrenadeTestChaser(*this, TestWorld, FloorLanding + FVector(0.f, 120.f, 0.f), Health);
+	ARRChaser* Far = SpawnGrenadeTestChaser(*this, TestWorld, FloorLanding + FVector(0.f, Row.Radius + 120.f, 0.f), Health);
 	if (!Near || !Far)
 	{
 		return false;
@@ -155,7 +155,7 @@ bool FRRGrenadeThrowTest::RunTest(const FString& Parameters)
 	Record(Near, NearHits);
 	Record(Far, FarHits);
 	const float RockHealth = Grid->GetCellHealth(ThrowRockCell);
-	const float MinerHealth = HealthOf(Miner);
+	const float MinerHealth = GrenadeTestHealthOf(Miner);
 
 	if (!TestTrue(TEXT("the click throws"), Grenade->UseClick()))
 	{
@@ -184,7 +184,7 @@ bool FRRGrenadeThrowTest::RunTest(const FString& Parameters)
 	TestEqual(TEXT("robot beyond Radius not hit"), FarHits.Count, 0);
 	TestEqual(TEXT("rock block intact"), Grid->GetCellHealth(ThrowRockCell), RockHealth);
 	TestTrue(TEXT("rock still a block"), Grid->IsBlockCell(ThrowRockCell));
-	TestEqual(TEXT("miner untouched"), HealthOf(Miner), MinerHealth);
+	TestEqual(TEXT("miner untouched"), GrenadeTestHealthOf(Miner), MinerHealth);
 
 	// Charges: the two left, then nothing; one recharge brings one back.
 	TestTrue(TEXT("second throw"), Grenade->UseClick());
@@ -214,9 +214,9 @@ bool FRRGrenadeExplosionTest::RunTest(const FString& Parameters)
 	}
 	// Crit on every hit: Damage x CritDamage per robot. A grenade landing on the miner never hurts him.
 	Grenade->GetAbilitySystemComponent()->SetNumericAttributeBase(URRWeaponAttributeSet::GetCritChanceAttribute(), 1.f);
-	const FVector Center = Grid->GetCellCenter(MinerCell.X, MinerCell.Y);
-	ARRChaser* A = SpawnFrozenChaser(*this, TestWorld, Center + FVector(100.f, 0.f, 0.f), 10000.f);
-	ARRChaser* B = SpawnFrozenChaser(*this, TestWorld, Center + FVector(0.f, -150.f, 0.f), 10000.f);
+	const FVector Center = Grid->GetCellCenter(GrenadeMinerCell.X, GrenadeMinerCell.Y);
+	ARRChaser* A = SpawnGrenadeTestChaser(*this, TestWorld, Center + FVector(100.f, 0.f, 0.f), 10000.f);
+	ARRChaser* B = SpawnGrenadeTestChaser(*this, TestWorld, Center + FVector(0.f, -150.f, 0.f), 10000.f);
 	if (!A || !B)
 	{
 		return false;
@@ -224,7 +224,7 @@ bool FRRGrenadeExplosionTest::RunTest(const FString& Parameters)
 	FHits AHits, BHits;
 	Record(A, AHits);
 	Record(B, BHits);
-	const float MinerHealth = HealthOf(Miner);
+	const float MinerHealth = GrenadeTestHealthOf(Miner);
 
 	ARRGrenadeShell* Shell = TestWorld.Get()->SpawnActor<ARRGrenadeShell>(ARRGrenadeShell::StaticClass(), FTransform(Center));
 	if (!TestNotNull(TEXT("shell spawned"), Shell))
@@ -240,7 +240,7 @@ bool FRRGrenadeExplosionTest::RunTest(const FString& Parameters)
 	TestEqual(TEXT("robot B hit once"), BHits.Count, 1);
 	TestTrue(TEXT("crit rolled: critical"), AHits.bLastCritical && BHits.bLastCritical);
 	TestEqual(TEXT("critical damage = Damage x CritDamage"), AHits.LastDamage, Row.Damage * Row.CritDamage, 1e-2f);
-	TestEqual(TEXT("miner untouched"), HealthOf(Miner), MinerHealth);
+	TestEqual(TEXT("miner untouched"), GrenadeTestHealthOf(Miner), MinerHealth);
 	return true;
 }
 
@@ -258,17 +258,17 @@ bool FRRGrenadeBarrelTest::RunTest(const FString& Parameters)
 	{
 		return false;
 	}
-	TestEqual(TEXT("layout: barrel"), Grid->GetCellType(BarrelCell), ERRCellType::Barrel);
-	TestEqual(TEXT("layout: floor beside it"), Grid->GetCellType(BesideBarrelCell), ERRCellType::Floor);
-	const float ShotHealth = Grid->GetCellShotHealth(BarrelCell);
+	TestEqual(TEXT("layout: barrel"), Grid->GetCellType(GrenadeBarrelCell), ERRCellType::Barrel);
+	TestEqual(TEXT("layout: floor beside it"), Grid->GetCellType(GrenadeBesideBarrelCell), ERRCellType::Floor);
+	const float ShotHealth = Grid->GetCellShotHealth(GrenadeBarrelCell);
 	if (!TestTrue(TEXT("scenario: one grenade (CSV Damage) is enough to fuse the barrel"), Row.Damage >= ShotHealth && ShotHealth > 0.f))
 	{
 		return false;
 	}
 
 	// Landing on the floor cell beside the barrel: its centre is one cell (<= Radius) away; the barrel takes the hit like a bullet.
-	const FVector Center = Grid->GetCellCenter(BesideBarrelCell.X, BesideBarrelCell.Y);
-	TestTrue(TEXT("layout: barrel within Radius"), FVector::Dist2D(Grid->GetCellCenter(BarrelCell.X, BarrelCell.Y), Center) <= Row.Radius);
+	const FVector Center = Grid->GetCellCenter(GrenadeBesideBarrelCell.X, GrenadeBesideBarrelCell.Y);
+	TestTrue(TEXT("layout: barrel within Radius"), FVector::Dist2D(Grid->GetCellCenter(GrenadeBarrelCell.X, GrenadeBarrelCell.Y), Center) <= Row.Radius);
 	ARRGrenadeShell* Shell = TestWorld.Get()->SpawnActor<ARRGrenadeShell>(ARRGrenadeShell::StaticClass(), FTransform(Center));
 	if (!TestNotNull(TEXT("shell spawned"), Shell))
 	{
@@ -277,7 +277,7 @@ bool FRRGrenadeBarrelTest::RunTest(const FString& Parameters)
 	Shell->Launch(Center, Center, 0.f, 0.f, FGameplayEffectSpecHandle(), Row.Radius, Row.Damage, Grid);
 	TestWorld.Tick();
 	TestTrue(TEXT("exploded on the next tick"), !IsValid(Shell) || Shell->HasExploded());
-	TestTrue(TEXT("barrel fusing (shot to 0)"), Grid->IsBarrelFusing(BarrelCell));
+	TestTrue(TEXT("barrel fusing (shot to 0)"), Grid->IsBarrelFusing(GrenadeBarrelCell));
 	return true;
 }
 

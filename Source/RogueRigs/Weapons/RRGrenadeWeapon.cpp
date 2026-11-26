@@ -110,6 +110,6 @@ bool ARRGrenadeWeapon::ActivateClick()
 	Grenade->Launch(Start, Landing, GetFlightTimeFor(Start, Landing), ApexHeight, Spec, AreaRadius, BlockDamage, Miner ? Miner->GetArenaGrid() : nullptr);
 	LastGrenade = Grenade;
 	PlayShotSound(Start);
-	UE_LOG(LogRogueRigs, Verbose, TEXT("%s: grenade thrown to %s%s"), *GetName(), *Landing.ToString(), bStoppedOnBlock ? TEXT(" (stopped by a block)") : TEXT(""));
+	UE_LOG(LogRogueRigs, Log, TEXT("%s: grenade thrown to %s%s"), *GetName(), *Landing.ToString(), bStoppedOnBlock ? TEXT(" (stopped by a block)") : TEXT(""));
 	return true;
 }

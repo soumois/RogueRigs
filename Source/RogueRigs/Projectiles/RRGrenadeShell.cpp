@@ -120,7 +120,7 @@ void ARRGrenadeShell::Explode()
 	{
 		FRRExplosionSound(ExplosionSoundEvent, Radius).PlayAt(this, Landing);
 	}
-	UE_LOG(LogRogueRigs, Verbose, TEXT("%s: exploded at %s (radius %.0f, %d robots hit)"), *GetName(), *Landing.ToString(), Radius, RobotsHit);
+	UE_LOG(LogRogueRigs, Log, TEXT("%s: exploded at %s (radius %.0f, %d robots hit)"), *GetName(), *Landing.ToString(), Radius, RobotsHit);
 
 	OnGrenadeExploded(Landing, Radius);
 	OnExploded.Broadcast(Landing, Radius);
