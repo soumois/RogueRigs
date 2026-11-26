@@ -1,4 +1,4 @@
-// Rogue Rigs - turret launcher: a miner weapon whose magazine is turret charges; a button places a turret on the aimed floor cell, charges recharge one at a time.
+// Rogue Rigs - turret launcher: a click weapon whose magazine is turret charges; its click places a turret on the aimed floor cell, charges recharge one at a time.
 
 #include "Weapons/RRTurretLauncher.h"
 
@@ -22,50 +22,15 @@
 ARRTurretLauncher::ARRTurretLauncher(const FObjectInitializer& ObjectInitializer)
 	: Super(ObjectInitializer)
 {
-	PrimaryActorTick.bCanEverTick = true;
-	PrimaryActorTick.bStartWithTickEnabled = true;
-
 	StatsRowName = TEXT("TurretLauncher");
 	ProjectileClass = ARRTurretBullet::StaticClass();
 	TurretClass = ARRTurret::StaticClass();
-
-	// Placement is always a player button (turret gdd): the auto-fire never runs on the launcher.
-	bStartFiringOnAcquire = false;
-	AutoFire->PrimaryComponentTick.bStartWithTickEnabled = false;
 }
 
 void ARRTurretLauncher::ApplyStatsRow(const FRRWeaponStatsRow& Row)
 {
 	Super::ApplyStatsRow(Row);
 	TurretLifetime = FMath::Max(Row.TurretLifetime, 0.f);
-}
-
-int32 ARRTurretLauncher::GetCharges() const
-{
-	const float Ammo = AbilitySystemComponent ? AbilitySystemComponent->GetNumericAttribute(URRWeaponAttributeSet::GetAmmoAttribute()) : 0.f;
-	return FMath::Max(FMath::FloorToInt32(Ammo + KINDA_SMALL_NUMBER), 0);
-}
-
-int32 ARRTurretLauncher::GetMaxCharges() const
-{
-	const float Magazine = AbilitySystemComponent ? AbilitySystemComponent->GetNumericAttribute(URRWeaponAttributeSet::GetMagazineSizeAttribute()) : 0.f;
-	return FMath::Max(FMath::FloorToInt32(Magazine + KINDA_SMALL_NUMBER), 0);
-}
-
-float ARRTurretLauncher::GetRechargeDuration() const
-{
-	const float ReloadSpeed = AbilitySystemComponent ? AbilitySystemComponent->GetNumericAttribute(URRWeaponAttributeSet::GetReloadSpeedAttribute()) : 0.f;
-	return ReloadSpeed > 0.f ? ReloadTime / ReloadSpeed : 0.f;
-}
-
-float ARRTurretLauncher::GetRechargeProgress() const
-{
-	const float Duration = GetRechargeDuration();
-	if (!bRecharging || Duration <= 0.f)
-	{
-		return 0.f;
-	}
-	return FMath::Clamp(1.f - RechargeRemaining / Duration, 0.f, 1.f);
 }
 
 ARRArenaGrid* ARRTurretLauncher::GetGrid() const
@@ -221,8 +186,30 @@ bool ARRTurretLauncher::FindSpacedCell(const ARRArenaGrid& Grid, const FVector& 
 
 ARRTurret* ARRTurretLauncher::TryPlaceTurret()
 {
+	LastPlacedTurret = nullptr;
+	ARRTurret* Placed = UseClick() ? LastPlacedTurret.Get() : nullptr;
+	LastPlacedTurret = nullptr;
+	return Placed;
+}
+
+bool ARRTurretLauncher::ActivateClick()
+{
+	LastPlacedTurret = PlaceTurretNow();
+	return LastPlacedTurret != nullptr;
+}
+
+void ARRTurretLauncher::HandleClickUsed()
+{
+	if (LastPlacedTurret)
+	{
+		OnTurretPlaced.Broadcast(LastPlacedTurret);
+	}
+}
+
+ARRTurret* ARRTurretLauncher::PlaceTurretNow()
+{
 	UWorld* World = GetWorld();
-	if (!World || GetCharges() < 1)
+	if (!World)
 	{
 		return nullptr;
 	}
@@ -251,82 +238,8 @@ ARRTurret* ARRTurretLauncher::TryPlaceTurret()
 		return nullptr;
 	}
 
-	// Stats are copied before the charge is spent: the turret's Ammo is irrelevant (it fires without magazine).
+	// Stats are copied before the charge is spent (UseClick): the turret's Ammo is irrelevant (it fires without magazine).
 	Turret->InitFromLauncher(*this);
-
-	AbilitySystemComponent->ApplyGameplayEffectToSelf(GetDefault<URRGE_ConsumeAmmo>(), 1.f, AbilitySystemComponent->MakeEffectContext());
 	++TurretsPlaced;
-
-	RefreshRecharge();
-	BroadcastChargesIfChanged();
-	OnTurretPlaced.Broadcast(Turret);
 	return Turret;
-}
-
-void ARRTurretLauncher::RefreshRecharge()
-{
-	const bool bMissing = GetCharges() < GetMaxCharges();
-	if (bMissing && !bRecharging)
-	{
-		bRecharging = true;
-		RechargeRemaining = GetRechargeDuration();
-	}
-	else if (!bMissing)
-	{
-		bRecharging = false;
-		RechargeRemaining = 0.f;
-	}
-}
-
-void ARRTurretLauncher::AdvanceRecharge(float DeltaSeconds)
-{
-	// Also catches a MagazineSize upgrade (a new empty charge) or a magazine shrink.
-	RefreshRecharge();
-
-	float Remaining = FMath::Max(DeltaSeconds, 0.f);
-	const int32 MaxChargesPerAdvance = 64;
-	for (int32 Count = 0; bRecharging && Count < MaxChargesPerAdvance; ++Count)
-	{
-		// ReloadSpeed <= 0: the recharge cannot progress.
-		if (AbilitySystemComponent->GetNumericAttribute(URRWeaponAttributeSet::GetReloadSpeedAttribute()) <= 0.f)
-		{
-			break;
-		}
-		if (RechargeRemaining > Remaining)
-		{
-			RechargeRemaining -= Remaining;
-			break;
-		}
-
-		// One charge back; the leftover time goes to the next missing charge.
-		Remaining -= RechargeRemaining;
-		const float Ammo = AbilitySystemComponent->GetNumericAttributeBase(URRWeaponAttributeSet::GetAmmoAttribute());
-		AbilitySystemComponent->SetNumericAttributeBase(URRWeaponAttributeSet::GetAmmoAttribute(), Ammo + 1.f);
-		bRecharging = false;
-		RechargeRemaining = 0.f;
-		RefreshRecharge();
-	}
-
-	BroadcastChargesIfChanged();
-}
-
-void ARRTurretLauncher::Tick(float DeltaSeconds)
-{
-	Super::Tick(DeltaSeconds);
-
-	AdvanceRecharge(DeltaSeconds);
-}
-
-void ARRTurretLauncher::BroadcastChargesIfChanged(bool bForce)
-{
-	const int32 Charges = GetCharges();
-	const int32 MaxCharges = GetMaxCharges();
-	if (!bForce && Charges == LastBroadcastCharges && MaxCharges == LastBroadcastMaxCharges && bRecharging == bLastBroadcastRecharging)
-	{
-		return;
-	}
-	LastBroadcastCharges = Charges;
-	LastBroadcastMaxCharges = MaxCharges;
-	bLastBroadcastRecharging = bRecharging;
-	OnTurretChargesChanged.Broadcast(Charges, MaxCharges, bRecharging ? GetRechargeDuration() : 0.f);
 }

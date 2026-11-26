@@ -184,6 +184,20 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Weapon|Stats")
 	float GetSpreadDeg() const { return SpreadDeg; }
 
+	/** Area radius in uu (CSV constant Radius, task-596; 0 = no area; never upgraded). */
+	UFUNCTION(BlueprintPure, Category = "Weapon|Stats")
+	float GetRadius() const { return AreaRadius; }
+
+	/**
+	 * True for a click weapon (task-596): an ARRClickWeapon, used by a mouse click (left or right, by acquisition order, ARRMiner::
+	 * UseClickWeapon) instead of firing on its own. A miner owns at most ARRMiner::GetMaxClickWeapons of them.
+	 */
+	UFUNCTION(BlueprintPure, Category = "Weapon")
+	bool IsClickWeapon() const;
+
+	/** IsClickWeapon for a class before any instance exists (new-weapon card filter); false when WeaponClass is unset. */
+	static bool IsClickWeaponClass(TSubclassOf<ARRWeapon> WeaponClass);
+
 	/** Light aim assist: largest yaw turn in degrees toward a near robot (CSV constant AimAssistDeg; 0 = no assist). */
 	UFUNCTION(BlueprintPure, Category = "Weapon|Stats")
 	float GetAimAssistDeg() const { return AimAssistDeg; }
@@ -440,6 +454,10 @@ protected:
 	/** Half-angle of the random spread in degrees, copied from the CSV at acquisition. */
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Weapon|Stats")
 	float SpreadDeg = 0.f;
+
+	/** Area radius in uu, copied from the CSV column Radius at acquisition (task-596; 0 = no area). */
+	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Weapon|Stats")
+	float AreaRadius = 0.f;
 
 	/** Light aim assist, largest yaw turn in degrees near, copied from the CSV column AimAssistDeg at acquisition (0 = none; task-463). */
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Weapon|Stats")

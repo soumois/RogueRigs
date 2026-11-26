@@ -99,4 +99,11 @@ struct ROGUERIGS_API FRRWeaponStatsRow : public FTableRowBase
 	/** Seconds a placed turret lives before it disappears (constant; read by the turret launcher, 0 elsewhere). */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Weapon Stats")
 	float TurretLifetime = 0.f;
+
+	/**
+	 * Area radius in uu (task-596 Q6, constant like Range, never upgraded): explosion radius of the grenade and grenade launcher,
+	 * damage area around the arc turret; 0 on weapons without an area. Same column name as ExplosionStats.csv.
+	 */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Weapon Stats")
+	float Radius = 0.f;
 };

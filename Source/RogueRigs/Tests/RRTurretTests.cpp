@@ -191,7 +191,7 @@ bool FRRTurretChargesTest::RunTest(const FString& Parameters)
 		return false;
 	}
 	TStrongObjectPtr<URRTestEventRecorder> Recorder(NewObject<URRTestEventRecorder>());
-	Launcher->OnTurretChargesChanged.AddDynamic(Recorder.Get(), &URRTestEventRecorder::HandleTurretChargesChanged);
+	Launcher->OnClickChargesChanged.AddDynamic(Recorder.Get(), &URRTestEventRecorder::HandleTurretChargesChanged);
 
 	// Charges and recharge time from the row (MagazineSize charges, ReloadTime / ReloadSpeed each).
 	const FRRWeaponStatsRow Row = ReadLauncherRow(*this);

@@ -196,7 +196,7 @@ void URRHUDWidget::BindToTurretLauncher(ARRTurretLauncher* Launcher)
 {
 	if (ARRTurretLauncher* Previous = BoundTurretLauncher.Get())
 	{
-		Previous->OnTurretChargesChanged.RemoveDynamic(this, &URRHUDWidget::HandleTurretChargesChanged);
+		Previous->OnClickChargesChanged.RemoveDynamic(this, &URRHUDWidget::HandleTurretChargesChanged);
 	}
 	BoundTurretLauncher.Reset();
 	if (!Launcher)
@@ -204,7 +204,7 @@ void URRHUDWidget::BindToTurretLauncher(ARRTurretLauncher* Launcher)
 		return;
 	}
 	BoundTurretLauncher = Launcher;
-	Launcher->OnTurretChargesChanged.AddUniqueDynamic(this, &URRHUDWidget::HandleTurretChargesChanged);
+	Launcher->OnClickChargesChanged.AddUniqueDynamic(this, &URRHUDWidget::HandleTurretChargesChanged);
 	HandleTurretChargesChanged(Launcher->GetCharges(), Launcher->GetMaxCharges(), Launcher->IsRecharging() ? Launcher->GetRechargeDuration() : 0.f);
 }
 

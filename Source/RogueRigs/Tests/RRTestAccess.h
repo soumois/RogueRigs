@@ -321,16 +321,23 @@ namespace RRTestAccess
 		static FVector WeaponAttachOffsetOf(const ARRMiner* Miner) { return Miner->*(&FMinerAccess::WeaponAttachOffset); }
 		static TArray<FRRWeaponCatalogueEntry>& WeaponCatalogueOf(ARRMiner* Miner) { return Miner->*(&FMinerAccess::WeaponCatalogue); }
 		static int32& MaxWeaponsOf(ARRMiner* Miner) { return Miner->*(&FMinerAccess::MaxWeapons); }
+		static int32& MaxClickWeaponsOf(ARRMiner* Miner) { return Miner->*(&FMinerAccess::MaxClickWeapons); }
 		static FVector& PendingMoveInputOf(ARRMiner* Miner) { return Miner->*(&FMinerAccess::PendingMoveInput); }
 	};
 
-	/** ARRPlayerController: the place-turret input path (action resolution and its Started handler). */
+	/** ARRPlayerController: the click-weapon input path (action resolution, keys and the Started handlers; task-596). */
 	struct FPlayerControllerAccess : public ARRPlayerController
 	{
-		/** The place-turret action the controller binds (PlaceTurretAction, else its transient action; no mapping context added). */
-		static UInputAction* PlaceTurretActionOf(ARRPlayerController* Controller) { return (Controller->*(&FPlayerControllerAccess::ResolvePlaceTurretAction))(nullptr); }
-		/** Runs the handler bound to the place-turret action on Started, as one button press does. */
-		static void PressPlaceTurret(ARRPlayerController* Controller) { (Controller->*(&FPlayerControllerAccess::HandlePlaceTurret))(FInputActionValue(true)); }
+		/** The click-weapon action of Slot the controller binds (asset, else its transient action; no mapping context added). */
+		static UInputAction* ClickWeaponActionOf(ARRPlayerController* Controller, int32 Slot) { return (Controller->*(&FPlayerControllerAccess::ResolveClickWeaponAction))(Slot, nullptr); }
+		/** Keys of the transient left-click weapon mapping. */
+		static const TArray<FKey>& LeftClickWeaponKeysOf(ARRPlayerController* Controller) { return Controller->*(&FPlayerControllerAccess::LeftClickWeaponKeys); }
+		/** Keys of the transient right-click weapon mapping. */
+		static const TArray<FKey>& RightClickWeaponKeysOf(ARRPlayerController* Controller) { return Controller->*(&FPlayerControllerAccess::RightClickWeaponKeys); }
+		/** Runs the handler bound to the left click-weapon action on Started, as one press does. */
+		static void PressLeftClick(ARRPlayerController* Controller) { (Controller->*(&FPlayerControllerAccess::HandleLeftClickWeapon))(FInputActionValue(true)); }
+		/** Runs the handler bound to the right click-weapon action on Started, as one press does. */
+		static void PressRightClick(ARRPlayerController* Controller) { (Controller->*(&FPlayerControllerAccess::HandleRightClickWeapon))(FInputActionValue(true)); }
 	};
 
 	/** URRUpgradeComponent: new-weapon card tunables (RRTestHarness::DisableWeaponCards, WeaponCards tests). */

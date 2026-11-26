@@ -31,7 +31,10 @@ ARRPlayerController::ARRPlayerController(const FObjectInitializer& ObjectInitial
 {
 	bShowMouseCursor = true;
 
-	PlaceTurretKeys = { EKeys::E, EKeys::RightMouseButton, EKeys::Gamepad_FaceButton_Bottom };
+	// task-596 Q3: first click weapon on the left click / right trigger, second on the right click / left trigger (the turret launcher
+	// lost its E and face-button keys).
+	LeftClickWeaponKeys = { EKeys::LeftMouseButton, EKeys::Gamepad_RightTrigger };
+	RightClickWeaponKeys = { EKeys::RightMouseButton, EKeys::Gamepad_LeftTrigger };
 	// pause-menu gdd (task-424 Q2): Escape, P (Escape stops a Play In Editor session), gamepad Start.
 	PauseMenuKeys = { EKeys::Escape, EKeys::P, EKeys::Gamepad_Special_Right };
 }
@@ -447,9 +450,13 @@ void ARRPlayerController::SetupInputComponent()
 	{
 		EnhancedInput->BindAction(MouseAimAction, ETriggerEvent::Triggered, this, &ARRPlayerController::HandleMouseAim);
 	}
-	if (UInputAction* PlaceTurret = ResolvePlaceTurretAction(Subsystem))
+	if (UInputAction* LeftClickWeapon = ResolveClickWeaponAction(0, Subsystem))
 	{
-		EnhancedInput->BindAction(PlaceTurret, ETriggerEvent::Started, this, &ARRPlayerController::HandlePlaceTurret);
+		EnhancedInput->BindAction(LeftClickWeapon, ETriggerEvent::Started, this, &ARRPlayerController::HandleLeftClickWeapon);
+	}
+	if (UInputAction* RightClickWeapon = ResolveClickWeaponAction(1, Subsystem))
+	{
+		EnhancedInput->BindAction(RightClickWeapon, ETriggerEvent::Started, this, &ARRPlayerController::HandleRightClickWeapon);
 	}
 	if (UInputAction* PauseMenu = ResolvePauseMenuAction(Subsystem))
 	{
@@ -512,7 +519,17 @@ void ARRPlayerController::HandleMouseAim(const FInputActionValue& Value)
 	SetShowMouseCursor(true);
 }
 
-void ARRPlayerController::HandlePlaceTurret(const FInputActionValue& Value)
+void ARRPlayerController::HandleLeftClickWeapon(const FInputActionValue& Value)
+{
+	UseClickWeaponSlot(0);
+}
+
+void ARRPlayerController::HandleRightClickWeapon(const FInputActionValue& Value)
+{
+	UseClickWeaponSlot(1);
+}
+
+void ARRPlayerController::UseClickWeaponSlot(int32 Slot)
 {
 	if (IsGameplayInputHeld())
 	{
@@ -520,38 +537,55 @@ void ARRPlayerController::HandlePlaceTurret(const FInputActionValue& Value)
 	}
 	if (ARRMiner* Miner = GetMiner())
 	{
-		Miner->PlaceTurret();
+		Miner->UseClickWeapon(Slot);
 	}
 }
 
-UInputAction* ARRPlayerController::ResolvePlaceTurretAction(UEnhancedInputLocalPlayerSubsystem* Subsystem)
+UInputAction* ARRPlayerController::ResolveClickWeaponAction(int32 Slot, UEnhancedInputLocalPlayerSubsystem* Subsystem)
 {
-	if (PlaceTurretAction)
+	if (Slot != 0 && Slot != 1)
 	{
-		return PlaceTurretAction;
+		return nullptr;
+	}
+	if (UInputAction* Asset = Slot == 0 ? LeftClickWeaponAction.Get() : RightClickWeaponAction.Get())
+	{
+		return Asset;
 	}
 
-	// No asset yet: a transient Boolean action and its own mapping context, so E / right mouse / gamepad work out of the box.
-	if (!RuntimePlaceTurretAction)
+	// No asset: a transient Boolean action in the shared transient context, so the clicks and triggers work out of the box.
+	TObjectPtr<UInputAction>& Runtime = RuntimeClickWeaponActions[Slot];
+	if (!Runtime)
 	{
-		RuntimePlaceTurretAction = NewObject<UInputAction>(this, TEXT("RuntimePlaceTurretAction"), RF_Transient);
+		Runtime = NewObject<UInputAction>(this, Slot == 0 ? TEXT("RuntimeLeftClickWeaponAction") : TEXT("RuntimeRightClickWeaponAction"), RF_Transient);
 	}
-	if (Subsystem && PlaceTurretKeys.Num() > 0)
+	const TArray<FKey>& Keys = Slot == 0 ? LeftClickWeaponKeys : RightClickWeaponKeys;
+	if (Subsystem && Keys.Num() > 0)
 	{
-		if (!RuntimePlaceTurretContext)
+		if (!RuntimeClickWeaponContext)
 		{
-			RuntimePlaceTurretContext = NewObject<UInputMappingContext>(this, TEXT("RuntimePlaceTurretContext"), RF_Transient);
-			for (const FKey& Key : PlaceTurretKeys)
+			RuntimeClickWeaponContext = NewObject<UInputMappingContext>(this, TEXT("RuntimeClickWeaponContext"), RF_Transient);
+		}
+		UInputAction* RuntimeAction = Runtime.Get();
+		const bool bMapped = RuntimeClickWeaponContext->GetMappings().ContainsByPredicate([RuntimeAction](const FEnhancedActionKeyMapping& Mapping)
+		{
+			return Mapping.Action == RuntimeAction;
+		});
+		if (!bMapped)
+		{
+			for (const FKey& Key : Keys)
 			{
 				if (Key.IsValid())
 				{
-					RuntimePlaceTurretContext->MapKey(RuntimePlaceTurretAction, Key);
+					RuntimeClickWeaponContext->MapKey(RuntimeAction, Key);
 				}
 			}
 		}
-		Subsystem->AddMappingContext(RuntimePlaceTurretContext, MappingContextPriority + 1);
+		// Added (or re-added, which rebuilds the mappings once the second slot's keys are in) at the priority above the default context.
+		FModifyContextOptions Options;
+		Options.bForceImmediately = true;
+		Subsystem->AddMappingContext(RuntimeClickWeaponContext, MappingContextPriority + 1, Options);
 	}
-	return RuntimePlaceTurretAction;
+	return Runtime;
 }
 
 void ARRPlayerController::HandlePauseMenu(const FInputActionValue& Value)

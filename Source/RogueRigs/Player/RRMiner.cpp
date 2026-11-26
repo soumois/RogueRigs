@@ -302,7 +302,54 @@ int32 ARRMiner::GetOwnedWeaponCount() const
 
 bool ARRMiner::CanAcquireWeapon(TSubclassOf<ARRWeapon> WeaponClass) const
 {
-	return WeaponClass && GetOwnedWeaponCount() < MaxWeapons && !OwnsWeaponClass(WeaponClass);
+	if (!WeaponClass || GetOwnedWeaponCount() >= MaxWeapons || OwnsWeaponClass(WeaponClass))
+	{
+		return false;
+	}
+	// task-596: one click weapon per mouse button.
+	return !ARRWeapon::IsClickWeaponClass(WeaponClass) || GetClickWeaponCount() < MaxClickWeapons;
+}
+
+ARRClickWeapon* ARRMiner::GetClickWeapon(int32 Slot) const
+{
+	if (Slot < 0 || Slot >= MaxClickWeapons)
+	{
+		return nullptr;
+	}
+	int32 Index = 0;
+	for (ARRWeapon* Weapon : Weapons)
+	{
+		ARRClickWeapon* ClickWeapon = Cast<ARRClickWeapon>(Weapon);
+		if (IsValid(ClickWeapon))
+		{
+			if (Index == Slot)
+			{
+				return ClickWeapon;
+			}
+			++Index;
+		}
+	}
+	return nullptr;
+}
+
+int32 ARRMiner::GetClickWeaponCount() const
+{
+	int32 Count = 0;
+	for (ARRWeapon* Weapon : Weapons)
+	{
+		Count += (IsValid(Weapon) && Weapon->IsClickWeapon()) ? 1 : 0;
+	}
+	return Count;
+}
+
+bool ARRMiner::UseClickWeapon(int32 Slot)
+{
+	if (IsDead())
+	{
+		return false;
+	}
+	ARRClickWeapon* ClickWeapon = GetClickWeapon(Slot);
+	return ClickWeapon && ClickWeapon->UseClick();
 }
 
 TArray<FRRWeaponCatalogueEntry> ARRMiner::GetAcquirableWeapons() const
@@ -933,9 +980,9 @@ void ARRMiner::BindWeaponSlotEvents(ARRWeapon* Weapon)
 		WeaponAutoFire->OnReloadStarted.AddUniqueDynamic(this, &ARRMiner::HandleWeaponReloadStarted);
 		WeaponAutoFire->OnReloadFinished.AddUniqueDynamic(this, &ARRMiner::HandleWeaponReloadFinished);
 	}
-	if (ARRTurretLauncher* Launcher = Cast<ARRTurretLauncher>(Weapon))
+	if (ARRClickWeapon* ClickWeapon = Cast<ARRClickWeapon>(Weapon))
 	{
-		Launcher->OnTurretChargesChanged.AddUniqueDynamic(this, &ARRMiner::HandleTurretChargesChanged);
+		ClickWeapon->OnClickChargesChanged.AddUniqueDynamic(this, &ARRMiner::HandleTurretChargesChanged);
 	}
 }
 

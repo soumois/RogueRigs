@@ -79,6 +79,7 @@ bool ARRTurret::InitFromLauncher(const ARRTurretLauncher& Launcher)
 	ProjectileSpeed = Launcher.GetProjectileSpeed();
 	Range = Launcher.GetRange();
 	SpreadDeg = Launcher.GetSpreadDeg();
+	AreaRadius = Launcher.GetRadius();
 	Lifetime = Launcher.GetTurretLifetime();
 
 	if (Lifetime > 0.f)

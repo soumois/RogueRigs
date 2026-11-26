@@ -635,7 +635,7 @@ protected:
 	UFUNCTION()
 	void HandleUpgradeOfferClosed();
 
-	/** Turret launcher OnTurretChargesChanged callback: calls OnTurretChargesChanged. */
+	/** Turret launcher OnClickChargesChanged callback: calls OnTurretChargesChanged. */
 	UFUNCTION()
 	void HandleTurretChargesChanged(int32 Charges, int32 MaxCharges, float RechargeDuration);
 
@@ -664,7 +664,7 @@ protected:
 	/** Miner whose OnWeaponAdded is bound. */
 	TWeakObjectPtr<ARRMiner> BoundMiner;
 
-	/** Turret launcher whose OnTurretChargesChanged is bound. */
+	/** Turret launcher whose OnClickChargesChanged is bound. */
 	TWeakObjectPtr<ARRTurretLauncher> BoundTurretLauncher;
 
 	/** Game mode whose OnGameOver is bound. */

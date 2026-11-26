@@ -552,9 +552,11 @@ bool FRRIntegrationPlaceTurretKillsRobotTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("the miner finds its launcher"), Miner->FindTurretLauncher() == Launcher);
 	TestEqual(TEXT("full charges (CSV MagazineSize)"), Launcher->GetCharges(), FMath::RoundToInt32(RRTestStats::WeaponRow(*this, RRTestStats::TurretLauncherRow).MagazineSize));
 
-	// The input: BP_RRPlayerController resolves its place-turret action, then one press runs its Started handler.
-	TestNotNull(TEXT("BP_RRPlayerController resolves a place-turret action"), FPlayerControllerAccess::PlaceTurretActionOf(Controller));
-	FPlayerControllerAccess::PressPlaceTurret(Controller);
+	// The input (task-596): the launcher is the miner's first click weapon, so the left click; BP_RRPlayerController resolves that
+	// action, then one press runs its Started handler.
+	TestTrue(TEXT("the launcher is the left-click weapon"), Miner->GetClickWeapon(0) == Launcher);
+	TestNotNull(TEXT("BP_RRPlayerController resolves the left click-weapon action"), FPlayerControllerAccess::ClickWeaponActionOf(Controller, 0));
+	FPlayerControllerAccess::PressLeftClick(Controller);
 	TArray<ARRTurret*> Turrets;
 	for (TActorIterator<ARRTurret> It(TestWorld.Get()); It; ++It)
 	{

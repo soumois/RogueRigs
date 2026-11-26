@@ -24,6 +24,7 @@
 #include "Weapons/RRAimAssist.h"
 #include "RogueRigs.h"
 #include "Weapons/RRAutoFireComponent.h"
+#include "Weapons/RRClickWeapon.h"
 #include "Weapons/RRWeaponAttributeSet.h"
 #include "Weapons/RRWeaponStatsRow.h"
 #include "World/RRShadows.h"
@@ -156,7 +157,18 @@ void ARRWeapon::ApplyStatsRow(const FRRWeaponStatsRow& Row)
 	AimAssistDeg = Row.AimAssistDeg;
 	AimAssistFarDeg = Row.AimAssistFarDeg;
 	AimAssistNearDistance = Row.AimAssistNearDistance;
+	AreaRadius = FMath::Max(Row.Radius, 0.f);
 	DisplayName = Row.DisplayName;
+}
+
+bool ARRWeapon::IsClickWeapon() const
+{
+	return IsA<ARRClickWeapon>();
+}
+
+bool ARRWeapon::IsClickWeaponClass(TSubclassOf<ARRWeapon> WeaponClass)
+{
+	return WeaponClass && WeaponClass->IsChildOf(ARRClickWeapon::StaticClass());
 }
 
 FText ARRWeapon::GetDisplayName() const

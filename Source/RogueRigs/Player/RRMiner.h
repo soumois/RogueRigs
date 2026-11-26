@@ -13,6 +13,7 @@
 class ARRArenaGrid;
 class ARRDrone;
 class ARRTurret;
+class ARRClickWeapon;
 class ARRTurretLauncher;
 class ARRWeapon;
 class UAbilitySystemComponent;
@@ -215,7 +216,10 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Miner|Weapons")
 	int32 GetOwnedWeaponCount() const;
 
-	/** True when WeaponClass is set, not owned (OwnsWeaponClass) and fewer than MaxWeapons weapons are owned. */
+	/**
+	 * True when WeaponClass is set, not owned (OwnsWeaponClass), fewer than MaxWeapons weapons are owned and, for a click weapon
+	 * (ARRWeapon::IsClickWeaponClass), fewer than MaxClickWeapons click weapons are owned (task-596: the new-weapon card filter).
+	 */
 	UFUNCTION(BlueprintPure, Category = "Miner|Weapons")
 	bool CanAcquireWeapon(TSubclassOf<ARRWeapon> WeaponClass) const;
 
@@ -228,11 +232,33 @@ public:
 	ARRTurretLauncher* FindTurretLauncher() const;
 
 	/**
-	 * Place-turret button (input action PlaceTurret): asks the first turret launcher to place a turret
-	 * (ARRTurretLauncher::TryPlaceTurret). Null when dead, without a launcher or when no turret was placed (no charge, no floor cell).
+	 * Asks the first turret launcher to place a turret (ARRTurretLauncher::TryPlaceTurret), whatever click it is bound to (tests,
+	 * debug; the player uses UseClickWeapon). Null when dead, without a launcher or when no turret was placed (no charge, no floor cell).
+	 */
+	UFUNCTION(BlueprintCallable, Category = "Miner|Weapons")
+	ARRTurret* PlaceTurret();
+
+	/**
+	 * Click weapon bound to click Slot (task-596): 0 = left click (gamepad right trigger), 1 = right click (gamepad left trigger);
+	 * the click weapons of GetWeapons in acquisition order (the first acquired is slot 0). Null when that slot has none.
+	 */
+	UFUNCTION(BlueprintPure, Category = "Miner|Weapons")
+	ARRClickWeapon* GetClickWeapon(int32 Slot) const;
+
+	/** Number of valid click weapons owned (ARRWeapon::IsClickWeapon). */
+	UFUNCTION(BlueprintPure, Category = "Miner|Weapons")
+	int32 GetClickWeaponCount() const;
+
+	/** Most click weapons the miner can own at once (MaxClickWeapons, one per mouse button). */
+	UFUNCTION(BlueprintPure, Category = "Miner|Weapons")
+	int32 GetMaxClickWeapons() const { return MaxClickWeapons; }
+
+	/**
+	 * One press of click Slot (input, ARRPlayerController): ARRClickWeapon::UseClick of GetClickWeapon(Slot), which needs a ready
+	 * charge and spends one. False when dead, when the slot has no click weapon or when nothing was used.
 	 */
 	UFUNCTION(BlueprintCallable, Category = "Miner|Input")
-	ARRTurret* PlaceTurret();
+	bool UseClickWeapon(int32 Slot);
 
 	/** With mouse aim and once the cursor hit the aim plane: true and the cursor point on the plane in OutPoint. False with stick aim or a debug aim override. */
 	bool GetMouseAimPoint(FVector& OutPoint) const;
@@ -543,6 +569,10 @@ protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Miner|Weapons", meta = (ClampMin = 1))
 	int32 MaxWeapons = 4;
 
+	/** Most click weapons owned at once (task-596 Q1: 2, one per mouse button; slots past 1 have no click). New-weapon cards stop offering click weapons at this count. */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Miner|Weapons", meta = (ClampMin = 0, ClampMax = 2))
+	int32 MaxClickWeapons = 2;
+
 	/**
 	 * Socket of the miner mesh the weapons attach to, for weapons without their own hand socket (ARRWeapon::GetHandSocketName,
 	 * which wins when set). None = attach to the capsule (root) at WeaponAttachOffset, so the weapon turns with the aim yaw.
@@ -629,7 +659,7 @@ protected:
 	UFUNCTION()
 	void HandleWeaponReloadFinished();
 
-	/** ARRTurretLauncher::OnTurretChargesChanged callback: RefreshWeaponSlots. */
+	/** ARRClickWeapon::OnClickChargesChanged callback: RefreshWeaponSlots. */
 	UFUNCTION()
 	void HandleTurretChargesChanged(int32 Charges, int32 MaxCharges, float RechargeDuration);
 

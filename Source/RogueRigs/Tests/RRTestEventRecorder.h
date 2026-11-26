@@ -136,7 +136,7 @@ public:
 	UFUNCTION()
 	void HandleXPChanged(float Current, float Needed, int32 Level) { XPChanges.Add(FVector(Current, Needed, Level)); }
 
-	/** Bind to ARRTurretLauncher::OnTurretChargesChanged: appends (Charges, MaxCharges, RechargeDuration) as a vector. */
+	/** Bind to ARRClickWeapon::OnClickChargesChanged: appends (Charges, MaxCharges, RechargeDuration) as a vector. */
 	UFUNCTION()
 	void HandleTurretChargesChanged(int32 Charges, int32 MaxCharges, float RechargeDuration) { TurretCharges.Add(FVector(Charges, MaxCharges, RechargeDuration)); }
 

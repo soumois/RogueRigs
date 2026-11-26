@@ -1,43 +1,38 @@
-// Rogue Rigs - turret launcher: a miner weapon whose magazine is turret charges; a button places a turret on the aimed floor cell, charges recharge one at a time.
+// Rogue Rigs - turret launcher: a click weapon whose magazine is turret charges; its click places a turret on the aimed floor cell, charges recharge one at a time.
 
 #pragma once
 
 #include "CoreMinimal.h"
-#include "Weapons/RRWeapon.h"
+#include "Weapons/RRClickWeapon.h"
 #include "RRTurretLauncher.generated.h"
 
 class ARRArenaGrid;
 class ARRTurret;
 
-/** Fired when the charge count, the maximum or the recharge state changes: charges ready, maximum, duration of the running recharge (0 = none). */
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FRROnTurretChargesChangedSignature, int32, Charges, int32, MaxCharges, float, RechargeDuration);
-
 /** Fired after a turret was placed and initialized. */
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FRROnTurretPlacedSignature, ARRTurret*, Turret);
 
 /**
- * Turret launcher (turret gdd, sys-weapons). A weapon of the miner (in ARRMiner::GetWeapons, so all-weapon and targeted upgrades
- * reach it), CSV row TurretLauncher. It never auto-fires (bStartFiringOnAcquire off): the player places a turret with a button
- * (ARRMiner::PlaceTurret, input action PlaceTurret), never automatically. Charges = the Ammo attribute, maximum = MagazineSize.
- * TryPlaceTurret spends one charge (URRGE_ConsumeAmmo) and spawns TurretClass on the placement cell (FindPlacementLocation),
- * which copies the launcher's stats (ARRTurret::InitFromLauncher). Recharge (Tick, AdvanceRecharge): while Charges <
- * MaxCharges one charge recharges at a time over ReloadTime / ReloadSpeed seconds (ReloadSpeed <= 0 = never), then Ammo + 1.
- * No cap on active turrets. ProjectileClass (native default ARRTurretBullet) is the turrets' bullet. Subclass in Blueprint for
+ * Turret launcher (turret gdd, sys-weapons). A click weapon of the miner (ARRClickWeapon, task-596; in ARRMiner::GetWeapons, so
+ * all-weapon and targeted upgrades reach it), CSV row TurretLauncher. It never auto-fires: the player places a turret with its click
+ * (left or right by acquisition order, ARRMiner::UseClickWeapon), never automatically. Charges, their recharge and the
+ * OnClickChargesChanged event come from ARRClickWeapon. TryPlaceTurret (= UseClick) spends one charge and spawns TurretClass on the
+ * placement cell (FindPlacementLocation), which copies the launcher's stats (ARRTurret::InitFromLauncher). No cap on active turrets. ProjectileClass (native default ARRTurretBullet) is the turrets' bullet. Subclass in Blueprint for
  * the mesh, the turret Blueprint and the bullet Blueprint.
  */
 UCLASS(Blueprintable)
-class ROGUERIGS_API ARRTurretLauncher : public ARRWeapon
+class ROGUERIGS_API ARRTurretLauncher : public ARRClickWeapon
 {
 	GENERATED_BODY()
 
 public:
-	/** StatsRowName TurretLauncher, TurretClass ARRTurret, ProjectileClass ARRTurretBullet; ticks (recharge); no auto-fire. */
+	/** StatsRowName TurretLauncher, TurretClass ARRTurret, ProjectileClass ARRTurretBullet; ticks (recharge, ARRClickWeapon); no auto-fire. */
 	ARRTurretLauncher(const FObjectInitializer& ObjectInitializer = FObjectInitializer::Get());
 
 	/**
-	 * Places a turret if a charge is ready: finds the placement location, spawns TurretClass there (facing the aim; owner: this
-	 * launcher, instigator: the miner), initializes it from this launcher, spends one charge, starts the recharge if none runs,
-	 * broadcasts OnTurretChargesChanged and OnTurretPlaced. Returns the turret, or null (no charge, no TurretClass, no placement,
+	 * Places a turret if a charge is ready (UseClick): finds the placement location, spawns TurretClass there (facing the aim; owner:
+	 * this launcher, instigator: the miner), initializes it from this launcher, spends one charge, starts the recharge if none runs,
+	 * broadcasts OnClickChargesChanged and OnTurretPlaced. Returns the turret, or null (no charge, no TurretClass, no placement,
 	 * spawn failure; nothing spent).
 	 */
 	UFUNCTION(BlueprintCallable, Category = "Weapon|Turret")
@@ -54,30 +49,6 @@ public:
 	 */
 	bool FindPlacementLocation(FVector& OutLocation) const;
 
-	/** Charges ready now (Ammo rounded down). */
-	UFUNCTION(BlueprintPure, Category = "Weapon|Turret")
-	int32 GetCharges() const;
-
-	/** Maximum charges (MagazineSize rounded down). */
-	UFUNCTION(BlueprintPure, Category = "Weapon|Turret")
-	int32 GetMaxCharges() const;
-
-	/** True while a charge is recharging. */
-	UFUNCTION(BlueprintPure, Category = "Weapon|Turret")
-	bool IsRecharging() const { return bRecharging; }
-
-	/** Seconds left on the running recharge (0 when none). */
-	UFUNCTION(BlueprintPure, Category = "Weapon|Turret")
-	float GetRechargeRemaining() const { return bRecharging ? RechargeRemaining : 0.f; }
-
-	/** Duration of one charge's recharge: ReloadTime / ReloadSpeed (0 when ReloadSpeed <= 0: never recharges). */
-	UFUNCTION(BlueprintPure, Category = "Weapon|Turret")
-	float GetRechargeDuration() const;
-
-	/** Progress of the running recharge, 0..1 (0 when none). */
-	UFUNCTION(BlueprintPure, Category = "Weapon|Turret")
-	float GetRechargeProgress() const;
-
 	/** Lifetime of the turrets placed now, in seconds (CSV constant TurretLifetime). */
 	UFUNCTION(BlueprintPure, Category = "Weapon|Turret")
 	float GetTurretLifetime() const { return TurretLifetime; }
@@ -85,16 +56,6 @@ public:
 	/** Turrets placed since BeginPlay. */
 	UFUNCTION(BlueprintPure, Category = "Weapon|Turret")
 	int32 GetTurretsPlaced() const { return TurretsPlaced; }
-
-	/** Advances the recharge by DeltaSeconds (one charge at a time; leftover time carries to the next charge). Called by Tick; tests may call it. */
-	void AdvanceRecharge(float DeltaSeconds);
-
-	/** Advances the recharge. */
-	virtual void Tick(float DeltaSeconds) override;
-
-	/** Broadcast when the charges, their maximum or the recharge state change (HUD). */
-	UPROPERTY(BlueprintAssignable, Category = "Weapon|Turret")
-	FRROnTurretChargesChangedSignature OnTurretChargesChanged;
 
 	/** Broadcast after each placement. */
 	UPROPERTY(BlueprintAssignable, Category = "Weapon|Turret")
@@ -104,11 +65,14 @@ protected:
 	/** Copies the base columns, then TurretLifetime. */
 	virtual void ApplyStatsRow(const FRRWeaponStatsRow& Row) override;
 
-	/** Starts a recharge when charges are missing and none runs; stops it when full (no broadcast). */
-	void RefreshRecharge();
+	/** The click of the launcher: places a turret (PlaceTurretNow); false when none was placed (nothing spent). */
+	virtual bool ActivateClick() override;
 
-	/** Broadcasts OnTurretChargesChanged when the charges, the maximum or the recharge state differ from the last broadcast (bForce: always). */
-	void BroadcastChargesIfChanged(bool bForce = false);
+	/** Broadcasts OnTurretPlaced for the turret just placed. */
+	virtual void HandleClickUsed() override;
+
+	/** Spawns and initializes a turret on the placement cell (no charge spent here); null when none was placed. */
+	ARRTurret* PlaceTurretNow();
 
 	/** Arena grid of the miner, or the first of the world. */
 	ARRArenaGrid* GetGrid() const;
@@ -141,21 +105,10 @@ protected:
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Weapon|Turret")
 	float TurretLifetime = 0.f;
 
-	/** True while a charge is recharging. */
-	bool bRecharging = false;
-
-	/** Seconds left on the running recharge. */
-	float RechargeRemaining = 0.f;
-
-	/** Charges sent by the last OnTurretChargesChanged (-1 before the first). */
-	int32 LastBroadcastCharges = -1;
-
-	/** Maximum sent by the last OnTurretChargesChanged (-1 before the first). */
-	int32 LastBroadcastMaxCharges = -1;
-
-	/** Recharge state sent by the last OnTurretChargesChanged. */
-	bool bLastBroadcastRecharging = false;
-
 	/** Turrets placed since BeginPlay. */
 	int32 TurretsPlaced = 0;
+
+	/** Turret placed by the running click (ActivateClick), broadcast by HandleClickUsed. */
+	UPROPERTY(Transient)
+	TObjectPtr<ARRTurret> LastPlacedTurret;
 };

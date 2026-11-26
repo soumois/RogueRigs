@@ -633,7 +633,7 @@ bool URRUpgradeComponent::ApplyNewWeapon(const FRRUpgradeCard& Card)
 	ARRMiner* Miner = Cast<ARRMiner>(GetOwner());
 	if (!Miner || !Miner->CanAcquireWeapon(Card.WeaponClass))
 	{
-		UE_LOG(LogRogueRigs, Warning, TEXT("URRUpgradeComponent: new weapon %s refused (no miner, class unset or already owned, or weapon limit reached)."),
+		UE_LOG(LogRogueRigs, Warning, TEXT("URRUpgradeComponent: new weapon %s refused (no miner, class unset or already owned, or weapon or click-weapon limit reached)."),
 			*GetNameSafe(Card.WeaponClass.Get()));
 		return false;
 	}

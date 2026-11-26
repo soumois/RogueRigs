@@ -25,8 +25,9 @@ struct FInputActionValue;
 
 /**
  * Player controller of a run. Adds DefaultMappingContext to the local player's Enhanced Input subsystem,
- * binds the move, aim and place-turret actions and forwards them to the possessed ARRMiner. The place-turret action works
- * without assets: when PlaceTurretAction is unset, a transient action and mapping context are built from PlaceTurretKeys. Shows the mouse cursor;
+ * binds the move, aim and click-weapon actions and forwards them to the possessed ARRMiner. The two click-weapon actions (task-596:
+ * left click slot and right click slot, ARRMiner::UseClickWeapon) work without assets: when LeftClickWeaponAction / RightClickWeaponAction
+ * is unset, a transient action mapped to LeftClickWeaponKeys / RightClickWeaponKeys in a transient mapping context is built. Shows the mouse cursor;
  * hides it while a stick aims, shows it again on mouse movement. Assets are assigned in the Blueprint
  * subclass. Creates the HUD widget (HUDWidgetClass) for a local player. The pause menu (task-424-03) works the same way: a
  * transient action that triggers while paused, mapped to PauseMenuKeys, unless PauseMenuAction is set. No gameplay logic here.
@@ -185,14 +186,21 @@ protected:
 	/** Mouse aim action handler: switches the miner to mouse aim and shows the cursor. */
 	void HandleMouseAim(const FInputActionValue& Value);
 
-	/** Place-turret action handler (Started: once per press): ARRMiner::PlaceTurret. */
-	void HandlePlaceTurret(const FInputActionValue& Value);
+	/** Left click-weapon action handler (Started: once per press, no repeat while held): UseClickWeaponSlot(0). */
+	void HandleLeftClickWeapon(const FInputActionValue& Value);
+
+	/** Right click-weapon action handler (Started: once per press, no repeat while held): UseClickWeaponSlot(1). */
+	void HandleRightClickWeapon(const FInputActionValue& Value);
+
+	/** ARRMiner::UseClickWeapon(Slot), unless gameplay input is held. */
+	void UseClickWeaponSlot(int32 Slot);
 
 	/**
-	 * Returns the place-turret action to bind: PlaceTurretAction when set (its keys come from DefaultMappingContext), else a
-	 * transient Boolean action mapped to PlaceTurretKeys in a transient mapping context added to Subsystem (when given).
+	 * Returns the click-weapon action of Slot (0 = left, 1 = right) to bind: LeftClickWeaponAction / RightClickWeaponAction when set
+	 * (its keys come from DefaultMappingContext), else a transient Boolean action mapped to LeftClickWeaponKeys / RightClickWeaponKeys
+	 * in the transient click-weapon mapping context, added to Subsystem (when given). Null for another slot.
 	 */
-	UInputAction* ResolvePlaceTurretAction(UEnhancedInputLocalPlayerSubsystem* Subsystem);
+	UInputAction* ResolveClickWeaponAction(int32 Slot, UEnhancedInputLocalPlayerSubsystem* Subsystem);
 
 	/** Pause action handler (Started: once per press, also while paused): TogglePauseMenu. */
 	void HandlePauseMenu(const FInputActionValue& Value);
@@ -227,21 +235,29 @@ protected:
 	UPROPERTY(EditDefaultsOnly, Category = "Input")
 	TObjectPtr<UInputAction> MouseAimAction;
 
-	/** Boolean place-turret action, bound on Started. Unset = a transient action mapped to PlaceTurretKeys is built at input setup. */
+	/** Boolean action of the left-click weapon (slot 0), bound on Started. Unset = a transient action mapped to LeftClickWeaponKeys is built at input setup. */
 	UPROPERTY(EditDefaultsOnly, Category = "Input")
-	TObjectPtr<UInputAction> PlaceTurretAction;
+	TObjectPtr<UInputAction> LeftClickWeaponAction;
 
-	/** Keys of the transient place-turret mapping, used only when PlaceTurretAction is unset (task-024-03: E, right mouse button, gamepad face button bottom). */
+	/** Boolean action of the right-click weapon (slot 1), bound on Started. Unset = a transient action mapped to RightClickWeaponKeys is built at input setup. */
 	UPROPERTY(EditDefaultsOnly, Category = "Input")
-	TArray<FKey> PlaceTurretKeys;
+	TObjectPtr<UInputAction> RightClickWeaponAction;
 
-	/** Transient place-turret action built when PlaceTurretAction is unset. */
-	UPROPERTY(Transient)
-	TObjectPtr<UInputAction> RuntimePlaceTurretAction;
+	/** Keys of the transient left-click weapon mapping, used only when LeftClickWeaponAction is unset (task-596 Q3: left mouse button, gamepad right trigger). */
+	UPROPERTY(EditDefaultsOnly, Category = "Input")
+	TArray<FKey> LeftClickWeaponKeys;
 
-	/** Transient mapping context holding PlaceTurretKeys, added at MappingContextPriority + 1. */
+	/** Keys of the transient right-click weapon mapping, used only when RightClickWeaponAction is unset (task-596 Q3: right mouse button, gamepad left trigger). */
+	UPROPERTY(EditDefaultsOnly, Category = "Input")
+	TArray<FKey> RightClickWeaponKeys;
+
+	/** Transient click-weapon actions (0 = left, 1 = right) built when the matching asset is unset. */
 	UPROPERTY(Transient)
-	TObjectPtr<UInputMappingContext> RuntimePlaceTurretContext;
+	TObjectPtr<UInputAction> RuntimeClickWeaponActions[2];
+
+	/** Transient mapping context holding the keys of the transient click-weapon actions, added at MappingContextPriority + 1. */
+	UPROPERTY(Transient)
+	TObjectPtr<UInputMappingContext> RuntimeClickWeaponContext;
 
 	/** Boolean pause menu action (asset, optional), bound on Started; must trigger when paused. Unset = a transient action mapped to PauseMenuKeys. */
 	UPROPERTY(EditDefaultsOnly, Category = "Input")
