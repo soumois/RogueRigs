@@ -346,7 +346,11 @@ TArray<URRUpgradeComponent::FChoice> URRUpgradeComponent::GatherChoices(const TA
 			StatChoices.Add({ Stat, ERRUpgradeTarget::AllWeapons, nullptr, 0.f });
 			for (ARRWeapon* Weapon : Weapons)
 			{
-				StatChoices.Add({ Stat, ERRUpgradeTarget::Weapon, Weapon, 0.f });
+				// task-604: a targeted card only for a stat that changes that weapon (orbit drones: no reload, no pierce).
+				if (Weapon->UsesUpgradeStat(Stat))
+				{
+					StatChoices.Add({ Stat, ERRUpgradeTarget::Weapon, Weapon, 0.f });
+				}
 			}
 		}
 		else if (bHasPlayer)

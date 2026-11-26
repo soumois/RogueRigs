@@ -45,6 +45,7 @@
 #include "Weapons/RRGrenadeLauncher.h"
 #include "Weapons/RRGrenadeWeapon.h"
 #include "Weapons/RRHomingSmg.h"
+#include "Weapons/RROrbitDrones.h"
 #include "Weapons/RRShotgun.h"
 #include "Weapons/RRTurretLauncher.h"
 #include "Weapons/RRWeapon.h"
@@ -77,6 +78,8 @@ ARRMiner::ARRMiner(const FObjectInitializer& ObjectInitializer)
 		NSLOCTEXT("RRMiner", "Catalogue_FlameTurret", "Places a turret that turns its flame on the nearest robot.") });
 	WeaponCatalogue.Add({ ARRGrenadeLauncher::StaticClass(),
 		NSLOCTEXT("RRMiner", "Catalogue_GrenadeLauncher", "Lobs grenades on its own toward your aim; each one blasts the robots where it lands.") });
+	WeaponCatalogue.Add({ ARROrbitDrones::StaticClass(),
+		NSLOCTEXT("RRMiner", "Catalogue_OrbitDrones", "Three drones circle you and strike every robot they touch.") });
 
 	PrimaryActorTick.bCanEverTick = true;
 

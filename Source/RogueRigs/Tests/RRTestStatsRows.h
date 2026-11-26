@@ -58,6 +58,9 @@ namespace RRTestStats
 	/** Row name of the grenade launcher in WeaponStats.csv. */
 	constexpr const TCHAR* GrenadeLauncherRow = TEXT("GrenadeLauncher");
 
+	/** Row name of the orbit drones in WeaponStats.csv. */
+	constexpr const TCHAR* OrbitDronesRow = TEXT("OrbitDrones");
+
 	/** Row name of the chaser in EnemyStats.csv. */
 	constexpr const TCHAR* ChaserRow = TEXT("Chaser");
 

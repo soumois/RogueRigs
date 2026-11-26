@@ -20,6 +20,7 @@
 #include "Weapons/RRGrenadeLauncher.h"
 #include "Weapons/RRFlameTurretLauncher.h"
 #include "Weapons/RRHomingSmg.h"
+#include "Weapons/RROrbitDrones.h"
 #include "Weapons/RRShotgun.h"
 #include "Weapons/RRArcTurretLauncher.h"
 #include "Weapons/RRGrenadeWeapon.h"
@@ -148,12 +149,12 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRRWeaponCardsDefaultsTest, "RogueRigs.Upgrades
 
 bool FRRWeaponCardsDefaultsTest::RunTest(const FString& Parameters)
 {
-	// Native miner: no starting weapon (the rifle comes from the BP_Miner StartingWeapons), catalogue shotgun + turret launcher + arc turret + grenade + carbine + homing SMG + flamethrower + flame turret + grenade launcher, limit 4.
+	// Native miner: no starting weapon (the rifle comes from the BP_Miner StartingWeapons), catalogue shotgun + turret launcher + arc turret + grenade + carbine + homing SMG + flamethrower + flame turret + grenade launcher + orbit drones, limit 4.
 	ARRMiner* NativeMiner = GetMutableDefault<ARRMiner>();
 	TestEqual(TEXT("native StartingWeapons empty"), FMinerAccess::StartingWeaponsOf(NativeMiner).Num(), 0);
 	TestEqual(TEXT("MaxWeapons 4"), NativeMiner->GetMaxWeapons(), 4);
 	const TArray<FRRWeaponCatalogueEntry>& Catalogue = NativeMiner->GetWeaponCatalogue();
-	if (!TestEqual(TEXT("native catalogue holds 9 weapons"), Catalogue.Num(), 9))
+	if (!TestEqual(TEXT("native catalogue holds 10 weapons"), Catalogue.Num(), 10))
 	{
 		return false;
 	}
@@ -180,6 +181,9 @@ bool FRRWeaponCardsDefaultsTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("catalogue 8 is the native grenade launcher"), Catalogue[8].WeaponClass.Get() == ARRGrenadeLauncher::StaticClass());
 	TestFalse(TEXT("grenade launcher description set"), Catalogue[8].Description.IsEmpty());
 	TestFalse(TEXT("the grenade launcher is an auto weapon, not a click weapon"), ARRWeapon::IsClickWeaponClass(ARRGrenadeLauncher::StaticClass()));
+	TestTrue(TEXT("catalogue 9 is the native orbit drones"), Catalogue[9].WeaponClass.Get() == ARROrbitDrones::StaticClass());
+	TestFalse(TEXT("orbit drones description set"), Catalogue[9].Description.IsEmpty());
+	TestFalse(TEXT("the orbit drones are passive, not a click weapon"), ARRWeapon::IsClickWeaponClass(ARROrbitDrones::StaticClass()));
 
 	const URRUpgradeComponent* NativeUpgrades = NativeMiner->GetUpgrades();
 	if (!TestNotNull(TEXT("native miner upgrade component"), NativeUpgrades))

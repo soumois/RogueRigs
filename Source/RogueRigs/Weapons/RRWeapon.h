@@ -22,6 +22,7 @@ class USceneComponent;
 struct FRRWeaponStatsRow;
 struct FOnAttributeChangeData;
 namespace RRAimAssist { struct FAssistTarget; }
+enum class ERRUpgradeStat : uint8;
 
 /**
  * Where and how one shot of a weapon is spawned (ARRWeapon::GetShotPlacement, task-412). Origin: the projectile location (its shot
@@ -197,6 +198,12 @@ public:
 
 	/** IsClickWeapon for a class before any instance exists (new-weapon card filter); false when WeaponClass is unset. */
 	static bool IsClickWeaponClass(TSubclassOf<ARRWeapon> WeaponClass);
+
+	/**
+	 * True when a targeted upgrade card of Stat changes this weapon (task-604, URRUpgradeComponent offers targeted weapon cards only for
+	 * these stats). Default: every weapon stat; a weapon without some stat (orbit drones: no reload, no pierce) overrides it.
+	 */
+	virtual bool UsesUpgradeStat(ERRUpgradeStat Stat) const { return true; }
 
 	/** Light aim assist: largest yaw turn in degrees toward a near robot (CSV constant AimAssistDeg; 0 = no assist). */
 	UFUNCTION(BlueprintPure, Category = "Weapon|Stats")
