@@ -3,6 +3,7 @@
 #include "Weapons/RRFlamethrower.h"
 
 #include "Engine/World.h"
+#include "Materials/MaterialInterface.h"
 #include "Grid/RRArenaGrid.h"
 #include "Player/RRMiner.h"
 #include "Weapons/RRAutoFireComponent.h"
@@ -70,6 +71,15 @@ void ARRFlamethrower::FireOnce()
 	const FGameplayEffectSpecHandle Spec = MakeShotDamageSpec(TEXT("the flame"));
 	++FlameTickCount;
 	FlameHitCount += RRFlameCone::ApplyTick(RRFlameCone::FindTargets(GetWorld(), Cone, GetGrid()), Spec, Cone.Origin);
+}
+
+void ARRFlamethrower::BeginPlay()
+{
+	Super::BeginPlay();
+	if (FlameLook && FlameMaterial)
+	{
+		FlameLook->SetMaterial(0, FlameMaterial);
+	}
 }
 
 void ARRFlamethrower::Tick(float DeltaSeconds)

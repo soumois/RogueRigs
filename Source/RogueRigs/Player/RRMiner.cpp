@@ -70,7 +70,7 @@ ARRMiner::ARRMiner(const FObjectInitializer& ObjectInitializer)
 	WeaponCatalogue.Add({ ARRHomingSmg::StaticClass(),
 		NSLOCTEXT("RRMiner", "Catalogue_HomingSmg", "Locks onto the five nearest robots, then empties its magazine in one homing salvo.") });
 	WeaponCatalogue.Add({ ARRFlamethrower::StaticClass(),
-		NSLOCTEXT("RRMiner", "Catalogue_Flamethrower", "Sprays a short cone of flame that burns every robot in front of you.") });
+		NSLOCTEXT("RRMiner", "Catalogue_Flamethrower", "Sprays a short cone of flame that scorches every robot in front of you.") });
 
 	PrimaryActorTick.bCanEverTick = true;
 
