@@ -3,7 +3,7 @@ id: task-601-04-icon-in-game
 description: "Bp: Import the flamethrower icon and map it wherever weapon icons are mapped (HUD slot and cards)."
 parent: task-601-flamethrower
 kind: task
-status: todo
+status: in-progress
 ---
 # Flamethrower: short continuous cone toward the aim: bp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-26T13:03:13Z
 - waiting_for: none
 - result: open
 
