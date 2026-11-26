@@ -3,7 +3,7 @@ id: task-604-orbit-drones
 description: "Global task: New passive weapon: 3 drones orbit the miner and damage the robots they touch."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Orbit drones: 3 drones circling the miner and damaging robots
 
@@ -28,7 +28,7 @@ Relay: famille gros morceau; owner away, questions answered by defaults.
 - confirmed_by_owner: yes (2026-11-26, "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là.")
 - milestone: M2
 - next_step: task-604-01-behaviour
-- started: open
+- started: 2026-11-26T13:50:04Z
 - waiting_for: none
 - result: open
 
