@@ -36,6 +36,8 @@
 #include "Weapons/RRFlameLookComponent.h"
 #include "Weapons/RRFlameTurret.h"
 #include "Weapons/RRFlameTurretLauncher.h"
+#include "Weapons/RRGrenadeLauncher.h"
+#include "Projectiles/RRGrenadeShell.h"
 #include "Weapons/RRHomingSmg.h"
 #include "Weapons/RRLockMarker.h"
 #include "Weapons/RRShotgun.h"
@@ -216,8 +218,9 @@ bool FRRIntegrationStartLoadoutRifleOnlyTest::RunTest(const FString& Parameters)
 	UClass* HomingSmgClass = LoadTestClass<ARRHomingSmg>(*this, TEXT("/Game/RogueRigs/Blueprints/Weapons/BP_HomingSmg.BP_HomingSmg_C"));
 	UClass* FlamethrowerClass = LoadTestClass<ARRFlamethrower>(*this, TEXT("/Game/RogueRigs/Blueprints/Weapons/BP_Flamethrower.BP_Flamethrower_C"));
 	UClass* FlameTurretClass = LoadTestClass<ARRFlameTurretLauncher>(*this, TEXT("/Game/RogueRigs/Blueprints/Weapons/BP_FlameTurretLauncher.BP_FlameTurretLauncher_C"));
+	UClass* GrenadeLauncherClass = LoadTestClass<ARRGrenadeLauncher>(*this, TEXT("/Game/RogueRigs/Blueprints/Weapons/BP_GrenadeLauncher.BP_GrenadeLauncher_C"));
 	if (!Miner || !RifleClass || !ShotgunClass || !LauncherClass || !ArcClass || !GrenadeClass || !CarbineClass || !HomingSmgClass || !FlamethrowerClass
-		|| !FlameTurretClass)
+		|| !FlameTurretClass || !GrenadeLauncherClass)
 	{
 		return false;
 	}
@@ -232,9 +235,13 @@ bool FRRIntegrationStartLoadoutRifleOnlyTest::RunTest(const FString& Parameters)
 	// task-601: BP_Flamethrower gives its flame puffs their own material.
 	const ARRFlamethrower* FlamethrowerCdo = FlamethrowerClass->GetDefaultObject<ARRFlamethrower>();
 	TestTrue(TEXT("BP_Flamethrower sets a flame material"), FlamethrowerCdo->GetFlameMaterial() != nullptr);
+	// task-603: BP_GrenadeLauncher throws its own tinted grenade Blueprint, a child of ARRGrenadeShell.
+	const UClass* LauncherShell = GrenadeLauncherClass->GetDefaultObject<ARRGrenadeLauncher>()->GetGrenadeClass().Get();
+	TestTrue(TEXT("BP_GrenadeLauncher throws a grenade Blueprint"), LauncherShell && LauncherShell->IsChildOf(ARRGrenadeShell::StaticClass())
+		&& LauncherShell != ARRGrenadeShell::StaticClass());
 	StopMinerWeapons(Miner);
 
-	// The Blueprint loadout as saved: the burst rifle alone, nothing guaranteed, nine catalogue weapons, four slots.
+	// The Blueprint loadout as saved: the burst rifle alone, nothing guaranteed, ten catalogue weapons, four slots.
 	if (TestEqual(TEXT("BP_Miner starts with one weapon"), Miner->GetWeapons().Num(), 1))
 	{
 		TestTrue(TEXT("the starting weapon is BP_BurstRifle"), Miner->GetWeapons()[0] && Miner->GetWeapons()[0]->GetClass() == RifleClass);
@@ -249,7 +256,7 @@ bool FRRIntegrationStartLoadoutRifleOnlyTest::RunTest(const FString& Parameters)
 		CatalogueClasses.Add(Entry.WeaponClass.Get());
 		TestFalse(FString::Printf(TEXT("catalogue entry %s has a description"), *GetNameSafe(Entry.WeaponClass.Get())), Entry.Description.IsEmpty());
 	}
-	TestEqual(TEXT("catalogue holds nine weapons"), CatalogueClasses.Num(), 9);
+	TestEqual(TEXT("catalogue holds ten weapons"), CatalogueClasses.Num(), 10);
 	TestTrue(TEXT("catalogue lists BP_BurstRifle"), CatalogueClasses.Contains(RifleClass));
 	TestTrue(TEXT("catalogue lists BP_Shotgun"), CatalogueClasses.Contains(ShotgunClass));
 	TestTrue(TEXT("catalogue lists BP_TurretLauncher"), CatalogueClasses.Contains(LauncherClass));
@@ -259,14 +266,15 @@ bool FRRIntegrationStartLoadoutRifleOnlyTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("catalogue lists BP_HomingSmg"), CatalogueClasses.Contains(HomingSmgClass));
 	TestTrue(TEXT("catalogue lists BP_Flamethrower"), CatalogueClasses.Contains(FlamethrowerClass));
 	TestTrue(TEXT("catalogue lists BP_FlameTurretLauncher"), CatalogueClasses.Contains(FlameTurretClass));
+	TestTrue(TEXT("catalogue lists BP_GrenadeLauncher"), CatalogueClasses.Contains(GrenadeLauncherClass));
 
-	// Acquirable now: the shotgun, the launcher, the arc turret, the grenade, the carbine, the homing SMG, the flamethrower and the flame turret (the rifle is owned).
+	// Acquirable now: the shotgun, the launcher, the arc turret, the grenade, the carbine, the homing SMG, the flamethrower, the flame turret and the grenade launcher (the rifle is owned).
 	TArray<UClass*> Acquirable;
 	for (const FRRWeaponCatalogueEntry& Entry : Miner->GetAcquirableWeapons())
 	{
 		Acquirable.Add(Entry.WeaponClass.Get());
 	}
-	TestEqual(TEXT("eight acquirable weapons"), Acquirable.Num(), 8);
+	TestEqual(TEXT("nine acquirable weapons"), Acquirable.Num(), 9);
 	TestTrue(TEXT("BP_Shotgun acquirable"), Acquirable.Contains(ShotgunClass));
 	TestTrue(TEXT("BP_TurretLauncher acquirable"), Acquirable.Contains(LauncherClass));
 	TestTrue(TEXT("BP_ArcTurretLauncher acquirable"), Acquirable.Contains(ArcClass));
@@ -275,6 +283,7 @@ bool FRRIntegrationStartLoadoutRifleOnlyTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("BP_HomingSmg acquirable"), Acquirable.Contains(HomingSmgClass));
 	TestTrue(TEXT("BP_Flamethrower acquirable"), Acquirable.Contains(FlamethrowerClass));
 	TestTrue(TEXT("BP_FlameTurretLauncher acquirable"), Acquirable.Contains(FlameTurretClass));
+	TestTrue(TEXT("BP_GrenadeLauncher acquirable"), Acquirable.Contains(GrenadeLauncherClass));
 
 	// task-602: BP_FlameTurretLauncher places BP_FlameTurret (placeholder body, nozzle on the turning head, flame material).
 	ARRFlameTurretLauncher* FlameLauncher = Cast<ARRFlameTurretLauncher>(Miner->AddWeapon(FlameTurretClass));
