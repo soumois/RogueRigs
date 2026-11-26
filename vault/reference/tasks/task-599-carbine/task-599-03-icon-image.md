@@ -3,7 +3,7 @@ id: task-599-03-icon-image
 description: "Art: 2D icon of the carbine: candidates with GPT Image 2 from the art rules, the executor picks the best with style-guide (no owner pick, owner away), kept file in Art/Source/ and listed in a vault node."
 parent: task-599-carbine
 kind: task
-status: todo
+status: in-progress
 ---
 # Carbine: slow, 5 rounds, heavy damage, pierce 10: art
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-26T08:53:03Z
 - waiting_for: none
 - result: open
 
