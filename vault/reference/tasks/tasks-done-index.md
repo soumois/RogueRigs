@@ -605,3 +605,4 @@ Archive: it exceeds the index size limits of [[_authoring]] on purpose (owner, 2
 - [[task-595-oui-logo-menu-logo]] — Réglage (no planner): Oui, logo au menu (le logo T_Meta_Logo remplace le titre texte ROGUE RIGS du menu principal, ... Status done.
 - [[task-596-click-weapons-groundwork]] — Shared groundwork for the new weapons: at most two click weapons bound to left and right click, card filter, Radius weapon stat. Status done.
 - [[task-597-arc-turret]] — New click weapon: places a turret that damages every robot around it, electric look, normal damage. Status done.
+- [[task-599-carbine]] — New auto weapon: slow heavy carbine, 5-round magazine, pierces 10 robots. Status done.

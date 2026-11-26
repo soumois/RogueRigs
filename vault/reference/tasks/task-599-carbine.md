@@ -1,9 +1,9 @@
 ---
 id: task-599-carbine
 description: "Global task: New auto weapon: slow heavy carbine, 5-round magazine, pierces 10 robots."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Carbine: slow, 5 rounds, heavy damage, pierce 10
 
@@ -27,14 +27,14 @@ Relay: famille gros morceau; owner away, questions answered by defaults.
 - family: gros
 - confirmed_by_owner: yes (2026-11-26, "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là.")
 - milestone: M2
-- next_step: task-599-06-doc
+- next_step: none
 - started: 2026-11-26T08:44:33Z
 - waiting_for: none
-- executor_tokens: input 224, cache write 238218, cache read 19378321, output 70175
-- executor_usage: runs 1, turns 110, context start 18k peak 251k, resumes 0, 25 min, units 2.59 M, USD 6.47
+- executor_tokens: input 240, cache write 264539, cache read 21482854, output 77681
+- executor_usage: runs 1, turns 118, context start 18k peak 278k, resumes 0, 26 min, units 2.87 M, USD 7.17
 - planning_tokens: input 3, cache write 10512, cache read 63613, output 3346
 - planning_usage: a17c4af5 "Plan weapons system" 1/9 (tasks 596, 597, 598, 599, 600, 601, 602, 603, 604), units 0.04 M, USD 0.13
-- result: open
+- result: Done. New gdd node carbine (provisional, owner 2026-11-26, values cited from WeaponStats.csv row Carbine) linked from weapons-index Children; new bp-carbine (BP_Carbine, BP_CarbineBullet, MI_CarbineShot, MI_CarbineShotTrail) under blueprints-player-index; updated sys-weapons (ARRCarbine, row Carbine, loadout), sys-projectiles (ARRCarbineBullet), sys-upgrades (icon mapping), bp-miner (catalogue), bp-projectile (relation), wbp-weapons (GetWeaponIcon Carbine), text-content-events (wpn_carbine), placeholder-weapon-icons (relation). Lint clean (one pre-existing weapons-index prose warning). Over the standard budget, cause in 04.
 
 ## Questions
 Decided 2026-11-26 (owner "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là."): every default below is accepted; values provisional, owner 2026-11-26.
@@ -49,7 +49,7 @@ Decided 2026-11-26 (owner "Je te laisse utiliser chatgpt pour les images, par su
 6. task-599-06-doc (vault/reference/tasks/task-599-carbine/task-599-06-doc.md) — doc: Gdd node of the carbine under weapons-index with the decided values, and the sys/bp nodes changed.
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-599-01-behaviour]] — step 1, cpp.
 - [[task-599-02-placeholder-blueprint]] — step 2, bp.
 - [[task-599-03-icon-image]] — step 3, art.
