@@ -1,9 +1,9 @@
 ---
 id: task-602-flame-turret
 description: "Global task: New click weapon: places a turret that flames the nearest robot, reusing the flamethrower cone."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Flame turret: placed turret with a flamethrower
 
@@ -27,14 +27,14 @@ Relay: famille gros morceau; owner away, questions answered by defaults.
 - family: gros
 - confirmed_by_owner: yes (2026-11-26, "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là.")
 - milestone: M2
-- next_step: task-602-06-doc
+- next_step: none
 - started: 2026-11-26T13:09:41Z
 - waiting_for: none
-- executor_tokens: input 150, cache write 203177, cache read 10955915, output 51084
-- executor_usage: runs 1, turns 73, context start 18k peak 216k, resumes 0, 17 min, units 1.61 M, USD 4.23
+- executor_tokens: input 166, cache write 222092, cache read 12748439, output 59373
+- executor_usage: runs 1, turns 81, context start 18k peak 235k, resumes 0, 19 min, units 1.85 M, USD 4.85
 - planning_tokens: input 3, cache write 10512, cache read 63613, output 3346
 - planning_usage: a17c4af5 "Plan weapons system" 1/9 (tasks 596, 597, 598, 599, 600, 601, 602, 603, 604), units 0.04 M, USD 0.13
-- result: open
+- result: Done. Created flame-turret (gdd, provisional owner 2026-11-26, linked from weapons-index Children) and bp-flame-turret (blueprints-player-index). Updated sys-turret (flame turret classes, FlameTurret row, tests), sys-weapons, sys-upgrades (icon mapping), bp-miner (catalogue), wbp-weapons (GetWeaponIcon branch), text-content-events (wpn_flame_turret). Lint clean (warnings pre-existing). Sound left open in the gdd.
 
 ## Questions
 Decided 2026-11-26 (owner "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là."): every default below is accepted; values provisional, owner 2026-11-26.
@@ -49,7 +49,7 @@ Decided 2026-11-26 (owner "Je te laisse utiliser chatgpt pour les images, par su
 6. task-602-06-doc (vault/reference/tasks/task-602-flame-turret/task-602-06-doc.md) — doc: Gdd node of the flame turret under weapons-index with the decided values, and the sys/bp nodes changed.
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-602-01-behaviour]] — step 1, cpp.
 - [[task-602-02-placeholder-blueprint]] — step 2, bp.
 - [[task-602-03-icon-image]] — step 3, art.
