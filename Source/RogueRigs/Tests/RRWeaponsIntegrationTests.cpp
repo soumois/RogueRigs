@@ -29,6 +29,8 @@
 #include "UObject/UnrealType.h"
 #include "Upgrades/RRUpgradeComponent.h"
 #include "Weapons/RRAutoFireComponent.h"
+#include "Weapons/RRCarbine.h"
+#include "Projectiles/RRCarbineBullet.h"
 #include "Weapons/RRShotgun.h"
 #include "Weapons/RRTurret.h"
 #include "Weapons/RRTurretLauncher.h"
@@ -203,13 +205,18 @@ bool FRRIntegrationStartLoadoutRifleOnlyTest::RunTest(const FString& Parameters)
 	UClass* LauncherClass = LoadTestClass<ARRTurretLauncher>(*this, TurretLauncherClassPath);
 	UClass* ArcClass = LoadTestClass<ARRTurretLauncher>(*this, TEXT("/Game/RogueRigs/Blueprints/Weapons/BP_ArcTurretLauncher.BP_ArcTurretLauncher_C"));
 	UClass* GrenadeClass = LoadTestClass<ARRWeapon>(*this, TEXT("/Game/RogueRigs/Blueprints/Weapons/BP_Grenade.BP_Grenade_C"));
-	if (!Miner || !RifleClass || !ShotgunClass || !LauncherClass || !ArcClass || !GrenadeClass)
+	UClass* CarbineClass = LoadTestClass<ARRCarbine>(*this, TEXT("/Game/RogueRigs/Blueprints/Weapons/BP_Carbine.BP_Carbine_C"));
+	if (!Miner || !RifleClass || !ShotgunClass || !LauncherClass || !ArcClass || !GrenadeClass || !CarbineClass)
 	{
 		return false;
 	}
+	// task-599: BP_Carbine fires its own bullet Blueprint (tracer look), a child of ARRCarbineBullet.
+	const UClass* CarbineBullet = CarbineClass->GetDefaultObject<ARRCarbine>()->GetProjectileClass().Get();
+	TestTrue(TEXT("BP_Carbine fires a carbine bullet Blueprint"), CarbineBullet && CarbineBullet->IsChildOf(ARRCarbineBullet::StaticClass())
+		&& CarbineBullet != ARRCarbineBullet::StaticClass());
 	StopMinerWeapons(Miner);
 
-	// The Blueprint loadout as saved: the burst rifle alone, nothing guaranteed, five catalogue weapons, four slots.
+	// The Blueprint loadout as saved: the burst rifle alone, nothing guaranteed, six catalogue weapons, four slots.
 	if (TestEqual(TEXT("BP_Miner starts with one weapon"), Miner->GetWeapons().Num(), 1))
 	{
 		TestTrue(TEXT("the starting weapon is BP_BurstRifle"), Miner->GetWeapons()[0] && Miner->GetWeapons()[0]->GetClass() == RifleClass);
@@ -224,24 +231,26 @@ bool FRRIntegrationStartLoadoutRifleOnlyTest::RunTest(const FString& Parameters)
 		CatalogueClasses.Add(Entry.WeaponClass.Get());
 		TestFalse(FString::Printf(TEXT("catalogue entry %s has a description"), *GetNameSafe(Entry.WeaponClass.Get())), Entry.Description.IsEmpty());
 	}
-	TestEqual(TEXT("catalogue holds five weapons"), CatalogueClasses.Num(), 5);
+	TestEqual(TEXT("catalogue holds six weapons"), CatalogueClasses.Num(), 6);
 	TestTrue(TEXT("catalogue lists BP_BurstRifle"), CatalogueClasses.Contains(RifleClass));
 	TestTrue(TEXT("catalogue lists BP_Shotgun"), CatalogueClasses.Contains(ShotgunClass));
 	TestTrue(TEXT("catalogue lists BP_TurretLauncher"), CatalogueClasses.Contains(LauncherClass));
 	TestTrue(TEXT("catalogue lists BP_ArcTurretLauncher"), CatalogueClasses.Contains(ArcClass));
 	TestTrue(TEXT("catalogue lists BP_Grenade"), CatalogueClasses.Contains(GrenadeClass));
+	TestTrue(TEXT("catalogue lists BP_Carbine"), CatalogueClasses.Contains(CarbineClass));
 
-	// Acquirable now: the shotgun, the launcher, the arc turret and the grenade (the rifle is owned).
+	// Acquirable now: the shotgun, the launcher, the arc turret, the grenade and the carbine (the rifle is owned).
 	TArray<UClass*> Acquirable;
 	for (const FRRWeaponCatalogueEntry& Entry : Miner->GetAcquirableWeapons())
 	{
 		Acquirable.Add(Entry.WeaponClass.Get());
 	}
-	TestEqual(TEXT("four acquirable weapons"), Acquirable.Num(), 4);
+	TestEqual(TEXT("five acquirable weapons"), Acquirable.Num(), 5);
 	TestTrue(TEXT("BP_Shotgun acquirable"), Acquirable.Contains(ShotgunClass));
 	TestTrue(TEXT("BP_TurretLauncher acquirable"), Acquirable.Contains(LauncherClass));
 	TestTrue(TEXT("BP_ArcTurretLauncher acquirable"), Acquirable.Contains(ArcClass));
 	TestTrue(TEXT("BP_Grenade acquirable"), Acquirable.Contains(GrenadeClass));
+	TestTrue(TEXT("BP_Carbine acquirable"), Acquirable.Contains(CarbineClass));
 	return true;
 }
 
