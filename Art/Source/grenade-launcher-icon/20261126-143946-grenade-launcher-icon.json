@@ -1,0 +1,54 @@
+{
+  "run_id": "20261126-143946-grenade-launcher-icon",
+  "asset": "grenade-launcher-icon",
+  "model": "gpt-image-2-image-to-image",
+  "aspect_ratio": "16:9",
+  "resolution": "1K",
+  "variants": 4,
+  "prompt_file": "Art/Source/grenade-launcher-icon/prompts/01-grenade-launcher.txt",
+  "prompt": "Image 1 is a style reference only: the existing burst rifle icon of the same game. Draw a new icon in exactly the same style, palette, lighting, facet size and magenta background, but a different object.\nIcon of a handheld grenade launcher for a space miner, seen in strict side view, pointing right: a short very wide round barrel with a thick open muzzle ring, a chunky revolving drum cylinder with large round chambers behind the barrel, a pistol grip and a short boxy stock, and one round white grenade with a teal band resting on top of the drum as a clip. It looks shorter and much fatter in the barrel than the burst rifle of Image 1. White body with teal plates and rust chips, like Image 1. Flat-shaded low-poly game UI icon, visible facets, chunky blocky volumes with large flat facets, flat colour per material, no textures, no gradients. A single object, centred with a wide empty margin on all sides, filling about 80 percent of the frame width. Patched, mismatched white and teal plates with a few rust chips, repaired, bolted and improvised, rigid mechanical parts only, bold readable silhouette that reads at 64 pixels. Strong directional light with lifted shadows so everything stays readable. The background is one perfectly flat plain magenta colour (#FF00FF) with nothing else on it: no shadow, no floor, no glow on the background, no gradient, and no magenta or pink anywhere on the object. No text, no letters, no numbers, no UI frame, no hands, no characters, no smoke, no explosion.",
+  "refs": [
+    "Art/Source/weapon-icons/20261012-170141-weapon-icons-2.png"
+  ],
+  "tasks": [
+    {
+      "task_id": "5cd2c923fafb8b8e6e2eb8d1d4140afa",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_000000006e3c81fda595c51c658c082f.png"
+      ]
+    },
+    {
+      "task_id": "01c05b92ff77126691a7ccbe45961e85",
+      "state": "fail",
+      "credits": null,
+      "error": "Sorry, but the image we created may violate OpenAI's content policies.",
+      "result_urls": []
+    },
+    {
+      "task_id": "79a36f2d5e838cc30cafcdcdc84b3527",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000c1f08212909022850818fd13.png"
+      ]
+    },
+    {
+      "task_id": "cd2a529e7e36d49bafec5123b5c4f7df",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_000000002cbc81fdad3c4597e995d360.png"
+      ]
+    }
+  ],
+  "files": [
+    "Art/Source/grenade-launcher-icon/20261126-143946-grenade-launcher-icon-1.png",
+    "Art/Source/grenade-launcher-icon/20261126-143946-grenade-launcher-icon-2.png",
+    "Art/Source/grenade-launcher-icon/20261126-143946-grenade-launcher-icon-3.png"
+  ]
+}

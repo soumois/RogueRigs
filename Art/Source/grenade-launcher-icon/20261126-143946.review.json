@@ -1,0 +1,31 @@
+{
+  "run_id": "20261126-143946",
+  "items": [
+    {
+      "file": "Art/Source/grenade-launcher-icon/20261126-143946-grenade-launcher-icon-1.png",
+      "label": "c1",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "Chunky faceted side-view launcher in patched white and teal with rust chips and gunmetal bolts like the burst rifle, flamethrower and carbine icons (A1, A2, A6, A7 respected, no enemy colour, no text); the grey revolver drum, the wide teal tube with a big open muzzle and the striped grenade on top read as a grenade launcher at 64 px, though the long thin stock and tube make it the least compact of the three.",
+      "correction": null
+    },
+    {
+      "file": "Art/Source/grenade-launcher-icon/20261126-143946-grenade-launcher-icon-2.png",
+      "label": "c2",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "Same white, teal and rust Rigs look with large flat facets as the kept icons (A1, A2, A6, A7 respected, no text); the biggest and clearest revolver drum, the thickest flared muzzle and the striped grenade on top give the strongest grenade-launcher silhouette at 64 px; watch only the warm lit bevel on the muzzle rim, a lighting detail, not the orange 'explodes' colour of readability-rules.",
+      "correction": null
+    },
+    {
+      "file": "Art/Source/grenade-launcher-icon/20261126-143946-grenade-launcher-icon-3.png",
+      "label": "c3",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "Consistent Rigs look with the kept icons (A1, A2, A6, A7 respected, no text) and the grenade with its lever on top is the most explicit grenade cue, but the drum is a perforated sleeve rather than a revolving cylinder, so at 64 px the body reads more like a cooled shroud and the launcher reads slightly weaker than c1 and c2.",
+      "correction": null
+    }
+  ],
+  "best": "c2",
+  "notes": "No entity node was named in the brief, so no candidate was checked for design details against an entity node; the prompt file was not read (critic reads the output only)."
+}
