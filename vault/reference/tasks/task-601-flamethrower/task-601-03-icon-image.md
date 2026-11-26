@@ -22,7 +22,7 @@ status: done
 - milestone: M2
 - started: 2026-11-26T13:00:13Z
 - waiting_for: none
-- result: Flamethrower icon: GPT Image 2 image-to-image (burst rifle icon as style ref), 4 requested, 2 refused by the provider content policy (no reworded retry), 2 delivered; style-guide pass c1 and c2, pick c1 (review Art/Source/flamethrower-icon/20261126-140034.review.json; orange pilot flame noted as an allowed detail). Kept Art/Source/flamethrower-icon/ (prompt, run log, c1), keyed Art/UI/Icons/T_Icon_flamethrower.png 256x106 no pink spill, listed in placeholder-weapon-icons; c2 in Saved/Scratch only. Slot-size read checked in game at 04/05.
+- result: Flamethrower icon: GPT Image 2 image-to-image (burst rifle icon as style ref), 4 requested, 2 refused by the provider content policy (no reworded retry), 2 delivered; style-guide pass c1 and c2, pick c1 (review Art/Source/flamethrower-icon/20261126-140034.review.json; orange pilot flame noted as an allowed detail). Kept Art/Source/flamethrower-icon/ (prompt, run log, c1), keyed Art/UI/Icons/T_Icon_flamethrower.png 256x106 no pink spill, listed in placeholder-weapon-icons; c2 in Saved/Scratch only. Slot-size read checked in game at 04/05. ALERT causes: the resume is the style-guide critic hand-back message, not an owner turn; the executor run passed the standard budget (1.52 M units at 61 turns) because the global holds C++ with a reusable cone helper and look component, 5 new tests, a material built headless, one flame colour correction and two -game captures.
 
 ## Relations
 - [[task-601-flamethrower]] — parent global task.
