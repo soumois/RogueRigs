@@ -3,7 +3,7 @@ id: task-603-03-icon-image
 description: "Art: 2D icon of the grenade launcher: candidates with GPT Image 2 from the art rules, the executor picks the best with style-guide (no owner pick, owner away), kept file in Art/Source/ and listed in a vault node."
 parent: task-603-grenade-launcher
 kind: task
-status: todo
+status: in-progress
 ---
 # Grenade launcher: automatic, a bit weaker than the grenade: art
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-26T13:39:28Z
 - waiting_for: none
 - result: open
 
