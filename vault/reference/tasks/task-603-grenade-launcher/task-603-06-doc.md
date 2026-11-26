@@ -3,7 +3,7 @@ id: task-603-06-doc
 description: "Doc: Gdd node of the grenade launcher under weapons-index with the decided values, and the sys/bp nodes changed."
 parent: task-603-grenade-launcher
 kind: task
-status: todo
+status: in-progress
 ---
 # Grenade launcher: automatic, a bit weaker than the grenade: doc
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-26T13:47:28Z
 - waiting_for: none
 - result: open
 
