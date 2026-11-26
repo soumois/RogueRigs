@@ -3,7 +3,7 @@ id: task-597-02-placeholder-blueprint
 description: "Bp: Weapon and turret Blueprints with the simple-shape placeholder body and the electric pulse look."
 parent: task-597-arc-turret
 kind: task
-status: todo
+status: in-progress
 ---
 # Arc turret: placed turret dealing area damage, electric look: bp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-26T08:01:40Z
 - waiting_for: none
 - result: open
 
