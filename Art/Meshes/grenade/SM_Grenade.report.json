@@ -1,0 +1,28 @@
+{
+  "tris": 3096,
+  "dimensions_cm": [
+    30.032,
+    20.88,
+    32.0
+  ],
+  "materials": [
+    "M_Grenade"
+  ],
+  "uv_layers": [
+    "UVMap"
+  ],
+  "warnings": [],
+  "tris_in": 3096,
+  "dimensions_in": [
+    0.894,
+    0.622,
+    0.953
+  ],
+  "size_cm": 32.0,
+  "max_tris": 4000,
+  "pivot": "bounds centre",
+  "texture_px": [
+    2048,
+    2048
+  ]
+}
