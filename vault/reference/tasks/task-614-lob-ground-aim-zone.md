@@ -25,7 +25,7 @@ Homing SMG ne doit pas tirer sur un robot si on sait qu'un autre verrouillage va
 - executor_usage: runs 1, turns 61, context start 18k peak 204k, resumes 1, 12 min, units 1.38 M, USD 3.76
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: Done. New sys-ground-aim-zone and bp-ground-aim-zone-material (indexed); sys-weapons gets the opt-in flag and GetGroundAimLanding; sys-aim-indicator links the zone; aim-indicator Ground aim zone gets the shipped notes (strip 40 uu off the miner, emissive at a third, circle may spill past an edge); color-code gets the Ground aim zone row; lint clean (one older description warning on aim-indicator).
+- result: Ground aim zone shipped: URRGroundAimZoneComponent on the miner, opt-in on the grenade and grenade launcher, strip stopped by the throw stop rule (not robots), brighter to the longest Range, one ring per weapon at its ComputeThrow landing; M_GroundAimZone placeholder; A1-A6 checked (test RogueRigs.Weapons.GroundAimZone, captures Zone614b/c, sheet Saved/Captures/task614-sheet/sheet.png); docs sys-ground-aim-zone, bp-ground-aim-zone-material.
 
 ## Questions
 Decided 2026-11-27 (owner "Tout par défaut"): every default below is accepted; values provisional, owner 2026-11-27.
