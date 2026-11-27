@@ -11,4 +11,4 @@ A global task moves to [[tasks-done-index]] when it is done or cancelled (`vault
 ## Relations
 - [[tasks-index]] — parent index.
 - [[task-579-rare-ore-dig-objective]] — Fourth secondary objective, something dug and picked up: rare ore veins the drone digs, shards the miner picks up, counted on the HUD; proposals and owner Meshy meshes. Status wait-answers.
-- [[task-616-lob-ground-aim-marker]] — replace the task-614 ground aim zone (strip and Radius circles) by one small teal floor circle at the mouse cursor distance on the aim line. Status todo.
+- [[task-616-lob-ground-aim-marker]] — replace the task-614 ground aim zone (strip and Radius circles) by one small teal floor circle at the mouse cursor distance on the aim line. Status in-progress.

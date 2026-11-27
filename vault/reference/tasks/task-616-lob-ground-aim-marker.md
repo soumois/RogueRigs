@@ -3,7 +3,7 @@ id: task-616-lob-ground-aim-marker
 description: "Global task: replace the task-614 strip and landing circles by one small teal floor circle at the cursor distance on the aim line."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Ground aim marker: one small circle at the cursor distance on the aim line, replacing the strip and landing circles
 
@@ -16,7 +16,7 @@ status: todo
 - confirmed_by_owner: yes (2026-11-27, "Q3 Pour la manette, il faut simuler la position relative d'un cursor autour du joueur  Ok pour le reste / Q7 (curseur virtuel manette, ex-Q3b): Oui, comme proposé")
 - milestone: M2
 - next_step: task-616-01-marker-logic
-- started: open
+- started: 2026-11-27T18:22:59Z
 - waiting_for: none
 - result: open
 

@@ -3,7 +3,7 @@ id: task-616-01-marker-logic
 description: "Cpp: Single marker replaces the strip and per-weapon circles: cursor distance on the aim line, throw stop rule, range flag, gamepad placement"
 parent: task-616-lob-ground-aim-marker
 kind: task
-status: todo
+status: in-progress
 ---
 # Ground aim marker: one small circle at the cursor distance on the aim line, replacing the strip and landing circles: cpp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-27T18:22:59Z
 - waiting_for: none
 - result: open
 
