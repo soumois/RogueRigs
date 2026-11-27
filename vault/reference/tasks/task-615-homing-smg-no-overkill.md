@@ -1,9 +1,9 @@
 ---
 id: task-615-homing-smg-no-overkill
 description: "Global task: homing SMG no overkill: no bullet on a locked robot its bullets in flight already kill; salvo ends early when all are doomed."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Homing SMG: no overkill, no bullet on a robot its bullets already kill
 
@@ -18,14 +18,14 @@ Homing SMG ne doit pas tirer sur un robot si on sait qu'un autre verrouillage va
 - family: comportement
 - confirmed_by_owner: yes (2026-11-27, "Tout par défaut")
 - milestone: M2
-- next_step: task-615-03-doc
+- next_step: none
 - started: 2026-11-27T18:00:52Z
 - waiting_for: none
-- executor_tokens: input 68, cache write 102925, cache read 2667988, output 21897
-- executor_usage: runs 1, turns 34, context start 17k peak 116k, resumes 0, 6 min, units 0.51 M, USD 1.49
+- executor_tokens: input 80, cache write 108711, cache read 3376017, output 24481
+- executor_usage: runs 1, turns 40, context start 17k peak 122k, resumes 0, 6 min, units 0.60 M, USD 1.71
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: open
+- result: Done. sys-weapons ARRHomingSmg entry: NextSlot round-robin, IsDoomed / GetCommittedDamage / GetRemainingHealth, InFlightBullets, ARRHomingBullet::GetCommittedTarget, early end (Ammo 0, reload = next lock), FindReplacement(bSkipDoomed), LogRRHomingSmg (commit a1a17169c). homing-smg gdd no_overkill line (applied at confirmation) matches what shipped; bp-homing-smg unchanged (no Blueprint touched). Lint clean.
 
 ## Questions
 Decided 2026-11-27 (owner "Tout par défaut"): every default below is accepted; values provisional, owner 2026-11-27.
@@ -37,7 +37,7 @@ Decided 2026-11-27 (owner "Tout par défaut"): every default below is accepted; 
 3. task-615-03-doc (vault/reference/tasks/task-615-homing-smg-no-overkill/task-615-03-doc.md) — doc: Doc of the no-overkill rule
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-615-01-no-overkill]] — step 1, cpp.
 - [[task-615-02-capture]] — step 2, capture.
 - [[task-615-03-doc]] — step 3, doc.
