@@ -3,7 +3,7 @@ id: task-606-05-doc
 description: "Agent-doc: update sys-weapons, bp-grenade and the vault node listing the kept grenade mesh files"
 parent: task-606-grenade-meshy-mesh
 kind: task
-status: todo
+status: in-progress
 ---
 # Grenade: owner Meshy mesh replaces the teal sphere, chaotic tumble in flight: agent-doc
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-27T16:40:40Z
 - waiting_for: none
 - result: open
 
