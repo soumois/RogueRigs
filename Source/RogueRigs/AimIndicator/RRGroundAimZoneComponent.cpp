@@ -1,4 +1,4 @@
-// Rogue Rigs - ground aim marker of lobbed weapons (gdd aim-indicator, Ground aim marker, task-616, look task-617; was the ground aim zone of task-614): the owner green crosshair on the floor at the cursor distance along the aim.
+// Rogue Rigs - ground aim marker of lobbed weapons (gdd aim-indicator, Ground aim marker, task-616, look task-617; was the ground aim zone of task-614): a teal ring with the owner crosshair inside, on the floor at the cursor distance along the aim.
 
 #include "AimIndicator/RRGroundAimZoneComponent.h"
 
@@ -21,6 +21,8 @@ const FName URRGroundAimZoneComponent::ShapeParameterName(TEXT("Shape"));
 const FName URRGroundAimZoneComponent::FillOpacityParameterName(TEXT("FillOpacity"));
 const FName URRGroundAimZoneComponent::RingOpacityParameterName(TEXT("RingOpacity"));
 const FName URRGroundAimZoneComponent::RingWidthParameterName(TEXT("RingWidth"));
+const FName URRGroundAimZoneComponent::CrosshairScaleParameterName(TEXT("CrosshairScale"));
+const FName URRGroundAimZoneComponent::CrosshairGainParameterName(TEXT("CrosshairGain"));
 
 namespace RRGroundAimZone
 {
@@ -98,11 +100,14 @@ void URRGroundAimZoneComponent::BeginPlay()
 	MarkerMesh->SetupAttachment(this);
 	MarkerMesh->RegisterComponent();
 
-	// Shape 2 (task-617): the owner crosshair texture, its brightness as opacity and its own colour tinted by Color; no fill.
+	// Shape 2 (task-617): the ring RingWidth wide inside the edge (as a share of the radius: the material measures 1 at the edge) over a
+	// fill disc, plus the owner crosshair inside it as a mask, all in Color.
 	MarkerMaterial = UMaterialInstanceDynamic::Create(ZoneMaterial, this);
 	MarkerMaterial->SetVectorParameterValue(ColorParameterName, Color * EmissiveGain);
 	MarkerMaterial->SetScalarParameterValue(ShapeParameterName, CrosshairShape);
-	MarkerMaterial->SetScalarParameterValue(FillOpacityParameterName, 0.f);
+	MarkerMaterial->SetScalarParameterValue(RingWidthParameterName, FMath::Clamp(RingWidth / (0.5f * MarkerDiameter), 0.f, 1.f));
+	MarkerMaterial->SetScalarParameterValue(CrosshairScaleParameterName, CrosshairScale);
+	MarkerMaterial->SetScalarParameterValue(CrosshairGainParameterName, CrosshairGain);
 	MarkerMesh->SetMaterial(0, MarkerMaterial);
 	ApplyRangeState(true);
 
@@ -206,9 +211,11 @@ void URRGroundAimZoneComponent::ApplyRangeState(bool bInRange)
 		return;
 	}
 	AppliedRangeState = State;
-	// The material scales the texture brightness by this value: the brightest pixels reach it, black stays transparent.
-	AppliedOpacity = MarkerOpacity * (bInRange ? 1.f : BeyondRangeOpacityScale);
+	// Ring opacity, also the peak of the crosshair mask (its black stays transparent); the fill follows the same factor.
+	const float Scale = bInRange ? 1.f : BeyondRangeOpacityScale;
+	AppliedOpacity = MarkerOpacity * Scale;
 	MarkerMaterial->SetScalarParameterValue(RingOpacityParameterName, AppliedOpacity);
+	MarkerMaterial->SetScalarParameterValue(FillOpacityParameterName, FillOpacity * Scale);
 }
 
 void URRGroundAimZoneComponent::RefreshZone()

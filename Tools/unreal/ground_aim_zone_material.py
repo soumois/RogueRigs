@@ -6,13 +6,16 @@ Run headless, editor closed:  node Tools/unreal/ue.js py Tools/unreal/ground_aim
 Idempotent: creates /Game/RogueRigs/FX/M_GroundAimZone when missing, else reuses its nodes. Unlit, translucent, two sided.
 Needs T_GroundAimCrosshair (Tools/unreal/import_ground_aim_crosshair.py, run it first). URRGroundAimZoneComponent draws it on an
 engine Plane laid flat on the floor and pushes the parameters:
-  - Color (vector) x GroundAimZoneColor -> Emissive Color (component: white x EmissiveGain since task-617);
-  - Shape (scalar): 0 = flat rectangle at FillOpacity (the task-614 strip), 1 = ring disc (task-616), 2 = crosshair texture (task-617);
-  - Crosshair (texture parameter, default T_GroundAimCrosshair): Shape 2 opacity = its brightest channel x RingOpacity (black
-    transparent), colour = its RGB divided by that channel (the supplied green kept at full strength on the soft edges, no black fringe);
+  - Color (vector) -> Emissive Color (component: player-side teal x EmissiveGain): ring, fill and crosshair share it;
+  - Shape (scalar): 0 = flat rectangle at FillOpacity (the task-614 strip), 1 = ring disc (task-616), 2 = ring disc plus the owner
+    crosshair inside it (task-617, owner correction 2026-11-28: the texture is added to the ring, in the ring colour);
+  - Crosshair (texture parameter, default T_GroundAimCrosshair): used as a mask only, its brightest channel (black transparent) x
+    RingOpacity; its own green is not drawn;
+  - CrosshairScale (scalar): crosshair size as a share of the disc diameter (bar tips at the inner ring edge);
+  - CrosshairGain (scalar): crosshair mask = saturate((brightest channel - 0.08) x CrosshairGain), so its bars reach RingOpacity;
   - FillOpacity (scalar): strip opacity, or the disc fill;
-  - RingOpacity, RingWidth (scalars): ring inside the disc edge, RingWidth as a share of the radius; RingOpacity is also the Shape 2 peak;
-  - Custom nodes GroundAimZoneMask(UV, Shape, Fill, RingOp, RingW, Tex) -> Opacity, GroundAimZoneColor(Tex, Shape) -> colour.
+  - RingOpacity, RingWidth (scalars): ring inside the disc edge, RingWidth as a share of the radius; RingOpacity is also the crosshair peak;
+  - Custom nodes GroundAimCrosshairUV(UV, S) -> crosshair UVs, GroundAimZoneMask(UV, Shape, Fill, RingOp, RingW, Tex, XGain) -> Opacity.
 Lines tagged GROUNDAIMZONE.
 """
 
@@ -26,26 +29,26 @@ PATH = FOLDER + "/" + NAME
 TEXTURE = FOLDER + "/T_GroundAimCrosshair"
 
 MASK_CODE = r"""// Ground aim zone (task-614): Shape 0 = flat rectangle at Fill; Shape 1 = disc: a ring RingW wide (share of the radius) inside
-// the edge at RingOp over a fill at Fill. Edges antialiased over one pixel. Shape 2 (task-617): crosshair texture, brightness x RingOp.
-if (Shape > 1.5)
-{
-    return saturate(max(Tex.r, max(Tex.g, Tex.b)) * RingOp);
-}
+// the edge at RingOp over a fill at Fill. Edges antialiased over one pixel. Shape 2 (task-617): the disc plus the crosshair texture
+// brightness, minus a 0.08 floor (compression noise of the black) and times XGain so the bars reach the ring opacity, x RingOp.
 float d = length(UV - float2(0.5, 0.5)) * 2.0;
 float aa = max(fwidth(d), 0.0001);
 float inside = 1.0 - smoothstep(1.0 - aa, 1.0, d);
 float ring = inside * smoothstep(1.0 - RingW - aa, 1.0 - RingW, d);
 float disc = max(Fill * inside, RingOp * ring);
+if (Shape > 1.5)
+{
+    float cross = saturate((max(Tex.r, max(Tex.g, Tex.b)) - 0.08) * XGain);
+    return saturate(max(disc, cross * RingOp * inside));
+}
 return saturate(lerp(Fill, disc, saturate(Shape)));
 """
 
-COLOR_CODE = r"""// Ground aim marker colour (task-617): Shape 2 = the crosshair RGB divided by its brightest channel (brightness goes to the
-// opacity), else white.
-float m = max(Tex.r, max(Tex.g, Tex.b));
-return Shape > 1.5 ? Tex / max(m, 0.0001) : float3(1.0, 1.0, 1.0);
+UV_CODE = r"""// Crosshair UVs (task-617): the texture scaled by S around the disc centre (clamped texture: black, so transparent, outside).
+return (UV - float2(0.5, 0.5)) / max(S, 0.01) + float2(0.5, 0.5);
 """
 
-SCALARS = (("Shape", 0.0), ("FillOpacity", 0.25), ("RingOpacity", 0.6), ("RingWidth", 0.02))
+SCALARS = (("Shape", 0.0), ("FillOpacity", 0.25), ("RingOpacity", 0.6), ("RingWidth", 0.02), ("CrosshairScale", 0.75), ("CrosshairGain", 2.5))
 
 
 def log(msg):
@@ -112,33 +115,34 @@ def run():
         y += 120
 
     tex = find(unreal.MaterialExpressionTextureSampleParameter2D, "Crosshair") or MEL.create_material_expression(
-        m, unreal.MaterialExpressionTextureSampleParameter2D, -700, 800)
+        m, unreal.MaterialExpressionTextureSampleParameter2D, -500, 800)
     tex.set_editor_property("parameter_name", "Crosshair")
     tex.set_editor_property("texture", texture)
     tex.set_editor_property("sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_COLOR)
-    connect(uv, tex, "UVs")
+    xuv = custom(exprs, m, "GroundAimCrosshairUV", unreal.CustomMaterialOutputType.CMOT_FLOAT2, UV_CODE, ("UV", "S"), -700, 800)
+    connect(uv, xuv, "UV")
+    connect(params["CrosshairScale"], xuv, "S")
+    connect(xuv, tex, "UVs")
 
     mask = custom(exprs, m, "GroundAimZoneMask", unreal.CustomMaterialOutputType.CMOT_FLOAT1, MASK_CODE,
-                  ("UV", "Shape", "Fill", "RingOp", "RingW", "Tex"), -300, 200)
+                  ("UV", "Shape", "Fill", "RingOp", "RingW", "Tex", "XGain"), -300, 200)
     connect(uv, mask, "UV")
     connect(params["Shape"], mask, "Shape")
     connect(params["FillOpacity"], mask, "Fill")
     connect(params["RingOpacity"], mask, "RingOp")
     connect(params["RingWidth"], mask, "RingW")
+    connect(params["CrosshairGain"], mask, "XGain")
     if not MEL.connect_material_expressions(tex, "RGB", mask, "Tex"):
         raise RuntimeError("connect Crosshair.RGB -> mask.Tex failed")
 
-    tint = custom(exprs, m, "GroundAimZoneColor", unreal.CustomMaterialOutputType.CMOT_FLOAT3, COLOR_CODE, ("Tex", "Shape"), -300, -100)
-    if not MEL.connect_material_expressions(tex, "RGB", tint, "Tex"):
-        raise RuntimeError("connect Crosshair.RGB -> color.Tex failed")
-    connect(params["Shape"], tint, "Shape")
-
-    mul = find(unreal.MaterialExpressionMultiply) or MEL.create_material_expression(m, unreal.MaterialExpressionMultiply, -100, -200)
-    if not MEL.connect_material_expressions(color, "", mul, "A"):
-        raise RuntimeError("connect Color -> Multiply.A failed")
-    connect(tint, mul, "B")
-
-    if not MEL.connect_material_property(mul, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR):
+    # The first task-617 build tinted the emissive by the texture colour (GroundAimZoneColor x Color); the owner correction keeps
+    # one colour for the whole marker, so those nodes are removed on rerun.
+    for e in exprs:
+        if isinstance(e, unreal.MaterialExpressionMultiply) or (
+                isinstance(e, unreal.MaterialExpressionCustom) and str(e.get_editor_property("description")) == "GroundAimZoneColor"):
+            MEL.delete_material_expression(m, e)
+            log("removed " + e.get_name())
+    if not MEL.connect_material_property(color, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR):
         raise RuntimeError("emissive connect failed")
     if not MEL.connect_material_property(mask, "", unreal.MaterialProperty.MP_OPACITY):
         raise RuntimeError("opacity connect failed")

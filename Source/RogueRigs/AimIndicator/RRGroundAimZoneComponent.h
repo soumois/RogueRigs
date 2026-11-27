@@ -1,4 +1,4 @@
-// Rogue Rigs - ground aim marker of lobbed weapons (gdd aim-indicator, Ground aim marker, task-616, look task-617; was the ground aim zone of task-614): the owner green crosshair on the floor at the cursor distance along the aim.
+// Rogue Rigs - ground aim marker of lobbed weapons (gdd aim-indicator, Ground aim marker, task-616, look task-617; was the ground aim zone of task-614): a teal ring with the owner crosshair inside, on the floor at the cursor distance along the aim.
 
 #pragma once
 
@@ -48,9 +48,10 @@ struct FRRGroundAimZone
  * (ARRMiner::GetStickAimDistance, task-616 Q7), or at the longest Range (rr.Debug.Aim); never capped by Range; stopped by what stops a
  * throw (ARRArenaGrid::GetClearDistance: rock and ore blocks, the arena walls and cliffs, barrel cells) with the marker edge touching
  * the block face, never by robots. One transient engine Plane lies flat on the floor (FloorLift above it) with a dynamic instance of
- * M_GroundAimZone (MaterialPath; unlit translucent). Look (task-617, owner 2026-11-27, provisional): Shape 2 = the owner crosshair
- * texture T_GroundAimCrosshair, its brightness as opacity (black transparent) and its own green as colour, MarkerDiameter across,
- * fixed to the screen axes (camera yaw), brightest pixels at MarkerOpacity, times BeyondRangeOpacityScale past the longest Range.
+ * M_GroundAimZone (MaterialPath; unlit translucent). Look (task-617, owner 2026-11-27 and correction 2026-11-28, provisional): Shape 2 =
+ * the task-616 ring, MarkerDiameter across, RingWidth wide, over a FillOpacity disc, plus the owner crosshair texture
+ * T_GroundAimCrosshair inside it (CrosshairScale of the diameter), used as a mask (black transparent) in the same teal Color; fixed to
+ * the screen axes (camera yaw); ring and crosshair at MarkerOpacity, all times BeyondRangeOpacityScale past the longest Range.
  * Pure visual: no collision, shadow, decal or navigation. A missing mesh or material logs one warning and nothing is drawn.
  */
 UCLASS(Config = Game, ClassGroup = (RogueRigs), meta = (BlueprintSpawnableComponent))
@@ -65,8 +66,10 @@ public:
 	static const FName FillOpacityParameterName;
 	static const FName RingOpacityParameterName;
 	static const FName RingWidthParameterName;
+	static const FName CrosshairScaleParameterName;
+	static const FName CrosshairGainParameterName;
 
-	/** Shape value of M_GroundAimZone that draws the crosshair texture (task-617). */
+	/** Shape value of M_GroundAimZone that draws the ring with the crosshair texture inside (task-617). */
 	static constexpr float CrosshairShape = 2.f;
 
 	/** Ticks in TG_PostPhysics; no navigation. */
@@ -100,7 +103,7 @@ public:
 	/** Marker diameter in uu. */
 	float GetMarkerDiameter() const { return MarkerDiameter; }
 
-	/** Opacity pushed to the material now (MarkerOpacity, times BeyondRangeOpacityScale past the longest Range; -1 before BeginPlay). */
+	/** Ring and crosshair opacity pushed now (MarkerOpacity, times BeyondRangeOpacityScale past the longest Range; -1 before BeginPlay). */
 	float GetAppliedOpacity() const { return AppliedOpacity; }
 
 	/** Marker plane (null before BeginPlay or without the assets); for tests and checks. */
@@ -130,11 +133,12 @@ protected:
 	float FloorLift = 1.5f;
 
 	/**
-	 * Tint of the texture colour, linear RGB (task-617 Q5: white keeps the owner green as supplied; the material divides the texture
-	 * colour by its brightest channel, so the edge pixels keep the green and only lose opacity: no black fringe).
+	 * Marker colour, linear RGB: ring, fill and crosshair. Player-side teal, as the homing SMG lock ring MI_LockMarker (task-616 Q4;
+	 * task-617 owner correction 2026-11-28: the crosshair takes the ring colour, which reads on the red floor and stays off the player
+	 * shot green; provisional).
 	 */
 	UPROPERTY(EditDefaultsOnly, Category = "Ground Aim Marker")
-	FLinearColor Color = FLinearColor(1.f, 1.f, 1.f, 1.f);
+	FLinearColor Color = FLinearColor(0.f, 0.85f, 0.75f, 1.f);
 
 	/**
 	 * Multiplier of Color pushed to the material. The unlit emissive goes through the fixed exposure and the tone mapper, which show
@@ -144,11 +148,30 @@ protected:
 	UPROPERTY(EditDefaultsOnly, Category = "Ground Aim Marker", meta = (ClampMin = "0"))
 	float EmissiveGain = 0.33f;
 
-	/** Marker diameter in uu (task-617 Q2: 72, three times the 24 uu task-616 ring; provisional). */
+	/** Marker (ring) diameter in uu (task-617 Q2: 72, three times the 24 uu task-616 ring; provisional). */
 	UPROPERTY(EditDefaultsOnly, Category = "Ground Aim Marker", meta = (ClampMin = "1", Units = "cm"))
 	float MarkerDiameter = 72.f;
 
-	/** Opacity of the brightest texture pixels within the longest Range (task-617 Q4: about 60 %, provisional). */
+	/** Ring width in uu, inside the marker edge (task-617: the task-616 3 uu tripled with the ring; provisional). */
+	UPROPERTY(EditDefaultsOnly, Category = "Ground Aim Marker", meta = (ClampMin = "0", Units = "cm"))
+	float RingWidth = 9.f;
+
+	/** Crosshair size as a share of MarkerDiameter: 0.75 puts the bar tips at the inner ring edge (task-617, provisional). */
+	UPROPERTY(EditDefaultsOnly, Category = "Ground Aim Marker", meta = (ClampMin = "0.01", ClampMax = "1"))
+	float CrosshairScale = 0.75f;
+
+	/**
+	 * Gain of the crosshair mask: saturate((texture brightness - 0.08) x gain), so the thin bars reach the ring opacity (at 1 the
+	 * supplied soft green read too faint inside the ring, capture Marker617d; task-617, provisional).
+	 */
+	UPROPERTY(EditDefaultsOnly, Category = "Ground Aim Marker", meta = (ClampMin = "0"))
+	float CrosshairGain = 2.5f;
+
+	/** Fill opacity of the disc within the longest Range (task-616 Q4: about 10 %, kept by task-617; provisional). */
+	UPROPERTY(EditDefaultsOnly, Category = "Ground Aim Marker", meta = (ClampMin = "0", ClampMax = "1"))
+	float FillOpacity = 0.1f;
+
+	/** Opacity of the ring and of the brightest crosshair pixels within the longest Range (task-617 Q4: about 60 %, provisional). */
 	UPROPERTY(EditDefaultsOnly, Category = "Ground Aim Marker", meta = (ClampMin = "0", ClampMax = "1"))
 	float MarkerOpacity = 0.6f;
 
