@@ -1,9 +1,9 @@
 ---
 id: task-607-arc-turret-mesh-reference
 description: "Global task: Variant of the arc turret icon with the electric arcs removed, as the image the owner turns into a mesh; the HUD icon is unchanged."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: wait-answers
+status: done
 ---
 # Arc turret mesh reference image without electricity
 
@@ -15,10 +15,14 @@ status: wait-answers
 - family: visuel
 - confirmed_by_owner: yes (2026-11-27, "Tout par défaut")
 - milestone: M2
-- next_step: task-607-01-mesh-reference-image
-- started: 2026-11-27T15:56:44Z
-- waiting_for: owner go on Art/Source/arc-turret-icon/mesh-reference/20261127-165716-arc-turret-mesh-reference-1.png (and its -keyed.png)
-- result: 4 candidates generated (all delivered, 24 credits), critic passed all four and picked c1; kept c1, its keyed PNG (0 pink spill), prompt, run log and review in Art/Source/arc-turret-icon/mesh-reference/, arc-turret mesh_reference line filled; rejects c2-c4 in Saved/Scratch/task-607/. Awaiting owner go; on go close task-607-01 with task-next.js and close the global; a change request is a new pass.
+- next_step: none
+- started: 2026-11-27T16:05:48Z
+- waiting_for: none
+- executor_tokens: input 52, cache write 118497, cache read 975223, output 9458
+- executor_usage: runs 1, turns 24, context start 17k peak 60k, resumes 1, 9 min, units 0.29 M, USD 0.98
+- planning_tokens: none (no planner run attributed)
+- planning_usage: none
+- result: Done. Owner go 2026-11-27 ("Non c'est bon, mais il faudra un traitement sur le halo bleu ( matériaux à part )."). Kept c1 of 4 image-to-image candidates (none refused, 24 credits; critic passed all four, picked c1): magenta PNG, keyed transparent PNG (0 pink spill), prompt, run log and review in Art/Source/arc-turret-icon/mesh-reference/, arc-turret mesh_reference line lists them; rejects in Saved/Scratch/task-607/; Art/UI/Icons and Content untouched. The faint blue haze on the socket under the orb stays in the image on purpose: the owner will handle it as a separate material in the 3D mesh (another task).
 
 ## Questions
 Decided 2026-11-27 (owner "Tout par défaut"): every default below is accepted; values provisional, owner 2026-11-27.
@@ -31,5 +35,5 @@ Decided 2026-11-27 (owner "Tout par défaut"): every default below is accepted; 
 1. task-607-01-mesh-reference-image (vault/reference/tasks/task-607-arc-turret-mesh-reference/task-607-01-mesh-reference-image.md) — art: Arc turret icon variant without electric arcs, 4 candidates image-to-image, critic pick, keyed copy, kept and listed, owner go
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-607-01-mesh-reference-image]] — step 1, art.
