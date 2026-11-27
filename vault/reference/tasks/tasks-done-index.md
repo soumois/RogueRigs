@@ -621,3 +621,4 @@ Archive: it exceeds the index size limits of [[_authoring]] on purpose (owner, 2
 - [[task-611-shotgun-3-munitions]] — Réglage (no planner): Shotgun 3 munitions. Status done.
 - [[task-612-carabine-damage-45-portee]] — Réglage (no planner): Carabine damage 45 et portée 2000. Status done.
 - [[task-613-grenade-auto-weapon]] — The grenade stops being a click weapon and throws on its own toward the aim like the grenade launcher, Damage 50, magazine 1, reload 2.5 s; the click-weapon set, card filter and HUD follow. Status done.
+- [[task-614-lob-ground-aim-zone]] — New ground aim zone for the grenade and the grenade launcher: a teal strip on the floor along the aim line stopped like a throw, and a landing circle per weapon sized to its Radius at its real landing point. Status done.

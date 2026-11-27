@@ -3,7 +3,7 @@ id: task-614-04-doc
 description: "Doc: Doc of the ground aim zone"
 parent: task-614-lob-ground-aim-zone
 kind: task
-status: in-progress
+status: done
 ---
 # Ground aim zone for lobbed weapons: strip along the aim line and landing circle: doc
 
@@ -15,14 +15,14 @@ status: in-progress
 - done_when: The sys and bp nodes describe the zone and the per-weapon opt-in; the aim-indicator and color-code gdd nodes match what shipped; lint clean.
 - editor_state: decided by the Executor
 - token_ceiling: open
-- model: open
-- tokens: open
-- usage: open
-- runs: open
+- model: opus
+- tokens: included in the executor run of task-614
+- usage: included in the executor run of task-614
+- runs: 1
 - milestone: M2
 - started: 2026-11-27T17:59:11Z
 - waiting_for: none
-- result: open
+- result: New sys-ground-aim-zone and bp-ground-aim-zone-material (indexed); sys-weapons gets the opt-in flag and GetGroundAimLanding; sys-aim-indicator links the zone; aim-indicator Ground aim zone gets the shipped notes (strip 40 uu off the miner, emissive at a third, circle may spill past an edge); color-code gets the Ground aim zone row; lint clean (one older description warning on aim-indicator).
 
 ## Relations
 - [[task-614-lob-ground-aim-zone]] — parent global task.

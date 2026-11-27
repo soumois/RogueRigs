@@ -11,5 +11,4 @@ A global task moves to [[tasks-done-index]] when it is done or cancelled (`vault
 ## Relations
 - [[tasks-index]] — parent index.
 - [[task-579-rare-ore-dig-objective]] — Fourth secondary objective, something dug and picked up: rare ore veins the drone digs, shards the miner picks up, counted on the HUD; proposals and owner Meshy meshes. Status wait-answers.
-- [[task-614-lob-ground-aim-zone]] — New ground aim zone for the grenade and the grenade launcher: a teal strip on the floor along the aim line stopped like a throw, and a landing circle per weapon sized to its Radius at its real landing point. Status in-progress.
 - [[task-615-homing-smg-no-overkill]] — The homing SMG stops firing at a locked robot when its bullets already in flight will kill it, and gives the bullet to the next locked robot; the salvo ends early when every target is doomed. Status todo.

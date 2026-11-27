@@ -1,9 +1,9 @@
 ---
 id: task-614-lob-ground-aim-zone
 description: "Global task: ground aim zone for the grenade and grenade launcher: teal strip along the aim line and a landing circle per weapon."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Ground aim zone for lobbed weapons: strip along the aim line and landing circle
 
@@ -18,14 +18,14 @@ Homing SMG ne doit pas tirer sur un robot si on sait qu'un autre verrouillage va
 - family: comportement
 - confirmed_by_owner: yes (2026-11-27, "Tout par défaut")
 - milestone: M2
-- next_step: task-614-04-doc
+- next_step: none
 - started: 2026-11-27T17:48:21Z
 - waiting_for: none
-- executor_tokens: input 110, cache write 180416, cache read 7358602, output 46567
-- executor_usage: runs 1, turns 54, context start 18k peak 193k, resumes 1, 11 min, units 1.19 M, USD 3.31
+- executor_tokens: input 124, cache write 190522, cache read 8744509, output 53045
+- executor_usage: runs 1, turns 61, context start 18k peak 204k, resumes 1, 12 min, units 1.38 M, USD 3.76
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: open
+- result: Done. New sys-ground-aim-zone and bp-ground-aim-zone-material (indexed); sys-weapons gets the opt-in flag and GetGroundAimLanding; sys-aim-indicator links the zone; aim-indicator Ground aim zone gets the shipped notes (strip 40 uu off the miner, emissive at a third, circle may spill past an edge); color-code gets the Ground aim zone row; lint clean (one older description warning on aim-indicator).
 
 ## Questions
 Decided 2026-11-27 (owner "Tout par défaut"): every default below is accepted; values provisional, owner 2026-11-27.
@@ -41,7 +41,7 @@ Decided 2026-11-27 (owner "Tout par défaut"): every default below is accepted; 
 4. task-614-04-doc (vault/reference/tasks/task-614-lob-ground-aim-zone/task-614-04-doc.md) — doc: Doc of the ground aim zone
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-614-01-zone-logic]] — step 1, cpp.
 - [[task-614-02-zone-look]] — step 2, bp.
 - [[task-614-03-capture]] — step 3, capture.
