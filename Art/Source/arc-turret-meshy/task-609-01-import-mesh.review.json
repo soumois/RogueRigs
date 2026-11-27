@@ -1,0 +1,19 @@
+{
+  "run_id": "task-609-01-import-mesh",
+  "items": [
+    {
+      "file": "cleaned_front = C:/Users/soumo/AppData/Local/Temp/claude/dac7bbacea0f378c/e509b1a9-4e10-45c4-8ecb-c11b66de18c3/scratchpad/render609/arc_clean_0.png",
+      "verdict": "fail",
+      "rule": "A1",
+      "reason": "The blue haze is gone from the white front plate under the orb, but it was replaced by a soft grey airbrushed gradient that dulls the crisp chipped white paint into a smudge, and a faint pale-cyan disc still shows on the top plate left of the socket.",
+      "correction": "Fill the cleaned area with the neighbouring flat paint (crisp off-white and teal patches with sharp rust chips, as on the rest of the body) instead of a grey blur, and neutralise the remaining pale-cyan tint around the socket to the plain teal or dark grey of the socket."
+    },
+    {
+      "file": "cleaned_top = C:/Users/soumo/AppData/Local/Temp/claude/dac7bbacea0f378c/e509b1a9-4e10-45c4-8ecb-c11b66de18c3/scratchpad/render609/arc_clean_2.png",
+      "verdict": "fail",
+      "rule": "A1",
+      "reason": "Seen from the game camera, the top plate now carries a wide soft grey ring smeared around the orb that erases the white and teal patches and rust chips there, and a thin pale-cyan rim still hugs the orb edge at the lower left and lower right.",
+      "correction": "Repaint the ring around the socket as a hard-edged dark gunmetal socket collar (as on the source, no soft falloff) and restore the off-white, teal and rust-chip pattern beyond it, removing the thin cyan rim at the orb edge."
+    }
+  ]
+}

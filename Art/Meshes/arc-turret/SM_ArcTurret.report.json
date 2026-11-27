@@ -1,0 +1,56 @@
+{
+  "tris": 9960,
+  "dimensions_cm": [
+    93.333,
+    82.952,
+    90.0
+  ],
+  "materials": [
+    "M_ArcTurretBody",
+    "M_ArcTurretOrb"
+  ],
+  "uv_layers": [
+    "UVMap"
+  ],
+  "warnings": [],
+  "tris_in": 9960,
+  "dimensions_in": [
+    0.957,
+    0.851,
+    0.923
+  ],
+  "height_cm": 90.0,
+  "max_tris": 16000,
+  "pivot": "orb vertical axis, lowest vertex",
+  "bounds_min_cm": [
+    -48.79,
+    -32.52,
+    0.0
+  ],
+  "bounds_max_cm": [
+    44.55,
+    50.43,
+    90.0
+  ],
+  "orb_centre_cm": [
+    0.0,
+    0.0,
+    77.83
+  ],
+  "orb_diameter_cm": 24.29,
+  "orb_faces": 288,
+  "orb_tris": 288,
+  "slots": [
+    "M_ArcTurretBody",
+    "M_ArcTurretOrb"
+  ],
+  "texture_px": [
+    2048,
+    2048
+  ],
+  "cleaned_px": {
+    "azure": 88383,
+    "haze": 12906,
+    "socket": 252305
+  }
+}
