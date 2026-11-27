@@ -3,7 +3,7 @@ id: task-606-grenade-meshy-mesh
 description: "Global task: The owner Meshy grenade mesh replaces the teal sphere on the thrown grenade, which tumbles chaotically in flight; hit and explosion unchanged."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Grenade: owner Meshy mesh replaces the teal sphere, chaotic tumble in flight
 
@@ -16,7 +16,7 @@ status: todo
 - confirmed_by_owner: yes (2026-11-27, "Tout par défaut")
 - milestone: M2
 - next_step: task-606-01-import-mesh
-- started: open
+- started: 2026-11-27T16:30:21Z
 - waiting_for: none
 - result: open
 

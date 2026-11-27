@@ -3,7 +3,7 @@ id: task-606-01-import-mesh
 description: "Agent-3d: extract the owner zip safely, check and clean the mesh, import mesh, texture and material into Unreal, keep the sources"
 parent: task-606-grenade-meshy-mesh
 kind: task
-status: todo
+status: in-progress
 ---
 # Grenade: owner Meshy mesh replaces the teal sphere, chaotic tumble in flight: agent-3d
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-27T16:30:21Z
 - waiting_for: none
 - result: open
 
