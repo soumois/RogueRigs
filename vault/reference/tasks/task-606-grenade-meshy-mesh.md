@@ -15,11 +15,11 @@ status: in-progress
 - family: comportement
 - confirmed_by_owner: yes (2026-11-27, "Tout par défaut")
 - milestone: M2
-- next_step: task-606-03-shell-swap
+- next_step: task-606-04-capture
 - started: 2026-11-27T16:30:21Z
 - waiting_for: none
-- executor_tokens: input 68, cache write 91291, cache read 2246478, output 23491
-- executor_usage: runs 1, turns 34, context start 18k peak 104k, resumes 0, 6 min, units 0.46 M, USD 1.38
+- executor_tokens: input 76, cache write 97943, cache read 2673841, output 27628
+- executor_usage: runs 1, turns 38, context start 18k peak 111k, resumes 0, 7 min, units 0.53 M, USD 1.58
 - planning_tokens: input 32, cache write 59615, cache read 624416, output 15774
 - planning_usage: a8aed342 "Plan grenade 3D mesh import" 1/1 (tasks 606), units 0.22 M, USD 0.74
 - result: open

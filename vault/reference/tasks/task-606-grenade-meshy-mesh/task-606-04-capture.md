@@ -3,7 +3,7 @@ id: task-606-04-capture
 description: "Agent-capture: one -game capture of the thrown grenade in flight and at landing in the standard level"
 parent: task-606-grenade-meshy-mesh
 kind: task
-status: todo
+status: in-progress
 ---
 # Grenade: owner Meshy mesh replaces the teal sphere, chaotic tumble in flight: agent-capture
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-27T16:37:16Z
 - waiting_for: none
 - result: open
 
