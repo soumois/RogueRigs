@@ -3,7 +3,7 @@ id: task-606-02-tumble-cpp
 description: "Agent-cpp: chaotic tumble of the grenade shell in flight, C++, visual only, values exposed to the Blueprint"
 parent: task-606-grenade-meshy-mesh
 kind: task
-status: todo
+status: in-progress
 ---
 # Grenade: owner Meshy mesh replaces the teal sphere, chaotic tumble in flight: agent-cpp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-27T16:33:36Z
 - waiting_for: none
 - result: open
 

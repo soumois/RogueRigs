@@ -15,9 +15,13 @@ status: in-progress
 - family: comportement
 - confirmed_by_owner: yes (2026-11-27, "Tout par défaut")
 - milestone: M2
-- next_step: task-606-01-import-mesh
+- next_step: task-606-02-tumble-cpp
 - started: 2026-11-27T16:30:21Z
 - waiting_for: none
+- executor_tokens: input 50, cache write 66791, cache read 1418874, output 14535
+- executor_usage: runs 1, turns 25, context start 18k peak 80k, resumes 0, 3 min, units 0.30 M, USD 0.91
+- planning_tokens: input 32, cache write 59615, cache read 624416, output 15774
+- planning_usage: a8aed342 "Plan grenade 3D mesh import" 1/1 (tasks 606), units 0.22 M, USD 0.74
 - result: open
 
 ## Questions
