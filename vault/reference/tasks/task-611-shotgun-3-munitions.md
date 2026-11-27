@@ -22,7 +22,7 @@ status: done
 - executor_usage: runs 1, turns 28, context start 17k peak 67k, resumes 0, 5 min, units 0.26 M, USD 0.76
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: Done. WeaponStats.csv row Shotgun MagazineSize 2 -> 3 (commit 477d9281), sys-weapons data line updated. Checks: RogueRigs.Shotgun 7/7 and RogueRigs.Weapons.ClickWeapons 5/5 pass with the existing build (MagazineSize = CSV 3, reload after 3 shots); one -game launch with the shotgun added shows it in slot 2 firing (HUD ammo is a bar, count not readable on the frame): Saved/Captures/task611-shotgun-mag/task611_00.png. No new asset or system, no C++ change.
+- result: Shotgun magazine 3 rounds (WeaponStats.csv row Shotgun, was 2), A1 tests and one launch, A2 no new asset or system, A3 lint clean, committed.
 
 ## Subtasks
 1. task-611-01-shotgun-3-munitions (vault/reference/tasks/task-611-shotgun-3-munitions/task-611-01-shotgun-3-munitions.md) — executor: Apply the setting change of the request and check it at light size.
