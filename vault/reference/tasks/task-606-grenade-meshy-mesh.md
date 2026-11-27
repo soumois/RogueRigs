@@ -22,7 +22,7 @@ status: done
 - executor_usage: runs 1, turns 72, context start 18k peak 177k, resumes 2, 12 min, units 1.19 M, USD 3.24
 - planning_tokens: input 32, cache write 59615, cache read 624416, output 15774
 - planning_usage: a8aed342 "Plan grenade 3D mesh import" 1/1 (tasks 606), units 0.22 M, USD 0.74
-- result: Done. sys-weapons: ARRGrenadeShell tumble (bTumble, TumbleSpeedMin/Max, TumbleAxisDrift, StepTumble). bp-grenade rewritten: SM_Grenade, M_Grenade, 30.0 x 20.9 x 32.0 uu, tumble 180/360/drift 90, capture paths. bp-grenade-launcher: sphere kept, no tumble (Q3). gdd grenade and grenade-launcher: new look and tumble, launcher unchanged, provisional owner 2026-11-27 (the planned edits the confirmation script had not applied). New node owner-meshy-meshes (pipelines-index) lists the kept grenade files, for tasks 609 and 610 to append. Lint OK. Commit 95b109cb.
+- result: A1-A8 passed. Owner Meshy grenade imported as SM_Grenade (3096 tris kept, 30.0 x 20.9 x 32.0 uu, pivot centre, M_Grenade from the Meshy texture), sources kept in Art/Source/grenade-meshy and listed in owner-meshy-meshes. ARRGrenadeShell C++ tumble (random axis, 180-360 deg/s, axis drift 90 deg/s), on in BP_GrenadeShell only; launcher sphere unchanged. setup_grenade.py rerunnable. Tests RogueRigs.Weapons.Grenade 6/6. Captures Saved/Captures/Grenade606slow (zoom.png, flight-a.png, flight-b.png) and Grenade606: mesh seen tumbling, explosion at the aimed spot, damage number.
 
 ## Questions
 Decided 2026-11-27 (owner "Tout par défaut"): every default below is accepted; values provisional, owner 2026-11-27.
