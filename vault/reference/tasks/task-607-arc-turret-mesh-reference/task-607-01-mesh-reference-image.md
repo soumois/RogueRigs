@@ -3,7 +3,7 @@ id: task-607-01-mesh-reference-image
 description: "Art: Arc turret icon variant without electric arcs, 4 candidates image-to-image, critic pick, keyed copy, kept and listed, owner go"
 parent: task-607-arc-turret-mesh-reference
 kind: task
-status: todo
+status: in-progress
 ---
 # Arc turret mesh reference image without electricity: art
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-27T15:56:44Z
 - waiting_for: none
 - result: open
 

@@ -3,7 +3,7 @@ id: task-607-arc-turret-mesh-reference
 description: "Global task: Variant of the arc turret icon with the electric arcs removed, as the image the owner turns into a mesh; the HUD icon is unchanged."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Arc turret mesh reference image without electricity
 
@@ -16,7 +16,7 @@ status: todo
 - confirmed_by_owner: yes (2026-11-27, "Tout par défaut")
 - milestone: M2
 - next_step: task-607-01-mesh-reference-image
-- started: open
+- started: 2026-11-27T15:56:44Z
 - waiting_for: none
 - result: open
 
