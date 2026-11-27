@@ -20,9 +20,9 @@ status: wait-answers
 - usage: open
 - runs: open
 - milestone: M2
-- started: 2026-11-27T23:45:52Z
-- waiting_for: owner go on the look, Saved/Captures/task617-sheet/sheet.png (and whether the ring should stay around the crosshair, owner remark 'le cercle a disparu')
-- result: 3 launches (Marker617a, 617b, 617c); sheet Saved/Captures/task617-sheet/sheet.png and cmp-mb.png. C1 C3 C4 C5 C6 seen, C2 seen on floor and cliff, over a robot unverified (the chaser exploded twice); marker about 36-42 px vs 12-14 px ring, miner hides the marker when the cursor is close (marker never hides the miner), 195 px not low (about 5x the on-screen size), perspective tilts the crosshair at the screen edges. Remains: owner go, then doc subtask 03.
+- started: 2026-11-27T23:50:13Z
+- waiting_for: owner go on the look after his correction, Saved/Captures/task617-sheet/sheet-v2.png and cmp-mb-v2.png
+- result: Owner correction 2026-11-28 applied (commit 739fb1295): the 72 uu teal ring is kept (RingWidth 9 uu, fill 0.1) and the owner crosshair is added inside it as a mask in the same teal (CrosshairScale 0.75, CrosshairGain 2.5 after Marker617d showed it too faint); colour-code row updated, green exception removed. Frames Marker617e: ring and crosshair readable at the cursor, no black, stopped at both walls, dimmer beyond range, gone at death, red laser unchanged; robot overlap unverified, miner hides the marker when close, 195 px not low. Remains: owner go, then doc 03 (sys-ground-aim-zone, bp-ground-aim-zone-material, aim-indicator line).
 
 ## Relations
 - [[task-617-ground-aim-crosshair-texture]] — parent global task.

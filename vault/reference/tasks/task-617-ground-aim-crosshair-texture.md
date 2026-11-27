@@ -16,8 +16,8 @@ status: wait-answers
 - confirmed_by_owner: yes (2026-11-27, "Tout par défaut")
 - milestone: M2
 - next_step: task-617-02-capture
-- started: 2026-11-27T23:40:32Z
-- waiting_for: owner go on the crosshair look (task-617-02)
+- started: 2026-11-27T23:50:13Z
+- waiting_for: owner go on the ring plus crosshair look (task-617-02)
 - executor_tokens: input 38, cache write 89022, cache read 1129419, output 16515
 - executor_usage: runs 1, turns 19, context start 17k peak 89k, resumes 0, 5 min, units 0.31 M, USD 1.00
 - planning_tokens: none (no planner run attributed)
