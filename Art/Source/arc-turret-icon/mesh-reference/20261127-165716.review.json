@@ -1,0 +1,37 @@
+{
+  "run_id": "20261127-165716",
+  "items": [
+    {
+      "file": "Art/Source/arc-turret-mesh-reference/20261127-165716-arc-turret-mesh-reference-1.png",
+      "label": "c1",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "No arc, spark or bolt left; same body, wide low tripod (widest stance of the four, closest to the source), two raised teal/white rusted arms, solid faceted glowing blue orb, flat magenta background, facets visible (A1, A4, A6 hold); picked as best.",
+      "correction": null
+    },
+    {
+      "file": "Art/Source/arc-turret-mesh-reference/20261127-165716-arc-turret-mesh-reference-2.png",
+      "label": "c2",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "No arc left and the design matches the source, but the turret is drawn slightly smaller and the tripod a little narrower than the source and c1.",
+      "correction": null
+    },
+    {
+      "file": "Art/Source/arc-turret-mesh-reference/20261127-165716-arc-turret-mesh-reference-3.png",
+      "label": "c3",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "No arc left and the design matches the source; the orb sits a little higher above the arm tips and the head is slightly narrower than in the source.",
+      "correction": null
+    },
+    {
+      "file": "Art/Source/arc-turret-mesh-reference/20261127-165716-arc-turret-mesh-reference-4.png",
+      "label": "c4",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "No arc left and the design matches the source closely; a close second to c1, with a slightly less wide stance.",
+      "correction": null
+    }
+  ]
+}

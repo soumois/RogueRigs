@@ -1,0 +1,58 @@
+{
+  "run_id": "20261127-165716-arc-turret-mesh-reference",
+  "asset": "arc-turret-mesh-reference",
+  "model": "gpt-image-2-image-to-image",
+  "aspect_ratio": "1:1",
+  "resolution": "1K",
+  "variants": 4,
+  "prompt_file": "Art/Source/arc-turret-icon/mesh-reference/prompts/01-arc-turret-no-arcs.txt",
+  "prompt": "Keep this exact image: same arc turret, same wide low tripod, same body, same two raised arms, same white, teal and rust colours and wear, same proportions, same side view, same framing and size in the frame, same flat-shaded low-poly style with visible facets, same lighting, same flat plain magenta background (#FF00FF). Change only one thing: remove every electric arc, spark, lightning bolt and electric glow streak around the orb, and fill where they were with the plain magenta background. Keep the glowing blue orb held by the arms as a solid round object, with its pale electric blue colour and white core, but no halo or glow spilling onto the background. Nothing else changes: no shadow, no floor, no gradient on the background, no magenta or pink on the object, no text, no letters, no numbers, no UI frame.",
+  "refs": [
+    "Art/Source/arc-turret-icon/20261126-091506-arc-turret-icon-1.png"
+  ],
+  "tasks": [
+    {
+      "task_id": "7b979173beb97a5673dc1195c6da68f3",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000a7b481fda26472bf1c20ed0b.png"
+      ]
+    },
+    {
+      "task_id": "122ccf51af23fc3b82f95cbee84840c6",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_0000000088ec81f59b8b8a2d03b642b7.png"
+      ]
+    },
+    {
+      "task_id": "2f9db9ce8c6757053bf10811b33d39d3",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000e01881fdb18c29bfbffc546e.png"
+      ]
+    },
+    {
+      "task_id": "0cfad3cef3f064e1bae2f9798193443a",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000b5b081f5a0c2442597760c7f.png"
+      ]
+    }
+  ],
+  "files": [
+    "Art/Source/arc-turret-icon/mesh-reference/20261127-165716-arc-turret-mesh-reference-1.png",
+    "Saved/Scratch/task-607/20261127-165716-arc-turret-mesh-reference-2.png",
+    "Saved/Scratch/task-607/20261127-165716-arc-turret-mesh-reference-3.png",
+    "Saved/Scratch/task-607/20261127-165716-arc-turret-mesh-reference-4.png"
+  ],
+  "kept": "1 (style-guide pick); keyed copy 20261127-165716-arc-turret-mesh-reference-1-keyed.png made with Tools/art/ui_icon_prepare.js --size 1024 --keep-aspect; 2-4 rejected, temporary"
+}
