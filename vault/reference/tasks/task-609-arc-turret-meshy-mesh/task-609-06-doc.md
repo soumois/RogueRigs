@@ -3,7 +3,7 @@ id: task-609-06-doc
 description: "Agent-doc: update bp-arc-turret, sys-turret, the arc-turret gdd node and the vault node listing the kept arc turret mesh files"
 parent: task-609-arc-turret-meshy-mesh
 kind: task
-status: todo
+status: in-progress
 ---
 # Arc turret: owner Meshy mesh replaces the placeholder, glowing orb as its own material: agent-doc
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-27T17:00:28Z
 - waiting_for: none
 - result: open
 
