@@ -11,3 +11,4 @@ A global task moves to [[tasks-done-index]] when it is done or cancelled (`vault
 ## Relations
 - [[tasks-index]] — parent index.
 - [[task-579-rare-ore-dig-objective]] — Fourth secondary objective, something dug and picked up: rare ore veins the drone digs, shards the miner picks up, counted on the HUD; proposals and owner Meshy meshes. Status wait-answers.
+- [[task-605-turret-launcher-icon-redo]] — Redo the turret launcher HUD icon in the style and proportions of the arc turret and flame turret icons, same asset name. Status wait-answers.
