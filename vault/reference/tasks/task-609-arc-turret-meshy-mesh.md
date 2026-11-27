@@ -22,7 +22,7 @@ status: done
 - executor_usage: runs 1, turns 101, context start 18k peak 214k, resumes 4, 19 min, units 1.91 M, USD 5.02
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: Done. Doc (commit in task-609-06): bp-arc-turret (new mesh, body and orb materials with values, flash defaults, Muzzle at the orb centre, setup scripts, verified frames), sys-turret (C++ orb flash, arc origin = Muzzle, test .OrbFlash), owner-meshy-meshes arc turret section appended after the grenade (kept FBX and PNG, scripts, outputs, Unreal assets). The arc-turret gdd vfx_sfx written at confirmation already matches what shipped; not edited. Lint clean (0 problems). Budget ALERT carried from task-609-04/05 (cause in their results).
+- result: Done: BP_ArcTurret shows the owner Meshy mesh SM_ArcTurret (9960 tris, 90 uu tall, pivot on the orb axis at the base, no collision) with M_ArcTurretBody (Meshy texture, baked blue haze cleaned into a dark collar) and a separate unlit orb material M_ArcTurretOrb whose Flash parameter ARRArcTurret raises and drops over 0.15 s on each pulse; arcs from the Muzzle at the orb centre, ring at the radius; gameplay unchanged (RogueRigs.Turret.Arc 3/3); HUD icon untouched; headless scripts import_arc_turret_mesh.py and setup_arc_turret.py; capture Saved/Captures/ArcTurret609d C1-C5 seen (C3 subtle). Budget over standard (101 turns, 1.91 M units): texture cleaning loop with a critic round 2 and three orb glow retunes, each with a reimport and a -game capture.
 
 ## Questions
 Decided 2026-11-27 (owner "Tout par défaut"): every default below is accepted; values provisional, owner 2026-11-27.
