@@ -3,7 +3,7 @@ id: task-609-04-turret-swap
 description: "Agent-bp: BP_ArcTurret shows the new mesh with body and orb materials at the Q1 size, flash and orb origin wired, via the rerunnable setup."
 parent: task-609-arc-turret-meshy-mesh
 kind: task
-status: todo
+status: in-progress
 ---
 # Arc turret: owner Meshy mesh replaces the placeholder, glowing orb as its own material: agent-bp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-27T16:54:31Z
 - waiting_for: none
 - result: open
 
