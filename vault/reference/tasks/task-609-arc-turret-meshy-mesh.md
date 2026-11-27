@@ -1,9 +1,9 @@
 ---
 id: task-609-arc-turret-meshy-mesh
 description: "Global task: owner Meshy mesh replaces the arc turret placeholder; the blue orb gets its own emissive material flashing on each pulse; gameplay unchanged."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Arc turret: owner Meshy mesh replaces the placeholder, glowing orb as its own material
 
@@ -15,14 +15,14 @@ status: in-progress
 - family: comportement
 - confirmed_by_owner: yes (2026-11-27, "Tout par défaut")
 - milestone: M2
-- next_step: task-609-06-doc
+- next_step: none
 - started: 2026-11-27T16:42:43Z
 - waiting_for: none
-- executor_tokens: input 200, cache write 190824, cache read 11627688, output 63690
-- executor_usage: runs 1, turns 94, context start 18k peak 204k, resumes 4, 18 min, units 1.72 M, USD 4.55
+- executor_tokens: input 214, cache write 201172, cache read 13088388, output 69586
+- executor_usage: runs 1, turns 101, context start 18k peak 214k, resumes 4, 19 min, units 1.91 M, USD 5.02
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: open
+- result: Done. Doc (commit in task-609-06): bp-arc-turret (new mesh, body and orb materials with values, flash defaults, Muzzle at the orb centre, setup scripts, verified frames), sys-turret (C++ orb flash, arc origin = Muzzle, test .OrbFlash), owner-meshy-meshes arc turret section appended after the grenade (kept FBX and PNG, scripts, outputs, Unreal assets). The arc-turret gdd vfx_sfx written at confirmation already matches what shipped; not edited. Lint clean (0 problems). Budget ALERT carried from task-609-04/05 (cause in their results).
 
 ## Questions
 Decided 2026-11-27 (owner "Tout par défaut"): every default below is accepted; values provisional, owner 2026-11-27.
@@ -40,7 +40,7 @@ Decided 2026-11-27 (owner "Tout par défaut"): every default below is accepted; 
 6. task-609-06-doc (vault/reference/tasks/task-609-arc-turret-meshy-mesh/task-609-06-doc.md) — agent-doc: update bp-arc-turret, sys-turret, the arc-turret gdd node and the vault node listing the kept arc turret mesh files
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-609-01-import-mesh]] — step 1, agent-3d.
 - [[task-609-02-orb-material]] — step 2, agent-bp.
 - [[task-609-03-pulse-flash-cpp]] — step 3, agent-cpp.
