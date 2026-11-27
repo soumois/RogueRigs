@@ -46,6 +46,9 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Weapon|Grenade")
 	int32 GetThrowCount() const { return ThrowCount; }
 
+	/** Ground aim zone landing circle (task-614): the landing point of ComputeThrow (a shot fired now) brought down to the floor. */
+	virtual bool GetGroundAimLanding(FVector& OutLanding) const override;
+
 	/** Throw shape of this weapon (ApexHeight, MinFlightTime, BlockStopMargin, LandingHeight) for RRGrenadeThrow. */
 	FRRGrenadeThrowShape GetThrowShape() const;
 

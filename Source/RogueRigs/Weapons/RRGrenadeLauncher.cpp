@@ -18,6 +18,21 @@ ARRGrenadeLauncher::ARRGrenadeLauncher(const FObjectInitializer& ObjectInitializ
 	ProjectileClass = nullptr;
 	MuzzleFlashSystem = nullptr;
 	GrenadeClass = ARRGrenadeShell::StaticClass();
+	// Lobbed weapon: shows the ground aim zone (task-614 Q1).
+	bShowsGroundAimZone = true;
+}
+
+bool ARRGrenadeLauncher::GetGroundAimLanding(FVector& OutLanding) const
+{
+	FVector Start;
+	bool bStoppedOnBlock = false;
+	if (!ComputeThrow(Start, OutLanding, bStoppedOnBlock))
+	{
+		return false;
+	}
+	// The circle lies on the floor under the explosion centre (ComputeThrow puts it LandingHeight above the floor).
+	OutLanding.Z -= LandingHeight;
+	return true;
 }
 
 FRRGrenadeThrowShape ARRGrenadeLauncher::GetThrowShape() const

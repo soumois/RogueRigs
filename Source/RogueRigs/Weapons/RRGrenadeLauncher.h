@@ -34,6 +34,9 @@ public:
 	 */
 	bool ComputeThrow(FVector& OutStart, FVector& OutLanding, bool& bOutStoppedOnBlock) const;
 
+	/** Ground aim zone landing circle (task-614): the landing point of ComputeThrow (a shot fired now) brought down to the floor. */
+	virtual bool GetGroundAimLanding(FVector& OutLanding) const override;
+
 	/** Throw shape of this weapon (ApexHeight, MinFlightTime, BlockStopMargin, LandingHeight). */
 	FRRGrenadeThrowShape GetThrowShape() const;
 

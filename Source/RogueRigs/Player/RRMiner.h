@@ -21,6 +21,7 @@ class UCameraComponent;
 class UCameraShakeBase;
 class URRAbilitySystemComponent;
 class URRAimIndicatorComponent;
+class URRGroundAimZoneComponent;
 class URRBlobShadowComponent;
 class URRPlayerLightMaskComponent;
 class URRHealthAttributeSet;
@@ -186,6 +187,9 @@ public:
 	/** Arena grid found at BeginPlay (first ARRArenaGrid in the world); null if the level has none. */
 	UFUNCTION(BlueprintPure, Category = "Miner|Dig")
 	ARRArenaGrid* GetArenaGrid() const { return ArenaGrid; }
+
+	/** Ground aim zone of lobbed weapons (task-614). */
+	URRGroundAimZoneComponent* GetGroundAimZone() const { return GroundAimZone; }
 
 	/** Weapons spawned from StartingWeapons, then by AddWeapon, in acquisition order (failed spawns skipped). */
 	const TArray<TObjectPtr<ARRWeapon>>& GetWeapons() const { return Weapons; }
@@ -475,6 +479,10 @@ protected:
 	/** Aim laser from the shown rifle Muzzle along the aim (task-415-02): placed each tick, hidden at death. */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
 	TObjectPtr<URRAimIndicatorComponent> AimIndicator;
+
+	/** Ground aim zone of lobbed weapons (task-614): teal strip along the aim and landing circles; placed each tick, hidden at death. */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
+	TObjectPtr<URRGroundAimZoneComponent> GroundAimZone;
 
 	/** Row of PlayerBaseStats.csv applied as base stats at BeginPlay. */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Miner|Stats")

@@ -4,6 +4,7 @@
 #include "Audio/RRAudioSubsystem.h"
 
 #include "AimIndicator/RRAimIndicatorComponent.h"
+#include "AimIndicator/RRGroundAimZoneComponent.h"
 #include "Camera/CameraComponent.h"
 #include "Camera/CameraShakeBase.h"
 #include "Camera/RRCameraShakeLibrary.h"
@@ -137,6 +138,8 @@ ARRMiner::ARRMiner(const FObjectInitializer& ObjectInitializer)
 	// task-415-02: aim laser from the rifle Muzzle along the aim (absolute transform, placed by the component each tick).
 	AimIndicator = CreateDefaultSubobject<URRAimIndicatorComponent>(TEXT("AimIndicator"));
 	AimIndicator->SetupAttachment(GetCapsuleComponent());
+	GroundAimZone = CreateDefaultSubobject<URRGroundAimZoneComponent>(TEXT("GroundAimZone"));
+	GroundAimZone->SetupAttachment(GetCapsuleComponent());
 }
 
 UAbilitySystemComponent* ARRMiner::GetAbilitySystemComponent() const
@@ -671,6 +674,10 @@ void ARRMiner::HandleDeath(AActor* DeathInstigator)
 	if (AimIndicator)
 	{
 		AimIndicator->HideIndicator();
+	}
+	if (GroundAimZone)
+	{
+		GroundAimZone->HideZone();
 	}
 	// Controls cut (miner gdd): no more input-driven movement or aim, weapons stop firing.
 	PendingMoveInput = FVector::ZeroVector;
