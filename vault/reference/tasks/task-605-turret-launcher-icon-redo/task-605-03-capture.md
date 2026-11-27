@@ -3,7 +3,7 @@ id: task-605-03-capture
 description: "Capture: One -game frame of the HUD weapon slot holding the turret launcher, compared with the old icon"
 parent: task-605-turret-launcher-icon-redo
 kind: task
-status: todo
+status: in-progress
 ---
 # Redo the turret launcher icon: capture
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-27T14:14:17Z
 - waiting_for: none
 - result: open
 

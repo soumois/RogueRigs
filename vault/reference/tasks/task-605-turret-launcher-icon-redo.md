@@ -15,11 +15,11 @@ status: in-progress
 - family: visuel
 - confirmed_by_owner: yes (2026-11-27, "Tout par défaut")
 - milestone: M2
-- next_step: task-605-02-icon-in-game
+- next_step: task-605-03-capture
 - started: 2026-11-27T14:10:28Z
 - waiting_for: none
-- executor_tokens: input 18, cache write 54295, cache read 275885, output 3955
-- executor_usage: runs 1, turns 8, context start 17k peak 54k, resumes 0, 3 min, units 0.12 M, USD 0.41
+- executor_tokens: input 34, cache write 68817, cache read 761489, output 8315
+- executor_usage: runs 1, turns 16, context start 17k peak 69k, resumes 0, 4 min, units 0.20 M, USD 0.66
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
 - result: open
