@@ -1,9 +1,9 @@
 ---
 id: task-616-lob-ground-aim-marker
 description: "Global task: replace the task-614 strip and landing circles by one small teal floor circle at the cursor distance on the aim line."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Ground aim marker: one small circle at the cursor distance on the aim line, replacing the strip and landing circles
 
@@ -15,14 +15,14 @@ status: in-progress
 - family: comportement
 - confirmed_by_owner: yes (2026-11-27, "Q3 Pour la manette, il faut simuler la position relative d'un cursor autour du joueur  Ok pour le reste / Q7 (curseur virtuel manette, ex-Q3b): Oui, comme proposé")
 - milestone: M2
-- next_step: task-616-04-doc
+- next_step: none
 - started: 2026-11-27T18:22:59Z
 - waiting_for: none
-- executor_tokens: input 142, cache write 207865, cache read 9502963, output 61471
-- executor_usage: runs 1, turns 69, context start 18k peak 208k, resumes 2, 14 min, units 1.52 M, USD 4.17
+- executor_tokens: input 164, cache write 225801, cache read 11874413, output 70043
+- executor_usage: runs 1, turns 80, context start 18k peak 226k, resumes 2, 16 min, units 1.82 M, USD 4.91
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: open
+- result: Done. Done. sys-ground-aim-zone rewritten for the marker (geometry, gamepad, range state, look values, test, captures; no strip or circle left), bp-ground-aim-zone-material (reused unchanged, Shape 0 strip branch unused, pushed values), sys-player-input-aim (gamepad virtual cursor) with its sys-player gloss, sys-weapons (opt-in, GetGroundAimLanding noted removed, gamepad throw at the virtual cursor), sys-aim-indicator relation gloss. aim-indicator gdd unchanged: shipped values match its Ground aim marker line. Ids kept; lint clean. Budget ALERT at task-616-03: over the standard budget (1.52 M units at 69 turns) mainly from 4 extra capture launches lost to a screenshot quirk (with-UI rr.Debug.Shots files with prefixes c* never written).
 
 ## Questions
 Decided 2026-11-27 (owner "Q3 Pour la manette, il faut simuler la position relative d'un cursor autour du joueur  Ok pour le reste / Q7 (curseur virtuel manette, ex-Q3b): Oui, comme proposé"): the defaults of Q1, Q2, Q4, Q5, Q6, Q7 are accepted; values provisional, owner 2026-11-27.
@@ -41,7 +41,7 @@ Decided 2026-11-27 (owner "Q3 Pour la manette, il faut simuler la position relat
 4. task-616-04-doc (vault/reference/tasks/task-616-lob-ground-aim-marker/task-616-04-doc.md) — doc: Doc of the ground aim marker
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-616-01-marker-logic]] — step 1, cpp.
 - [[task-616-02-marker-look]] — step 2, bp.
 - [[task-616-03-capture]] — step 3, capture.
