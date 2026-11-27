@@ -18,6 +18,7 @@ Decided in [[task-602-flame-turret]] (owner 2026-11-26: defaults accepted, "Je t
 - upgradable_stats: damage, fire rate, reload speed, crit chance, crit damage, magazine size (targeted and all-weapons cards, copied at placement); `Range` and `SpreadDeg` are not upgraded.
 - vfx_sfx: the flamethrower placeholder flame puffs from the nozzle tip; placeholder body = grey box base with an orange cylinder nozzle on the turning head; sound open.
 - icon: 2D HUD and card icon, [[placeholder-weapon-icons]].
+- mesh_reference: the flame turret icon without its flame jet (tripod, body, white plates, rust, bolts and orange nozzle unchanged), its rounded fuel tank body recoloured from teal to the explosive barrel orange (the colour of `MI_Barrel_body`, [[barrel-asset]]), white plates and rust kept; same view and style, magenta background plus a keyed transparent PNG, kept in `Art/Source/flame-turret-icon/mesh-reference/` with its prompt, for the owner image-to-mesh (Meshy); the flame is a VFX, never in the mesh. The HUD icon `T_Icon_flame_turret` is not replaced. The orange tank is a deviation the owner chose from white + teal + rust for turrets (orange reads "explodes", fitting a fuel tank) (provisional, owner 2026-11-27, [[task-608-flame-turret-mesh-reference]]).
 - texts: card description "Places a turret that turns its flame on the nearest robot."; card lore line `wpn_flame_turret` ([[text-content-events]]).
 - milestone: M2
 
