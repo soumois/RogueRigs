@@ -619,3 +619,4 @@ Archive: it exceeds the index size limits of [[_authoring]] on purpose (owner, 2
 - [[task-609-arc-turret-meshy-mesh]] — The owner Meshy arc turret mesh replaces the grey cylinder and sphere of the placed arc turret; the glowing blue orb gets its own emissive material that flashes on each pulse; gameplay unchanged. Status done.
 - [[task-610-flame-turret-meshy-mesh]] — The owner Meshy flame turret mesh replaces the grey cube and orange nozzle; split into a fixed tripod base and a top that turns toward the target, flame from the nozzle tip; gameplay unchanged. Status done.
 - [[task-611-shotgun-3-munitions]] — Réglage (no planner): Shotgun 3 munitions. Status done.
+- [[task-612-carabine-damage-45-portee]] — Réglage (no planner): Carabine damage 45 et portée 2000. Status done.
