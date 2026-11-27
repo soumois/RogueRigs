@@ -11,4 +11,4 @@ A global task moves to [[tasks-done-index]] when it is done or cancelled (`vault
 ## Relations
 - [[tasks-index]] — parent index.
 - [[task-579-rare-ore-dig-objective]] — Fourth secondary objective, something dug and picked up: rare ore veins the drone digs, shards the miner picks up, counted on the HUD; proposals and owner Meshy meshes. Status wait-answers.
-- [[task-617-ground-aim-crosshair-texture]] — the ground aim marker of task-616 draws the owner-supplied green crosshair texture (black transparent) at about 72 uu instead of the 24 uu teal ring. Status in-progress.
+- [[task-617-ground-aim-crosshair-texture]] — the ground aim marker of task-616 draws the owner-supplied green crosshair texture (black transparent) at about 72 uu instead of the 24 uu teal ring. Status wait-answers.

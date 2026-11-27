@@ -3,7 +3,7 @@ id: task-617-02-capture
 description: "Capture: One -game capture of the crosshair marker, then the owner go"
 parent: task-617-ground-aim-crosshair-texture
 kind: task
-status: in-progress
+status: wait-answers
 ---
 # Ground aim marker: the owner crosshair texture, black transparent, at least three times larger: capture
 
@@ -21,8 +21,8 @@ status: in-progress
 - runs: open
 - milestone: M2
 - started: 2026-11-27T23:45:52Z
-- waiting_for: none
-- result: open
+- waiting_for: owner go on the look, Saved/Captures/task617-sheet/sheet.png (and whether the ring should stay around the crosshair, owner remark 'le cercle a disparu')
+- result: 3 launches (Marker617a, 617b, 617c); sheet Saved/Captures/task617-sheet/sheet.png and cmp-mb.png. C1 C3 C4 C5 C6 seen, C2 seen on floor and cliff, over a robot unverified (the chaser exploded twice); marker about 36-42 px vs 12-14 px ring, miner hides the marker when the cursor is close (marker never hides the miner), 195 px not low (about 5x the on-screen size), perspective tilts the crosshair at the screen edges. Remains: owner go, then doc subtask 03.
 
 ## Relations
 - [[task-617-ground-aim-crosshair-texture]] — parent global task.
