@@ -3,7 +3,7 @@ id: task-610-03-capture
 description: "Agent-capture: one -game capture of the placed flame turret turning toward robots with the flame, in the standard level, with the before look"
 parent: task-610-flame-turret-meshy-mesh
 kind: task
-status: todo
+status: in-progress
 ---
 # Flame turret: owner Meshy mesh replaces the placeholder, top turns toward the target: agent-capture
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-27T17:10:31Z
 - waiting_for: none
 - result: open
 

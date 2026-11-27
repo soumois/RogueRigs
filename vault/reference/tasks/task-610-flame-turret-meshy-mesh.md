@@ -15,11 +15,11 @@ status: in-progress
 - family: comportement
 - confirmed_by_owner: yes (2026-11-27, "Tout par défaut")
 - milestone: M2
-- next_step: task-610-02-turret-swap
+- next_step: task-610-03-capture
 - started: 2026-11-27T17:02:14Z
 - waiting_for: none
-- executor_tokens: input 54, cache write 90614, cache read 1825650, output 22625
-- executor_usage: runs 1, turns 27, context start 18k peak 104k, resumes 0, 4 min, units 0.41 M, USD 1.27
+- executor_tokens: input 100, cache write 121213, cache read 4567913, output 34882
+- executor_usage: runs 1, turns 50, context start 18k peak 134k, resumes 0, 8 min, units 0.78 M, USD 2.22
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
 - result: open
