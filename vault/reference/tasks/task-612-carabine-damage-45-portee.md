@@ -3,7 +3,7 @@ id: task-612-carabine-damage-45-portee
 description: "Global task: Réglage (no planner): Carabine damage 45 et portée 2000"
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Réglage: Carabine damage 45 et portée 2000
 
@@ -16,7 +16,7 @@ status: todo
 - confirmed_by_owner: yes (2026-11-27, the request itself, réglage family)
 - milestone: M2
 - next_step: task-612-01-carabine-damage-45-portee
-- started: open
+- started: 2026-11-27T17:39:19Z
 - waiting_for: none
 - result: open
 
