@@ -266,6 +266,14 @@ bool FRRWeaponCardsDefaultsTest::RunTest(const FString& Parameters)
 		const UTexture2D* OrbitDronesIcon = URRIconLibrary::GetWeaponIconByName(OrbitDrones.TargetText);
 		TestTrue(TEXT("orbit drones card icon is T_Icon_orbit_drones"), OrbitDronesIcon && OrbitDronesIcon->GetName() == TEXT("T_Icon_orbit_drones"));
 	}
+	// task-598: the grenade card is named by its CSV DisplayName and that name maps to its own icon (card and HUD slot, not the name fallback).
+	FRRUpgradeCard Grenade;
+	if (TestTrue(TEXT("grenade card builds"), URRUpgradeComponent::MakeWeaponCard(Catalogue[3], Grenade)))
+	{
+		TestEqual(TEXT("grenade name = CSV DisplayName"), Grenade.TargetText.ToString(), RRTestStats::WeaponRow(*this, TEXT("Grenade")).DisplayName);
+		const UTexture2D* GrenadeIcon = URRIconLibrary::GetWeaponIconByName(Grenade.TargetText);
+		TestTrue(TEXT("grenade card icon is T_Icon_grenade"), GrenadeIcon && GrenadeIcon->GetName() == TEXT("T_Icon_grenade"));
+	}
 	FRRWeaponCatalogueEntry Empty;
 	FRRUpgradeCard Unused;
 	TestFalse(TEXT("entry without class gives no card"), URRUpgradeComponent::MakeWeaponCard(Empty, Unused));
