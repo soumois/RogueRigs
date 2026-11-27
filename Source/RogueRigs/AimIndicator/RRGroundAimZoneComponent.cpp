@@ -115,7 +115,7 @@ UStaticMeshComponent* URRGroundAimZoneComponent::CreatePlane(AActor& Owner, cons
 	Plane->RegisterComponent();
 
 	OutMaterial = UMaterialInstanceDynamic::Create(ZoneMaterial, this);
-	OutMaterial->SetVectorParameterValue(ColorParameterName, Color);
+	OutMaterial->SetVectorParameterValue(ColorParameterName, Color * EmissiveGain);
 	OutMaterial->SetScalarParameterValue(ShapeParameterName, 0.f);
 	OutMaterial->SetScalarParameterValue(RingOpacityParameterName, 0.f);
 	OutMaterial->SetScalarParameterValue(RingWidthParameterName, 0.f);
@@ -201,10 +201,12 @@ void URRGroundAimZoneComponent::RefreshZone()
 	}
 
 	const FVector Lift(0.f, 0.f, FloorLift);
-	// Strip: bright part from the miner to the longest Range, dimmer part from there to what stops it.
-	if (Zone.InRangeLength > KINDA_SMALL_NUMBER)
+	// Strip: bright part from the miner (StripStartOffset out, off his feet) to the longest Range, dimmer part from there to what stops it.
+	const float Start = FMath::Min(StripStartOffset, Zone.InRangeLength);
+	const float Bright = Zone.InRangeLength - Start;
+	if (Bright > KINDA_SMALL_NUMBER)
 	{
-		PlaceFlat(*InRangeMesh, Zone.Origin + Lift + Zone.Direction * (Zone.InRangeLength * 0.5f), Zone.Direction, Zone.InRangeLength, StripWidth);
+		PlaceFlat(*InRangeMesh, Zone.Origin + Lift + Zone.Direction * (Start + Bright * 0.5f), Zone.Direction, Bright, StripWidth);
 	}
 	else
 	{

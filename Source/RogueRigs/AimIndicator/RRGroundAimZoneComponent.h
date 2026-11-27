@@ -26,7 +26,7 @@ struct FRRGroundAimZone
 {
 	/** False when nothing is drawn (no opted-in weapon, dead miner, missing asset). */
 	bool bVisible = false;
-	/** Strip start: the miner axis on the floor (the throw origin, RRGrenadeThrow::ComputeLanding). */
+	/** Miner axis on the floor (the throw origin, RRGrenadeThrow::ComputeLanding); lengths are measured from it. */
 	FVector Origin = FVector::ZeroVector;
 	/** Flat unit aim direction (ARRMiner::GetAimDirection, the raw aim the throws use). */
 	FVector Direction = FVector::ForwardVector;
@@ -129,6 +129,18 @@ protected:
 	/** Player-side teal, linear RGB, as the homing SMG lock ring MI_LockMarker (task-614 Q4, provisional). */
 	UPROPERTY(EditDefaultsOnly, Category = "Ground Aim Zone")
 	FLinearColor Color = FLinearColor(0.f, 0.85f, 0.75f, 1.f);
+
+	/**
+	 * Multiplier of Color pushed to the material. The unlit emissive goes through the fixed exposure and the tone mapper, which show
+	 * it about 3x brighter (blob shadow measure, task-472-02): at 1 the 10 % fill read as a solid teal disc (task-614-02 capture
+	 * Zone614a), so the opacities of Q4 read as about their value on screen at 1/3.
+	 */
+	UPROPERTY(EditDefaultsOnly, Category = "Ground Aim Zone", meta = (ClampMin = "0"))
+	float EmissiveGain = 0.33f;
+
+	/** Distance from the miner axis where the strip starts, so it is not drawn under the miner's feet (about the capsule radius). */
+	UPROPERTY(EditDefaultsOnly, Category = "Ground Aim Zone", meta = (ClampMin = "0", Units = "cm"))
+	float StripStartOffset = 40.f;
 
 	/** Strip width in uu (task-614 Q4: about 16, provisional). */
 	UPROPERTY(EditDefaultsOnly, Category = "Ground Aim Zone", meta = (ClampMin = "0", Units = "cm"))
