@@ -3,7 +3,7 @@ id: task-608-01-mesh-reference-image
 description: "Art: Flame turret icon variant without flame, fuel tank in barrel orange, 4 candidates image-to-image, critic pick, keyed copy, kept and listed, owner go"
 parent: task-608-flame-turret-mesh-reference
 kind: task
-status: todo
+status: in-progress
 ---
 # Flame turret mesh reference image without flame, barrel-orange fuel tank: art
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-27T16:08:40Z
 - waiting_for: none
 - result: open
 
