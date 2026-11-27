@@ -1,9 +1,9 @@
 ---
 id: task-606-grenade-meshy-mesh
 description: "Global task: The owner Meshy grenade mesh replaces the teal sphere on the thrown grenade, which tumbles chaotically in flight; hit and explosion unchanged."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Grenade: owner Meshy mesh replaces the teal sphere, chaotic tumble in flight
 
@@ -15,14 +15,14 @@ status: in-progress
 - family: comportement
 - confirmed_by_owner: yes (2026-11-27, "Tout par défaut")
 - milestone: M2
-- next_step: task-606-05-doc
+- next_step: none
 - started: 2026-11-27T16:30:21Z
 - waiting_for: none
-- executor_tokens: input 122, cache write 142937, cache read 5534520, output 36182
-- executor_usage: runs 1, turns 59, context start 18k peak 156k, resumes 2, 10 min, units 0.91 M, USD 2.55
+- executor_tokens: input 148, cache write 164056, cache read 7689813, output 44020
+- executor_usage: runs 1, turns 72, context start 18k peak 177k, resumes 2, 12 min, units 1.19 M, USD 3.24
 - planning_tokens: input 32, cache write 59615, cache read 624416, output 15774
 - planning_usage: a8aed342 "Plan grenade 3D mesh import" 1/1 (tasks 606), units 0.22 M, USD 0.74
-- result: open
+- result: Done. sys-weapons: ARRGrenadeShell tumble (bTumble, TumbleSpeedMin/Max, TumbleAxisDrift, StepTumble). bp-grenade rewritten: SM_Grenade, M_Grenade, 30.0 x 20.9 x 32.0 uu, tumble 180/360/drift 90, capture paths. bp-grenade-launcher: sphere kept, no tumble (Q3). gdd grenade and grenade-launcher: new look and tumble, launcher unchanged, provisional owner 2026-11-27 (the planned edits the confirmation script had not applied). New node owner-meshy-meshes (pipelines-index) lists the kept grenade files, for tasks 609 and 610 to append. Lint OK. Commit 95b109cb.
 
 ## Questions
 Decided 2026-11-27 (owner "Tout par défaut"): every default below is accepted; values provisional, owner 2026-11-27.
@@ -38,7 +38,7 @@ Decided 2026-11-27 (owner "Tout par défaut"): every default below is accepted; 
 5. task-606-05-doc (vault/reference/tasks/task-606-grenade-meshy-mesh/task-606-05-doc.md) — agent-doc: update sys-weapons, bp-grenade and the vault node listing the kept grenade mesh files
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-606-01-import-mesh]] — step 1, agent-3d.
 - [[task-606-02-tumble-cpp]] — step 2, agent-cpp.
 - [[task-606-03-shell-swap]] — step 3, agent-bp.
