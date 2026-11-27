@@ -15,11 +15,11 @@ status: in-progress
 - family: comportement
 - confirmed_by_owner: yes (2026-11-27, "Tout par défaut")
 - milestone: M2
-- next_step: task-610-03-capture
+- next_step: task-610-04-doc
 - started: 2026-11-27T17:02:14Z
 - waiting_for: none
-- executor_tokens: input 100, cache write 121213, cache read 4567913, output 34882
-- executor_usage: runs 1, turns 50, context start 18k peak 134k, resumes 0, 8 min, units 0.78 M, USD 2.22
+- executor_tokens: input 152, cache write 157599, cache read 7619371, output 44597
+- executor_usage: runs 1, turns 70, context start 18k peak 171k, resumes 6, 12 min, units 1.18 M, USD 3.20
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
 - result: open

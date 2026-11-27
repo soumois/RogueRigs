@@ -3,7 +3,7 @@ id: task-610-04-doc
 description: "Agent-doc: update bp-flame-turret, sys-turret if the C++ changed, the flame-turret gdd node and the vault node listing the kept mesh files"
 parent: task-610-flame-turret-meshy-mesh
 kind: task
-status: todo
+status: in-progress
 ---
 # Flame turret: owner Meshy mesh replaces the placeholder, top turns toward the target: agent-doc
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-27T17:13:56Z
 - waiting_for: none
 - result: open
 
