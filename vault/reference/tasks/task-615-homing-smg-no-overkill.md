@@ -3,11 +3,11 @@ id: task-615-homing-smg-no-overkill
 description: "Global task: homing SMG no overkill: no bullet on a locked robot its bullets in flight already kill; salvo ends early when all are doomed."
 parent: tasks-to-do-index
 kind: task
-status: wait-answers
+status: todo
 ---
 # Homing SMG: no overkill, no bullet on a robot its bullets already kill
 
-- request: Grenade, fait la passer à 50, qu'à 1 munition, recharge 2.5 sec. Cela se lance automatiquement comme le lance grenade. Il faudrait lorsqu'on a une arme de visée comme ça, qu'on ait une zone au sol ( le long de la ligne d'AIM pour indiquer où ça va attérir ). La zone au sol peut aller plus loin que la portée, sera bloqué par les murs comme le AIM laser, mais les munitions seront bridés par leur propre portées
+- request: Grenade, fait la passer à 50, qu'à 1 munition, recharge 2.5 sec. Cela se lance automatiquement comme le lance grenade. Il faudrait lorsqu'on a une arme de visée comme ça, qu'on ait une zone au sol ( le long de la ligne d'AIM pour indiquer où ça va attérir ). La zone au sol peut aller plus loin que la portée, sera bloqué par les murs comme le AIM laser, mais les munitions seront bridés par leur propre portées. Owner answer 2026-11-27 (relayed by the main session, verbatim): "Tout par défaut" = the plan and the defaults of Q1 accepted.
 Shotgun 3 munitions
 Carabine damage 45 et portée 2000
 Homing SMG ne doit pas tirer sur un robot si on sait qu'un autre verrouillage va tuer le robot ( pas d'overkill ). (Owner 2026-11-27, one message; split by the Planner into one global per point: shotgun task-611 and carbine task-612 are réglage globals, grenade auto task-613, ground aim zone task-614, homing SMG no overkill task-615.) This global: the homing SMG point ("Homing SMG ne doit pas tirer sur un robot si on sait qu'un autre verrouillage va tuer le robot ( pas d'overkill ).").
@@ -16,15 +16,15 @@ Homing SMG ne doit pas tirer sur un robot si on sait qu'un autre verrouillage va
 - gdd_check: Read: homing-smg. No conflict: the round-robin, lock and retarget rules stay; no_overkill is added as a new line (edit). Values used: Damage 12 per bullet, 15 bullets, 5 targets (CSV). No open value. Crit is ignored in the estimate (a crit only kills sooner).
 - verification_level: standard
 - family: comportement
-- confirmed_by_owner: no (plan and questions handed back 2026-11-27)
+- confirmed_by_owner: yes (2026-11-27, "Tout par défaut")
 - milestone: M2
 - next_step: task-615-01-no-overkill
 - started: open
-- waiting_for: Owner answer to Q1 (the no-overkill rule).
+- waiting_for: none
 - result: open
 
 ## Questions
-Asked 2026-11-27, each with a default; open until the owner answers.
+Decided 2026-11-27 (owner "Tout par défaut"): every default below is accepted; values provisional, owner 2026-11-27.
 - Q1 Règle : avant chaque balle, un robot est condamné si les dégâts déjà engagés sur lui (balles de la mitraillette en vol, dégâts sans critique, améliorations comprises) atteignent ses PV restants (bouclier compris) ; il ne reçoit plus de balle, elle va au robot verrouillé suivant non condamné ; si tous sont condamnés, la salve s'arrête (balles restantes non tirées, le verrouillage suivant démarre normalement). Une balle perdue sur la roche libère son engagement. Seules les balles de la mitraillette comptent, pas les autres armes. Le reciblage à la mort reste, avec ce même test. Default: oui.
 
 ## Subtasks

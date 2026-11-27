@@ -3,11 +3,11 @@ id: task-614-lob-ground-aim-zone
 description: "Global task: ground aim zone for the grenade and grenade launcher: teal strip along the aim line and a landing circle per weapon."
 parent: tasks-to-do-index
 kind: task
-status: wait-answers
+status: todo
 ---
 # Ground aim zone for lobbed weapons: strip along the aim line and landing circle
 
-- request: Grenade, fait la passer à 50, qu'à 1 munition, recharge 2.5 sec. Cela se lance automatiquement comme le lance grenade. Il faudrait lorsqu'on a une arme de visée comme ça, qu'on ait une zone au sol ( le long de la ligne d'AIM pour indiquer où ça va attérir ). La zone au sol peut aller plus loin que la portée, sera bloqué par les murs comme le AIM laser, mais les munitions seront bridés par leur propre portées
+- request: Grenade, fait la passer à 50, qu'à 1 munition, recharge 2.5 sec. Cela se lance automatiquement comme le lance grenade. Il faudrait lorsqu'on a une arme de visée comme ça, qu'on ait une zone au sol ( le long de la ligne d'AIM pour indiquer où ça va attérir ). La zone au sol peut aller plus loin que la portée, sera bloqué par les murs comme le AIM laser, mais les munitions seront bridés par leur propre portées. Owner answer 2026-11-27 (relayed by the main session, verbatim): "Tout par défaut" = the plan and the defaults of Q1, Q2, Q3, Q4 accepted.
 Shotgun 3 munitions
 Carabine damage 45 et portée 2000
 Homing SMG ne doit pas tirer sur un robot si on sait qu'un autre verrouillage va tuer le robot ( pas d'overkill ). (Owner 2026-11-27, one message; split by the Planner into one global per point: shotgun task-611 and carbine task-612 are réglage globals, grenade auto task-613, ground aim zone task-614, homing SMG no overkill task-615.) This global: the ground zone point ("Il faudrait lorsqu'on a une arme de visée comme ça, qu'on ait une zone au sol ( le long de la ligne d'AIM pour indiquer où ça va attérir ). La zone au sol peut aller plus loin que la portée, sera bloqué par les murs comme le AIM laser, mais les munitions seront bridés par leur propre portées").
@@ -16,15 +16,15 @@ Homing SMG ne doit pas tirer sur un robot si on sait qu'un autre verrouillage va
 - gdd_check: Read: aim-indicator (it says weapon-specific feedback may come later as a separate layer: this is that layer, no conflict; the laser stays weapon-agnostic and unchanged), grenade, grenade-launcher. Reused rules: the laser stop rule for rock and walls (aim-indicator Length) and the throw stop rule (grenade throw: rock, ore, barrel). Owner wording "bloqué par les murs comme le AIM laser": the laser also stops on robots, the throw does not; default Q2 follows the throw. No open value needed; look values are placeholders proposed in Q4. Depends on task-613 (grenade as an auto weapon) for the grenade case.
 - verification_level: standard
 - family: comportement
-- confirmed_by_owner: no (plan and questions handed back 2026-11-27)
+- confirmed_by_owner: yes (2026-11-27, "Tout par défaut")
 - milestone: M2
 - next_step: task-614-01-zone-logic
 - started: open
-- waiting_for: Owner answers to Q1 to Q4 (weapons, what stops the strip, shape, look and visibility).
+- waiting_for: none
 - result: open
 
 ## Questions
-Asked 2026-11-27, each with a default; open until the owner answers.
+Decided 2026-11-27 (owner "Tout par défaut"): every default below is accepted; values provisional, owner 2026-11-27.
 - Q1 Armes : option par arme, activée pour la grenade et le lance-grenades seulement (une future arme lobée pourra l'activer). Default: oui.
 - Q2 Blocage : la bande s'arrête sur ce qui arrête un lancer : blocs de roche et de minerai, murs et falaises de bordure, barils ; les robots ne l'arrêtent pas (la grenade passe au-dessus), contrairement au laser rouge qui s'arrête sur un robot. Sans obstacle, elle va jusqu'au bord de l'écran. Default: oui.
 - Q3 Forme : une bande au sol le long de la ligne de visée, plus vive jusqu'à la portée (la plus longue des armes concernées) et plus pâle au-delà ; plus un cercle d'atterrissage par arme concernée possédée, de rayon son Radius (200 grenade, 150 lance-grenades), là où sa prochaine grenade tombera (curseur plafonné à sa portée et arrêté devant le premier bloc ; manette : à portée devant). Default: oui.

@@ -3,11 +3,11 @@ id: task-613-grenade-auto-weapon
 description: "Global task: the grenade becomes an auto weapon like the grenade launcher, Damage 50, magazine 1, reload 2.5 s; leaves the click weapons."
 parent: tasks-to-do-index
 kind: task
-status: wait-answers
+status: todo
 ---
 # Grenade becomes an auto weapon: 50 damage, 1 grenade, reload 2.5 s
 
-- request: Grenade, fait la passer à 50, qu'à 1 munition, recharge 2.5 sec. Cela se lance automatiquement comme le lance grenade. Il faudrait lorsqu'on a une arme de visée comme ça, qu'on ait une zone au sol ( le long de la ligne d'AIM pour indiquer où ça va attérir ). La zone au sol peut aller plus loin que la portée, sera bloqué par les murs comme le AIM laser, mais les munitions seront bridés par leur propre portées
+- request: Grenade, fait la passer à 50, qu'à 1 munition, recharge 2.5 sec. Cela se lance automatiquement comme le lance grenade. Il faudrait lorsqu'on a une arme de visée comme ça, qu'on ait une zone au sol ( le long de la ligne d'AIM pour indiquer où ça va attérir ). La zone au sol peut aller plus loin que la portée, sera bloqué par les murs comme le AIM laser, mais les munitions seront bridés par leur propre portées. Owner answer 2026-11-27 (relayed by the main session, verbatim): "Tout par défaut" = the plan and the defaults of Q1, Q2, Q3, Q4, Q5 accepted.
 Shotgun 3 munitions
 Carabine damage 45 et portée 2000
 Homing SMG ne doit pas tirer sur un robot si on sait qu'un autre verrouillage va tuer le robot ( pas d'overkill ). (Owner 2026-11-27, one message; split by the Planner into one global per point: shotgun task-611 and carbine task-612 are réglage globals, grenade auto task-613, ground aim zone task-614, homing SMG no overkill task-615.) This global: the grenade point ("Grenade, fait la passer à 50, qu'à 1 munition, recharge 2.5 sec. Cela se lance automatiquement comme le lance grenade.").
@@ -16,15 +16,15 @@ Homing SMG ne doit pas tirer sur un robot si on sait qu'un autre verrouillage va
 - gdd_check: Read: grenade, grenade-launcher, weapons-index, upgrades, WeaponStats.csv (targeted read, current values: Grenade 60/r200/range 900/3 charges/reload 4/FireRate 1). Conflicts: weapons-index lists the grenade as a click weapon (task-596) and grenade.md says it never fires on its own: the owner request overrides them; the edits rewrite both (provisional, owner 2026-11-27). Overlap noted: the grenade launcher (40 damage, r150, 3 rounds, reload 3 s) is now also an auto grenade weapon; it stays unchanged unless the owner says otherwise (Q5). No open value needed. Scope M2 as the grenade. Upgrades: the click-weapon card filter rule stays, the grenade simply leaves the set.
 - verification_level: standard
 - family: comportement
-- confirmed_by_owner: no (plan and questions handed back 2026-11-27)
+- confirmed_by_owner: yes (2026-11-27, "Tout par défaut")
 - milestone: M2
 - next_step: task-613-01-auto-throw
 - started: open
-- waiting_for: Owner answers to Q1 to Q5 (fire mode, click set and HUD, upgrades, card text, launcher unchanged).
+- waiting_for: none
 - result: open
 
 ## Questions
-Asked 2026-11-27, each with a default; open until the owner answers.
+Decided 2026-11-27 (owner "Tout par défaut"): every default below is accepted; values provisional, owner 2026-11-27.
 - Q1 Tir : la grenade se lance seule vers la visée exactement comme le lance-grenades (point du curseur, plafonné à la portée 900, arrêtée devant le premier bloc ; manette : portée devant) : 1 grenade puis 2,5 s de recharge ; FireRate 1 gardé, il ne sert que si une carte chargeur donne 2 grenades ou plus. Default: oui.
 - Q2 Clic et HUD : la grenade quitte les armes à clic (il reste lance-tourelle, tourelle arc, tourelle lance-flammes) ; sa carte reste proposée même avec deux armes à clic, elle prend un emplacement d'arme ordinaire (4 armes max inchangé) et son emplacement HUD s'affiche comme les autres armes auto (plus de compteur de charges, recharge comme le lance-grenades). Default: oui.
 - Q3 Améliorations : les cartes cadence de tir ont maintenant un effet sur la grenade (comme le lance-grenades) ; perforation sans effet ; le Radius jamais amélioré. Default: oui.

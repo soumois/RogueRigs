@@ -12,6 +12,7 @@ Decided in [[task-603-grenade-launcher]] (owner 2026-11-26: "Lance grenade ( un 
 - fire_mode: auto, fires on its own; not a click weapon ([[weapons-index]]).
 - throw: each auto-fire shot lobs one grenade with the throw rules of the grenade ([[task-598-grenade]]): aimed spot = the cursor point (gamepad: `Range` ahead along the aim), capped at `Range`; the first block on the line stops it just in front (no shot over rock); an arc from the shown weapon's Muzzle at `ProjectileSpeed`.
 - explosion: on landing, `Damage` once on every robot within `Radius` (crit per robot), the same damage as a shot on barrels and black boxes; never the miner, no block broken; the grenade's cartoon explosion sized to `Radius`.
+- aim_zone: shows the ground aim zone of lobbed weapons ([[aim-indicator]], [[task-614-lob-ground-aim-zone]]); its values are unchanged by task-613 (Q5).
 - magazine: one grenade per round, `MagazineSize` grenades at `FireRate`, then a reload of `ReloadTime`.
 - stats: `WeaponStats.csv` row `GrenadeLauncher`: `Damage`, `Radius`, `Range`, `FireRate`, `MagazineSize`, `ReloadTime` (Q1; damage and radius below the grenade row `Grenade`), `CritChance` and `CritDamage` as the burst rifle row, `ProjectileSpeed` as the grenade (not in Q1, provisional), `Pierce` 1 (unused), no aim assist. In-game name `DisplayName` "Grenade launcher" (owner name "Lance-grenades").
 - upgradable_stats: damage, fire rate, reload speed, crit chance, crit damage, magazine size (targeted and all-weapons cards); piercing has no effect; `Radius` is never upgraded.
