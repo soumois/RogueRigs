@@ -1,9 +1,9 @@
 ---
 id: task-613-grenade-auto-weapon
 description: "Global task: the grenade becomes an auto weapon like the grenade launcher, Damage 50, magazine 1, reload 2.5 s; leaves the click weapons."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Grenade becomes an auto weapon: 50 damage, 1 grenade, reload 2.5 s
 
@@ -18,14 +18,14 @@ Homing SMG ne doit pas tirer sur un robot si on sait qu'un autre verrouillage va
 - family: comportement
 - confirmed_by_owner: yes (2026-11-27, "Tout par défaut")
 - milestone: M2
-- next_step: task-613-03-doc
+- next_step: none
 - started: 2026-11-27T17:40:48Z
 - waiting_for: none
-- executor_tokens: input 70, cache write 121944, cache read 3140764, output 20607
-- executor_usage: runs 1, turns 33, context start 18k peak 135k, resumes 2, 6 min, units 0.57 M, USD 1.65
+- executor_tokens: input 82, cache write 134234, cache read 3986611, output 23667
+- executor_usage: runs 1, turns 39, context start 18k peak 147k, resumes 2, 7 min, units 0.68 M, USD 1.94
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: open
+- result: Done. sys-weapons (ARRGrenadeWeapon auto on ARRWeapon, FireOnce throw, GetThrowCount; click-weapon set turret, arc turret, flame turret; HUD charges no longer for the grenade) and bp-grenade (description, parent, task-613 verification) updated; grenade gdd and sys-upgrades already match (generic click filter); lint clean.
 
 ## Questions
 Decided 2026-11-27 (owner "Tout par défaut"): every default below is accepted; values provisional, owner 2026-11-27.
@@ -41,7 +41,7 @@ Decided 2026-11-27 (owner "Tout par défaut"): every default below is accepted; 
 3. task-613-03-doc (vault/reference/tasks/task-613-grenade-auto-weapon/task-613-03-doc.md) — doc: Doc of the grenade as an auto weapon
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-613-01-auto-throw]] — step 1, cpp.
 - [[task-613-02-capture]] — step 2, capture.
 - [[task-613-03-doc]] — step 3, doc.

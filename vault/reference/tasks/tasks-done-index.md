@@ -620,3 +620,4 @@ Archive: it exceeds the index size limits of [[_authoring]] on purpose (owner, 2
 - [[task-610-flame-turret-meshy-mesh]] — The owner Meshy flame turret mesh replaces the grey cube and orange nozzle; split into a fixed tripod base and a top that turns toward the target, flame from the nozzle tip; gameplay unchanged. Status done.
 - [[task-611-shotgun-3-munitions]] — Réglage (no planner): Shotgun 3 munitions. Status done.
 - [[task-612-carabine-damage-45-portee]] — Réglage (no planner): Carabine damage 45 et portée 2000. Status done.
+- [[task-613-grenade-auto-weapon]] — The grenade stops being a click weapon and throws on its own toward the aim like the grenade launcher, Damage 50, magazine 1, reload 2.5 s; the click-weapon set, card filter and HUD follow. Status done.
