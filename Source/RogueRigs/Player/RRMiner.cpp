@@ -67,7 +67,7 @@ ARRMiner::ARRMiner(const FObjectInitializer& ObjectInitializer)
 	WeaponCatalogue.Add({ ARRArcTurretLauncher::StaticClass(),
 		NSLOCTEXT("RRMiner", "Catalogue_ArcTurret", "Places a turret that shocks every robot around it.") });
 	WeaponCatalogue.Add({ ARRGrenadeWeapon::StaticClass(),
-		NSLOCTEXT("RRMiner", "Catalogue_Grenade", "Throws a grenade that blasts every robot around where it lands.") });
+		NSLOCTEXT("RRMiner", "Catalogue_Grenade", "Throws a grenade on its own toward your aim; it blasts every robot around where it lands.") });
 	WeaponCatalogue.Add({ ARRCarbine::StaticClass(),
 		NSLOCTEXT("RRMiner", "Catalogue_Carbine", "Slow heavy rounds that punch through a whole line of robots.") });
 	WeaponCatalogue.Add({ ARRHomingSmg::StaticClass(),

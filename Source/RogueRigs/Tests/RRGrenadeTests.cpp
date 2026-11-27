@@ -1,4 +1,4 @@
-// Rogue Rigs - automation tests of the grenade (RogueRigs.Weapons.Grenade.*): CSV row and charges, throw stopped by a rock block, arc flight, radius explosion on robots (crit), never the miner or the blocks, barrels hit, visual tumble in flight.
+// Rogue Rigs - automation tests of the grenade (RogueRigs.Weapons.Grenade.*): CSV row, automatic throw (task-613) stopped by a rock block, magazine then reload, arc flight, radius explosion on robots (crit), never the miner or the blocks, barrels hit, visual tumble in flight.
 
 #include "CoreMinimal.h"
 #include "Misc/AutomationTest.h"
@@ -114,7 +114,7 @@ bool FRRGrenadeThrowTest::RunTest(const FString& Parameters)
 
 	const FRRWeaponStatsRow Row = RRTestStats::WeaponRow(*this, GrenadeRow);
 	TestTrue(TEXT("CSV Radius positive"), Row.Radius > 0.f);
-	TestTrue(TEXT("grenade is a click weapon"), ARRWeapon::IsClickWeaponClass(ARRGrenadeWeapon::StaticClass()));
+	TestFalse(TEXT("grenade is an auto weapon, not a click weapon (task-613)"), ARRWeapon::IsClickWeaponClass(ARRGrenadeWeapon::StaticClass()));
 	TestEqual(TEXT("display name from the CSV"), ARRWeapon::GetClassDisplayName(ARRGrenadeWeapon::StaticClass()).ToString(), Row.DisplayName);
 
 	FTestWorld TestWorld(TEXT("RRGrenadeThrow"));
@@ -125,7 +125,7 @@ bool FRRGrenadeThrowTest::RunTest(const FString& Parameters)
 	{
 		return false;
 	}
-	TestEqual(TEXT("charges = CSV MagazineSize"), Grenade->GetMaxCharges(), FMath::RoundToInt32(Row.MagazineSize));
+	TestTrue(TEXT("fires on its own"), Grenade->GetAutoFireComponent()->IsFiring());
 	TestEqual(TEXT("radius = CSV"), Grenade->GetRadius(), Row.Radius);
 	TestEqual(TEXT("range = CSV"), Grenade->GetRange(), Row.Range);
 	TestTrue(TEXT("layout: rock west of the landing cell"), Grid->IsBlockCell(ThrowRockCell));
@@ -157,12 +157,11 @@ bool FRRGrenadeThrowTest::RunTest(const FString& Parameters)
 	const float RockHealth = Grid->GetCellHealth(ThrowRockCell);
 	const float MinerHealth = GrenadeTestHealthOf(Miner);
 
-	if (!TestTrue(TEXT("the click throws"), Grenade->UseClick()))
-	{
-		return false;
-	}
-	TestEqual(TEXT("one charge spent"), Grenade->GetCharges(), FMath::RoundToInt32(Row.MagazineSize) - 1);
-	TestTrue(TEXT("recharging"), Grenade->IsRecharging());
+	// The first auto-fire shot is due at once: one tick throws one grenade with no click, one round spent.
+	TestWorld.Tick();
+	TestEqual(TEXT("one grenade thrown by itself"), Grenade->GetThrowCount(), 1);
+	TestEqual(TEXT("one round spent"), Grenade->GetAbilitySystemComponent()->GetNumericAttribute(URRWeaponAttributeSet::GetAmmoAttribute()),
+		Row.MagazineSize - 1.f, 1e-3f);
 	ARRGrenadeShell* Shell = Grenade->GetLastGrenade();
 	if (!TestNotNull(TEXT("grenade in flight"), Shell))
 	{
@@ -186,13 +185,28 @@ bool FRRGrenadeThrowTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("rock still a block"), Grid->IsBlockCell(ThrowRockCell));
 	TestEqual(TEXT("miner untouched"), GrenadeTestHealthOf(Miner), MinerHealth);
 
-	// Charges: the two left, then nothing; one recharge brings one back.
-	TestTrue(TEXT("second throw"), Grenade->UseClick());
-	TestTrue(TEXT("third throw"), Grenade->UseClick());
-	TestFalse(TEXT("no charge left: nothing thrown"), Grenade->UseClick());
-	Grenade->AdvanceRecharge(Grenade->GetRechargeDuration() + 0.01f);
-	TestEqual(TEXT("one charge recharged"), Grenade->GetCharges(), 1);
-	TestTrue(TEXT("next one recharging"), Grenade->IsRecharging());
+	// Magazine then reload (CSV MagazineSize, ReloadTime): no throw while reloading, the next one right after it.
+	URRAutoFireComponent* AutoFire = Grenade->GetAutoFireComponent();
+	const int32 Magazine = FMath::RoundToInt32(Row.MagazineSize);
+	const float Period = Row.FireRate > 0.f ? 1.f / Row.FireRate : 0.f;
+	for (int32 Frame = 0, Max = FMath::CeilToInt32(FMath::Max((Magazine - 1) * Period, 0.f) / FrameSeconds) + 2; Frame < Max; ++Frame)
+	{
+		TestWorld.Tick();
+	}
+	TestEqual(TEXT("the whole magazine thrown"), Grenade->GetThrowCount(), Magazine);
+	TestTrue(TEXT("reloading once empty"), AutoFire->IsReloading());
+	TestEqual(TEXT("reload = CSV ReloadTime"), AutoFire->GetReloadDuration(), Row.ReloadTime, 1e-3f);
+	const float ReloadLeft = AutoFire->GetReloadTimeRemaining();
+	for (int32 Frame = 0, Max = FMath::CeilToInt32((ReloadLeft - 0.2f) / FrameSeconds); Frame < Max; ++Frame)
+	{
+		TestWorld.Tick();
+	}
+	TestEqual(TEXT("no throw while reloading"), Grenade->GetThrowCount(), Magazine);
+	for (int32 Frame = 0, Max = FMath::CeilToInt32(0.4f / FrameSeconds); Frame < Max; ++Frame)
+	{
+		TestWorld.Tick();
+	}
+	TestEqual(TEXT("throws again after the reload"), Grenade->GetThrowCount(), Magazine + 1);
 	return true;
 }
 

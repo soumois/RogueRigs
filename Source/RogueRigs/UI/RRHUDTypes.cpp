@@ -36,7 +36,7 @@ FRRWeaponSlotHUD FRRWeaponSlotHUD::Make(const ARRWeapon* InWeapon)
 	Slot.bOwned = true;
 	Slot.Weapon = const_cast<ARRWeapon*>(InWeapon);
 
-	// Every click weapon (turret launchers, grenade: task-598) shows its charges and recharge like the turret launcher.
+	// Every click weapon (turret launchers; the grenade is an auto weapon since task-613) shows its charges and recharge like the turret launcher.
 	if (const ARRClickWeapon* ClickWeapon = Cast<ARRClickWeapon>(InWeapon))
 	{
 		Slot.bIsTurretLauncher = true;

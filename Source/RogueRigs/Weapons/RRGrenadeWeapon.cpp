@@ -1,4 +1,4 @@
-// Rogue Rigs - grenade: a click weapon that throws a grenade on an arc to the aimed spot, where it explodes in a radius.
+// Rogue Rigs - grenade: an automatic weapon that throws a grenade on an arc to the aimed spot, where it explodes in a radius.
 
 #include "Weapons/RRGrenadeWeapon.h"
 
@@ -16,6 +16,8 @@ ARRGrenadeWeapon::ARRGrenadeWeapon(const FObjectInitializer& ObjectInitializer)
 	: Super(ObjectInitializer)
 {
 	StatsRowName = TEXT("Grenade");
+	ProjectileClass = nullptr;
+	MuzzleFlashSystem = nullptr;
 	GrenadeClass = ARRGrenadeShell::StaticClass();
 }
 
@@ -53,18 +55,17 @@ float ARRGrenadeWeapon::GetFlightTimeFor(const FVector& InStart, const FVector& 
 	return RRGrenadeThrow::GetFlightTime(InStart, InLanding, ProjectileSpeed, GetThrowShape());
 }
 
-bool ARRGrenadeWeapon::ActivateClick()
+void ARRGrenadeWeapon::FireOnce()
 {
-	UWorld* World = GetWorld();
-	if (!World || !GrenadeClass || !AbilitySystemComponent)
+	if (!GetWorld() || !GrenadeClass || !AbilitySystemComponent)
 	{
 		UE_LOG(LogRogueRigs, Warning, TEXT("%s: no world, GrenadeClass or ASC; throw skipped."), *GetName());
-		return false;
+		return;
 	}
 	if (ProjectileSpeed <= 0.f || Range <= 0.f)
 	{
 		UE_LOG(LogRogueRigs, Warning, TEXT("%s: ProjectileSpeed %.1f or Range %.1f is not positive; throw skipped."), *GetName(), ProjectileSpeed, Range);
-		return false;
+		return;
 	}
 
 	FVector Start;
@@ -72,22 +73,23 @@ bool ARRGrenadeWeapon::ActivateClick()
 	bool bStoppedOnBlock = false;
 	if (!ComputeThrow(Start, Landing, bStoppedOnBlock))
 	{
-		return false;
+		return;
 	}
 
 	// Damage snapshot at the throw: the spec for robots (crit rolled per robot), the plain value for barrels (shot damage).
 	const FGameplayEffectSpecHandle Spec = MakeShotDamageSpec(TEXT("the grenade"));
 	const float BlockDamage = AbilitySystemComponent->GetNumericAttribute(URRWeaponAttributeSet::GetDamageAttribute());
-	const ARRMiner* Miner = GetOwnerMiner();
-	ARRGrenadeShell* Grenade = RRGrenadeThrow::SpawnAndLaunch(this, GetInstigator(), GrenadeClass, Start, Landing, ProjectileSpeed, GetThrowShape(), Spec,
+	ARRMiner* Miner = GetOwnerMiner();
+	APawn* InstigatorPawn = Miner ? static_cast<APawn*>(Miner) : GetInstigator();
+	ARRGrenadeShell* Grenade = RRGrenadeThrow::SpawnAndLaunch(this, InstigatorPawn, GrenadeClass, Start, Landing, ProjectileSpeed, GetThrowShape(), Spec,
 		AreaRadius, BlockDamage, Miner ? Miner->GetArenaGrid() : nullptr);
 	if (!Grenade)
 	{
 		UE_LOG(LogRogueRigs, Warning, TEXT("%s: grenade of class %s could not be spawned."), *GetName(), *GetNameSafe(GrenadeClass));
-		return false;
+		return;
 	}
 	LastGrenade = Grenade;
+	++ThrowCount;
 	PlayShotSound(Start);
 	UE_LOG(LogRogueRigs, Log, TEXT("%s: grenade thrown to %s%s"), *GetName(), *Landing.ToString(), bStoppedOnBlock ? TEXT(" (stopped by a block)") : TEXT(""));
-	return true;
 }

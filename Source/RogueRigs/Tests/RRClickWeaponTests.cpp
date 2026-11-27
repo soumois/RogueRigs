@@ -15,6 +15,7 @@
 #include "Tests/RRTestStatsRows.h"
 #include "Upgrades/RRUpgradeComponent.h"
 #include "Weapons/RRAutoFireComponent.h"
+#include "Weapons/RRGrenadeWeapon.h"
 #include "Weapons/RRShotgun.h"
 #include "Weapons/RRTurret.h"
 #include "Weapons/RRTurretLauncher.h"
@@ -73,6 +74,7 @@ bool FRRClickWeaponKindTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("turret launcher class is a click weapon"), ARRWeapon::IsClickWeaponClass(ARRTurretLauncher::StaticClass()));
 	TestTrue(TEXT("debug click weapon class is a click weapon"), ARRWeapon::IsClickWeaponClass(ARRDebugClickWeapon::StaticClass()));
 	TestFalse(TEXT("shotgun class is not"), ARRWeapon::IsClickWeaponClass(ARRShotgun::StaticClass()));
+	TestFalse(TEXT("grenade class is not (auto since task-613)"), ARRWeapon::IsClickWeaponClass(ARRGrenadeWeapon::StaticClass()));
 	TestFalse(TEXT("no class is not"), ARRWeapon::IsClickWeaponClass(nullptr));
 
 	FTestWorld TestWorld(TEXT("RRClickKind"));
@@ -212,6 +214,7 @@ bool FRRClickWeaponCardFilterTest::RunTest(const FString& Parameters)
 	StopMinerWeapons(Miner);
 	TestEqual(TEXT("two click weapons owned"), Miner->GetClickWeaponCount(), 2);
 	TestFalse(TEXT("a third click weapon cannot be acquired"), Miner->CanAcquireWeapon(ARRDebugClickWeapon::StaticClass()));
+	TestTrue(TEXT("the grenade (auto, task-613) stays acquirable at two click weapons"), Miner->CanAcquireWeapon(ARRGrenadeWeapon::StaticClass()));
 	const TArray<FRRWeaponCatalogueEntry> Acquirable = Miner->GetAcquirableWeapons();
 	TestTrue(TEXT("only the shotgun is acquirable"), Acquirable.Num() == 1 && Acquirable[0].WeaponClass.Get() == ARRShotgun::StaticClass());
 

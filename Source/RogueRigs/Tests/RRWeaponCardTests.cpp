@@ -166,6 +166,7 @@ bool FRRWeaponCardsDefaultsTest::RunTest(const FString& Parameters)
 	TestFalse(TEXT("arc turret description set"), Catalogue[2].Description.IsEmpty());
 	TestTrue(TEXT("catalogue 3 is the native grenade"), Catalogue[3].WeaponClass.Get() == ARRGrenadeWeapon::StaticClass());
 	TestFalse(TEXT("grenade description set"), Catalogue[3].Description.IsEmpty());
+	TestFalse(TEXT("the grenade is an auto weapon, not a click weapon (task-613)"), ARRWeapon::IsClickWeaponClass(ARRGrenadeWeapon::StaticClass()));
 	TestTrue(TEXT("catalogue 4 is the native carbine"), Catalogue[4].WeaponClass.Get() == ARRCarbine::StaticClass());
 	TestFalse(TEXT("carbine description set"), Catalogue[4].Description.IsEmpty());
 	TestFalse(TEXT("the carbine is an auto weapon, not a click weapon"), ARRWeapon::IsClickWeaponClass(ARRCarbine::StaticClass()));
