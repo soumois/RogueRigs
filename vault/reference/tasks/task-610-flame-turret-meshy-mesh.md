@@ -3,7 +3,7 @@ id: task-610-flame-turret-meshy-mesh
 description: "Global task: The owner Meshy flame turret mesh replaces the grey cube and orange nozzle; split into a fixed tripod base and a top that turns toward the target, flame from the nozzle tip; gameplay unchanged."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Flame turret: owner Meshy mesh replaces the placeholder, top turns toward the target
 
@@ -16,7 +16,7 @@ status: todo
 - confirmed_by_owner: yes (2026-11-27, "Tout par défaut")
 - milestone: M2
 - next_step: task-610-01-import-split-mesh
-- started: open
+- started: 2026-11-27T17:02:14Z
 - waiting_for: none
 - result: open
 

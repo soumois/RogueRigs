@@ -3,7 +3,7 @@ id: task-610-01-import-split-mesh
 description: "Agent-3d: extract the owner zip safely, read the mesh, split it into a fixed base and a turning top with their pivots (Q2), import both meshes, the texture and the body material into Unreal, keep the sources"
 parent: task-610-flame-turret-meshy-mesh
 kind: task
-status: todo
+status: in-progress
 ---
 # Flame turret: owner Meshy mesh replaces the placeholder, top turns toward the target: agent-3d
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-27T17:02:14Z
 - waiting_for: none
 - result: open
 
