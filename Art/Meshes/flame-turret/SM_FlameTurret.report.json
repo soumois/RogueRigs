@@ -1,0 +1,75 @@
+{
+  "tris": 10341,
+  "dimensions_cm": [
+    81.198,
+    54.824,
+    39.914
+  ],
+  "materials": [
+    "M_FlameTurretBody"
+  ],
+  "uv_layers": [
+    "UVMap"
+  ],
+  "warnings": [],
+  "tris_in": 10341,
+  "dimensions_in": [
+    0.955,
+    0.645,
+    0.764
+  ],
+  "uv_layers_in": [
+    "UVMap"
+  ],
+  "slots_in": [
+    "Material.001"
+  ],
+  "height_cm": 65.0,
+  "scale": 85.0607,
+  "max_tris": 16000,
+  "loose_parts": 69,
+  "base_parts": 39,
+  "tris_base": 6812,
+  "tris_top": 3529,
+  "junction_z_cm": 25.25,
+  "junction_gap_cm": -0.33,
+  "base_bounds_cm": [
+    [
+      -29.74,
+      -27.35,
+      0.0
+    ],
+    [
+      33.6,
+      27.47,
+      25.42
+    ]
+  ],
+  "top_bounds_cm": [
+    [
+      -41.91,
+      -17.63,
+      -0.17
+    ],
+    [
+      39.29,
+      17.63,
+      39.75
+    ]
+  ],
+  "nozzle_tip_from_top_pivot_cm": [
+    39.29,
+    -0.87,
+    18.61
+  ],
+  "nozzle_mouth_cm": 19.77,
+  "pivots": "base: rotation axis at the floor; top: rotation axis at the junction; forward +X = nozzle",
+  "slots": [
+    "M_FlameTurretBody"
+  ],
+  "texture": "T_FlameTurret_BaseColor.png (Meshy texture unchanged)",
+  "texture_px": [
+    2048,
+    2048
+  ]
+}
