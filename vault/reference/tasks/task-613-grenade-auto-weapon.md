@@ -25,7 +25,7 @@ Homing SMG ne doit pas tirer sur un robot si on sait qu'un autre verrouillage va
 - executor_usage: runs 1, turns 39, context start 18k peak 147k, resumes 2, 7 min, units 0.68 M, USD 1.94
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: Done. sys-weapons (ARRGrenadeWeapon auto on ARRWeapon, FireOnce throw, GetThrowCount; click-weapon set turret, arc turret, flame turret; HUD charges no longer for the grenade) and bp-grenade (description, parent, task-613 verification) updated; grenade gdd and sys-upgrades already match (generic click filter); lint clean.
+- result: Grenade is an auto weapon (ARRGrenadeWeapon on ARRWeapon), CSV Grenade 50 dmg / 1 round / reload 2.5 s, card text Q4; click weapons now turret launcher, arc turret, flame turret; RogueRigs.Weapons 46/46; capture Grenade613 shows no-click throws 2.50 s apart and an auto-style HUD slot; docs updated.
 
 ## Questions
 Decided 2026-11-27 (owner "Tout par défaut"): every default below is accepted; values provisional, owner 2026-11-27.
