@@ -1,7 +1,8 @@
-// Rogue Rigs - ground aim marker of lobbed weapons (gdd aim-indicator, Ground aim marker, task-616; was the ground aim zone of task-614): one small teal ring on the floor at the cursor distance along the aim.
+// Rogue Rigs - ground aim marker of lobbed weapons (gdd aim-indicator, Ground aim marker, task-616, look task-617; was the ground aim zone of task-614): the owner green crosshair on the floor at the cursor distance along the aim.
 
 #include "AimIndicator/RRGroundAimZoneComponent.h"
 
+#include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/CollisionProfile.h"
@@ -97,11 +98,11 @@ void URRGroundAimZoneComponent::BeginPlay()
 	MarkerMesh->SetupAttachment(this);
 	MarkerMesh->RegisterComponent();
 
-	// Shape 1: a ring RingWidth wide inside the edge (as a share of the radius: the material measures 1 at the edge) over a fill disc.
+	// Shape 2 (task-617): the owner crosshair texture, its brightness as opacity and its own colour tinted by Color; no fill.
 	MarkerMaterial = UMaterialInstanceDynamic::Create(ZoneMaterial, this);
 	MarkerMaterial->SetVectorParameterValue(ColorParameterName, Color * EmissiveGain);
-	MarkerMaterial->SetScalarParameterValue(ShapeParameterName, 1.f);
-	MarkerMaterial->SetScalarParameterValue(RingWidthParameterName, FMath::Clamp(RingWidth / (0.5f * MarkerDiameter), 0.f, 1.f));
+	MarkerMaterial->SetScalarParameterValue(ShapeParameterName, CrosshairShape);
+	MarkerMaterial->SetScalarParameterValue(FillOpacityParameterName, 0.f);
 	MarkerMesh->SetMaterial(0, MarkerMaterial);
 	ApplyRangeState(true);
 
@@ -167,8 +168,8 @@ FRRGroundAimZone URRGroundAimZoneComponent::ComputeZone(const ARRMiner* Miner) c
 		Result.AimDistance = Result.LongestRange;
 	}
 
-	// Throw stop rule (task-614 Q2, kept): the first block (rock, ore, arena walls and cliffs, barrel cells) stops the marker, the ring
-	// touching its face; robots never do (a grenade flies over them).
+	// Throw stop rule (task-614 Q2, kept): the first block (rock, ore, arena walls and cliffs, barrel cells) stops the marker, its edge
+	// touching the face; robots never do (a grenade flies over them).
 	Result.Distance = Result.AimDistance;
 	if (const ARRArenaGrid* Grid = Miner->GetArenaGrid(); IsValid(Grid))
 	{
@@ -185,11 +186,13 @@ FRRGroundAimZone URRGroundAimZoneComponent::ComputeZone(const ARRMiner* Miner) c
 	return Result;
 }
 
-void URRGroundAimZoneComponent::PlaceMarker(const FVector& Centre, const FVector& Direction)
+void URRGroundAimZoneComponent::PlaceMarker(const FVector& Centre)
 {
-	// Engine Plane: PlaneMeshSize square centred on its pivot in local XY, normal +Z; flat on the floor.
-	const FQuat Rotation = FRotationMatrix::MakeFromXZ(Direction, FVector::UpVector).ToQuat();
-	MarkerMesh->SetWorldLocationAndRotation(Centre, Rotation);
+	// Engine Plane: PlaneMeshSize square centred on its pivot in local XY, normal +Z; flat on the floor. Fixed to the screen axes
+	// (task-617 Q3): the plane yaw is the camera yaw, so the crosshair bars point up, down, left and right on screen whatever the aim.
+	const UCameraComponent* Camera = GetOwner() ? GetOwner()->FindComponentByClass<UCameraComponent>() : nullptr;
+	const float Yaw = Camera ? Camera->GetComponentRotation().Yaw : 0.f;
+	MarkerMesh->SetWorldLocationAndRotation(Centre, FRotator(0.f, Yaw, 0.f));
 	const float Scale = MarkerDiameter / PlaneMeshSize;
 	MarkerMesh->SetWorldScale3D(FVector(Scale, Scale, 1.f));
 	MarkerMesh->SetVisibility(true);
@@ -203,9 +206,9 @@ void URRGroundAimZoneComponent::ApplyRangeState(bool bInRange)
 		return;
 	}
 	AppliedRangeState = State;
-	const float Scale = bInRange ? 1.f : BeyondRangeOpacityScale;
-	MarkerMaterial->SetScalarParameterValue(RingOpacityParameterName, RingOpacity * Scale);
-	MarkerMaterial->SetScalarParameterValue(FillOpacityParameterName, FillOpacity * Scale);
+	// The material scales the texture brightness by this value: the brightest pixels reach it, black stays transparent.
+	AppliedOpacity = MarkerOpacity * (bInRange ? 1.f : BeyondRangeOpacityScale);
+	MarkerMaterial->SetScalarParameterValue(RingOpacityParameterName, AppliedOpacity);
 }
 
 void URRGroundAimZoneComponent::RefreshZone()
@@ -217,7 +220,7 @@ void URRGroundAimZoneComponent::RefreshZone()
 		return;
 	}
 	ApplyRangeState(Zone.bInRange);
-	PlaceMarker(Zone.Centre + FVector(0.f, 0.f, FloorLift), Zone.Direction);
+	PlaceMarker(Zone.Centre + FVector(0.f, 0.f, FloorLift));
 }
 
 void URRGroundAimZoneComponent::HideZone()

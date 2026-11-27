@@ -1,4 +1,4 @@
-// Rogue Rigs - ground aim marker of lobbed weapons (gdd aim-indicator, Ground aim marker, task-616; was the ground aim zone of task-614): one small teal ring on the floor at the cursor distance along the aim.
+// Rogue Rigs - ground aim marker of lobbed weapons (gdd aim-indicator, Ground aim marker, task-616, look task-617; was the ground aim zone of task-614): the owner green crosshair on the floor at the cursor distance along the aim.
 
 #pragma once
 
@@ -46,10 +46,11 @@ struct FRRGroundAimZone
  * Each tick (TG_PostPhysics, after the miner's aim) it computes FRRGroundAimZone: one marker on the flattened aim line from the miner
  * axis, at the mouse cursor floor point projected on that line (mouse aim), or at the gamepad virtual cursor distance
  * (ARRMiner::GetStickAimDistance, task-616 Q7), or at the longest Range (rr.Debug.Aim); never capped by Range; stopped by what stops a
- * throw (ARRArenaGrid::GetClearDistance: rock and ore blocks, the arena walls and cliffs, barrel cells) with the ring touching the block
- * face, never by robots. One transient engine Plane lies flat on the floor (FloorLift above it) with a dynamic instance of
- * M_GroundAimZone (MaterialPath; unlit translucent, Shape 1 = ring plus fill disc): MarkerDiameter across, a ring RingWidth wide at
- * RingOpacity over a fill at FillOpacity, both times BeyondRangeOpacityScale past the longest Range.
+ * throw (ARRArenaGrid::GetClearDistance: rock and ore blocks, the arena walls and cliffs, barrel cells) with the marker edge touching
+ * the block face, never by robots. One transient engine Plane lies flat on the floor (FloorLift above it) with a dynamic instance of
+ * M_GroundAimZone (MaterialPath; unlit translucent). Look (task-617, owner 2026-11-27, provisional): Shape 2 = the owner crosshair
+ * texture T_GroundAimCrosshair, its brightness as opacity (black transparent) and its own green as colour, MarkerDiameter across,
+ * fixed to the screen axes (camera yaw), brightest pixels at MarkerOpacity, times BeyondRangeOpacityScale past the longest Range.
  * Pure visual: no collision, shadow, decal or navigation. A missing mesh or material logs one warning and nothing is drawn.
  */
 UCLASS(Config = Game, ClassGroup = (RogueRigs), meta = (BlueprintSpawnableComponent))
@@ -64,6 +65,9 @@ public:
 	static const FName FillOpacityParameterName;
 	static const FName RingOpacityParameterName;
 	static const FName RingWidthParameterName;
+
+	/** Shape value of M_GroundAimZone that draws the crosshair texture (task-617). */
+	static constexpr float CrosshairShape = 2.f;
 
 	/** Ticks in TG_PostPhysics; no navigation. */
 	URRGroundAimZoneComponent(const FObjectInitializer& ObjectInitializer);
@@ -96,14 +100,17 @@ public:
 	/** Marker diameter in uu. */
 	float GetMarkerDiameter() const { return MarkerDiameter; }
 
+	/** Opacity pushed to the material now (MarkerOpacity, times BeyondRangeOpacityScale past the longest Range; -1 before BeginPlay). */
+	float GetAppliedOpacity() const { return AppliedOpacity; }
+
 	/** Marker plane (null before BeginPlay or without the assets); for tests and checks. */
 	const UStaticMeshComponent* GetMarkerMesh() const { return MarkerMesh; }
 
 protected:
-	/** Lays the marker plane flat on the floor at Centre, MarkerDiameter square, local +X along Direction. */
-	void PlaceMarker(const FVector& Centre, const FVector& Direction);
+	/** Lays the marker plane flat on the floor at Centre, MarkerDiameter square, its axes on the screen axes (camera yaw, task-617 Q3). */
+	void PlaceMarker(const FVector& Centre);
 
-	/** Pushes the ring and fill opacities of the in-range or beyond-range state to the marker material. */
+	/** Pushes the opacity of the in-range or beyond-range state to the marker material. */
 	void ApplyRangeState(bool bInRange);
 
 	/** Engine plane mesh. Config: [/Script/RogueRigs.RRGroundAimZoneComponent]. */
@@ -122,35 +129,30 @@ protected:
 	UPROPERTY(EditDefaultsOnly, Category = "Ground Aim Marker", meta = (ClampMin = "0", Units = "cm"))
 	float FloorLift = 1.5f;
 
-	/** Player-side teal, linear RGB, as the homing SMG lock ring MI_LockMarker (task-614 Q4, kept by task-616 Q4, provisional). */
+	/**
+	 * Tint of the texture colour, linear RGB (task-617 Q5: white keeps the owner green as supplied; the material divides the texture
+	 * colour by its brightest channel, so the edge pixels keep the green and only lose opacity: no black fringe).
+	 */
 	UPROPERTY(EditDefaultsOnly, Category = "Ground Aim Marker")
-	FLinearColor Color = FLinearColor(0.f, 0.85f, 0.75f, 1.f);
+	FLinearColor Color = FLinearColor(1.f, 1.f, 1.f, 1.f);
 
 	/**
 	 * Multiplier of Color pushed to the material. The unlit emissive goes through the fixed exposure and the tone mapper, which show
-	 * it about 3x brighter (blob shadow measure, task-472-02): at 1 the 10 % fill read as a solid teal disc (task-614-02 capture
-	 * Zone614a), so the opacities read as about their value on screen at 1/3.
+	 * it about 3x brighter (blob shadow measure, task-472-02): at 1 the task-614 10 % fill read as a solid teal disc (capture Zone614a),
+	 * so 1/3 shows the colour about as authored.
 	 */
 	UPROPERTY(EditDefaultsOnly, Category = "Ground Aim Marker", meta = (ClampMin = "0"))
 	float EmissiveGain = 0.33f;
 
-	/** Marker diameter in uu (task-616 Q4: about 24, the laser dot is 8; provisional). */
+	/** Marker diameter in uu (task-617 Q2: 72, three times the 24 uu task-616 ring; provisional). */
 	UPROPERTY(EditDefaultsOnly, Category = "Ground Aim Marker", meta = (ClampMin = "1", Units = "cm"))
-	float MarkerDiameter = 24.f;
+	float MarkerDiameter = 72.f;
 
-	/** Ring width in uu, inside the marker edge (task-616 Q4: about 3, provisional). */
-	UPROPERTY(EditDefaultsOnly, Category = "Ground Aim Marker", meta = (ClampMin = "0", Units = "cm"))
-	float RingWidth = 3.f;
-
-	/** Ring opacity within the longest Range (task-616 Q4: about 60 %, provisional). */
+	/** Opacity of the brightest texture pixels within the longest Range (task-617 Q4: about 60 %, provisional). */
 	UPROPERTY(EditDefaultsOnly, Category = "Ground Aim Marker", meta = (ClampMin = "0", ClampMax = "1"))
-	float RingOpacity = 0.6f;
+	float MarkerOpacity = 0.6f;
 
-	/** Fill opacity within the longest Range (task-616 Q4: about 10 %, provisional). */
-	UPROPERTY(EditDefaultsOnly, Category = "Ground Aim Marker", meta = (ClampMin = "0", ClampMax = "1"))
-	float FillOpacity = 0.1f;
-
-	/** Ring and fill opacity factor past the longest Range (task-616 Q2: about half, provisional). */
+	/** Opacity factor past the longest Range (task-616 Q2, kept by task-617 Q4: about half, provisional). */
 	UPROPERTY(EditDefaultsOnly, Category = "Ground Aim Marker", meta = (ClampMin = "0", ClampMax = "1"))
 	float BeyondRangeOpacityScale = 0.5f;
 
@@ -159,6 +161,9 @@ protected:
 
 	/** Range state last pushed to the material (-1 = none yet, 0 = beyond, 1 = within). */
 	int32 AppliedRangeState = -1;
+
+	/** Opacity last pushed to the material (-1 = none yet). */
+	float AppliedOpacity = -1.f;
 
 	/** The marker plane (transient). */
 	UPROPERTY(Transient)
