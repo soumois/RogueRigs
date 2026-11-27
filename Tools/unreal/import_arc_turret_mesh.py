@@ -4,6 +4,8 @@
   pivot on the orb axis at the base, orb centre at z 77.8, two slots: 0 body, 1 orb) and T_ArcTurret_BaseColor.png (the Meshy
   texture with its baked blue glow cleaned) into /Game/RogueRigs/Art/ArcTurret/ (no material import, replace).
 - M_ArcTurretBody (created once, kept on rerun): base colour = the texture (parameter BaseColorTex), Roughness 0.7, Metallic 0.
+- M_ArcTurretOrb (task-609-02, created once): unlit emissive blue-white orb, parameters OrbCore, OrbColor, Glow 6, Flash 0
+  (driven per pulse by ARRArcTurret), FlashBoost 3; set on the orb slot (slot name holds "Orb").
 - No collision primitive is built (the turret meshes are NoCollision).
 Prints "ARCMESH" lines read back from the saved assets. Rerunnable."""
 import os
@@ -16,7 +18,10 @@ ART = "/Game/RogueRigs/Art/ArcTurret"
 MESH = ART + "/SM_ArcTurret"
 TEX = ART + "/T_ArcTurret_BaseColor"
 BODY = ART + "/M_ArcTurretBody"
+ORB = ART + "/M_ArcTurretOrb"
 TAG = "ARCMESH"
+# Set to True once to rebuild M_ArcTurretOrb after changing its graph below (its parameters are otherwise kept on rerun).
+REBUILD_ORB = False
 
 tools = unreal.AssetToolsHelpers.get_asset_tools()
 lib = unreal.EditorAssetLibrary
@@ -74,11 +79,62 @@ if not lib.does_asset_exist(BODY):
     log("body material created")
 body = lib.load_asset(BODY)
 
-# Slot 0 = body (by the FBX slot name), the orb slot gets its own material in a later step of this script (task-609-02).
+
+def scalar(mat, name, value, x, y):
+    e = mel.create_material_expression(mat, unreal.MaterialExpressionScalarParameter, x, y)
+    e.set_editor_property("parameter_name", name)
+    e.set_editor_property("default_value", value)
+    return e
+
+
+# Orb (task-609-02, Q3): unlit, emissive only. Colour = lerp(OrbCore at the centre of the view, OrbColor at the rim, by a
+# Fresnel term), x Glow, x (1 + Flash x FlashBoost). Flash is 0 between pulses; ARRArcTurret drives it on a dynamic instance
+# (task-609-03). The HDR emissive makes the soft halo through bloom.
+if REBUILD_ORB and lib.does_asset_exist(ORB):
+    lib.delete_asset(ORB)
+if not lib.does_asset_exist(ORB):
+    mat = tools.create_asset("M_ArcTurretOrb", ART, unreal.Material, unreal.MaterialFactoryNew())
+    mat.set_editor_property("shading_model", unreal.MaterialShadingModel.MSM_UNLIT)
+    core = mel.create_material_expression(mat, unreal.MaterialExpressionVectorParameter, -1200, -300)
+    core.set_editor_property("parameter_name", "OrbCore")
+    core.set_editor_property("default_value", unreal.LinearColor(0.75, 0.9, 1.0, 1.0))
+    rim = mel.create_material_expression(mat, unreal.MaterialExpressionVectorParameter, -1200, -100)
+    rim.set_editor_property("parameter_name", "OrbColor")
+    rim.set_editor_property("default_value", unreal.LinearColor(0.15, 0.45, 1.0, 1.0))
+    fres = mel.create_material_expression(mat, unreal.MaterialExpressionFresnel, -1200, 100)
+    fres.set_editor_property("exponent", 1.5)
+    fres.set_editor_property("base_reflect_fraction", 0.0)
+    lerp = mel.create_material_expression(mat, unreal.MaterialExpressionLinearInterpolate, -900, -200)
+    mel.connect_material_expressions(core, "", lerp, "A")
+    mel.connect_material_expressions(rim, "", lerp, "B")
+    mel.connect_material_expressions(fres, "", lerp, "Alpha")
+    glow = scalar(mat, "Glow", 6.0, -900, 0)
+    flash = scalar(mat, "Flash", 0.0, -1200, 300)
+    boost = scalar(mat, "FlashBoost", 3.0, -1200, 450)
+    fb = mel.create_material_expression(mat, unreal.MaterialExpressionMultiply, -900, 300)
+    mel.connect_material_expressions(flash, "", fb, "A")
+    mel.connect_material_expressions(boost, "", fb, "B")
+    one = mel.create_material_expression(mat, unreal.MaterialExpressionConstant, -900, 450)
+    one.set_editor_property("r", 1.0)
+    add = mel.create_material_expression(mat, unreal.MaterialExpressionAdd, -700, 300)
+    mel.connect_material_expressions(one, "", add, "A")
+    mel.connect_material_expressions(fb, "", add, "B")
+    m1 = mel.create_material_expression(mat, unreal.MaterialExpressionMultiply, -600, -200)
+    mel.connect_material_expressions(lerp, "", m1, "A")
+    mel.connect_material_expressions(glow, "", m1, "B")
+    m2 = mel.create_material_expression(mat, unreal.MaterialExpressionMultiply, -400, -100)
+    mel.connect_material_expressions(m1, "", m2, "A")
+    mel.connect_material_expressions(add, "", m2, "B")
+    mel.connect_material_property(m2, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
+    mel.recompile_material(mat)
+    lib.save_loaded_asset(mat)
+    log("orb material created")
+orb = lib.load_asset(ORB)
+
+# Slot by name: the orb slot gets M_ArcTurretOrb, every other slot the body.
 slots = mesh.get_editor_property("static_materials")
 for i, sm in enumerate(slots):
-    if "Orb" not in str(sm.get_editor_property("material_slot_name")):
-        mesh.set_material(i, body)
+    mesh.set_material(i, orb if "Orb" in str(sm.get_editor_property("material_slot_name")) else body)
 lib.save_loaded_asset(mesh)
 
 # Read back
