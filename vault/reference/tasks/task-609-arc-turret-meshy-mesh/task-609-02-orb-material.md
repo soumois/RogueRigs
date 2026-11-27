@@ -3,7 +3,7 @@ id: task-609-02-orb-material
 description: "Agent-bp: emissive blue-white orb material with its halo, steady glow and a flash parameter for the pulse (Q3)"
 parent: task-609-arc-turret-meshy-mesh
 kind: task
-status: todo
+status: in-progress
 ---
 # Arc turret: owner Meshy mesh replaces the placeholder, glowing orb as its own material: agent-bp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-27T16:51:12Z
 - waiting_for: none
 - result: open
 

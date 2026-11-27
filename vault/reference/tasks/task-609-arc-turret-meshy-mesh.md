@@ -15,9 +15,13 @@ status: in-progress
 - family: comportement
 - confirmed_by_owner: yes (2026-11-27, "Tout par défaut")
 - milestone: M2
-- next_step: task-609-01-import-mesh
+- next_step: task-609-02-orb-material
 - started: 2026-11-27T16:42:43Z
 - waiting_for: none
+- executor_tokens: input 110, cache write 118376, cache read 4344793, output 34899
+- executor_usage: runs 1, turns 51, context start 18k peak 131k, resumes 2, 8 min, units 0.76 M, USD 2.16
+- planning_tokens: none (no planner run attributed)
+- planning_usage: none
 - result: open
 
 ## Questions

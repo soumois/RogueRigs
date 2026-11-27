@@ -1564,21 +1564,22 @@ kind: note
 | [[task-606-03-shell-swap]] | opus | 1 | 0k | 0k | 0k | 0k | 0.00 | 0 | 0 |
 | [[task-606-04-capture]] | opus | 3 | 0k | 0k | 0k | 0k | 0.00 | 0 | 0 |
 | [[task-606-05-doc]] | opus | 1 | 0k | 0k | 0k | 0k | 0.00 | 0 | 0 |
+| [[task-609-01-import-mesh]] | opus | 1 | 0k | 53k | 174k | 7k | 0.12 | 10 | 0 |
 
 ## Totals
 Rebuilt by `record-cost.js` at each closing; do not edit. USD is the API list price of each model (`prices` in `vault/scripts/cost-rates.json`, the API equivalent on a subscription); units are the legacy input-token equivalents that `token_ceiling` and the executor budgets are written in. Subtask rows are rounded to k; the lines below them come from the usage snapshot (exact).
 
 | Scope | USD | Units (M) | Input | Cache write | Cache read | Output |
 |---|---|---|---|---|---|---|
-| All subtask rows above (workers) | 403.08 | 390.96 | 0k | 92.93 M | 1898.50 M | 17003k |
+| All subtask rows above (workers) | 403.51 | 391.08 | 0k | 92.98 M | 1898.67 M | 17010k |
 | model mixed | — | 9.51 | 0k | 3.29 M | 29.11 M | 497k |
 | model none | — | 0.00 | 0k | 0.00 M | 0.00 M | 0k |
-| model opus | — | 213.03 | 0k | 48.25 M | 1052.19 M | 9502k |
+| model opus | — | 213.15 | 0k | 48.30 M | 1052.37 M | 9509k |
 | model sonnet | — | 168.42 | 0k | 41.39 M | 817.20 M | 7004k |
-| Executors and legacy orchestrators that ran a task (pilot) | 768.33 | 296.64 | 29k | 47.00 M | 1898.69 M | 9599k |
+| Executors and legacy orchestrators that ran a task (pilot) | 770.79 | 297.53 | 29k | 47.12 M | 1904.11 M | 9637k |
 | Planning runs (planners and legacy planning passes) | 186.25 | 56.08 | 6k | 16.96 M | 190.25 M | 3169k |
 | Agents without a subtask id (other) | 42.67 | 17.19 | 2k | 3.12 M | 104.59 M | 567k |
-| Main sessions (all of them, also chat outside tasks) | 1103.01 | 328.83 | 86k | 68.13 M | 2004.30 M | 8631k |
+| Main sessions (all of them, also chat outside tasks) | 1103.12 | 328.92 | 86k | 68.13 M | 2004.96 M | 8633k |
 
 ## Lessons for estimates
 - Per C++ subtask: output 20k to 115k, cache write 50k to 250k, cache read 0.5 M to 11 M.
