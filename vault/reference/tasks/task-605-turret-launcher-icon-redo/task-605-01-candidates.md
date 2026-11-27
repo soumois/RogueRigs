@@ -3,7 +3,7 @@ id: task-605-01-candidates
 description: "Art: Preview: 4 GPT Image 2 candidates of the new turret launcher icon, style-guide pass and pick"
 parent: task-605-turret-launcher-icon-redo
 kind: task
-status: todo
+status: in-progress
 ---
 # Redo the turret launcher icon: art
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-27T14:10:29Z
 - waiting_for: none
 - result: open
 

@@ -3,7 +3,7 @@ id: task-605-turret-launcher-icon-redo
 description: "Global task: Redo the turret launcher HUD icon in the style and proportions of the arc turret and flame turret icons, same asset name."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Redo the turret launcher icon
 
@@ -16,7 +16,7 @@ status: todo
 - confirmed_by_owner: yes (2026-11-27, "Tout par défaut")
 - milestone: M2
 - next_step: task-605-01-candidates
-- started: open
+- started: 2026-11-27T14:10:28Z
 - waiting_for: none
 - result: open
 
