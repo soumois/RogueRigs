@@ -1,9 +1,9 @@
 ---
 id: task-611-shotgun-3-munitions
 description: "Global task: Réglage (no planner): Shotgun 3 munitions"
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Réglage: Shotgun 3 munitions
 
@@ -15,15 +15,19 @@ status: in-progress
 - family: reglage
 - confirmed_by_owner: yes (2026-11-27, the request itself, réglage family)
 - milestone: M2
-- next_step: task-611-01-shotgun-3-munitions
+- next_step: none
 - started: 2026-11-27T17:33:25Z
 - waiting_for: none
-- result: open
+- executor_tokens: input 60, cache write 67358, cache read 1453729, output 6604
+- executor_usage: runs 1, turns 28, context start 17k peak 67k, resumes 0, 5 min, units 0.26 M, USD 0.76
+- planning_tokens: none (no planner run attributed)
+- planning_usage: none
+- result: Done. WeaponStats.csv row Shotgun MagazineSize 2 -> 3 (commit 477d9281), sys-weapons data line updated. Checks: RogueRigs.Shotgun 7/7 and RogueRigs.Weapons.ClickWeapons 5/5 pass with the existing build (MagazineSize = CSV 3, reload after 3 shots); one -game launch with the shotgun added shows it in slot 2 firing (HUD ammo is a bar, count not readable on the frame): Saved/Captures/task611-shotgun-mag/task611_00.png. No new asset or system, no C++ change.
 
 ## Subtasks
 1. task-611-01-shotgun-3-munitions (vault/reference/tasks/task-611-shotgun-3-munitions/task-611-01-shotgun-3-munitions.md) — executor: Apply the setting change of the request and check it at light size.
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-611-01-shotgun-3-munitions]] — step 1, executor.
 - [[request-families]] — the family path this task follows.

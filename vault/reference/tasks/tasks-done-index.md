@@ -618,3 +618,4 @@ Archive: it exceeds the index size limits of [[_authoring]] on purpose (owner, 2
 - [[task-608-flame-turret-mesh-reference]] — Variant of the flame turret icon with the flame jet removed and the fuel tank in barrel orange, as the image the owner turns into a mesh; the HUD icon is unchanged. Status done.
 - [[task-609-arc-turret-meshy-mesh]] — The owner Meshy arc turret mesh replaces the grey cylinder and sphere of the placed arc turret; the glowing blue orb gets its own emissive material that flashes on each pulse; gameplay unchanged. Status done.
 - [[task-610-flame-turret-meshy-mesh]] — The owner Meshy flame turret mesh replaces the grey cube and orange nozzle; split into a fixed tripod base and a top that turns toward the target, flame from the nozzle tip; gameplay unchanged. Status done.
+- [[task-611-shotgun-3-munitions]] — Réglage (no planner): Shotgun 3 munitions. Status done.
