@@ -22,7 +22,7 @@ status: done
 - executor_usage: runs 1, turns 74, context start 18k peak 181k, resumes 6, 12 min, units 1.29 M, USD 3.48
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: Done. bp-flame-turret rewritten for the swap (FlameBaseMesh / FlameTopMesh, pivots, M_FlameTurretBody, HeadPivot and Muzzle apex (44.79, 0.99, 50), setup and import scripts, tests and capture paths); owner-meshy-meshes: flame turret section appended after the grenade and arc turret ones, which are untouched (kept FBX, PNG, script, outputs, Unreal assets); flame-turret: vfx_sfx body line and mesh size phrase match what shipped (nozzle at the placeholder height 50, 74 cm tall), relation to owner-meshy-meshes. sys-turret unchanged: no C++ system change (only the StartLoadoutRifleOnly test expectations). Lint clean (warnings only on task description lengths). Commit of the doc nodes before this closing.
+- result: Done. Owner Meshy flame turret in place: split into SM_FlameTurretBase (fixed legs and column) and SM_FlameTurretTop (collar, body, orange tank, pipe, nozzle) turning in place on HeadPivot, scaled so the nozzle tip sits at ShotHeight 50 (74 cm tall, 92 cm long); flame apex Muzzle at the nozzle tip; M_FlameTurretBody on the unchanged Meshy texture; gameplay and C++ system unchanged (only StartLoadoutRifleOnly expectations); headless rerunnable scripts flame_turret_meshy.py, import_flame_turret_mesh.py, setup_flame_turret.py; captures FlameTurret610c and FlameTurret610 checked C1 to C6; docs bp-flame-turret, owner-meshy-meshes (appended), flame-turret.
 
 ## Questions
 Decided 2026-11-27 (owner "Tout par défaut"): every default below is accepted; values provisional, owner 2026-11-27.
