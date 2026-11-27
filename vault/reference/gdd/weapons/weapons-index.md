@@ -1,6 +1,6 @@
 ---
 id: weapons-index
-description: "Weapons (rifle, shotgun, turrets, carbine, homing SMG, flamethrower, grenade launcher, orbit drones), upgrades, rarities, damage numbers. Open for combat tuning or weapon implementation."
+description: "Weapons (rifle, shotgun, turrets, carbine, homing SMG, flamethrower, grenade, grenade launcher, orbit drones), upgrades, rarities, damage numbers. Open for combat tuning or weapon implementation."
 parent: gdd-index
 kind: note
 ---
@@ -13,6 +13,7 @@ All weapons fire automatically toward the aim, except click weapons (provisional
 - [[shotgun]] — instant conical wave with knockback.
 - [[turret]] — the turret launcher and the turrets it places.
 - [[arc-turret]] — click weapon placing a turret that pulses damage on every robot in its radius.
+- [[grenade]] — click weapon throwing a grenade on an arc to the aimed spot, exploding on every robot in its radius.
 - [[carbine]] — auto weapon, slow heavy single bullets piercing a line of robots.
 - [[homing-smg]] — auto weapon, locks the 5 nearest robots, then a staggered homing salvo.
 - [[flamethrower]] — auto weapon, short flame cone toward the aim, damage ticks on every robot inside.
