@@ -22,7 +22,7 @@ status: done
 - milestone: M2
 - started: 2026-11-27T16:05:48Z
 - waiting_for: none
-- result: Owner go 2026-11-27 ("Non c'est bon, mais il faudra un traitement sur le halo bleu ( matériaux à part )."). Kept c1 of 4 image-to-image candidates (none refused, 24 credits; critic passed all four, picked c1): magenta PNG, keyed transparent PNG (0 pink spill), prompt, run log and review in Art/Source/arc-turret-icon/mesh-reference/, arc-turret mesh_reference line lists them; rejects in Saved/Scratch/task-607/; Art/UI/Icons and Content untouched. The faint blue haze on the socket under the orb stays in the image on purpose: the owner will handle it as a separate material in the 3D mesh (another task).
+- result: ALERT resumed 1 time: the planned owner-go wait (A7), not a failure. Owner go 2026-11-27 ("Non c'est bon, mais il faudra un traitement sur le halo bleu ( matériaux à part )."). Kept c1 of 4 image-to-image candidates (none refused, 24 credits; critic passed all four, picked c1): magenta PNG, keyed transparent PNG (0 pink spill), prompt, run log and review in Art/Source/arc-turret-icon/mesh-reference/, arc-turret mesh_reference line lists them; rejects in Saved/Scratch/task-607/; Art/UI/Icons and Content untouched. The faint blue haze on the socket under the orb stays in the image on purpose: the owner will handle it as a separate material in the 3D mesh (another task).
 
 ## Relations
 - [[task-607-arc-turret-mesh-reference]] — parent global task.

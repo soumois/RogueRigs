@@ -22,7 +22,7 @@ status: done
 - executor_usage: runs 1, turns 24, context start 17k peak 60k, resumes 1, 9 min, units 0.29 M, USD 0.98
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: Done. Owner go 2026-11-27 ("Non c'est bon, mais il faudra un traitement sur le halo bleu ( matériaux à part )."). Kept c1 of 4 image-to-image candidates (none refused, 24 credits; critic passed all four, picked c1): magenta PNG, keyed transparent PNG (0 pink spill), prompt, run log and review in Art/Source/arc-turret-icon/mesh-reference/, arc-turret mesh_reference line lists them; rejects in Saved/Scratch/task-607/; Art/UI/Icons and Content untouched. The faint blue haze on the socket under the orb stays in the image on purpose: the owner will handle it as a separate material in the 3D mesh (another task).
+- result: Arc turret mesh reference without electric arcs kept (c1, owner go 2026-11-27): Art/Source/arc-turret-icon/mesh-reference/ holds the magenta PNG, keyed transparent PNG, prompt, run log and critic review, listed in arc-turret mesh_reference; HUD icon and Content untouched. The faint blue haze on the socket under the orb stays on purpose: the owner treats it as a separate material in the 3D mesh (another task). One resume ALERT: the planned owner-go wait.
 
 ## Questions
 Decided 2026-11-27 (owner "Tout par défaut"): every default below is accepted; values provisional, owner 2026-11-27.
