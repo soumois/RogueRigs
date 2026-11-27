@@ -3,7 +3,7 @@ id: task-614-02-zone-look
 description: "Bp: Placeholder material and placement of the strip and circles"
 parent: task-614-lob-ground-aim-zone
 kind: task
-status: todo
+status: in-progress
 ---
 # Ground aim zone for lobbed weapons: strip along the aim line and landing circle: bp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-27T17:53:59Z
 - waiting_for: none
 - result: open
 

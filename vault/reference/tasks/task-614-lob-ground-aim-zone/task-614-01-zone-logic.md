@@ -3,7 +3,7 @@ id: task-614-01-zone-logic
 description: "Cpp: Per-weapon opt-in and the zone geometry: strip end, range split and landing points"
 parent: task-614-lob-ground-aim-zone
 kind: task
-status: in-progress
+status: done
 ---
 # Ground aim zone for lobbed weapons: strip along the aim line and landing circle: cpp
 
@@ -15,14 +15,14 @@ status: in-progress
 - done_when: A1, A2 and A3 hold in code: the opt-in is set for the grenade and the grenade launcher only; the strip end uses the throw stop rule; each landing point equals the point the weapon's throw uses; build green.
 - editor_state: decided by the Executor
 - token_ceiling: open
-- model: open
-- tokens: open
-- usage: open
-- runs: open
+- model: opus
+- tokens: included in the executor run of task-614
+- usage: included in the executor run of task-614
+- runs: 1
 - milestone: M2
 - started: 2026-11-27T17:48:21Z
 - waiting_for: none
-- result: open
+- result: URRGroundAimZoneComponent (AimIndicator/, default subobject GroundAimZone of ARRMiner, hidden in HandleDeath); ARRWeapon bShowsGroundAimZone (on in ARRGrenadeWeapon and ARRGrenadeLauncher) and virtual GetGroundAimLanding (their ComputeThrow landing on the floor); strip from the miner axis to ARRArenaGrid::GetClearDistance (throw stop rule, robots ignored) or TraceReach 10000, bright part up to the longest Range; build OK, tests RogueRigs.Weapons.GroundAimZone (new) and RogueRigs.Weapons.Grenade 6/6 pass.
 
 ## Relations
 - [[task-614-lob-ground-aim-zone]] — parent global task.
