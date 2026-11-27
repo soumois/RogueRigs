@@ -20,10 +20,18 @@ The owner makes these meshes himself with Meshy AI and hands over the zip (one F
 - Output: `Art/Meshes/arc-turret/SM_ArcTurret.fbx` (9960 triangles, 93.3 x 83.0 x 90 cm, slots M_ArcTurretBody and M_ArcTurretOrb (288 triangles), UV0), `T_ArcTurret_BaseColor.png` (cleaned), `SM_ArcTurret.report.json`.
 - Unreal: `Tools/unreal/import_arc_turret_mesh.py` (headless, rerunnable): `/Game/RogueRigs/Art/ArcTurret/SM_ArcTurret` (no collision built), `T_ArcTurret_BaseColor`, `M_ArcTurretBody`, `M_ArcTurretOrb`. Used by BP_ArcTurret ([[bp-arc-turret]]).
 
+## Flame turret (task-610, owner 2026-11-27)
+- Source (keep): `Art/Source/flame-turret-meshy/Meshy_AI_Rusty_Paint_Cannon_20261127_texture.fbx` (10341 triangles, 0.955 x 0.645 x 0.764 m as delivered, one object, 69 loose parts, one slot, UV0, nozzle on -X) and `Meshy_AI_Rusty_Paint_Cannon_20261127_texture.png` (2048 x 2048 base colour), from `Meshy_AI_Rusty_Paint_Cannon_20261127_texture_fbx.zip`; made from the [[flame-turret]] mesh reference.
+- Script: `Tools/art/blender/flame_turret_meshy.py` (headless Blender, command in its header): turned 180 degrees so the nozzle is +X; split by loose part at the column/collar junction into a base (legs, column) and a top (collar, body, tank, pipe, nozzle); yaw axis = centre of the column top; uniform scale so the nozzle tip centre is 50 cm high (`--nozzle-z 50`, 74.1 cm tall); base pivot on the axis at the floor, top pivot on the axis at the junction (28.79 cm); no decimation (turret budget of [[asset-pipeline]]); same 0.01 scene unit scale as the grenade; texture unchanged.
+- Output: `Art/Meshes/flame-turret/SM_FlameTurretBase.fbx` (6812 triangles), `SM_FlameTurretTop.fbx` (3529 triangles, nozzle tip (44.79, 0.99, 21.21) cm from its pivot in Unreal axes), one slot each, UV0; `T_FlameTurret_BaseColor.png` (the Meshy texture), `SM_FlameTurret.report.json`.
+- Unreal: `Tools/unreal/import_flame_turret_mesh.py` (headless, rerunnable): `/Game/RogueRigs/Art/FlameTurret/SM_FlameTurretBase`, `SM_FlameTurretTop` (no collision built), `T_FlameTurret_BaseColor`, `M_FlameTurretBody` (`BaseColorTex`, `Roughness` 0.7, `Metallic` 0). Used by BP_FlameTurret ([[bp-flame-turret]]).
+
 ## Relations
 - [[pipelines-index]] — parent index.
 - [[asset-pipeline]] — budgets, pivot and texture rules these meshes follow.
 - [[bp-grenade]] — the Blueprint that shows the grenade mesh.
 - [[bp-arc-turret]] — the Blueprint that shows the arc turret mesh.
+- [[bp-flame-turret]] — the Blueprint that shows the flame turret meshes.
+- [[flame-turret]] — the flame turret spec and its mesh reference.
 - [[black-box-mesh]] — an earlier owner Meshy mesh with its own node.
 - [[special-barrel-mesh]] — an earlier owner Meshy mesh with its own node.
