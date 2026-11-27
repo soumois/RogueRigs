@@ -43,6 +43,36 @@ void ARRGrenadeShell::Launch(const FVector& InStart, const FVector& InLanding, f
 	Elapsed = 0.f;
 	bLaunched = true;
 	SetActorLocation(Start);
+
+	TumbleAxis = FVector::ZeroVector;
+	TumbleDriftAxis = FVector::ZeroVector;
+	TumbleSpeed = 0.f;
+	if (bTumble)
+	{
+		// Per throw: random start orientation, spin axis and speed; the drift axis is perpendicular to the spin axis.
+		SetActorRotation(FQuat(FMath::VRand(), FMath::FRandRange(0.f, UE_TWO_PI)));
+		TumbleAxis = FMath::VRand();
+		const float SpeedMin = FMath::Max(TumbleSpeedMin, 0.f);
+		TumbleSpeed = FMath::FRandRange(SpeedMin, FMath::Max(TumbleSpeedMax, SpeedMin));
+		TumbleDriftAxis = FVector::CrossProduct(TumbleAxis, FMath::VRand()).GetSafeNormal();
+		if (TumbleDriftAxis.IsNearlyZero())
+		{
+			TumbleDriftAxis = TumbleAxis.GetSafeNormal().ToOrientationQuat().GetRightVector();
+		}
+	}
+}
+
+void ARRGrenadeShell::StepTumble(float DeltaSeconds)
+{
+	if (TumbleSpeed <= 0.f || DeltaSeconds <= 0.f)
+	{
+		return;
+	}
+	if (TumbleAxisDrift > 0.f)
+	{
+		TumbleAxis = FQuat(TumbleDriftAxis, FMath::DegreesToRadians(TumbleAxisDrift * DeltaSeconds)).RotateVector(TumbleAxis).GetSafeNormal();
+	}
+	AddActorWorldRotation(FQuat(TumbleAxis, FMath::DegreesToRadians(TumbleSpeed * DeltaSeconds)));
 }
 
 FVector ARRGrenadeShell::GetFlightPoint(float Alpha) const
@@ -62,6 +92,7 @@ void ARRGrenadeShell::Tick(float DeltaSeconds)
 	Elapsed += DeltaSeconds;
 	const float Alpha = FlightTime > 0.f ? Elapsed / FlightTime : 1.f;
 	SetActorLocation(GetFlightPoint(Alpha));
+	StepTumble(DeltaSeconds);
 	if (Alpha >= 1.f)
 	{
 		Explode();

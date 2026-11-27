@@ -74,6 +74,18 @@ public:
 	/** True once exploded. */
 	bool HasExploded() const { return bExploded; }
 
+	/** True when this shell tumbles in flight (bTumble). */
+	bool IsTumbleEnabled() const { return bTumble; }
+
+	/** Turns the in-flight tumble on or off; takes effect at the next Launch. */
+	void SetTumbleEnabled(bool bEnabled) { bTumble = bEnabled; }
+
+	/** Tumble speed rolled at Launch in deg/s (0 when not tumbling). */
+	float GetTumbleSpeed() const { return TumbleSpeed; }
+
+	/** Current spin axis of the tumble (unit vector, zero when not tumbling); it drifts during the flight. */
+	FVector GetTumbleAxis() const { return TumbleAxis; }
+
 	/** Broadcast once, at the explosion. */
 	UPROPERTY(BlueprintAssignable, Category = "Grenade")
 	FRROnGrenadeExplodedSignature OnExploded;
@@ -99,6 +111,34 @@ protected:
 	/** Sound event of the explosion (faded from Radius, FRRExplosionSound). None = silent. */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Grenade")
 	FName ExplosionSoundEvent = TEXT("Explosion");
+
+	/** Applies one tick of the tumble: the spin axis drifts about TumbleDriftAxis, then the actor turns about it. Visual only. */
+	void StepTumble(float DeltaSeconds);
+
+	/**
+	 * Visual tumble in flight (task-606 Q2, provisional owner 2026-11-27): at Launch a random start orientation, a random spin axis
+	 * and a random speed in [TumbleSpeedMin, TumbleSpeedMax] deg/s; during the flight the axis turns at TumbleAxisDrift deg/s about
+	 * a random axis perpendicular to it, so the spin wanders smoothly. Rotates the whole shell (no collision, the flight path and
+	 * the explosion only use locations). Off on the native class: the grenade launcher shell does not tumble (Q3).
+	 */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Grenade|Tumble")
+	bool bTumble = false;
+
+	/** Lowest tumble speed rolled per throw, deg/s. */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Grenade|Tumble", meta = (ClampMin = "0", Units = "DegreesPerSecond"))
+	float TumbleSpeedMin = 180.f;
+
+	/** Highest tumble speed rolled per throw, deg/s. */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Grenade|Tumble", meta = (ClampMin = "0", Units = "DegreesPerSecond"))
+	float TumbleSpeedMax = 360.f;
+
+	/** How fast the spin axis drifts during the flight, deg/s (0 = fixed axis). */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Grenade|Tumble", meta = (ClampMin = "0", Units = "DegreesPerSecond"))
+	float TumbleAxisDrift = 90.f;
+
+	FVector TumbleAxis = FVector::ZeroVector;
+	FVector TumbleDriftAxis = FVector::ZeroVector;
+	float TumbleSpeed = 0.f;
 
 	FVector Start = FVector::ZeroVector;
 	FVector Landing = FVector::ZeroVector;

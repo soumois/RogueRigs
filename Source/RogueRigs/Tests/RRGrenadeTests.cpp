@@ -1,4 +1,4 @@
-// Rogue Rigs - automation tests of the grenade (RogueRigs.Weapons.Grenade.*): CSV row and charges, throw stopped by a rock block, arc flight, radius explosion on robots (crit), never the miner or the blocks, barrels hit.
+// Rogue Rigs - automation tests of the grenade (RogueRigs.Weapons.Grenade.*): CSV row and charges, throw stopped by a rock block, arc flight, radius explosion on robots (crit), never the miner or the blocks, barrels hit, visual tumble in flight.
 
 #include "CoreMinimal.h"
 #include "Misc/AutomationTest.h"
@@ -278,6 +278,47 @@ bool FRRGrenadeBarrelTest::RunTest(const FString& Parameters)
 	TestWorld.Tick();
 	TestTrue(TEXT("exploded on the next tick"), !IsValid(Shell) || Shell->HasExploded());
 	TestTrue(TEXT("barrel fusing (shot to 0)"), Grid->IsBarrelFusing(GrenadeBarrelCell));
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRRGrenadeTumbleTest, "RogueRigs.Weapons.Grenade.Tumble",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+
+bool FRRGrenadeTumbleTest::RunTest(const FString& Parameters)
+{
+	using namespace RRGrenadeTests;
+
+	FTestWorld TestWorld(TEXT("RRGrenadeTumble"));
+	const FVector From(0.f, 0.f, 100.f);
+	const FVector To(600.f, 0.f, 0.f);
+	ARRGrenadeShell* Still = TestWorld.Get()->SpawnActor<ARRGrenadeShell>(ARRGrenadeShell::StaticClass(), FTransform(From));
+	ARRGrenadeShell* Spin = TestWorld.Get()->SpawnActor<ARRGrenadeShell>(ARRGrenadeShell::StaticClass(), FTransform(From));
+	if (!TestNotNull(TEXT("shells spawned"), Still) || !TestNotNull(TEXT("shells spawned"), Spin))
+	{
+		return false;
+	}
+	// The native shell (grenade launcher) does not tumble; the grenade Blueprint turns it on.
+	TestFalse(TEXT("native shell: no tumble by default"), Still->IsTumbleEnabled());
+	Spin->SetTumbleEnabled(true);
+	Still->Launch(From, To, 1.f, 200.f, FGameplayEffectSpecHandle(), 100.f, 0.f, nullptr);
+	Spin->Launch(From, To, 1.f, 200.f, FGameplayEffectSpecHandle(), 100.f, 0.f, nullptr);
+
+	TestTrue(TEXT("speed rolled in [180, 360] deg/s"), Spin->GetTumbleSpeed() >= 180.f && Spin->GetTumbleSpeed() <= 360.f);
+	TestEqual(TEXT("still shell: speed 0"), Still->GetTumbleSpeed(), 0.f);
+	const FQuat StillStart = Still->GetActorQuat();
+	const FQuat SpinStart = Spin->GetActorQuat();
+	const FVector AxisStart = Spin->GetTumbleAxis();
+	for (int32 Step = 0; Step < 3; ++Step)
+	{
+		Still->Tick(0.1f);
+		Spin->Tick(0.1f);
+	}
+	TestTrue(TEXT("still shell keeps its rotation"), Still->GetActorQuat().Equals(StillStart, 1e-4f));
+	TestTrue(TEXT("tumbling shell turns"), Spin->GetActorQuat().AngularDistance(SpinStart) > FMath::DegreesToRadians(10.f));
+	TestTrue(TEXT("spin axis drifts"), FVector::DotProduct(Spin->GetTumbleAxis(), AxisStart) < 0.9999f);
+	// Visual only: both shells on the same flight point.
+	TestTrue(TEXT("flight path unchanged"), Spin->GetActorLocation().Equals(Still->GetActorLocation(), 0.01f)
+		&& Spin->GetActorLocation().Equals(Spin->GetFlightPoint(0.3f), 0.5f));
 	return true;
 }
 
