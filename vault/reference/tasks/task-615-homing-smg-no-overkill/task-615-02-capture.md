@@ -3,7 +3,7 @@ id: task-615-02-capture
 description: "Capture: One -game run checking the salvo spreads without overkill"
 parent: task-615-homing-smg-no-overkill
 kind: task
-status: todo
+status: in-progress
 ---
 # Homing SMG: no overkill, no bullet on a robot its bullets already kill: capture
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-27T18:04:56Z
 - waiting_for: none
 - result: open
 
