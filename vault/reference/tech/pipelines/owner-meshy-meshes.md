@@ -14,9 +14,16 @@ The owner makes these meshes himself with Meshy AI and hands over the zip (one F
 - Output: `Art/Meshes/grenade/SM_Grenade.fbx` (3096 triangles, 30.0 x 20.9 x 32.0 cm, one slot, UV0), `T_Grenade_BaseColor.png` (the Meshy texture unchanged), `SM_Grenade.report.json`.
 - Unreal: `Tools/unreal/import_grenade_mesh.py` (headless, `ue.js py`, rerunnable): `/Game/RogueRigs/Art/Grenade/SM_Grenade` (no collision built), `T_Grenade_BaseColor`, `M_Grenade` (texture parameter `BaseColorTex`, `Roughness` 0.7, `Metallic` 0). Used by BP_GrenadeShell ([[bp-grenade]]).
 
+## Arc turret (task-609, owner 2026-11-27)
+- Source (keep): `Art/Source/arc-turret-meshy/Meshy_AI_Rustbolt_Beacon_20261127_texture.fbx` (9960 triangles, 0.957 x 0.851 x 0.923 m as delivered, one object, one slot) and `Meshy_AI_Rustbolt_Beacon_20261127_texture.png` (2048 x 2048 base colour, blue glow baked around the orb), from `Meshy_AI_Rustbolt_Beacon_20261127_texture_fbx.zip`; critic reviews next to them.
+- Script: `Tools/art/blender/arc_turret_meshy.py` (headless Blender, command in its header): the orb is the loose part holding the top vertex and gets its own slot; uniform scale to 90 cm tall (orb centre at 77.8, the old Muzzle); pivot on the orb axis at the lowest vertex; no rotation; no decimation (turret budget of [[asset-pipeline]]); same 0.01 scene unit scale as the grenade. Texture cleaning: orb azure dimmed, pale blue haze neutralised, a hard-edged dark gunmetal collar within 2 orb radii of the orb centre.
+- Output: `Art/Meshes/arc-turret/SM_ArcTurret.fbx` (9960 triangles, 93.3 x 83.0 x 90 cm, slots M_ArcTurretBody and M_ArcTurretOrb (288 triangles), UV0), `T_ArcTurret_BaseColor.png` (cleaned), `SM_ArcTurret.report.json`.
+- Unreal: `Tools/unreal/import_arc_turret_mesh.py` (headless, rerunnable): `/Game/RogueRigs/Art/ArcTurret/SM_ArcTurret` (no collision built), `T_ArcTurret_BaseColor`, `M_ArcTurretBody`, `M_ArcTurretOrb`. Used by BP_ArcTurret ([[bp-arc-turret]]).
+
 ## Relations
 - [[pipelines-index]] — parent index.
 - [[asset-pipeline]] — budgets, pivot and texture rules these meshes follow.
 - [[bp-grenade]] — the Blueprint that shows the grenade mesh.
+- [[bp-arc-turret]] — the Blueprint that shows the arc turret mesh.
 - [[black-box-mesh]] — an earlier owner Meshy mesh with its own node.
 - [[special-barrel-mesh]] — an earlier owner Meshy mesh with its own node.
