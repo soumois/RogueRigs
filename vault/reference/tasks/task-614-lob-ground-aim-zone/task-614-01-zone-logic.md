@@ -3,7 +3,7 @@ id: task-614-01-zone-logic
 description: "Cpp: Per-weapon opt-in and the zone geometry: strip end, range split and landing points"
 parent: task-614-lob-ground-aim-zone
 kind: task
-status: todo
+status: in-progress
 ---
 # Ground aim zone for lobbed weapons: strip along the aim line and landing circle: cpp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-27T17:48:21Z
 - waiting_for: none
 - result: open
 

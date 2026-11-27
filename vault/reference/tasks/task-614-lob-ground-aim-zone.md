@@ -3,7 +3,7 @@ id: task-614-lob-ground-aim-zone
 description: "Global task: ground aim zone for the grenade and grenade launcher: teal strip along the aim line and a landing circle per weapon."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Ground aim zone for lobbed weapons: strip along the aim line and landing circle
 
@@ -19,7 +19,7 @@ Homing SMG ne doit pas tirer sur un robot si on sait qu'un autre verrouillage va
 - confirmed_by_owner: yes (2026-11-27, "Tout par défaut")
 - milestone: M2
 - next_step: task-614-01-zone-logic
-- started: open
+- started: 2026-11-27T17:48:21Z
 - waiting_for: none
 - result: open
 
