@@ -12,7 +12,7 @@ status: todo
 - depends_on: task-616-02-marker-look
 - inputs: aim-indicator (vault/reference/gdd/art-audio/aim-indicator.md), Saved/Captures/task614-sheet/sheet.png
 - expected_output: see done_when
-- done_when: Frames from one -game run, compared with the task-614 sheet: C1 one small teal ring on the floor on the aim line at the cursor distance, no strip, no line, no Radius circle, with both lobbed weapons owned; C2 cursor beyond a wall or rock: the ring sits at the wall face, not over it; C3 cursor beyond the longest Range: the ring is visibly dimmer; C4 the ring is clearly smaller than the miner and readable; C5 red laser and its dot unchanged; C6 hidden after the miner dies. Labelled sheet path reported.
+- done_when: Frames from one -game run, compared with the task-614 sheet: C1 one small teal ring on the floor on the aim line at the cursor distance, no strip, no line, no Radius circle, with both lobbed weapons owned; C2 cursor beyond a wall or rock: the ring sits at the wall face, not over it; C3 cursor beyond the longest Range: the ring is visibly dimmer; C4 the ring is clearly smaller than the miner and readable; C5 red laser and its dot unchanged; C6 hidden after the miner dies. Mouse aim (rr.Debug.AimCursor or real cursor). Gamepad virtual cursor: covered by the test of task-616-01; add frames only if the stick can be driven in a -game run, otherwise say so in the result. Labelled sheet path reported.
 - editor_state: decided by the Executor
 - token_ceiling: open
 - model: open
