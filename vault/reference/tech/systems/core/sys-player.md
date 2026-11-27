@@ -29,7 +29,7 @@ kind: doc
 
 ## Relations
 - [[sys-player-classes]] — Player classes: ARRMiner, ARRPlayerController, ARRGameMode with their properties. Open to change miner, controller or game mode setup.
-- [[sys-player-input-aim]] — Player input axes, mouse and stick aim, dig trigger by contact. Open to change controls or aiming.
+- [[sys-player-input-aim]] — Player input axes, mouse and stick aim, gamepad virtual cursor (stick deflection to distance, task-616), dig trigger by contact. Open to change controls or aiming.
 - [[systems-index]] — parent index.
 - [[sys-gas-core]] — ASC layout, attribute sets and the base-stat loader used at `BeginPlay`.
 - [[miner]] — gameplay spec the pawn implements.
