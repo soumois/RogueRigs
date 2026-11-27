@@ -3,7 +3,7 @@ id: task-616-03-capture
 description: "Capture: One -game capture of the ground aim marker"
 parent: task-616-lob-ground-aim-marker
 kind: task
-status: todo
+status: in-progress
 ---
 # Ground aim marker: one small circle at the cursor distance on the aim line, replacing the strip and landing circles: capture
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-27T18:32:16Z
 - waiting_for: none
 - result: open
 

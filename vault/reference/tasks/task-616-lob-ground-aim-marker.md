@@ -15,11 +15,11 @@ status: in-progress
 - family: comportement
 - confirmed_by_owner: yes (2026-11-27, "Q3 Pour la manette, il faut simuler la position relative d'un cursor autour du joueur  Ok pour le reste / Q7 (curseur virtuel manette, ex-Q3b): Oui, comme proposé")
 - milestone: M2
-- next_step: task-616-02-marker-look
+- next_step: task-616-03-capture
 - started: 2026-11-27T18:22:59Z
 - waiting_for: none
-- executor_tokens: input 56, cache write 132338, cache read 2484076, output 34754
-- executor_usage: runs 1, turns 28, context start 18k peak 132k, resumes 0, 6 min, units 0.59 M, USD 1.85
+- executor_tokens: input 90, cache write 165826, cache read 4968256, output 45359
+- executor_usage: runs 1, turns 45, context start 18k peak 166k, resumes 0, 9 min, units 0.93 M, USD 2.73
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
 - result: open
