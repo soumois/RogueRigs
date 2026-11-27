@@ -1,9 +1,9 @@
 ---
 id: task-608-flame-turret-mesh-reference
 description: "Global task: Variant of the flame turret icon with the flame jet removed and the fuel tank in barrel orange, as the image the owner turns into a mesh; the HUD icon is unchanged."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: wait-answers
+status: done
 ---
 # Flame turret mesh reference image without flame, barrel-orange fuel tank
 
@@ -15,10 +15,14 @@ status: wait-answers
 - family: visuel
 - confirmed_by_owner: yes (2026-11-27, "Tout par défaut")
 - milestone: M2
-- next_step: task-608-01-mesh-reference-image
-- started: 2026-11-27T16:08:40Z
-- waiting_for: owner go on the flame turret mesh reference (task-608-01)
-- result: open
+- next_step: none
+- started: 2026-11-27T16:26:18Z
+- waiting_for: none
+- executor_tokens: input 52, cache write 127313, cache read 1187852, output 11528
+- executor_usage: runs 1, turns 24, context start 17k peak 71k, resumes 1, 18 min, units 0.34 M, USD 1.10
+- planning_tokens: none (no planner run attributed)
+- planning_usage: none
+- result: Done. Owner go 2026-11-27 (implied: he built his Meshy mesh from this image and asked only for the top to pivot like the turret). Kept c1 of 4 image-to-image candidates (none refused; critic passed all four, picked c1): magenta PNG, keyed PNG (0 pink spill), prompt, run log and review in Art/Source/flame-turret-icon/mesh-reference/; flame-turret mesh_reference lists them with barrel orange #FF6A00 read read-only from MI_Barrel_body (linear 1.0/0.1441/0.0); rejects in Saved/Scratch/task-608/; Art/UI/Icons and Content untouched.
 
 ## Questions
 Decided 2026-11-27 (owner "Tout par défaut"): every default below is accepted; values provisional, owner 2026-11-27.
@@ -29,5 +33,5 @@ Decided 2026-11-27 (owner "Tout par défaut"): every default below is accepted; 
 1. task-608-01-mesh-reference-image (vault/reference/tasks/task-608-flame-turret-mesh-reference/task-608-01-mesh-reference-image.md) — art: Flame turret icon variant without flame, fuel tank in barrel orange, 4 candidates image-to-image, critic pick, keyed copy, kept and listed, owner go
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-608-01-mesh-reference-image]] — step 1, art.

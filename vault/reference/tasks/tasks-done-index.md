@@ -614,3 +614,4 @@ Archive: it exceeds the index size limits of [[_authoring]] on purpose (owner, 2
 - [[task-604-orbit-drones]] — New passive weapon: 3 drones orbit the miner and damage the robots they touch. Status done.
 - [[task-605-turret-launcher-icon-redo]] — Redo the turret launcher HUD icon in the style and proportions of the arc turret and flame turret icons, same asset name. Status done.
 - [[task-607-arc-turret-mesh-reference]] — Variant of the arc turret icon with the electric arcs removed, as the image the owner turns into a mesh; the HUD icon is unchanged. Status done.
+- [[task-608-flame-turret-mesh-reference]] — Variant of the flame turret icon with the flame jet removed and the fuel tank in barrel orange, as the image the owner turns into a mesh; the HUD icon is unchanged. Status done.
