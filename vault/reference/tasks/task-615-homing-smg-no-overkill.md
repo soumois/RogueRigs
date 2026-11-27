@@ -3,7 +3,7 @@ id: task-615-homing-smg-no-overkill
 description: "Global task: homing SMG no overkill: no bullet on a locked robot its bullets in flight already kill; salvo ends early when all are doomed."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Homing SMG: no overkill, no bullet on a robot its bullets already kill
 
@@ -19,7 +19,7 @@ Homing SMG ne doit pas tirer sur un robot si on sait qu'un autre verrouillage va
 - confirmed_by_owner: yes (2026-11-27, "Tout par défaut")
 - milestone: M2
 - next_step: task-615-01-no-overkill
-- started: open
+- started: 2026-11-27T18:00:52Z
 - waiting_for: none
 - result: open
 
