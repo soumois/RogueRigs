@@ -3,7 +3,7 @@ id: task-613-02-capture
 description: "Capture: One -game capture of the auto grenade and its HUD slot"
 parent: task-613-grenade-auto-weapon
 kind: task
-status: todo
+status: in-progress
 ---
 # Grenade becomes an auto weapon: 50 damage, 1 grenade, reload 2.5 s: capture
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-27T17:45:28Z
 - waiting_for: none
 - result: open
 
