@@ -3,7 +3,7 @@ id: task-598-05-capture
 description: "Capture: -game capture of the grenade in play."
 parent: task-598-grenade
 kind: task
-status: todo
+status: in-progress
 ---
 # Grenade: click-thrown grenade exploding in a radius: capture
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-27T13:58:55Z
 - waiting_for: none
 - result: open
 
