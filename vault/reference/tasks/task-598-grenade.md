@@ -1,9 +1,9 @@
 ---
 id: task-598-grenade
 description: "Global task: New click weapon: throws a grenade at the aimed spot that explodes, damaging robots in Radius."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Grenade: click-thrown grenade exploding in a radius
 
@@ -27,14 +27,14 @@ Relay: famille gros morceau; owner away, questions answered by defaults.
 - family: gros
 - confirmed_by_owner: yes (2026-11-26, "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là.")
 - milestone: M2
-- next_step: task-598-06-doc
+- next_step: none
 - started: 2026-11-27T13:53:35Z
 - waiting_for: none
-- executor_tokens: input 260, cache write 355958, cache read 18603093, output 80570
-- executor_usage: runs 2, turns 128, context start 17k peak 261k, resumes 0, 24 min, units 2.71 M, USD 7.11
+- executor_tokens: input 292, cache write 390522, cache read 20641737, output 91181
+- executor_usage: runs 2, turns 144, context start 17k peak 261k, resumes 0, 26 min, units 3.01 M, USD 7.91
 - planning_tokens: input 3, cache write 10512, cache read 63613, output 3346
 - planning_usage: a17c4af5 "Plan weapons system" 1/9 (tasks 596, 597, 598, 599, 600, 601, 602, 603, 604), units 0.04 M, USD 0.13
-- result: Subtasks 01 and 02 done (code 8aa2db53, Blueprints d8ed5d29, in-game check Saved/Captures/Grenade02b). Icon run 20261126-094226 failed 4/4 on content policy (prompt and log in Saved/Scratch/task-598/, nothing kept in Art/Source). Remaining: icon (03), import and mapping in WBP_Weapons/text (04), capture C1-C4 (05), docs (06). Budget ALERT at 02: 81 turns, 1.92 M units over standard (two new classes with tests, Blueprint script, two captures).
+- result: Done. Docs: new gdd node grenade (weapons-index Children, values cited from WeaponStats.csv row Grenade, provisional owner 2026-11-26) and bp-grenade (blueprints-player-index); updated sys-weapons (ARRGrenadeWeapon, ARRGrenadeShell, rr.Debug.UseClick, HUD charges for every click weapon), sys-hud (click-weapon charges), bp-miner (catalogue entry), wbp-weapons (Grenade branch), text-content-events (wpn_grenade). Lint clean (one pre-existing weapons-index prose warning). Budget ALERT: run over standard (two classes with tests at 01, provider refusal and owner icon round trip at 03).
 
 ## Questions
 Decided 2026-11-26 (owner "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là."): every default below is accepted; values provisional, owner 2026-11-26.
@@ -50,7 +50,7 @@ Decided 2026-11-26 (owner "Je te laisse utiliser chatgpt pour les images, par su
 6. task-598-06-doc (vault/reference/tasks/task-598-grenade/task-598-06-doc.md) — doc: Gdd node of the grenade under weapons-index with the decided values, and the sys/bp nodes changed.
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-598-01-behaviour]] — step 1, cpp.
 - [[task-598-02-placeholder-blueprint]] — step 2, bp.
 - [[task-598-03-icon-image]] — step 3, art.
