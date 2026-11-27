@@ -22,7 +22,7 @@ status: done
 - executor_usage: runs 1, turns 25, context start 17k peak 79k, resumes 0, 5 min, units 0.30 M, USD 0.90
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: Done. One -game run (L_ArenaM1, 1920x1080, rr.Debug.AddWeapon BP_TurretLauncher then BP_FlameTurretLauncher), 1 launch: C1 seen, new icon in HUD slot 2, not stretched or cropped (Saved/Captures/task-605-launcher-icon/hud_00.png, crop slot-crop-hud.png); C2 seen, same scale as the flame turret icon in slot 3, slightly taller. Comparison with old icon: Saved/Captures/task-605-launcher-icon/compare.png.
+- result: New turret launcher icon (critic pick c2 of 4, side view tripod laser turret, white/teal/rust, green lens) keyed to Art/UI/Icons/T_Icon_turret_launcher.png 256x207 and reimported over the same texture (settings kept, no mapping change); placeholder-weapon-icons updated; seen in HUD slot 2 at the scale of the flame turret icon. A1-A7 pass.
 
 ## Questions
 Decided 2026-11-27 (owner "Tout par défaut"): every default below is accepted; values provisional, owner 2026-11-27.

@@ -22,7 +22,7 @@ status: done
 - milestone: M2
 - started: 2026-11-27T14:10:29Z
 - waiting_for: none
-- result: 4 GPT Image 2 image-to-image candidates (refs: arc turret c1, flame turret c1 kept candidates), 4 delivered, none refused; style-guide passed all 4 and picked c2 (review Art/Source/turret-launcher-icon/20261127-151047.review.json; note: object fills ~60% of frame, crop to match references). Kept: c2, prompt prompts/01-turret-launcher.txt, run log; c1, c3, c4 and the sheet in Saved/Scratch/task-605/. Preview go: critic pick (owner away, Q1 default).
+- result: 4 GPT Image 2 image-to-image candidates (refs: arc turret c1, flame turret c1 kept candidates), 4 delivered, none refused; style-guide passed all 4 and picked c2 (review Art/Source/turret-launcher-icon/20261127-151047.review.json). Kept: c2, prompt, run log; c1, c3, c4 and the sheet in Saved/Scratch/task-605/. Preview go: critic pick (owner away, Q1 default). ALERT cause: resumed x1 = the style-guide hand-back message, no real resume.
 
 ## Relations
 - [[task-605-turret-launcher-icon-redo]] — parent global task.
