@@ -3,7 +3,7 @@ id: task-609-arc-turret-meshy-mesh
 description: "Global task: owner Meshy mesh replaces the arc turret placeholder; the blue orb gets its own emissive material flashing on each pulse; gameplay unchanged."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Arc turret: owner Meshy mesh replaces the placeholder, glowing orb as its own material
 
@@ -16,7 +16,7 @@ status: todo
 - confirmed_by_owner: yes (2026-11-27, "Tout par défaut")
 - milestone: M2
 - next_step: task-609-01-import-mesh
-- started: open
+- started: 2026-11-27T16:42:43Z
 - waiting_for: none
 - result: open
 

@@ -3,7 +3,7 @@ id: task-609-01-import-mesh
 description: "Agent-3d: extract the owner zip safely, read and import the mesh, texture and body material, separate the orb per Q2, keep the sources."
 parent: task-609-arc-turret-meshy-mesh
 kind: task
-status: todo
+status: in-progress
 ---
 # Arc turret: owner Meshy mesh replaces the placeholder, glowing orb as its own material: agent-3d
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-27T16:42:43Z
 - waiting_for: none
 - result: open
 
