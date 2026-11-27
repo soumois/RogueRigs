@@ -1,55 +1,32 @@
-"""Grenade Blueprint layer (task-598-02), headless, editor closed: `node Tools/unreal/ue.js py Tools/unreal/setup_grenade.py`.
-- MI_GB_Grenade (child of M_GreyBox, player-side teal) in /Game/RogueRigs/Materials/GreyBox/.
-- BP_GrenadeShell (parent ARRGrenadeShell): GrenadeMesh = engine Sphere under the root, 32 uu, MI_GB_Grenade, no collision, no shadow.
+"""Grenade Blueprint layer (task-598-02, mesh and tumble task-606-03), headless, editor closed:
+`node Tools/unreal/ue.js py Tools/unreal/setup_grenade.py` (after Tools/unreal/import_grenade_mesh.py).
+- BP_GrenadeShell (parent ARRGrenadeShell): GrenadeMesh = SM_Grenade (owner Meshy grenade, longest side 32 uu, pivot at its
+  centre) with M_Grenade under the root, scale 1, no collision, no overlap events, no shadow; tumble on with the Q2 values
+  (bTumble, TumbleSpeedMin 180, TumbleSpeedMax 360, TumbleAxisDrift 90 deg/s). The task-598 teal sphere material MI_GB_Grenade
+  is no longer used and no longer written by this script.
 - BP_Grenade (parent ARRGrenadeWeapon): GrenadeClass = BP_GrenadeShell.
 - BP_Miner: WeaponCatalogue gains BP_Grenade (description as the native entry) when missing.
 Prints "GRENADESETUP" lines read back from the saved assets. Rerunnable: existing assets are updated.
 """
 import unreal
 
-GB = "/Game/RogueRigs/Materials/GreyBox"
-BASE_MAT = GB + "/M_GreyBox"
-REF_MI = GB + "/MI_GB_ArcTurretOrb"
-MI_NAME = "MI_GB_Grenade"
 WEAPONS = "/Game/RogueRigs/Blueprints/Weapons"
 SHELL = "BP_GrenadeShell"
 WEAPON = "BP_Grenade"
 MINER = "/Game/RogueRigs/Blueprints/Player/BP_Miner"
-SPHERE = "/Engine/BasicShapes/Sphere"
+MESH = "/Game/RogueRigs/Art/Grenade/SM_Grenade"
+MESH_MAT = "/Game/RogueRigs/Art/Grenade/M_Grenade"
 COMPONENT = "GrenadeMesh"
-DIAMETER = 32.0
-TEAL = (0.03, 0.42, 0.40)
+TUMBLE = {"tumble": True, "tumble_speed_min": 180.0, "tumble_speed_max": 360.0, "tumble_axis_drift": 90.0}
 DESCRIPTION = "Throws a grenade that blasts every robot around where it lands."
 
 tools = unreal.AssetToolsHelpers.get_asset_tools()
 lib = unreal.EditorAssetLibrary
-mel = unreal.MaterialEditingLibrary
 bel = unreal.BlueprintEditorLibrary
 
 
 def log(msg):
     unreal.log("GRENADESETUP " + msg)
-
-
-def material():
-    path = GB + "/" + MI_NAME
-    if lib.does_asset_exist(path):
-        mi = lib.load_asset(path)
-    else:
-        mi = tools.create_asset(MI_NAME, GB, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
-    ref = lib.load_asset(REF_MI)
-    parent = ref.get_editor_property("parent") if ref else lib.load_asset(BASE_MAT)
-    mel.set_material_instance_parent(mi, parent)
-    names = []
-    if ref:
-        for p in ref.get_editor_property("vector_parameter_values"):
-            names.append(str(p.get_editor_property("parameter_info").get_editor_property("name")))
-    log("reference vector params {}".format(names))
-    for name in names or ["BaseColor"]:
-        mel.set_material_instance_vector_parameter_value(mi, name, unreal.LinearColor(TEAL[0], TEAL[1], TEAL[2], 1.0))
-    mel.update_material_instance(mi)
-    lib.save_loaded_asset(mi)
-    return mi
 
 
 def blueprint(name, parent_path):
@@ -61,7 +38,7 @@ def blueprint(name, parent_path):
     return tools.create_asset(name, WEAPONS, unreal.Blueprint, factory)
 
 
-def shell(mi):
+def shell():
     bp = blueprint(SHELL, "/Script/RogueRigs.RRGrenadeShell")
     sub = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
     fl = unreal.SubobjectDataBlueprintFunctionLibrary
@@ -82,22 +59,25 @@ def shell(mi):
             raise RuntimeError("add component failed: {}".format(fail))
         sub.rename_subobject(h, unreal.Text(COMPONENT))
         comp = fl.get_object(fl.get_data(h))
-    comp.set_editor_property("static_mesh", lib.load_asset(SPHERE))
-    comp.set_editor_property("override_materials", [mi])
-    s = DIAMETER / 100.0
-    comp.set_editor_property("relative_scale3d", unreal.Vector(s, s, s))
+    comp.set_editor_property("static_mesh", lib.load_asset(MESH))
+    comp.set_editor_property("override_materials", [lib.load_asset(MESH_MAT)])
+    comp.set_editor_property("relative_scale3d", unreal.Vector(1.0, 1.0, 1.0))
+    comp.set_editor_property("relative_rotation", unreal.Rotator(0.0, 0.0, 0.0))
     comp.set_editor_property("relative_location", unreal.Vector(0.0, 0.0, 0.0))
     comp.set_collision_profile_name("NoCollision")
     comp.set_editor_property("generate_overlap_events", False)
     comp.set_editor_property("cast_shadow", False)
+    bel.compile_blueprint(bp)
+    cdo = unreal.get_default_object(bel.generated_class(bp))
+    for name, value in TUMBLE.items():
+        cdo.set_editor_property(name, value)
     bel.compile_blueprint(bp)
     lib.save_loaded_asset(bp)
     return bp
 
 
 def main():
-    mi = material()
-    shell_bp = shell(mi)
+    shell_bp = shell()
     shell_class = bel.generated_class(shell_bp)
 
     weapon_bp = blueprint(WEAPON, "/Script/RogueRigs.RRGrenadeWeapon")
@@ -124,9 +104,22 @@ def main():
     miner = unreal.get_default_object(bel.generated_class(lib.load_asset(MINER)))
     for e in miner.get_editor_property("WeaponCatalogue"):
         log("catalogue {} : {}".format(e.get_editor_property("WeaponClass").get_name(), e.get_editor_property("Description")))
-    mi = lib.load_asset(GB + "/" + MI_NAME)
-    for p in mi.get_editor_property("vector_parameter_values"):
-        log("MI {} = {}".format(p.get_editor_property("parameter_info").get_editor_property("name"), p.get_editor_property("parameter_value")))
+    shell_bp = lib.load_asset(WEAPONS + "/" + SHELL)
+    shell_cdo = unreal.get_default_object(bel.generated_class(shell_bp))
+    log("BP_GrenadeShell tumble {}".format({n: shell_cdo.get_editor_property(n) for n in TUMBLE}))
+    sub = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
+    fl = unreal.SubobjectDataBlueprintFunctionLibrary
+    for h in sub.k2_gather_subobject_data_for_blueprint(shell_bp):
+        o = fl.get_object(fl.get_data(h))
+        if isinstance(o, unreal.StaticMeshComponent):
+            sm = o.get_editor_property("static_mesh")
+            b = sm.get_bounding_box() if sm else None
+            log("{} mesh {} materials {} scale {} collision {} overlap {} shadow {} bounds {}".format(
+                o.get_name(), sm.get_path_name() if sm else None,
+                [m.get_path_name() for m in o.get_editor_property("override_materials") if m],
+                o.get_editor_property("relative_scale3d"), o.get_collision_profile_name(),
+                o.get_editor_property("generate_overlap_events"), o.get_editor_property("cast_shadow"),
+                "({:.1f},{:.1f},{:.1f})..({:.1f},{:.1f},{:.1f})".format(b.min.x, b.min.y, b.min.z, b.max.x, b.max.y, b.max.z) if b else None))
     log("done")
 
 
