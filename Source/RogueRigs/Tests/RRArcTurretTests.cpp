@@ -216,4 +216,23 @@ bool FRRArcTurretPulseTest::RunTest(const FString& Parameters)
 	return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRRArcTurretOrbFlashTest, "RogueRigs.Turret.Arc.OrbFlash",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+
+/** task-609-03: the orb flash rises to the peak over the first fifth of its length, falls back to 0 at its end, 0 outside. */
+bool FRRArcTurretOrbFlashTest::RunTest(const FString& Parameters)
+{
+	const float D = 0.15f;
+	const float Rise = D * ARRArcTurret::OrbFlashRiseFraction;
+	TestEqual(TEXT("0 before the pulse"), ARRArcTurret::OrbFlashAlpha(-0.01f, D), 0.f);
+	TestEqual(TEXT("0 at the pulse"), ARRArcTurret::OrbFlashAlpha(0.f, D), 0.f);
+	TestEqual(TEXT("half way up"), ARRArcTurret::OrbFlashAlpha(Rise * 0.5f, D), 0.5f, 1e-4f);
+	TestEqual(TEXT("peak at the end of the rise"), ARRArcTurret::OrbFlashAlpha(Rise, D), 1.f, 1e-4f);
+	TestEqual(TEXT("half way down"), ARRArcTurret::OrbFlashAlpha(Rise + (D - Rise) * 0.5f, D), 0.5f, 1e-4f);
+	TestEqual(TEXT("0 at the end"), ARRArcTurret::OrbFlashAlpha(D, D), 0.f);
+	TestEqual(TEXT("0 after the end"), ARRArcTurret::OrbFlashAlpha(1.f, D), 0.f);
+	TestEqual(TEXT("0 without a duration"), ARRArcTurret::OrbFlashAlpha(0.01f, 0.f), 0.f);
+	return true;
+}
+
 #endif // WITH_DEV_AUTOMATION_TESTS

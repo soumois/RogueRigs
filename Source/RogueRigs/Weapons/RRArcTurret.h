@@ -7,6 +7,7 @@
 #include "RRArcTurret.generated.h"
 
 class ARREnemy;
+class UMaterialInstanceDynamic;
 class UNiagaraSystem;
 
 /**
@@ -19,6 +20,9 @@ class UNiagaraSystem;
  * Radius for the electric look. Look (task-597-02): after each pulse, without rendering skipped, one ArcSystem per hit robot is
  * spawned at the arc origin with its ArcEndParameter (vector, world) set to the robot, and one RingSystem at the actor location
  * with its RingRadiusParameter (float) set to the Radius; both auto-destroy. BP_ArcTurret sets the systems and the body.
+ * The arc origin is the Muzzle, placed by BP_ArcTurret at the orb centre (task-609 Q4). Orb flash (task-609-03, Q3): at BeginPlay
+ * a dynamic material instance is made on the first mesh component slot named OrbMaterialSlot; after each pulse its scalar
+ * OrbFlashParameter rises to OrbFlashPeak and falls back to 0 over OrbFlashDuration (Tick). Look only: no gameplay effect.
  */
 UCLASS(Blueprintable)
 class ROGUERIGS_API ARRArcTurret : public ARRTurret
@@ -43,7 +47,36 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Turret|Arc")
 	int32 GetPulseHitCount() const { return PulseHitCount; }
 
+	/**
+	 * Orb flash value at Elapsed seconds after a pulse, as a fraction of the peak: rises linearly to 1 over the first
+	 * OrbFlashRiseFraction of Duration, then falls linearly to 0 at Duration; 0 before 0, at or after Duration, or without a
+	 * positive Duration.
+	 */
+	static float OrbFlashAlpha(float Elapsed, float Duration);
+
+	/** Flash value written on the orb material now (0 between pulses). */
+	UFUNCTION(BlueprintPure, Category = "Turret|Arc")
+	float GetOrbFlashValue() const { return OrbFlashValue; }
+
+	/** Dynamic material instance on the orb slot, made at BeginPlay; null when no mesh has a slot named OrbMaterialSlot. */
+	UMaterialInstanceDynamic* GetOrbMaterial() const { return OrbMaterial; }
+
+	/** Share of OrbFlashDuration spent rising (the rest falls back). */
+	static constexpr float OrbFlashRiseFraction = 0.2f;
+
+	/** ARRTurret::Tick, then the orb flash. */
+	virtual void Tick(float DeltaSeconds) override;
+
+	/** Advances the orb flash by DeltaSeconds and writes it on the orb material (called by Tick; tests may call it). */
+	void UpdateOrbFlash(float DeltaSeconds);
+
 protected:
+	/** ARRTurret::BeginPlay, then the dynamic orb material (OrbMaterialSlot). */
+	virtual void BeginPlay() override;
+
+	/** Starts the orb flash (after each pulse). */
+	void StartOrbFlash();
+
 	/** One pulse: the damage spec applied once to every FindPulseTargets robot, then OnArcPulse; skipped when none is in reach. */
 	virtual void FireOnce() override;
 
@@ -80,4 +113,29 @@ protected:
 	/** Robot hits since placement. */
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category = "Turret|Arc")
 	int32 PulseHitCount = 0;
+
+	/** Material slot name of the glowing orb on the turret mesh (task-609: SM_ArcTurret slot 1). */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Turret|Arc|Orb")
+	FName OrbMaterialSlot = TEXT("M_ArcTurretOrb");
+
+	/** Scalar parameter of the orb material raised by the flash (0 between pulses). */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Turret|Arc|Orb")
+	FName OrbFlashParameter = TEXT("Flash");
+
+	/** Flash value at its peak (the orb material multiplies its glow by 1 + Flash x FlashBoost). */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Turret|Arc|Orb", meta = (ClampMin = "0"))
+	float OrbFlashPeak = 1.f;
+
+	/** Length of one flash, rise and fall, in seconds (Q3: about 0.15 s). */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Turret|Arc|Orb", meta = (ClampMin = "0", Units = "s"))
+	float OrbFlashDuration = 0.15f;
+
+private:
+	UPROPERTY(Transient)
+	TObjectPtr<UMaterialInstanceDynamic> OrbMaterial;
+
+	/** Seconds since the last flash started; negative while no flash runs. */
+	float OrbFlashElapsed = -1.f;
+
+	float OrbFlashValue = 0.f;
 };

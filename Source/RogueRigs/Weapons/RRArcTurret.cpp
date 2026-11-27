@@ -4,7 +4,9 @@
 
 #include "AbilitySystemComponent.h"
 #include "Enemies/RREnemy.h"
+#include "Components/MeshComponent.h"
 #include "EngineUtils.h"
+#include "Materials/MaterialInstanceDynamic.h"
 #include "Misc/App.h"
 #include "NiagaraComponent.h"
 #include "NiagaraFunctionLibrary.h"
@@ -17,6 +19,69 @@
 ARRArcTurret::ARRArcTurret(const FObjectInitializer& ObjectInitializer)
 	: Super(ObjectInitializer)
 {
+}
+
+void ARRArcTurret::BeginPlay()
+{
+	Super::BeginPlay();
+	if (OrbMaterialSlot.IsNone())
+	{
+		return;
+	}
+	TInlineComponentArray<UMeshComponent*> Meshes(this);
+	for (UMeshComponent* Mesh : Meshes)
+	{
+		const int32 SlotIndex = Mesh->GetMaterialIndex(OrbMaterialSlot);
+		if (SlotIndex != INDEX_NONE)
+		{
+			OrbMaterial = Mesh->CreateDynamicMaterialInstance(SlotIndex);
+			break;
+		}
+	}
+	if (OrbMaterial)
+	{
+		OrbMaterial->SetScalarParameterValue(OrbFlashParameter, 0.f);
+	}
+}
+
+void ARRArcTurret::Tick(float DeltaSeconds)
+{
+	Super::Tick(DeltaSeconds);
+	UpdateOrbFlash(DeltaSeconds);
+}
+
+float ARRArcTurret::OrbFlashAlpha(float Elapsed, float Duration)
+{
+	if (Duration <= 0.f || Elapsed < 0.f || Elapsed >= Duration)
+	{
+		return 0.f;
+	}
+	const float Rise = Duration * OrbFlashRiseFraction;
+	return Elapsed < Rise ? Elapsed / Rise : 1.f - (Elapsed - Rise) / (Duration - Rise);
+}
+
+void ARRArcTurret::StartOrbFlash()
+{
+	OrbFlashElapsed = 0.f;
+}
+
+void ARRArcTurret::UpdateOrbFlash(float DeltaSeconds)
+{
+	if (OrbFlashElapsed < 0.f)
+	{
+		return;
+	}
+	OrbFlashElapsed += DeltaSeconds;
+	OrbFlashValue = OrbFlashPeak * OrbFlashAlpha(OrbFlashElapsed, OrbFlashDuration);
+	if (OrbFlashElapsed >= OrbFlashDuration)
+	{
+		OrbFlashElapsed = -1.f;
+		OrbFlashValue = 0.f;
+	}
+	if (OrbMaterial)
+	{
+		OrbMaterial->SetScalarParameterValue(OrbFlashParameter, OrbFlashValue);
+	}
 }
 
 bool ARRArcTurret::InitFromLauncher(const ARRTurretLauncher& Launcher)
@@ -84,6 +149,7 @@ void ARRArcTurret::FireOnce()
 	++ShotCount;
 	const FVector ArcOrigin = Muzzle->GetComponentLocation();
 	SpawnPulseLook(ArcOrigin, HitLocations);
+	StartOrbFlash();
 	OnArcPulse(ArcOrigin, HitLocations, Range);
 }
 
