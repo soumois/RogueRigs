@@ -13,8 +13,8 @@ class ARRGrenadeShell;
  * Grenade (task-598, auto since task-613, grenade gdd): an auto weapon whose CSV row is Grenade, with the same weapon ASC, attributes,
  * magazine, reload and auto-fire as the other auto weapons (FireRate shots per second, one round each, then the reload; with
  * MagazineSize 1, one grenade then the reload). It is not a click weapon (task-613: no click binding, no click-weapon card filter).
- * Each auto-fire shot throws one GrenadeClass shell (ComputeThrow): the aimed spot is the mouse aim point (gamepad: Range ahead along
- * the aim), capped at Range from the miner; when a block (rock, ore, barrel) lies on the line from the miner to that spot
+ * Each auto-fire shot throws one GrenadeClass shell (ComputeThrow): the aimed spot is the mouse aim point (gamepad: the virtual cursor
+ * along the aim, ARRMiner::GetStickAimDistance, task-616 Q7), capped at Range from the miner; when a block (rock, ore, barrel) lies on the line from the miner to that spot
  * (ARRArenaGrid::GetClearDistance) the grenade lands BlockStopMargin before that block instead. The shell leaves the shot origin
  * (GetShotPlacement, the hand Muzzle), flies a parabola of apex ApexHeight to the landing point on the floor (LandingHeight above it)
  * at the horizontal speed ProjectileSpeed (at least MinFlightTime), and explodes there: weapon Damage on every robot within Radius
@@ -45,9 +45,6 @@ public:
 	/** Grenades thrown since acquisition. */
 	UFUNCTION(BlueprintPure, Category = "Weapon|Grenade")
 	int32 GetThrowCount() const { return ThrowCount; }
-
-	/** Ground aim zone landing circle (task-614): the landing point of ComputeThrow (a shot fired now) brought down to the floor. */
-	virtual bool GetGroundAimLanding(FVector& OutLanding) const override;
 
 	/** Throw shape of this weapon (ApexHeight, MinFlightTime, BlockStopMargin, LandingHeight) for RRGrenadeThrow. */
 	FRRGrenadeThrowShape GetThrowShape() const;

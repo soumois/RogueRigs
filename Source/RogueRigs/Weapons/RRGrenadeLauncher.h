@@ -13,7 +13,7 @@ class ARRGrenadeShell;
  * Grenade launcher (task-603, grenade-launcher gdd, sys-weapons). An auto weapon with its own CSV row GrenadeLauncher: same weapon
  * ASC, attributes, magazine, reload and auto-fire as the burst rifle (FireRate shots per second, one round each, then the reload).
  * Each auto-fire shot throws one GrenadeClass shell with the grenade's throw rules (RRGrenadeThrow, task-598): the aimed spot is the
- * mouse aim point (gamepad: Range ahead along the aim), capped at Range; the first block on the line stops it BlockStopMargin in
+ * mouse aim point (gamepad: the virtual cursor along the aim, task-616 Q7), capped at Range; the first block on the line stops it BlockStopMargin in
  * front; the shell leaves the shot origin (GetShotPlacement, the hand Muzzle) on an arc of apex ApexHeight at the horizontal speed
  * ProjectileSpeed and explodes on landing like the grenade (ARRGrenadeShell: weapon Damage on every robot within the CSV Radius,
  * crit per robot, the same Damage as shot damage on barrels, never the miner, no block broken). No muzzle flash; shot sound
@@ -33,9 +33,6 @@ public:
 	 * block on the throw line moved the landing point closer than the aimed spot). False without a world.
 	 */
 	bool ComputeThrow(FVector& OutStart, FVector& OutLanding, bool& bOutStoppedOnBlock) const;
-
-	/** Ground aim zone landing circle (task-614): the landing point of ComputeThrow (a shot fired now) brought down to the floor. */
-	virtual bool GetGroundAimLanding(FVector& OutLanding) const override;
 
 	/** Throw shape of this weapon (ApexHeight, MinFlightTime, BlockStopMargin, LandingHeight). */
 	FRRGrenadeThrowShape GetThrowShape() const;

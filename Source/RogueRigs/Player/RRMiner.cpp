@@ -730,6 +730,77 @@ void ARRMiner::ApplyStickAimInput(const FVector2D& Input)
 	bUsingMouseAim = false;
 	MouseAimRobot.Reset();
 	AimDirection = ScreenInputToWorld(Input).GetSafeNormal2D(UE_SMALL_NUMBER, AimDirection);
+
+	// Gamepad virtual cursor (task-616 Q7): the deflection past the dead zone sets its distance (UpdateStickAimDistance smooths it).
+	const float Range = FMath::Max(1.f - StickAimMinInput, UE_KINDA_SMALL_NUMBER);
+	StickAimDeflectionTarget = FMath::Clamp((static_cast<float>(Input.Size()) - StickAimMinInput) / Range, 0.f, 1.f);
+	bStickAimInputSinceUpdate = true;
+	bStickAimHeld = true;
+	StickAimSamples.Add(FVector2f(StickAimClock, StickAimDeflectionTarget));
+	// Keep only what the release lookback can need (and a bounded count when no update runs, as in tests).
+	const float Oldest = StickAimClock - 2.f * StickAimReleaseLookback - UE_KINDA_SMALL_NUMBER;
+	int32 FirstKept = 0;
+	while (FirstKept < StickAimSamples.Num() - 1 && StickAimSamples[FirstKept].X < Oldest)
+	{
+		++FirstKept;
+	}
+	FirstKept = FMath::Max(FirstKept, StickAimSamples.Num() - 64);
+	if (FirstKept > 0)
+	{
+		StickAimSamples.RemoveAt(0, FirstKept, EAllowShrinking::No);
+	}
+}
+
+bool ARRMiner::GetStickAimDistance(float& OutDistance) const
+{
+	const float Longest = GetLongestLobbedRange();
+	if (bUsingMouseAim || bDebugAimOverride || Longest <= 0.f)
+	{
+		return false;
+	}
+	OutDistance = FMath::Lerp(StickAimNearDistance, FMath::Max(Longest, StickAimNearDistance), StickAimDeflection);
+	return true;
+}
+
+float ARRMiner::GetLongestLobbedRange() const
+{
+	float Longest = 0.f;
+	for (const ARRWeapon* Weapon : Weapons)
+	{
+		if (IsValid(Weapon) && Weapon->ShowsGroundAimZone())
+		{
+			Longest = FMath::Max(Longest, Weapon->GetRange());
+		}
+	}
+	return Longest;
+}
+
+void ARRMiner::UpdateStickAimDistance(float DeltaSeconds)
+{
+	if (bStickAimHeld && !bStickAimInputSinceUpdate)
+	{
+		// Released: back to the deflection held StickAimReleaseLookback before the last input (the spring-back passes small deflections).
+		bStickAimHeld = false;
+		if (StickAimSamples.Num() > 0)
+		{
+			const float Before = StickAimSamples.Last().X - StickAimReleaseLookback;
+			float Kept = StickAimSamples[0].Y;
+			for (const FVector2f& Sample : StickAimSamples)
+			{
+				if (Sample.X <= Before + UE_KINDA_SMALL_NUMBER)
+				{
+					Kept = Sample.Y;
+				}
+			}
+			StickAimDeflectionTarget = Kept;
+		}
+		StickAimSamples.Reset();
+	}
+	bStickAimInputSinceUpdate = false;
+	StickAimClock += FMath::Max(DeltaSeconds, 0.f);
+	StickAimDeflection = StickAimDistanceInterpSpeed > 0.f
+		? FMath::FInterpTo(StickAimDeflection, StickAimDeflectionTarget, DeltaSeconds, StickAimDistanceInterpSpeed)
+		: StickAimDeflectionTarget;
 }
 
 void ARRMiner::UseMouseAim()
@@ -870,6 +941,7 @@ void ARRMiner::Tick(float DeltaSeconds)
 	{
 		UpdateMouseAim();
 	}
+	UpdateStickAimDistance(DeltaSeconds);
 
 	const FRotator CurrentRotation = GetActorRotation();
 	const FRotator TargetRotation(CurrentRotation.Pitch, AimDirection.Rotation().Yaw, CurrentRotation.Roll);

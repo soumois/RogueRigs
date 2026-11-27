@@ -14,12 +14,17 @@ FVector RRGrenadeThrow::ComputeLanding(const ARRMiner* Miner, const FVector& Ori
 	const FVector FlatAim = Aim.GetSafeNormal2D(UE_SMALL_NUMBER, FVector::ForwardVector);
 	const float MaxDistance = FMath::Max(Range, 0.f);
 
-	// Aimed spot: the cursor point with mouse aim, else Range ahead; never beyond Range.
+	// Aimed spot: the cursor point with mouse aim, the virtual cursor with stick aim (task-616 Q7), else Range ahead; never beyond Range.
 	float Distance = MaxDistance;
 	FVector CursorPoint;
+	float StickDistance = 0.f;
 	if (Miner && Miner->GetMouseAimPoint(CursorPoint))
 	{
 		Distance = static_cast<float>(FVector::Dist2D(Origin, CursorPoint));
+	}
+	else if (Miner && Miner->GetStickAimDistance(StickDistance))
+	{
+		Distance = StickDistance;
 	}
 	Distance = FMath::Clamp(Distance, 0.f, MaxDistance);
 

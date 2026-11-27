@@ -190,18 +190,12 @@ public:
 	float GetRadius() const { return AreaRadius; }
 
 	/**
-	 * True when this weapon shows the ground aim zone of lobbed weapons (task-614, gdd aim-indicator Ground aim zone): the strip
-	 * along the aim and its own landing circle (URRGroundAimZoneComponent). Off by default; on for the grenade and the grenade launcher.
+	 * True when this weapon is a lobbed weapon that shows the ground aim marker (task-614 Q1, task-616; gdd aim-indicator Ground aim
+	 * marker, URRGroundAimZoneComponent) and whose Range sets the gamepad virtual cursor reach (ARRMiner::GetLongestLobbedRange). Off by
+	 * default; on for the grenade and the grenade launcher.
 	 */
 	UFUNCTION(BlueprintPure, Category = "Weapon|Aim")
 	bool ShowsGroundAimZone() const { return bShowsGroundAimZone; }
-
-	/**
-	 * Point where the next shot of this weapon would land if fired now, for the ground aim zone landing circle (task-614): the same
-	 * point its throw uses (XY), on the floor (Z). False by default (not a lobbed weapon); the grenade and the grenade launcher return their
-	 * ComputeThrow landing.
-	 */
-	virtual bool GetGroundAimLanding(FVector& OutLanding) const { return false; }
 
 	/**
 	 * True for a click weapon (task-596): an ARRClickWeapon, used by a mouse click (left or right, by acquisition order, ARRMiner::

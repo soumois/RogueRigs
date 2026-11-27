@@ -153,6 +153,24 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Miner|Aim")
 	bool IsUsingMouseAim() const { return bUsingMouseAim; }
 
+	/**
+	 * Gamepad virtual cursor (task-616 Q7, owner 2026-11-27, values provisional): distance in uu from the miner axis along the aim of
+	 * the virtual cursor that the right stick sets. The stick deflection past StickAimMinInput maps linearly from StickAimNearDistance
+	 * (just past the dead zone) to GetLongestLobbedRange (full deflection), smoothed (UpdateStickAimDistance); a released stick keeps the
+	 * distance it had just before the release. Not stopped by blocks here (the ground aim marker and the throws stop it). False with
+	 * mouse aim, rr.Debug.Aim, or without an owned lobbed weapon.
+	 */
+	bool GetStickAimDistance(float& OutDistance) const;
+
+	/** Longest Range of the owned weapons with ARRWeapon::ShowsGroundAimZone (the grenade and the grenade launcher); 0 without one. */
+	float GetLongestLobbedRange() const;
+
+	/**
+	 * Advances the gamepad virtual cursor by DeltaSeconds (called by Tick, and by tests): detects a release (no stick input above
+	 * StickAimMinInput since the last update), then moves the smoothed deflection toward its target (FInterpTo, StickAimDistanceInterpSpeed).
+	 */
+	void UpdateStickAimDistance(float DeltaSeconds);
+
 	/** The helper drone spawned at BeginPlay (null if DroneClass is unset or the spawn failed). */
 	UFUNCTION(BlueprintPure, Category = "Miner|Drone")
 	ARRDrone* GetDrone() const { return Drone; }
@@ -527,6 +545,21 @@ protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Miner|Aim", meta = (ClampMin = 0, ClampMax = 1))
 	float StickAimMinInput = 0.1f;
 
+	/** Gamepad virtual cursor distance just past the stick dead zone, in uu from the miner axis (task-616 Q7: about 100, provisional). */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Miner|Aim", meta = (ClampMin = 0, Units = "cm"))
+	float StickAimNearDistance = 100.f;
+
+	/** Smoothing of the gamepad virtual cursor distance (FMath::FInterpTo speed on the deflection; 0 = no smoothing; provisional). */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Miner|Aim", meta = (ClampMin = 0))
+	float StickAimDistanceInterpSpeed = 10.f;
+
+	/**
+	 * A released stick springs back through small deflections before it reaches the dead zone: on release the virtual cursor goes back
+	 * to the deflection held this many seconds before the last input (technical, provisional).
+	 */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Miner|Aim", meta = (ClampMin = 0, Units = "s"))
+	float StickAimReleaseLookback = 0.1f;
+
 	/** True while hidden for the extraction takeoff. */
 	bool bHiddenForExtraction = false;
 
@@ -612,6 +645,18 @@ protected:
 
 	/** True while aiming with the mouse cursor. */
 	bool bUsingMouseAim = true;
+
+	/** Gamepad virtual cursor (task-616 Q7): smoothed deflection 0..1 (0 = StickAimNearDistance, 1 = longest lobbed Range) and its target. Full reach until the first stick input. */
+	float StickAimDeflection = 1.f;
+	float StickAimDeflectionTarget = 1.f;
+
+	/** True when a stick input above StickAimMinInput arrived since the last UpdateStickAimDistance; true while the stick is held. */
+	bool bStickAimInputSinceUpdate = false;
+	bool bStickAimHeld = false;
+
+	/** Clock of UpdateStickAimDistance (s) and the recent stick deflections (X = clock, Y = deflection 0..1) for the release lookback. */
+	float StickAimClock = 0.f;
+	TArray<FVector2f> StickAimSamples;
 
 	/** True when a block was touched at the last dig trigger (IsTouchingRock). */
 	bool bTouchingRock = false;

@@ -23,19 +23,6 @@ ARRGrenadeWeapon::ARRGrenadeWeapon(const FObjectInitializer& ObjectInitializer)
 	bShowsGroundAimZone = true;
 }
 
-bool ARRGrenadeWeapon::GetGroundAimLanding(FVector& OutLanding) const
-{
-	FVector Start;
-	bool bStoppedOnBlock = false;
-	if (!ComputeThrow(Start, OutLanding, bStoppedOnBlock))
-	{
-		return false;
-	}
-	// The circle lies on the floor under the explosion centre (ComputeThrow puts it LandingHeight above the floor).
-	OutLanding.Z -= LandingHeight;
-	return true;
-}
-
 FRRGrenadeThrowShape ARRGrenadeWeapon::GetThrowShape() const
 {
 	FRRGrenadeThrowShape Shape;

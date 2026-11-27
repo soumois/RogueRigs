@@ -29,7 +29,8 @@ struct FRRGrenadeThrowShape
 
 /**
  * Throw rules of the grenade (task-598) reused by the grenade launcher (task-603): the aimed spot is the miner's mouse aim point
- * (gamepad: Range ahead along the aim), capped at Range from the miner; the first block (rock, ore, barrel) on the line from the miner
+ * (gamepad: the virtual cursor along the aim, ARRMiner::GetStickAimDistance, task-616 Q7; Range ahead without either, e.g. rr.Debug.Aim),
+ * capped at Range from the miner; the first block (rock, ore, barrel) on the line from the miner
  * to that spot (ARRArenaGrid::GetClearDistance) moves the landing BlockStopMargin in front of it (no shot passes over a rock block).
  */
 namespace RRGrenadeThrow
