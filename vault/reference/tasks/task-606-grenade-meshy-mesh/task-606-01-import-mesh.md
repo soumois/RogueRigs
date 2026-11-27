@@ -5,9 +5,9 @@ parent: task-606-grenade-meshy-mesh
 kind: task
 status: todo
 ---
-# Grenade: owner Meshy mesh replaces the teal sphere: agent-3d
+# Grenade: owner Meshy mesh replaces the teal sphere, chaotic tumble in flight: agent-3d
 
-- goal: extract the owner zip safely, check and clean the mesh (scale, pivot, orientation, triangle count), import mesh, texture and material into Unreal, keep the sources in Art/Source
+- goal: extract the owner zip safely, check and clean the mesh, import mesh, texture and material into Unreal, keep the sources
 - agent: agent-3d
 - depends_on: none
 - inputs: C:/Users/soumo/Downloads/Meshy_AI_Rusty_Teal_Grenade_20261127_texture_fbx.zip, asset-pipeline (vault/reference/tech/pipelines/asset-pipeline.md), art-3d-lessons (vault/reference/agents/art-3d-lessons.md), agent-3d (vault/reference/agents/agent-3d.md), art-style-guide (vault/reference/gdd/art-audio/art-style-guide.md), color-code (vault/reference/gdd/art-audio/color-code.md), grenade (vault/reference/gdd/weapons/grenade.md)

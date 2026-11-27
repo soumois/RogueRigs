@@ -11,4 +11,4 @@ A global task moves to [[tasks-done-index]] when it is done or cancelled (`vault
 ## Relations
 - [[tasks-index]] — parent index.
 - [[task-579-rare-ore-dig-objective]] — Fourth secondary objective, something dug and picked up: rare ore veins the drone digs, shards the miner picks up, counted on the HUD; proposals and owner Meshy meshes. Status wait-answers.
-- [[task-606-grenade-meshy-mesh]] — Imports the owner Meshy grenade mesh (FBX and texture) and puts it on the thrown grenade in place of the teal sphere placeholder; hit and explosion unchanged. Status wait-answers.
+- [[task-606-grenade-meshy-mesh]] — The owner Meshy grenade mesh replaces the teal sphere on the thrown grenade, which tumbles chaotically in flight; hit and explosion unchanged. Status wait-answers.
