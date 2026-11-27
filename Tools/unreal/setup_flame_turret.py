@@ -1,34 +1,33 @@
-"""Flame turret Blueprint layer (task-602-02), headless, editor closed: `node Tools/unreal/ue.js py Tools/unreal/setup_flame_turret.py`.
-- MI_GB_FlameTurretNozzle (child of the M_GreyBox parent of MI_GB_ArcTurretBody, orange) in /Game/RogueRigs/Materials/GreyBox/.
-- BP_FlameTurret (parent ARRFlameTurret): FlameBaseMesh = engine Cube under Root, BASE_SIZE x BASE_SIZE x BASE_HEIGHT uu, grey
-  MI_GB_ArcTurretBody; FlameNozzleMesh = engine Cylinder under HeadPivot, lying along +X (pitch -90), NOZZLE_DIAMETER x
-  NOZZLE_LENGTH uu, its centre at NOZZLE_Z, from the yaw axis forward, orange MI_GB_FlameTurretNozzle; both NoCollision, no overlap
-  events, no cast shadow (the turret blob shadow). Inherited Muzzle at the nozzle tip (NOZZLE_LENGTH, 0, NOZZLE_Z), the flame apex.
+"""Flame turret Blueprint layer (task-602-02, body swapped task-610-02), headless, editor closed:
+`node Tools/unreal/ue.js py Tools/unreal/setup_flame_turret.py`.
+- BP_FlameTurret (parent ARRFlameTurret): FlameBaseMesh = SM_FlameTurretBase (owner Meshy flame turret legs and column, pivot on
+  the yaw axis at the floor) under Root at the origin; FlameTopMesh = SM_FlameTurretTop (collar, body, orange tank, pipe, nozzle,
+  pivot on the yaw axis at the junction) under HeadPivot at (0, 0, TOP_Z), so it turns in place on the column; both scale 1, mesh
+  material M_FlameTurretBody (no override), NoCollision, no overlap events, no cast shadow (the turret blob shadow). The
+  placeholder FlameNozzleMesh (engine cylinder) is removed. Inherited Muzzle at the nozzle tip MUZZLE (the flame apex; its Z is
+  the turret ShotHeight 50). Meshes from Tools/unreal/import_flame_turret_mesh.py (task-610-01).
   FlameMaterial = M_FlamePuff (the flamethrower puffs, task-601).
 - BP_FlameTurretLauncher (parent ARRFlameTurretLauncher): TurretClass = BP_FlameTurret.
 - BP_Miner: WeaponCatalogue gains BP_FlameTurretLauncher (description as the native entry) when missing.
-Prints "FLAMETURRETSETUP" lines read back from the saved assets. Rerunnable: existing assets are updated.
+MI_GB_ArcTurretBody (grey, shared with the arc turret placeholder) and MI_GB_FlameTurretNozzle are no longer used here and are left
+as they are. Prints "FLAMETURRETSETUP" lines read back from the saved assets. Rerunnable: existing assets are updated.
 """
 import unreal
 
-GB = "/Game/RogueRigs/Materials/GreyBox"
-BODY_MI = GB + "/MI_GB_ArcTurretBody"
-NOZZLE_MI = "MI_GB_FlameTurretNozzle"
 WEAPONS = "/Game/RogueRigs/Blueprints/Weapons"
 TURRET = "BP_FlameTurret"
 LAUNCHER = "BP_FlameTurretLauncher"
 MINER = "/Game/RogueRigs/Blueprints/Player/BP_Miner"
 FLAME_MAT = "/Game/RogueRigs/FX/M_FlamePuff"
-CUBE = "/Engine/BasicShapes/Cube"
-CYLINDER = "/Engine/BasicShapes/Cylinder"
+ART = "/Game/RogueRigs/Art/FlameTurret"
+BASE_MESH = ART + "/SM_FlameTurretBase"
+TOP_MESH = ART + "/SM_FlameTurretTop"
 BASE = "FlameBaseMesh"
-NOZZLE = "FlameNozzleMesh"
-BASE_SIZE = 56.0
-BASE_HEIGHT = 44.0
-NOZZLE_DIAMETER = 18.0
-NOZZLE_LENGTH = 52.0
-NOZZLE_Z = 50.0
-ORANGE = (1.0, 0.32, 0.03)
+TOP = "FlameTopMesh"
+OLD_NOZZLE = "FlameNozzleMesh"
+# From Art/Meshes/flame-turret/SM_FlameTurret.report.json (Unreal axes, Y flipped from Blender): junction height and nozzle tip.
+TOP_Z = 28.79
+MUZZLE = (44.79, 0.99, 50.0)
 DESCRIPTION = "Places a turret that turns its flame on the nearest robot."
 
 tools = unreal.AssetToolsHelpers.get_asset_tools()
@@ -41,22 +40,6 @@ fl = unreal.SubobjectDataBlueprintFunctionLibrary
 
 def log(msg):
     unreal.log("FLAMETURRETSETUP " + msg)
-
-
-def nozzle_material():
-    path = GB + "/" + NOZZLE_MI
-    if lib.does_asset_exist(path):
-        mi = lib.load_asset(path)
-    else:
-        mi = tools.create_asset(NOZZLE_MI, GB, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
-    ref = lib.load_asset(BODY_MI)
-    mel.set_material_instance_parent(mi, ref.get_editor_property("parent"))
-    names = [str(p.get_editor_property("parameter_info").get_editor_property("name")) for p in ref.get_editor_property("vector_parameter_values")]
-    for name in names or ["BaseColor"]:
-        mel.set_material_instance_vector_parameter_value(mi, name, unreal.LinearColor(ORANGE[0], ORANGE[1], ORANGE[2], 1.0))
-    mel.update_material_instance(mi)
-    lib.save_loaded_asset(mi)
-    return mi
 
 
 def blueprint(name, parent_path):
@@ -100,33 +83,34 @@ def mesh_component(bp, found, name, parent_prefix):
     return fl.get_object(fl.get_data(h))
 
 
-def dress(comp, mesh, material, location, rotation, scale):
+def dress(comp, mesh, location):
     comp.set_editor_property("static_mesh", lib.load_asset(mesh))
-    comp.set_editor_property("override_materials", [material])
+    comp.set_editor_property("override_materials", [])
     comp.set_editor_property("relative_location", location)
-    comp.set_editor_property("relative_rotation", rotation)
-    comp.set_editor_property("relative_scale3d", scale)
+    comp.set_editor_property("relative_rotation", unreal.Rotator(0.0, 0.0, 0.0))
+    comp.set_editor_property("relative_scale3d", unreal.Vector(1.0, 1.0, 1.0))
     comp.set_collision_profile_name("NoCollision")
     comp.set_editor_property("generate_overlap_events", False)
     comp.set_editor_property("cast_shadow", False)
 
 
-def turret(nozzle_mi):
+def turret():
     bp = blueprint(TURRET, "/Script/RogueRigs.RRFlameTurret")
     found = handles(bp)
+    old = [h for name, (h, o) in found.items() if name.startswith(OLD_NOZZLE)]
+    if old:
+        n = sub.delete_subobjects(find(found, "Root")[0], old, bp)
+        log("removed {} placeholder nozzle component(s)".format(n))
+        found = handles(bp)
     base = mesh_component(bp, found, BASE, "Root")
     found = handles(bp)
-    nozzle = mesh_component(bp, found, NOZZLE, "HeadPivot")
-    body_mi = lib.load_asset(BODY_MI)
-    # Engine cube and cylinder: 100 uu, pivot at the centre; the cylinder axis is Z, pitch -90 lays it along +X.
-    dress(base, CUBE, body_mi, unreal.Vector(0.0, 0.0, BASE_HEIGHT / 2.0), unreal.Rotator(0.0, 0.0, 0.0),
-          unreal.Vector(BASE_SIZE / 100.0, BASE_SIZE / 100.0, BASE_HEIGHT / 100.0))
-    dress(nozzle, CYLINDER, nozzle_mi, unreal.Vector(NOZZLE_LENGTH / 2.0, 0.0, NOZZLE_Z), unreal.Rotator(roll=0.0, pitch=-90.0, yaw=0.0),
-          unreal.Vector(NOZZLE_DIAMETER / 100.0, NOZZLE_DIAMETER / 100.0, NOZZLE_LENGTH / 100.0))
+    top = mesh_component(bp, found, TOP, "HeadPivot")
+    dress(base, BASE_MESH, unreal.Vector(0.0, 0.0, 0.0))
+    dress(top, TOP_MESH, unreal.Vector(0.0, 0.0, TOP_Z))
     muzzle = find(handles(bp), "Muzzle")
     if muzzle is None:
         raise RuntimeError("Muzzle missing")
-    muzzle[1].set_editor_property("relative_location", unreal.Vector(NOZZLE_LENGTH, 0.0, NOZZLE_Z))
+    muzzle[1].set_editor_property("relative_location", unreal.Vector(*MUZZLE))
     cdo = unreal.get_default_object(bel.generated_class(bp))
     cdo.set_editor_property("FlameMaterial", lib.load_asset(FLAME_MAT))
     bel.compile_blueprint(bp)
@@ -135,8 +119,7 @@ def turret(nozzle_mi):
 
 
 def main():
-    nozzle_mi = nozzle_material()
-    turret_bp = turret(nozzle_mi)
+    turret_bp = turret()
     turret_class = bel.generated_class(turret_bp)
 
     launcher_bp = blueprint(LAUNCHER, "/Script/RogueRigs.RRFlameTurretLauncher")
@@ -171,13 +154,13 @@ def main():
             if isinstance(o, unreal.StaticMeshComponent) and o.get_editor_property("static_mesh"):
                 line += " mesh {} mats {}".format(o.get_editor_property("static_mesh").get_name(),
                     [m.get_name() for m in o.get_editor_property("override_materials") if m])
+                line += " material {} collision {} shadow {}".format(o.get_material(0).get_name() if o.get_material(0) else None,
+                    o.get_collision_profile_name(), o.get_editor_property("cast_shadow"))
             log(line)
     miner = unreal.get_default_object(bel.generated_class(lib.load_asset(MINER)))
     for e in miner.get_editor_property("WeaponCatalogue"):
         log("catalogue {} : {}".format(e.get_editor_property("WeaponClass").get_name(), e.get_editor_property("Description")))
-    mi = lib.load_asset(GB + "/" + NOZZLE_MI)
-    for p in mi.get_editor_property("vector_parameter_values"):
-        log("MI {} = {}".format(p.get_editor_property("parameter_info").get_editor_property("name"), p.get_editor_property("parameter_value")))
+    log("BP_FlameTurret ShotHeight = {}".format(unreal.get_default_object(bel.generated_class(bp)).get_editor_property("ShotHeight")))
     log("done")
 
 

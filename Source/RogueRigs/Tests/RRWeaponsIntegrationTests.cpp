@@ -292,7 +292,8 @@ bool FRRIntegrationStartLoadoutRifleOnlyTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("BP_GrenadeLauncher acquirable"), Acquirable.Contains(GrenadeLauncherClass));
 	TestTrue(TEXT("BP_OrbitDrones acquirable"), Acquirable.Contains(OrbitDronesClass));
 
-	// task-602: BP_FlameTurretLauncher places BP_FlameTurret (placeholder body, nozzle on the turning head, flame material).
+	// task-602: BP_FlameTurretLauncher places BP_FlameTurret (flame material); task-610: owner Meshy base fixed under Root, top
+	// (tank, pipe, nozzle) on the turning head, the Muzzle (flame apex) ahead on the head at ShotHeight.
 	ARRFlameTurretLauncher* FlameLauncher = Cast<ARRFlameTurretLauncher>(Miner->AddWeapon(FlameTurretClass));
 	ARRFlameTurret* FlameTurret = FlameLauncher ? Cast<ARRFlameTurret>(FlameLauncher->TryPlaceTurret()) : nullptr;
 	if (TestNotNull(TEXT("BP_FlameTurretLauncher places a flame turret"), FlameTurret))
@@ -301,19 +302,22 @@ bool FRRIntegrationStartLoadoutRifleOnlyTest::RunTest(const FString& Parameters)
 		TestTrue(TEXT("BP_FlameTurret sets a flame material"), FlameTurret->GetFlameMaterial() != nullptr);
 		TestTrue(TEXT("the flame look uses it"), FlameTurret->GetFlameLook()->GetMaterial(0) == FlameTurret->GetFlameMaterial());
 		int32 BodyMeshes = 0;
-		bool bNozzleOnHead = false;
+		bool bTopOnHead = false;
+		bool bBaseOnRoot = false;
 		TInlineComponentArray<UStaticMeshComponent*> Meshes(FlameTurret);
 		for (const UStaticMeshComponent* Mesh : Meshes)
 		{
-			if (Mesh->GetName().StartsWith(TEXT("FlameBaseMesh")) || Mesh->GetName().StartsWith(TEXT("FlameNozzleMesh")))
+			if (Mesh->GetName().StartsWith(TEXT("FlameBaseMesh")) || Mesh->GetName().StartsWith(TEXT("FlameTopMesh")))
 			{
 				++BodyMeshes;
 				TestFalse(FString::Printf(TEXT("%s has no collision"), *Mesh->GetName()), Mesh->IsCollisionEnabled());
 			}
-			bNozzleOnHead |= Mesh->GetName().StartsWith(TEXT("FlameNozzleMesh")) && Mesh->GetAttachParent() == FlameTurret->GetHeadPivot();
+			bTopOnHead |= Mesh->GetName().StartsWith(TEXT("FlameTopMesh")) && Mesh->GetAttachParent() == FlameTurret->GetHeadPivot();
+			bBaseOnRoot |= Mesh->GetName().StartsWith(TEXT("FlameBaseMesh")) && Mesh->GetAttachParent() != FlameTurret->GetHeadPivot();
 		}
-		TestEqual(TEXT("base and nozzle meshes"), BodyMeshes, 2);
-		TestTrue(TEXT("the nozzle turns with the head"), bNozzleOnHead);
+		TestEqual(TEXT("base and top meshes"), BodyMeshes, 2);
+		TestTrue(TEXT("the top turns with the head"), bTopOnHead);
+		TestTrue(TEXT("the base stays off the head"), bBaseOnRoot);
 	}
 
 	// task-604: BP_OrbitDrones once owned shows one drone mesh per drone, without collision.

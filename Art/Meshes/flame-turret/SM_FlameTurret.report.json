@@ -1,9 +1,9 @@
 {
   "tris": 10341,
   "dimensions_cm": [
-    81.198,
-    54.824,
-    39.914
+    92.566,
+    62.5,
+    45.502
   ],
   "materials": [
     "M_FlameTurretBody"
@@ -24,45 +24,46 @@
   "slots_in": [
     "Material.001"
   ],
-  "height_cm": 65.0,
-  "scale": 85.0607,
+  "height_cm": 74.1,
+  "nozzle_z_cm": 50.0,
+  "scale": 96.9697,
   "max_tris": 16000,
   "loose_parts": 69,
   "base_parts": 39,
   "tris_base": 6812,
   "tris_top": 3529,
-  "junction_z_cm": 25.25,
-  "junction_gap_cm": -0.33,
+  "junction_z_cm": 28.79,
+  "junction_gap_cm": -0.38,
   "base_bounds_cm": [
     [
-      -29.74,
-      -27.35,
+      -33.9,
+      -31.18,
       0.0
     ],
     [
-      33.6,
-      27.47,
-      25.42
+      38.3,
+      31.32,
+      28.98
     ]
   ],
   "top_bounds_cm": [
     [
-      -41.91,
-      -17.63,
-      -0.17
+      -47.77,
+      -20.1,
+      -0.19
     ],
     [
-      39.29,
-      17.63,
-      39.75
+      44.79,
+      20.1,
+      45.31
     ]
   ],
   "nozzle_tip_from_top_pivot_cm": [
-    39.29,
-    -0.87,
-    18.61
+    44.79,
+    -0.99,
+    21.21
   ],
-  "nozzle_mouth_cm": 19.77,
+  "nozzle_mouth_cm": 22.54,
   "pivots": "base: rotation axis at the floor; top: rotation axis at the junction; forward +X = nozzle",
   "slots": [
     "M_FlameTurretBody"

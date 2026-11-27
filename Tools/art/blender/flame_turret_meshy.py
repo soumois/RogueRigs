@@ -1,11 +1,12 @@
 """task-610-01: game-ready flame turret from the owner's Meshy mesh (Rusty Paint Cannon, owner 2026-11-27), split in two (Q2). Headless:
   "$BLENDER_EXE" -b --factory-startup -P Tools/art/blender/flame_turret_meshy.py -- --in-fbx <meshy.fbx> --in-tex <meshy.png>
-      --out-dir Art/Meshes/flame-turret [--height 65] [--max-tris 16000] [--render-dir <dir>]
+      --out-dir Art/Meshes/flame-turret [--height 65 | --nozzle-z 50] [--max-tris 16000] [--render-dir <dir>]
 Steps: import, apply transforms, turn 180 degrees about Z so the nozzle points +X (the Meshy file has it on -X), find the
 junction between the legs + blue column (base) and the dark turntable collar under the body (top): the largest empty height
 band among the loose parts, the parts wholly under it are the base, every other part is the top (body, tank, pipe, nozzle,
 collar). Rotation axis = the bounding-box centre in X and Y of the column top (base vertices in the 4 % of the height just
-under the junction). Uniform scale to --height cm (Q1: the overall length then matches the placeholder, about 80 cm).
+under the junction). Uniform scale: with --nozzle-z (used, task-610-02) the nozzle tip centre lands at that height (the
+turret ShotHeight 50, so the flame apex is at the nozzle: 74 cm tall, 92 cm long); otherwise the mesh is --height cm tall.
 SM_FlameTurretBase: pivot on the axis at the floor (lowest vertex). SM_FlameTurretTop: pivot on the same axis at the junction
 height, so it turns in place on the column. Both one slot M_FlameTurretBody on the Meshy texture, unchanged (Q1: texture as is,
 orange tank kept): copied to T_FlameTurret_BaseColor.png. Decimation only over --max-tris (turret budget of asset-pipeline).
@@ -19,7 +20,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rr_blender as rr
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-opt = {"--in-fbx": "", "--in-tex": "", "--out-dir": "", "--height": "65", "--max-tris": "16000", "--render-dir": ""}
+opt = {"--in-fbx": "", "--in-tex": "", "--out-dir": "", "--height": "65", "--nozzle-z": "0", "--max-tris": "16000", "--render-dir": ""}
 for i in range(0, len(argv) - 1, 2):
     opt[argv[i]] = argv[i + 1]
 for k in ("--in-fbx", "--in-tex", "--out-dir"):
@@ -28,6 +29,7 @@ for k in ("--in-fbx", "--in-tex", "--out-dir"):
 OUT = os.path.abspath(opt["--out-dir"])
 os.makedirs(OUT, exist_ok=True)
 HEIGHT = float(opt["--height"])
+NOZZLE_Z = float(opt["--nozzle-z"])
 MAX_TRIS = int(opt["--max-tris"])
 RD = os.path.abspath(opt["--render-dir"]) if opt["--render-dir"] else ""
 warnings = []
@@ -107,13 +109,17 @@ if straddle:
 band = [co[i] for i, p in enumerate(part_of) if p in base_parts and co[i].z >= base_top - 0.04 * H]
 ax = (min(c.x for c in band) + max(c.x for c in band)) / 2.0
 ay = (min(c.y for c in band) + max(c.y for c in band)) / 2.0
-scale = HEIGHT / H
-
 # Nozzle: the top part holding the most forward vertex; tip = its front face centre.
 front = max(range(len(co)), key=lambda i: co[i].x)
 noz = [co[i] for i in parts[part_of[front]]]
 nx = max(c.x for c in noz)
 tipv = [c for c in noz if c.x >= nx - 0.01 * H]
+if NOZZLE_Z > 0:
+    # Q1 "buse vers 50 uu de haut": the nozzle tip centre lands at the ShotHeight of the turret (the flame cone apex height).
+    scale = NOZZLE_Z / ((min(c.z for c in tipv) + max(c.z for c in tipv)) / 2 - zmin)
+    HEIGHT = H * scale
+else:
+    scale = HEIGHT / H
 tip = ((nx - ax) * scale, ((min(c.y for c in tipv) + max(c.y for c in tipv)) / 2 - ay) * scale,
        ((min(c.z for c in tipv) + max(c.z for c in tipv)) / 2 - junction) * scale)
 noz_d = (max(c.z for c in tipv) - min(c.z for c in tipv)) * scale
@@ -180,7 +186,7 @@ def bounds(o):
 
 bb, tb = bounds(base), bounds(top)
 rep = rr.write_report(os.path.join(OUT, "SM_FlameTurret.report.json"), [base, top], warnings=warnings,
-                      tris_in=tris_in, dimensions_in=dims_in, uv_layers_in=uv_in, slots_in=slots_in, height_cm=HEIGHT,
+                      tris_in=tris_in, dimensions_in=dims_in, uv_layers_in=uv_in, slots_in=slots_in, height_cm=round(HEIGHT, 2), nozzle_z_cm=NOZZLE_Z,
                       scale=round(scale, 4), max_tris=MAX_TRIS, loose_parts=len(parts), base_parts=len(base_parts),
                       tris_base=rr.tri_count(base), tris_top=rr.tri_count(top),
                       junction_z_cm=round((junction - zmin) * scale, 2), junction_gap_cm=round(gap * scale, 2),
