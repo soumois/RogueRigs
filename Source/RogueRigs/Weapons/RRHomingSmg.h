@@ -9,6 +9,7 @@
 class ARREnemy;
 class ARRArenaGrid;
 class ARRLockMarker;
+class ARRHomingBullet;
 
 /** One robot locked by the homing SMG: the robot and its pool life (a robot reused from the pool is not the locked one). */
 USTRUCT()
@@ -41,6 +42,11 @@ struct FRRHomingLock
  * died or left for the pool, the slot takes the nearest robot not locked (same range and sight rule), else the nearest living robot
  * (locked ones included); with none, the bullet flies straight toward the slot's last seen location. The last bullet empties the
  * magazine: the reload, so the next lock, starts.
+ * No overkill (task-615, homing-smg no_overkill): before each bullet, a robot is doomed when the non-crit damage of this weapon's
+ * bullets in flight committed to it (ARRHomingBullet::GetCommittedTarget) reaches its Health + Shield; the bullet goes to the next
+ * slot in the round-robin whose robot is not doomed (a dead slot's replacement skips doomed robots too). When every slot is doomed the
+ * salvo ends early: the magazine is emptied, so the reload (the next lock) starts. A bullet stopped by rock or at the end of its
+ * lifetime is destroyed and commits nothing. `log LogRRHomingSmg Verbose` logs each bullet's target, committed damage and health.
  */
 UCLASS(Blueprintable)
 class ROGUERIGS_API ARRHomingSmg : public ARRWeapon
@@ -76,6 +82,15 @@ public:
 	 */
 	ARREnemy* ResolveSlotTarget(int32 Slot);
 
+	/** Non-crit damage of this weapon's bullets in flight committed to Robot (each bullet's GetCommittedTarget); 0 for null. */
+	float GetCommittedDamage(const ARREnemy* Robot) const;
+
+	/** True when Robot's committed damage (GetCommittedDamage, > 0) reaches its remaining health (Health + Shield). */
+	bool IsDoomed(const ARREnemy* Robot) const;
+
+	/** Health + Shield of Robot; 0 for null or without a health set. */
+	static float GetRemainingHealth(const ARREnemy* Robot);
+
 	/** Lock markers spawned so far (at most MaxLockTargets), for tests. */
 	const TArray<TObjectPtr<ARRLockMarker>>& GetLockMarkers() const { return LockMarkers; }
 
@@ -109,8 +124,11 @@ protected:
 	/** True when Lock still holds its robot alive (same pool life, not dead, not pooled idle). */
 	static bool IsLockAlive(const FRRHomingLock& Lock);
 
-	/** Nearest lockable robot not in the alive slots, else the nearest lockable robot; null when none. */
-	ARREnemy* FindReplacement() const;
+	/**
+	 * Nearest lockable robot not in the alive slots, else the nearest lockable robot; null when none. With bSkipDoomed, doomed
+	 * robots (IsDoomed) are left out of both.
+	 */
+	ARREnemy* FindReplacement(bool bSkipDoomed) const;
 
 	/** Shows one marker per robot in Robots (spawned on demand), hides the others. */
 	void PlaceMarkers(const TArray<ARREnemy*>& Robots);
@@ -138,8 +156,14 @@ protected:
 	UPROPERTY(Transient)
 	TArray<FRRHomingLock> Slots;
 
-	/** Shots fired in the current salvo (slot of the next shot = this mod Slots.Num()). */
+	/** Shots fired in the current salvo. */
 	int32 SalvoShotIndex = 0;
+
+	/** Slot the next shot tries first (round-robin; doomed slots are passed over). */
+	int32 NextSlot = 0;
+
+	/** Bullets fired by this weapon, pruned before each shot; the ones still flying carry the committed damage. */
+	TArray<TWeakObjectPtr<ARRHomingBullet>> InFlightBullets;
 
 	/** Lock markers spawned so far. */
 	UPROPERTY(Transient)

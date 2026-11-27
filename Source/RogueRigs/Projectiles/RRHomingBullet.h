@@ -57,6 +57,15 @@ public:
 	int32 GetHomingSlot() const { return HomingSlot; }
 
 	/**
+	 * Robot this bullet's damage is committed to (task-615 no overkill): its live target, not yet hit by this bullet; null when the
+	 * bullet is spent or being destroyed, flies straight, or its target died or was already hit (pierce).
+	 */
+	ARREnemy* GetCommittedTarget() const;
+
+	/** Non-crit damage this bullet carries (ARRProjectile::GetCarriedDamage). */
+	float GetCommittedDamage() const { return GetCarriedDamage(); }
+
+	/**
 	 * Point the bullet steers to: the target robot's location, after replacing a dead or pooled target through the weapon slot.
 	 * False when there is no target (straight flight). Called by the movement each step.
 	 */

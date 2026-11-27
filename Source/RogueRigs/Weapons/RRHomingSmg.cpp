@@ -8,6 +8,7 @@
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "GAS/RRAbilitySystemComponent.h"
+#include "GAS/RRHealthAttributeSet.h"
 #include "Grid/RRArenaGrid.h"
 #include "Player/RRMiner.h"
 #include "Pool/RRActorPoolSubsystem.h"
@@ -19,6 +20,9 @@
 #include "World/RRWorld.h"
 
 #include UE_INLINE_GENERATED_CPP_BY_NAME(RRHomingSmg)
+
+// Per-bullet targets of the salvo (task-615 check): off by default, `log LogRRHomingSmg Verbose` turns it on.
+DEFINE_LOG_CATEGORY_STATIC(LogRRHomingSmg, Log, All);
 
 ARRHomingSmg::ARRHomingSmg(const FObjectInitializer& ObjectInitializer)
 	: Super(ObjectInitializer)
@@ -152,26 +156,73 @@ TArray<ARREnemy*> ARRHomingSmg::GetLockedTargets() const
 	return Result;
 }
 
-ARREnemy* ARRHomingSmg::FindReplacement() const
+ARREnemy* ARRHomingSmg::FindReplacement(bool bSkipDoomed) const
 {
 	const TArray<ARREnemy*> Lockable = FindLockCandidates();
-	// A3: the nearest robot not locked; else the nearest living robot, a locked one included.
+	// A3: the nearest robot not locked; else the nearest living robot, a locked one included. task-615: doomed robots are skipped.
+	ARREnemy* FirstLiving = nullptr;
 	for (ARREnemy* Robot : Lockable)
 	{
+		if (bSkipDoomed && IsDoomed(Robot))
+		{
+			continue;
+		}
 		const bool bLocked = Slots.ContainsByPredicate([Robot](const FRRHomingLock& Lock) { return Lock.Robot.Get() == Robot && IsLockAlive(Lock); });
 		if (!bLocked)
 		{
 			return Robot;
 		}
+		if (!FirstLiving)
+		{
+			FirstLiving = Robot;
+		}
 	}
-	return Lockable.IsEmpty() ? nullptr : Lockable[0];
+	return FirstLiving;
+}
+
+float ARRHomingSmg::GetCommittedDamage(const ARREnemy* Robot) const
+{
+	float Committed = 0.f;
+	if (!Robot)
+	{
+		return Committed;
+	}
+	for (const TWeakObjectPtr<ARRHomingBullet>& Weak : InFlightBullets)
+	{
+		const ARRHomingBullet* Bullet = Weak.Get();
+		if (Bullet && Bullet->GetCommittedTarget() == Robot)
+		{
+			Committed += Bullet->GetCommittedDamage();
+		}
+	}
+	return Committed;
+}
+
+float ARRHomingSmg::GetRemainingHealth(const ARREnemy* Robot)
+{
+	if (!Robot)
+	{
+		return 0.f;
+	}
+	const URRHealthAttributeSet* HealthSet = Robot->GetHealthSet();
+	return HealthSet ? HealthSet->GetHealth() + HealthSet->GetShield() : 0.f;
+}
+
+bool ARRHomingSmg::IsDoomed(const ARREnemy* Robot) const
+{
+	if (!Robot)
+	{
+		return false;
+	}
+	const float Committed = GetCommittedDamage(Robot);
+	return Committed > 0.f && Committed >= GetRemainingHealth(Robot) - UE_KINDA_SMALL_NUMBER;
 }
 
 ARREnemy* ARRHomingSmg::ResolveSlotTarget(int32 Slot)
 {
 	if (!Slots.IsValidIndex(Slot))
 	{
-		return FindReplacement();
+		return FindReplacement(true);
 	}
 	FRRHomingLock& Lock = Slots[Slot];
 	if (IsLockAlive(Lock))
@@ -179,7 +230,7 @@ ARREnemy* ARRHomingSmg::ResolveSlotTarget(int32 Slot)
 		Lock.LastLocation = Lock.Robot->GetActorLocation();
 		return Lock.Robot.Get();
 	}
-	ARREnemy* Replacement = FindReplacement();
+	ARREnemy* Replacement = FindReplacement(true);
 	if (Replacement)
 	{
 		Lock.Robot = Replacement;
@@ -197,6 +248,7 @@ void ARRHomingSmg::HandleLockStarted(float Duration)
 {
 	Slots.Reset();
 	SalvoShotIndex = 0;
+	NextSlot = 0;
 	Candidates.Reset();
 }
 
@@ -205,6 +257,7 @@ void ARRHomingSmg::HandleLockFinished()
 	// Frozen now: the lock candidates at its end, read fresh (the weapon tick may not have run since the last robot moved or died).
 	Slots.Reset();
 	SalvoShotIndex = 0;
+	NextSlot = 0;
 	for (ARREnemy* Robot : FindLockCandidates())
 	{
 		FRRHomingLock& Lock = Slots.AddDefaulted_GetRef();
@@ -226,9 +279,37 @@ void ARRHomingSmg::FireOnce()
 	{
 		return;
 	}
-	const int32 Slot = SalvoShotIndex % Slots.Num();
+	// task-615 (no overkill): bullets gone (hit, rock, lifetime) commit nothing any more.
+	InFlightBullets.RemoveAll([](const TWeakObjectPtr<ARRHomingBullet>& Weak) { return !Weak.IsValid() || Weak->IsActorBeingDestroyed(); });
+	// The next slot in the round-robin whose robot is not doomed (its SMG bullets in flight already kill it). A slot left without
+	// a robot while doomed robots remain is skipped too; a slot without any robot at all fires straight on as before.
+	const int32 SlotCount = Slots.Num();
+	int32 Slot = INDEX_NONE;
+	ARREnemy* Target = nullptr;
+	for (int32 Step = 0; Step < SlotCount; ++Step)
+	{
+		const int32 Candidate = (NextSlot + Step) % SlotCount;
+		ARREnemy* Robot = ResolveSlotTarget(Candidate);
+		const bool bSkip = Robot ? IsDoomed(Robot) : FindReplacement(false) != nullptr;
+		if (bSkip)
+		{
+			UE_LOG(LogRRHomingSmg, Verbose, TEXT("%s: shot %d skips slot %d (%s doomed: committed %.1f >= health %.1f)"), *GetName(), SalvoShotIndex,
+				Candidate, *GetNameSafe(Robot), GetCommittedDamage(Robot), GetRemainingHealth(Robot));
+			continue;
+		}
+		Slot = Candidate;
+		Target = Robot;
+		break;
+	}
+	if (Slot == INDEX_NONE)
+	{
+		// Every target doomed: the salvo ends; the empty magazine makes the auto-fire start the reload, so the next lock.
+		UE_LOG(LogRRHomingSmg, Verbose, TEXT("%s: salvo ends early after %d of its bullets, every target doomed"), *GetName(), SalvoShotIndex);
+		AbilitySystemComponent->SetNumericAttributeBase(URRWeaponAttributeSet::GetAmmoAttribute(), 0.f);
+		return;
+	}
+	NextSlot = (Slot + 1) % SlotCount;
 	++SalvoShotIndex;
-	ARREnemy* Target = ResolveSlotTarget(Slot);
 	const FVector TargetLocation = Target ? Target->GetActorLocation() : Slots[Slot].LastLocation;
 
 	const FGameplayEffectSpecHandle Spec = MakeShotDamageSpec(TEXT("the homing bullet"));
@@ -246,6 +327,9 @@ void ARRHomingSmg::FireOnce()
 	if (ARRHomingBullet* Bullet = Cast<ARRHomingBullet>(Projectile))
 	{
 		Bullet->SetHomingTarget(this, Slot, Target);
+		UE_LOG(LogRRHomingSmg, Verbose, TEXT("%s: shot %d slot %d -> %s (committed %.1f + %.1f, health %.1f)"), *GetName(), SalvoShotIndex - 1, Slot,
+			*GetNameSafe(Target), GetCommittedDamage(Target), Bullet->GetCommittedDamage(), GetRemainingHealth(Target));
+		InFlightBullets.Add(Bullet);
 	}
 	if (IsValid(Projectile) && !Projectile->IsActorBeingDestroyed())
 	{

@@ -52,6 +52,22 @@ ARREnemy* ARRHomingBullet::GetHomingTarget() const
 	return HomingTarget.Get();
 }
 
+ARREnemy* ARRHomingBullet::GetCommittedTarget() const
+{
+	if (bSpent || bStraight || IsActorBeingDestroyed())
+	{
+		return nullptr;
+	}
+	ARREnemy* Robot = HomingTarget.Get();
+	if (!IsValid(Robot) || Robot->IsActorBeingDestroyed() || Robot->IsDead() || URRActorPoolSubsystem::IsPooledIdle(Robot)
+		|| Robot->GetPoolLifeCount() != HomingTargetLife)
+	{
+		return nullptr;
+	}
+	const int32* HitLife = HitActors.Find(TWeakObjectPtr<AActor>(Robot));
+	return HitLife && *HitLife == HomingTargetLife ? nullptr : Robot;
+}
+
 bool ARRHomingBullet::GetSteerPoint(FVector& OutPoint) const
 {
 	const ARREnemy* Robot = HomingTarget.Get();
