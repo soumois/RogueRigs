@@ -3,7 +3,7 @@ id: task-598-grenade
 description: "Global task: New click weapon: throws a grenade at the aimed spot that explodes, damaging robots in Radius."
 parent: tasks-to-do-index
 kind: task
-status: wait-answers
+status: in-progress
 ---
 # Grenade: click-thrown grenade exploding in a radius
 
@@ -28,8 +28,8 @@ Relay: famille gros morceau; owner away, questions answered by defaults.
 - confirmed_by_owner: yes (2026-11-26, "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là.")
 - milestone: M2
 - next_step: task-598-03-icon-image
-- started: 2026-11-26T08:26:59Z
-- waiting_for: owner decision on the grenade icon: the image provider (Kie.ai GPT Image 2) refused all 4 candidates of the grenade prompt for OpenAI content policy; the executor did not reword the subject to get around the filter. Options: owner approves a reworded prompt (e.g. a stylised sci-fi throwable charge), another image route, or keep the name fallback for now
+- started: 2026-11-27T13:53:35Z
+- waiting_for: none
 - executor_tokens: input 162, cache write 236973, cache read 13301677, output 58379
 - executor_usage: runs 1, turns 81, context start 17k peak 250k, resumes 0, 15 min, units 1.92 M, USD 5.01
 - planning_tokens: input 3, cache write 10512, cache read 63613, output 3346
