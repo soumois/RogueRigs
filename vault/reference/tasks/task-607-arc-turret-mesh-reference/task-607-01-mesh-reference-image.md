@@ -3,7 +3,7 @@ id: task-607-01-mesh-reference-image
 description: "Art: Arc turret icon variant without electric arcs, 4 candidates image-to-image, critic pick, keyed copy, kept and listed, owner go"
 parent: task-607-arc-turret-mesh-reference
 kind: task
-status: in-progress
+status: wait-answers
 ---
 # Arc turret mesh reference image without electricity: art
 
@@ -21,8 +21,8 @@ status: in-progress
 - runs: open
 - milestone: M2
 - started: 2026-11-27T15:56:44Z
-- waiting_for: none
-- result: open
+- waiting_for: owner go on Art/Source/arc-turret-icon/mesh-reference/20261127-165716-arc-turret-mesh-reference-1.png (and its -keyed.png)
+- result: 4 candidates generated (all delivered, 24 credits), critic passed all four and picked c1; kept c1, its keyed PNG (0 pink spill), prompt, run log and review in Art/Source/arc-turret-icon/mesh-reference/, arc-turret mesh_reference line filled; rejects c2-c4 in Saved/Scratch/task-607/. Awaiting owner go; on go close task-607-01 with task-next.js and close the global; a change request is a new pass.
 
 ## Relations
 - [[task-607-arc-turret-mesh-reference]] — parent global task.
