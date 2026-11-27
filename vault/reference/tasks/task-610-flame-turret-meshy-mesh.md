@@ -1,9 +1,9 @@
 ---
 id: task-610-flame-turret-meshy-mesh
 description: "Global task: The owner Meshy flame turret mesh replaces the grey cube and orange nozzle; split into a fixed tripod base and a top that turns toward the target, flame from the nozzle tip; gameplay unchanged."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Flame turret: owner Meshy mesh replaces the placeholder, top turns toward the target
 
@@ -15,14 +15,14 @@ status: in-progress
 - family: comportement
 - confirmed_by_owner: yes (2026-11-27, "Tout par défaut")
 - milestone: M2
-- next_step: task-610-04-doc
+- next_step: none
 - started: 2026-11-27T17:02:14Z
 - waiting_for: none
-- executor_tokens: input 152, cache write 157599, cache read 7619371, output 44597
-- executor_usage: runs 1, turns 70, context start 18k peak 171k, resumes 6, 12 min, units 1.18 M, USD 3.20
+- executor_tokens: input 160, cache write 167464, cache read 8317532, output 49155
+- executor_usage: runs 1, turns 74, context start 18k peak 181k, resumes 6, 12 min, units 1.29 M, USD 3.48
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: open
+- result: Done. bp-flame-turret rewritten for the swap (FlameBaseMesh / FlameTopMesh, pivots, M_FlameTurretBody, HeadPivot and Muzzle apex (44.79, 0.99, 50), setup and import scripts, tests and capture paths); owner-meshy-meshes: flame turret section appended after the grenade and arc turret ones, which are untouched (kept FBX, PNG, script, outputs, Unreal assets); flame-turret: vfx_sfx body line and mesh size phrase match what shipped (nozzle at the placeholder height 50, 74 cm tall), relation to owner-meshy-meshes. sys-turret unchanged: no C++ system change (only the StartLoadoutRifleOnly test expectations). Lint clean (warnings only on task description lengths). Commit of the doc nodes before this closing.
 
 ## Questions
 Decided 2026-11-27 (owner "Tout par défaut"): every default below is accepted; values provisional, owner 2026-11-27.
@@ -38,7 +38,7 @@ Decided 2026-11-27 (owner "Tout par défaut"): every default below is accepted; 
 4. task-610-04-doc (vault/reference/tasks/task-610-flame-turret-meshy-mesh/task-610-04-doc.md) — agent-doc: update bp-flame-turret, sys-turret if the C++ changed, the flame-turret gdd node and the vault node listing the kept mesh files
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-610-01-import-split-mesh]] — step 1, agent-3d.
 - [[task-610-02-turret-swap]] — step 2, agent-bp.
 - [[task-610-03-capture]] — step 3, agent-capture.
