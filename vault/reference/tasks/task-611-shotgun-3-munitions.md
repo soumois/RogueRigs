@@ -3,7 +3,7 @@ id: task-611-shotgun-3-munitions
 description: "Global task: Réglage (no planner): Shotgun 3 munitions"
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Réglage: Shotgun 3 munitions
 
@@ -16,7 +16,7 @@ status: todo
 - confirmed_by_owner: yes (2026-11-27, the request itself, réglage family)
 - milestone: M2
 - next_step: task-611-01-shotgun-3-munitions
-- started: open
+- started: 2026-11-27T17:33:25Z
 - waiting_for: none
 - result: open
 
