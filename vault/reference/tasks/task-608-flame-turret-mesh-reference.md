@@ -3,7 +3,7 @@ id: task-608-flame-turret-mesh-reference
 description: "Global task: Variant of the flame turret icon with the flame jet removed and the fuel tank in barrel orange, as the image the owner turns into a mesh; the HUD icon is unchanged."
 parent: tasks-to-do-index
 kind: task
-status: in-progress
+status: wait-answers
 ---
 # Flame turret mesh reference image without flame, barrel-orange fuel tank
 
@@ -17,7 +17,7 @@ status: in-progress
 - milestone: M2
 - next_step: task-608-01-mesh-reference-image
 - started: 2026-11-27T16:08:40Z
-- waiting_for: none
+- waiting_for: owner go on the flame turret mesh reference (task-608-01)
 - result: open
 
 ## Questions

@@ -1,0 +1,59 @@
+{
+  "run_id": "20261127-170936-flame-turret-mesh-reference",
+  "asset": "flame-turret-mesh-reference",
+  "model": "gpt-image-2-image-to-image",
+  "aspect_ratio": "1:1",
+  "resolution": "1K",
+  "variants": 4,
+  "prompt_file": "Art/Source/flame-turret-icon/mesh-reference/prompts/01-flame-turret-no-flame-orange-tank.txt",
+  "prompt": "Keep this exact image: same flame turret, same tripod, same body, same white, teal and rust parts and wear, same feed pipe, same orange nozzle, same proportions, same side view, same framing and size in the frame, same flat-shaded low-poly style with visible facets, same lighting, same flat plain magenta background (#FF00FF). Change only two things. First: remove the flame coming out of the nozzle, every flame puff, spark and heat glow, and fill where they were with the plain magenta background; keep the orange nozzle as a solid object with an open, empty tip. Second: recolour only the body of the big rounded fuel tank on the left from teal to a flat bright barrel orange (#FF6A00), keeping its shape, its facets, its bolts, its rust chips and its white plates exactly as they are. Nothing else changes: no shadow, no floor, no gradient on the background, no magenta or pink on the object, no text, no letters, no numbers, no UI frame.",
+  "refs": [
+    "Art/Source/flame-turret-icon/20261126-142007-flame-turret-icon-1.png"
+  ],
+  "tasks": [
+    {
+      "task_id": "9169663caa4aef8da2bcf1e94a9cdad7",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_0000000024c481fda5c0f19bd5767d9b.png"
+      ]
+    },
+    {
+      "task_id": "16df6820718507c9967a468e413c6cbd",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_0000000067b08212aca445958595e73a.png"
+      ]
+    },
+    {
+      "task_id": "5f7bbb944358577808b4e7338c04538a",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000fe8881fdb36d43210a6c49ec.png"
+      ]
+    },
+    {
+      "task_id": "5d7fd106d0c8bc95e29d01c29badb933",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000963481fd94c3be5769a66e7d.png"
+      ]
+    }
+  ],
+  "files": [
+    "Art/Source/flame-turret-icon/mesh-reference/20261127-170936-flame-turret-mesh-reference-1.png",
+    "Saved/Scratch/task-608/20261127-170936-flame-turret-mesh-reference-2.png",
+    "Saved/Scratch/task-608/20261127-170936-flame-turret-mesh-reference-3.png",
+    "Saved/Scratch/task-608/20261127-170936-flame-turret-mesh-reference-4.png"
+  ],
+  "barrel_colour": "MI_Barrel_body parameter Color, linear (1.0, 0.1441, 0.0) = sRGB #FF6A00, read headless (read-only) from /Game/RogueRigs/Art/Barrel/MI_Barrel_body on 2026-11-27; same value as M_Barrel_body in Tools/art/blender/barrel.py",
+  "kept": "1 (style-guide pick); keyed copy 20261127-170936-flame-turret-mesh-reference-1-keyed.png made with Tools/art/ui_icon_prepare.js --size 1024 --keep-aspect (0 pink spill); 2-4 rejected, temporary"
+}

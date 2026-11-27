@@ -1,0 +1,38 @@
+{
+  "run_id": "20261127-170936",
+  "items": [
+    {
+      "file": "Art/Source/flame-turret-icon/mesh-reference/20261127-170936-flame-turret-mesh-reference-1.png",
+      "label": "c1",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "No flame, spark or heat glow; the nozzle stays as an orange object; the tank is a clean barrel orange with its white band and top plate, dark strap, bolts and rust chips kept; tripod, body, teal panel, feed pipe, proportions, view, flat low-poly facets (A1, A2, A4, A6) and flat magenta background match the source, with no pink on the object.",
+      "correction": null
+    },
+    {
+      "file": "Saved/Scratch/task-608/20261127-170936-flame-turret-mesh-reference-2.png",
+      "label": "c2",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "Same result as c1 within a few pixels: no flame left, orange tank with strap, bolts, white plates and rust kept, everything else unchanged from the source, low-poly facets and flat magenta background intact.",
+      "correction": null
+    },
+    {
+      "file": "Saved/Scratch/task-608/20261127-170936-flame-turret-mesh-reference-3.png",
+      "label": "c3",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "No flame left and the source is otherwise unchanged; the tank orange is a touch deeper and redder in its lower facets than #FF6A00 but still reads as the barrel orange, with strap, bolts, white plates and rust kept.",
+      "correction": null
+    },
+    {
+      "file": "Saved/Scratch/task-608/20261127-170936-flame-turret-mesh-reference-4.png",
+      "label": "c4",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "No flame left and the source is otherwise unchanged; the tank lower facets lean slightly more red-orange than #FF6A00 (closest of the four to a red cast) but stay in the barrel orange family, with strap, bolts, white plates and rust kept.",
+      "correction": null
+    }
+  ],
+  "pick": "c1"
+}

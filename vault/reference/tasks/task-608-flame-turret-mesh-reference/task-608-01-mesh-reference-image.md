@@ -3,7 +3,7 @@ id: task-608-01-mesh-reference-image
 description: "Art: Flame turret icon variant without flame, fuel tank in barrel orange, 4 candidates image-to-image, critic pick, keyed copy, kept and listed, owner go"
 parent: task-608-flame-turret-mesh-reference
 kind: task
-status: in-progress
+status: wait-answers
 ---
 # Flame turret mesh reference image without flame, barrel-orange fuel tank: art
 
@@ -21,8 +21,8 @@ status: in-progress
 - runs: open
 - milestone: M2
 - started: 2026-11-27T16:08:40Z
-- waiting_for: none
-- result: open
+- waiting_for: owner go on Art/Source/flame-turret-icon/mesh-reference/20261127-170936-flame-turret-mesh-reference-1.png
+- result: Kept c1 of 4 image-to-image candidates (none refused; critic passed all four, picked c1); magenta PNG, keyed PNG (0 pink spill), prompt, run log and review in Art/Source/flame-turret-icon/mesh-reference/, flame-turret mesh_reference line lists them with barrel orange #FF6A00 read from MI_Barrel_body; rejects in Saved/Scratch/task-608/. Awaiting the owner go (a change request is a new owner wait); on go close with task-next.js and close the global.
 
 ## Relations
 - [[task-608-flame-turret-mesh-reference]] — parent global task.
