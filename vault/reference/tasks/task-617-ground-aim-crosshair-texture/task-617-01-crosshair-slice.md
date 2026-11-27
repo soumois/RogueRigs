@@ -3,7 +3,7 @@ id: task-617-01-crosshair-slice
 description: "Bp: Owner crosshair kept and imported, M_GroundAimZone draws it black-transparent at about 72 uu in place of the ring"
 parent: task-617-ground-aim-crosshair-texture
 kind: task
-status: todo
+status: in-progress
 ---
 # Ground aim marker: the owner crosshair texture, black transparent, at least three times larger: bp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-27T23:40:32Z
 - waiting_for: none
 - result: open
 
