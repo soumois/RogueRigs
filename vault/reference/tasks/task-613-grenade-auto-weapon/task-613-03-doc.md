@@ -3,7 +3,7 @@ id: task-613-03-doc
 description: "Doc: Doc of the grenade as an auto weapon"
 parent: task-613-grenade-auto-weapon
 kind: task
-status: todo
+status: in-progress
 ---
 # Grenade becomes an auto weapon: 50 damage, 1 grenade, reload 2.5 s: doc
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-27T17:47:12Z
 - waiting_for: none
 - result: open
 
