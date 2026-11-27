@@ -12,3 +12,5 @@ A global task moves to [[tasks-done-index]] when it is done or cancelled (`vault
 - [[tasks-index]] — parent index.
 - [[task-579-rare-ore-dig-objective]] — Fourth secondary objective, something dug and picked up: rare ore veins the drone digs, shards the miner picks up, counted on the HUD; proposals and owner Meshy meshes. Status wait-answers.
 - [[task-606-grenade-meshy-mesh]] — The owner Meshy grenade mesh replaces the teal sphere on the thrown grenade, which tumbles chaotically in flight; hit and explosion unchanged. Status wait-answers.
+- [[task-607-arc-turret-mesh-reference]] — Variant of the arc turret icon with the electric arcs removed, as the image the owner turns into a mesh; the HUD icon is unchanged. Status wait-answers.
+- [[task-608-flame-turret-mesh-reference]] — Variant of the flame turret icon with the flame jet removed and the fuel tank in barrel orange, as the image the owner turns into a mesh; the HUD icon is unchanged. Status wait-answers.
