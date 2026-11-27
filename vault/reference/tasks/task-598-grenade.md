@@ -34,7 +34,7 @@ Relay: famille gros morceau; owner away, questions answered by defaults.
 - executor_usage: runs 2, turns 144, context start 17k peak 261k, resumes 0, 26 min, units 3.01 M, USD 7.91
 - planning_tokens: input 3, cache write 10512, cache read 63613, output 3346
 - planning_usage: a17c4af5 "Plan weapons system" 1/9 (tasks 596, 597, 598, 599, 600, 601, 602, 603, 604), units 0.04 M, USD 0.13
-- result: Done. Docs: new gdd node grenade (weapons-index Children, values cited from WeaponStats.csv row Grenade, provisional owner 2026-11-26) and bp-grenade (blueprints-player-index); updated sys-weapons (ARRGrenadeWeapon, ARRGrenadeShell, rr.Debug.UseClick, HUD charges for every click weapon), sys-hud (click-weapon charges), bp-miner (catalogue entry), wbp-weapons (Grenade branch), text-content-events (wpn_grenade). Lint clean (one pre-existing weapons-index prose warning). Budget ALERT: run over standard (two classes with tests at 01, provider refusal and owner icon round trip at 03).
+- result: Done. Grenade click weapon (8aa2db53), placeholder Blueprints (d8ed5d29), owner-supplied icon after the Kie GPT Image 2 run was refused 4/4 by content policy (eb65088b, critic pass), icon in WBP_Weapons, card texts and card icon test (8eb8614d), capture Saved/Captures/Grenade05 C1-C4 seen, docs (a3b6f239). Budget ALERT: 144 turns, 3.01 M units over standard (two new classes with tests at 01, Blueprint script and two captures at 02, provider refusal and owner icon round trip at 03).
 
 ## Questions
 Decided 2026-11-26 (owner "Je te laisse utiliser chatgpt pour les images, par sur les propositions par défaut et essaye de faire tout par toi même car je ne serais pas là."): every default below is accepted; values provisional, owner 2026-11-26.
