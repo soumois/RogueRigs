@@ -3,7 +3,7 @@ id: task-606-03-shell-swap
 description: "Agent-bp: BP_GrenadeShell shows the new mesh at the Q1 size with the tumble on, through the rerunnable grenade setup"
 parent: task-606-grenade-meshy-mesh
 kind: task
-status: todo
+status: in-progress
 ---
 # Grenade: owner Meshy mesh replaces the teal sphere, chaotic tumble in flight: agent-bp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-27T16:36:04Z
 - waiting_for: none
 - result: open
 
