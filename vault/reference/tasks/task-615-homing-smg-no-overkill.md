@@ -25,7 +25,7 @@ Homing SMG ne doit pas tirer sur un robot si on sait qu'un autre verrouillage va
 - executor_usage: runs 1, turns 40, context start 17k peak 122k, resumes 0, 6 min, units 0.60 M, USD 1.71
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: Done. sys-weapons ARRHomingSmg entry: NextSlot round-robin, IsDoomed / GetCommittedDamage / GetRemainingHealth, InFlightBullets, ARRHomingBullet::GetCommittedTarget, early end (Ammo 0, reload = next lock), FindReplacement(bSkipDoomed), LogRRHomingSmg (commit a1a17169c). homing-smg gdd no_overkill line (applied at confirmation) matches what shipped; bp-homing-smg unchanged (no Blueprint touched). Lint clean.
+- result: Homing SMG no overkill shipped: before each bullet a robot whose SMG bullets in flight (non-crit) reach its Health + Shield is doomed and passed over; all doomed = salvo ends early, next lock starts. A1-A5 hold (build OK, RogueRigs.Weapons.HomingSmg 4/4, no test changed or added); A6 seen in one -game run (2 chasers: 3 bullets each instead of 8/7, salvo ended after 6 of 15). Doc in sys-weapons.
 
 ## Questions
 Decided 2026-11-27 (owner "Tout par défaut"): every default below is accepted; values provisional, owner 2026-11-27.
