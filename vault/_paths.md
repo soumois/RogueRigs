@@ -139,6 +139,7 @@ bp-floor-plates-material  reference/tech/blueprints/world/bp-floor-plates-materi
 bp-gen-test-game-mode  reference/tech/blueprints/player/bp-gen-test-game-mode.md
 bp-grenade  reference/tech/blueprints/player/bp-grenade.md
 bp-grenade-launcher  reference/tech/blueprints/player/bp-grenade-launcher.md
+bp-ground-aim-zone-material  reference/tech/blueprints/fx/bp-ground-aim-zone-material.md
 bp-heal-ring  reference/tech/blueprints/fx/bp-heal-ring.md
 bp-heavy  reference/tech/blueprints/enemies/bp-heavy.md
 bp-heavy-death-puff  reference/tech/blueprints/fx/bp-heavy-death-puff.md
@@ -395,6 +396,7 @@ sys-grid-deposits  reference/tech/systems/world/sys-grid/sys-grid-deposits.md
 sys-grid-rock-damage  reference/tech/systems/world/sys-grid/sys-grid-rock-damage.md
 sys-grid-rock-piece-data  reference/tech/systems/world/sys-grid/sys-grid-rock-piece-data.md
 sys-grid-rock-pieces  reference/tech/systems/world/sys-grid/sys-grid-rock-pieces.md
+sys-ground-aim-zone  reference/tech/systems/combat/sys-ground-aim-zone.md
 sys-ground-telegraph  reference/tech/systems/combat/sys-ground-telegraph.md
 sys-hud  reference/tech/systems/ui/sys-hud.md
 sys-hud-bindings  reference/tech/systems/ui/sys-hud/sys-hud-bindings.md

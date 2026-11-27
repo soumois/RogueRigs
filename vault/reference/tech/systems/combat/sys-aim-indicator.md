@@ -37,4 +37,5 @@ kind: doc
 - [[task-468-aim-laser-unlimited-length]] — task that removed the range cap and the tip fade.
 - [[task-469-aim-laser-green]] — former lime green colour.
 - [[task-561-aim-laser-red-sight]] — red laser sight, end dot and barrel body stop.
+- [[sys-ground-aim-zone]] — the separate weapon-specific layer (task-614): teal floor strip and landing circles of lobbed weapons; the laser is unchanged by it.
 - [[task-588-aim-laser-raw-aim]] — laser on the raw aim only; captures `Saved/Captures/task588-laser2`, `task588-bend2`.
