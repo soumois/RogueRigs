@@ -3,7 +3,7 @@ id: task-609-03-pulse-flash-cpp
 description: "Agent-cpp: orb flash on each damage pulse and arc and ring origin at the orb, C++ on the arc turret, values exposed to the Blueprint"
 parent: task-609-arc-turret-meshy-mesh
 kind: task
-status: todo
+status: in-progress
 ---
 # Arc turret: owner Meshy mesh replaces the placeholder, glowing orb as its own material: agent-cpp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-27T16:52:13Z
 - waiting_for: none
 - result: open
 
