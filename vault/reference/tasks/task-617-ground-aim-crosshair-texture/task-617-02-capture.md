@@ -3,7 +3,7 @@ id: task-617-02-capture
 description: "Capture: One -game capture of the crosshair marker, then the owner go"
 parent: task-617-ground-aim-crosshair-texture
 kind: task
-status: todo
+status: in-progress
 ---
 # Ground aim marker: the owner crosshair texture, black transparent, at least three times larger: capture
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-27T23:45:52Z
 - waiting_for: none
 - result: open
 

@@ -3,7 +3,7 @@ id: task-617-01-crosshair-slice
 description: "Bp: Owner crosshair kept and imported, M_GroundAimZone draws it black-transparent at about 72 uu in place of the ring"
 parent: task-617-ground-aim-crosshair-texture
 kind: task
-status: in-progress
+status: done
 ---
 # Ground aim marker: the owner crosshair texture, black transparent, at least three times larger: bp
 
@@ -15,14 +15,14 @@ status: in-progress
 - done_when: A1 holds; the project builds; the import script and the material script rerun cleanly; RogueRigs.Weapons.GroundAimZone and RogueRigs.Weapons.Grenade* pass.
 - editor_state: decided by the Executor
 - token_ceiling: open
-- model: open
-- tokens: open
-- usage: open
-- runs: open
+- model: opus
+- tokens: included in the executor run of task-617
+- usage: included in the executor run of task-617
+- runs: 1
 - milestone: M2
 - started: 2026-11-27T23:40:32Z
 - waiting_for: none
-- result: open
+- result: Owner image copied unchanged (sha1 match) to Art/Source/aim-indicator/owner-crosshair-2026-11-27.png; Tools/unreal/import_ground_aim_crosshair.py imports it as /Game/RogueRigs/FX/T_GroundAimCrosshair (195x201, sRGB, clamp, World group); M_GroundAimZone gains Shape 2 = texture (opacity = brightest channel x RingOpacity, colour = RGB / brightest channel, so black transparent and no black fringe) via ground_aim_zone_material.py. C++: MarkerDiameter 72, MarkerOpacity 0.6 (x0.5 beyond range), Color white x 0.33, plane yaw = camera yaw (screen-fixed), RingWidth/FillOpacity removed. Build OK, both scripts rerun clean, GroundAimZone 1/1, Grenade* 6/6, commit d8a7d21a6. Listing in the aim-indicator node is left to the doc subtask.
 
 ## Relations
 - [[task-617-ground-aim-crosshair-texture]] — parent global task.
