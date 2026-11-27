@@ -612,3 +612,4 @@ Archive: it exceeds the index size limits of [[_authoring]] on purpose (owner, 2
 - [[task-602-flame-turret]] — New click weapon: places a turret that flames the nearest robot, reusing the flamethrower cone. Status done.
 - [[task-603-grenade-launcher]] — New auto weapon: fires grenades toward the aim automatically, smaller damage and radius than the grenade. Status done.
 - [[task-604-orbit-drones]] — New passive weapon: 3 drones orbit the miner and damage the robots they touch. Status done.
+- [[task-605-turret-launcher-icon-redo]] — Redo the turret launcher HUD icon in the style and proportions of the arc turret and flame turret icons, same asset name. Status done.

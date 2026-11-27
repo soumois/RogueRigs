@@ -1,9 +1,9 @@
 ---
 id: task-605-turret-launcher-icon-redo
 description: "Global task: Redo the turret launcher HUD icon in the style and proportions of the arc turret and flame turret icons, same asset name."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Redo the turret launcher icon
 
@@ -15,14 +15,14 @@ status: in-progress
 - family: visuel
 - confirmed_by_owner: yes (2026-11-27, "Tout par défaut")
 - milestone: M2
-- next_step: task-605-03-capture
+- next_step: none
 - started: 2026-11-27T14:10:28Z
 - waiting_for: none
-- executor_tokens: input 34, cache write 68817, cache read 761489, output 8315
-- executor_usage: runs 1, turns 16, context start 17k peak 69k, resumes 0, 4 min, units 0.20 M, USD 0.66
+- executor_tokens: input 52, cache write 79491, cache read 1421352, output 10927
+- executor_usage: runs 1, turns 25, context start 17k peak 79k, resumes 0, 5 min, units 0.30 M, USD 0.90
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: open
+- result: Done. One -game run (L_ArenaM1, 1920x1080, rr.Debug.AddWeapon BP_TurretLauncher then BP_FlameTurretLauncher), 1 launch: C1 seen, new icon in HUD slot 2, not stretched or cropped (Saved/Captures/task-605-launcher-icon/hud_00.png, crop slot-crop-hud.png); C2 seen, same scale as the flame turret icon in slot 3, slightly taller. Comparison with old icon: Saved/Captures/task-605-launcher-icon/compare.png.
 
 ## Questions
 Decided 2026-11-27 (owner "Tout par défaut"): every default below is accepted; values provisional, owner 2026-11-27.
@@ -35,7 +35,7 @@ Decided 2026-11-27 (owner "Tout par défaut"): every default below is accepted; 
 3. task-605-03-capture (vault/reference/tasks/task-605-turret-launcher-icon-redo/task-605-03-capture.md) — capture: One -game frame of the HUD weapon slot holding the turret launcher, compared with the old icon
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-605-01-candidates]] — step 1, art.
 - [[task-605-02-icon-in-game]] — step 2, art.
 - [[task-605-03-capture]] — step 3, capture.
