@@ -3,7 +3,7 @@ id: task-613-grenade-auto-weapon
 description: "Global task: the grenade becomes an auto weapon like the grenade launcher, Damage 50, magazine 1, reload 2.5 s; leaves the click weapons."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Grenade becomes an auto weapon: 50 damage, 1 grenade, reload 2.5 s
 
@@ -19,7 +19,7 @@ Homing SMG ne doit pas tirer sur un robot si on sait qu'un autre verrouillage va
 - confirmed_by_owner: yes (2026-11-27, "Tout par défaut")
 - milestone: M2
 - next_step: task-613-01-auto-throw
-- started: open
+- started: 2026-11-27T17:40:48Z
 - waiting_for: none
 - result: open
 

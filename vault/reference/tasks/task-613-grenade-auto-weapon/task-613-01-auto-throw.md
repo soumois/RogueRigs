@@ -3,7 +3,7 @@ id: task-613-01-auto-throw
 description: "Cpp: Grenade becomes an auto weapon with the owner values; click-weapon set, card filter, HUD slot and card text follow"
 parent: task-613-grenade-auto-weapon
 kind: task
-status: todo
+status: in-progress
 ---
 # Grenade becomes an auto weapon: 50 damage, 1 grenade, reload 2.5 s: cpp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-27T17:40:48Z
 - waiting_for: none
 - result: open
 
