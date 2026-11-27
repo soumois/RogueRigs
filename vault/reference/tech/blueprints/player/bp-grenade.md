@@ -1,23 +1,24 @@
 ---
 id: bp-grenade
-description: "BP_Grenade and BP_GrenadeShell with MI_GB_Grenade: the grenade click weapon and its teal placeholder sphere."
+description: "BP_Grenade and BP_GrenadeShell: the grenade click weapon and its thrown shell, the owner Meshy grenade mesh tumbling in flight."
 parent: blueprints-player-index
 kind: doc
 ---
 # BP_Grenade, BP_GrenadeShell
 
-- asset_path: /Game/RogueRigs/Blueprints/Weapons/BP_Grenade, BP_GrenadeShell; /Game/RogueRigs/Materials/GreyBox/MI_GB_Grenade (task-598-02, commit d8ed5d29; built and rerunnable headless with `node Tools/unreal/ue.js py Tools/unreal/setup_grenade.py`).
+- asset_path: /Game/RogueRigs/Blueprints/Weapons/BP_Grenade, BP_GrenadeShell (task-598-02, commit d8ed5d29; mesh and tumble task-606-03, commit 5afd3f41; built and rerunnable headless with `node Tools/unreal/ue.js py Tools/unreal/setup_grenade.py`, after `Tools/unreal/import_grenade_mesh.py`). Mesh assets: [[owner-meshy-meshes]].
 - parent_class: ARRGrenadeWeapon, ARRGrenadeShell ([[sys-weapons]]).
-- purpose: the [[grenade]] in game; throw, flight, explosion and charges are C++.
-- components: BP_Grenade none added. BP_GrenadeShell: GrenadeMesh (engine Sphere under Root, 32 uu, MI_GB_Grenade, NoCollision, no overlap events, no cast shadow).
-- exposed_defaults: BP_Grenade GrenadeClass = BP_GrenadeShell_C (StatsRowName Grenade from C++). BP_GrenadeShell keeps the C++ ExplosionFXClass (BP_ExplosionFX_Barrel). MI_GB_Grenade: same parent as MI_GB_ArcTurretOrb, colour (0.03, 0.42, 0.40), player-side teal.
+- purpose: the [[grenade]] in game; throw, flight, tumble, explosion and charges are C++.
+- components: BP_Grenade none added. BP_GrenadeShell: GrenadeMesh (SM_Grenade under Root, scale 1: 30.0 x 20.9 x 32.0 uu, pivot at its centre, material M_Grenade, NoCollision, no overlap events, no cast shadow).
+- exposed_defaults: BP_Grenade GrenadeClass = BP_GrenadeShell_C (StatsRowName Grenade from C++). BP_GrenadeShell: `bTumble` true, `TumbleSpeedMin` 180, `TumbleSpeedMax` 360 deg/s (task-606 Q2, provisional owner 2026-11-27), `TumbleAxisDrift` 90 deg/s (executor default, not in Q2); keeps the C++ ExplosionFXClass (BP_ExplosionFX_Barrel). The task-598 teal sphere material `/Game/RogueRigs/Materials/GreyBox/MI_GB_Grenade` is no longer used (asset left in place).
 - events: none.
 - logic_in_bp: none.
 - owner_agent: agent-bp
-- verified: compiled and saved; values read back by the script. Test RogueRigs.Integration.StartLoadoutRifleOnly lists BP_Grenade in the BP_Miner catalogue and checks its GrenadeClass is a Blueprint child of ARRGrenadeShell. -game frames (`Saved/Captures/Grenade02b`, `Saved/Captures/Grenade05`): teal grenade in flight toward the aimed spot, explosion at that spot, damage number 60 on the robot inside, grenade icon in its HUD slot.
+- verified: compiled and saved; values read back by the script on two runs. Test RogueRigs.Integration.StartLoadoutRifleOnly lists BP_Grenade in the BP_Miner catalogue and checks its GrenadeClass is a Blueprint child of ARRGrenadeShell; RogueRigs.Weapons.Grenade.Tumble covers the C++ tumble. -game frames (task-606-04): `Saved/Captures/Grenade606slow` (slomo 0.15; `zoom.png` before sphere vs new mesh, `flight-a.png`, `flight-b.png`: cream and teal grenade turning frame to frame, two throws differ) and `Saved/Captures/Grenade606` (real time: explosion at the aimed spot, damage number on the robot inside). Before look: `Saved/Captures/Grenade05`.
 
 ## Relations
 - [[blueprints-player-index]] — parent index.
 - [[grenade]] — the weapon design.
 - [[bp-miner]] — lists BP_Grenade in its catalogue.
-- [[bp-grenade-launcher]] — the same placeholder sphere, tinted white.
+- [[bp-grenade-launcher]] — keeps the old placeholder sphere, tinted white, without tumble.
+- [[owner-meshy-meshes]] — source files, script and Unreal assets of SM_Grenade.

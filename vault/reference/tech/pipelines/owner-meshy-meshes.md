@@ -1,0 +1,22 @@
+---
+id: owner-meshy-meshes
+description: "Kept source files of the owner Meshy meshes from task-606 on (grenade, arc and flame turrets): zip contents, scripts, outputs, Unreal assets. Append, never rewrite."
+parent: pipelines-index
+kind: doc
+---
+# Owner Meshy meshes: kept files
+
+The owner makes these meshes himself with Meshy AI and hands over the zip (one FBX, one base colour PNG). The zip is untrusted: extracted into a new empty directory, nothing run from it. Every file below is "keep". Each task appends its own section and never rewrites another one. Earlier owner meshes have their own node ([[black-box-mesh]], [[special-barrel-mesh]]).
+
+## Grenade (task-606, owner 2026-11-27)
+- Source (keep): `Art/Source/grenade-meshy/Meshy_AI_Rusty_Teal_Grenade_20261127_texture.fbx` (3096 triangles, 0.894 x 0.622 x 0.953 m as delivered) and `Meshy_AI_Rusty_Teal_Grenade_20261127_texture.png` (2048 x 2048 base colour), from `Meshy_AI_Rusty_Teal_Grenade_20261127_texture_fbx.zip`.
+- Script: `Tools/art/blender/grenade_meshy.py` (headless Blender, command in its header): uniform scale so the longest side is 32 cm (task-606 Q1, the old sphere), pivot at the bounding-box centre (the shell spins about it), no rotation, decimation only over `--max-tris` 4000 (none: no grenade budget in [[asset-pipeline]], kept as delivered). It exports with the scene unit scale at 0.01: with the factory metre scene, `FBX_SCALE_UNITS` gave a 3200 uu mesh.
+- Output: `Art/Meshes/grenade/SM_Grenade.fbx` (3096 triangles, 30.0 x 20.9 x 32.0 cm, one slot, UV0), `T_Grenade_BaseColor.png` (the Meshy texture unchanged), `SM_Grenade.report.json`.
+- Unreal: `Tools/unreal/import_grenade_mesh.py` (headless, `ue.js py`, rerunnable): `/Game/RogueRigs/Art/Grenade/SM_Grenade` (no collision built), `T_Grenade_BaseColor`, `M_Grenade` (texture parameter `BaseColorTex`, `Roughness` 0.7, `Metallic` 0). Used by BP_GrenadeShell ([[bp-grenade]]).
+
+## Relations
+- [[pipelines-index]] — parent index.
+- [[asset-pipeline]] — budgets, pivot and texture rules these meshes follow.
+- [[bp-grenade]] — the Blueprint that shows the grenade mesh.
+- [[black-box-mesh]] — an earlier owner Meshy mesh with its own node.
+- [[special-barrel-mesh]] — an earlier owner Meshy mesh with its own node.

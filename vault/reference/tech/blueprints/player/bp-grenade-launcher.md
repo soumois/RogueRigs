@@ -9,7 +9,7 @@ kind: doc
 - asset_path: /Game/RogueRigs/Blueprints/Weapons/BP_GrenadeLauncher, BP_GrenadeLauncherShell; /Game/RogueRigs/Materials/GreyBox/MI_GB_GrenadeLauncherShell (task-603-02, commit 9f7a9600; built and rerunnable headless with `node Tools/unreal/ue.js py Tools/unreal/setup_grenade_launcher.py`).
 - parent_class: ARRGrenadeLauncher, ARRGrenadeShell ([[sys-weapons]]).
 - purpose: the [[grenade-launcher]] in game; throw, flight, explosion, magazine and reload are C++.
-- components: BP_GrenadeLauncher none added. BP_GrenadeLauncherShell: GrenadeMesh (engine Sphere under Root, 32 uu, MI_GB_GrenadeLauncherShell, NoCollision, no overlap events, no cast shadow), the same placeholder as the grenade shell of task-598.
+- components: BP_GrenadeLauncher none added. BP_GrenadeLauncherShell: GrenadeMesh (engine Sphere under Root, 32 uu, MI_GB_GrenadeLauncherShell, NoCollision, no overlap events, no cast shadow), the placeholder sphere of the task-598 grenade shell; kept when the grenade got the owner Meshy mesh (task-606 Q3), and it does not tumble (`bTumble` stays false from C++).
 - exposed_defaults: BP_GrenadeLauncher GrenadeClass = BP_GrenadeLauncherShell_C (StatsRowName GrenadeLauncher from C++). MI_GB_GrenadeLauncherShell: same parent as MI_GB_ArcTurretOrb, Color (0.80, 0.80, 0.76), player-side white; rust (0.30, 0.07, 0.02) was tried first and read poorly on the red floor (task-603-02 capture).
 - events: none.
 - logic_in_bp: none.

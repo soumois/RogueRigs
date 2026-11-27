@@ -15,7 +15,7 @@ Decided in [[task-603-grenade-launcher]] (owner 2026-11-26: "Lance grenade ( un 
 - magazine: one grenade per round, `MagazineSize` grenades at `FireRate`, then a reload of `ReloadTime`.
 - stats: `WeaponStats.csv` row `GrenadeLauncher`: `Damage`, `Radius`, `Range`, `FireRate`, `MagazineSize`, `ReloadTime` (Q1; damage and radius below the grenade row `Grenade`), `CritChance` and `CritDamage` as the burst rifle row, `ProjectileSpeed` as the grenade (not in Q1, provisional), `Pierce` 1 (unused), no aim assist. In-game name `DisplayName` "Grenade launcher" (owner name "Lance-grenades").
 - upgradable_stats: damage, fire rate, reload speed, crit chance, crit damage, magazine size (targeted and all-weapons cards); piercing has no effect; `Radius` is never upgraded.
-- vfx_sfx: placeholder: the grenade sphere tinted player-side white (the grenade is teal); no muzzle flash; shot sound: open (no asset).
+- vfx_sfx: placeholder: the old grenade sphere tinted player-side white, without tumble; it did not take the grenade's Meshy mesh (task-606 Q3, provisional, owner 2026-11-27); no muzzle flash; shot sound: open (no asset).
 - look: not shown in the hand; 2D HUD and card icon, [[placeholder-weapon-icons]].
 - texts: card description "Lobs grenades on its own toward your aim; each one blasts the robots where it lands."; card lore line `wpn_grenade_launcher` ([[text-content-events]]).
 - milestone: M2
