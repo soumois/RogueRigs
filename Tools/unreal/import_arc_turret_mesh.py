@@ -4,7 +4,7 @@
   pivot on the orb axis at the base, orb centre at z 77.8, two slots: 0 body, 1 orb) and T_ArcTurret_BaseColor.png (the Meshy
   texture with its baked blue glow cleaned) into /Game/RogueRigs/Art/ArcTurret/ (no material import, replace).
 - M_ArcTurretBody (created once, kept on rerun): base colour = the texture (parameter BaseColorTex), Roughness 0.7, Metallic 0.
-- M_ArcTurretOrb (task-609-02, created once): unlit emissive blue-white orb, parameters OrbCore, OrbColor, Glow 6, Flash 0
+- M_ArcTurretOrb (task-609-02, created once): unlit emissive blue-white orb, parameters OrbCore, OrbColor, Glow 1, Flash 0
   (driven per pulse by ARRArcTurret), FlashBoost 3; set on the orb slot (slot name holds "Orb").
 - No collision primitive is built (the turret meshes are NoCollision).
 Prints "ARCMESH" lines read back from the saved assets. Rerunnable."""
@@ -97,10 +97,10 @@ if not lib.does_asset_exist(ORB):
     mat.set_editor_property("shading_model", unreal.MaterialShadingModel.MSM_UNLIT)
     core = mel.create_material_expression(mat, unreal.MaterialExpressionVectorParameter, -1200, -300)
     core.set_editor_property("parameter_name", "OrbCore")
-    core.set_editor_property("default_value", unreal.LinearColor(0.75, 0.9, 1.0, 1.0))
+    core.set_editor_property("default_value", unreal.LinearColor(0.12, 0.38, 1.0, 1.0))
     rim = mel.create_material_expression(mat, unreal.MaterialExpressionVectorParameter, -1200, -100)
     rim.set_editor_property("parameter_name", "OrbColor")
-    rim.set_editor_property("default_value", unreal.LinearColor(0.15, 0.45, 1.0, 1.0))
+    rim.set_editor_property("default_value", unreal.LinearColor(0.03, 0.14, 1.0, 1.0))
     fres = mel.create_material_expression(mat, unreal.MaterialExpressionFresnel, -1200, 100)
     fres.set_editor_property("exponent", 1.5)
     fres.set_editor_property("base_reflect_fraction", 0.0)
@@ -108,7 +108,7 @@ if not lib.does_asset_exist(ORB):
     mel.connect_material_expressions(core, "", lerp, "A")
     mel.connect_material_expressions(rim, "", lerp, "B")
     mel.connect_material_expressions(fres, "", lerp, "Alpha")
-    glow = scalar(mat, "Glow", 6.0, -900, 0)
+    glow = scalar(mat, "Glow", 1.0, -900, 0)
     flash = scalar(mat, "Flash", 0.0, -1200, 300)
     boost = scalar(mat, "FlashBoost", 3.0, -1200, 450)
     fb = mel.create_material_expression(mat, unreal.MaterialExpressionMultiply, -900, 300)
