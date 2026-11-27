@@ -15,9 +15,13 @@ status: in-progress
 - family: comportement
 - confirmed_by_owner: yes (2026-11-27, "Tout par défaut")
 - milestone: M2
-- next_step: task-610-01-import-split-mesh
+- next_step: task-610-02-turret-swap
 - started: 2026-11-27T17:02:14Z
 - waiting_for: none
+- executor_tokens: input 54, cache write 90614, cache read 1825650, output 22625
+- executor_usage: runs 1, turns 27, context start 18k peak 104k, resumes 0, 4 min, units 0.41 M, USD 1.27
+- planning_tokens: none (no planner run attributed)
+- planning_usage: none
 - result: open
 
 ## Questions

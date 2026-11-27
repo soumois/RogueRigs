@@ -3,7 +3,7 @@ id: task-610-02-turret-swap
 description: "Agent-bp: BP_FlameTurret shows the base fixed and the top on the turning head at the Q1 size, flame apex at the new nozzle tip (Q4), through the rerunnable flame turret setup"
 parent: task-610-flame-turret-meshy-mesh
 kind: task
-status: todo
+status: in-progress
 ---
 # Flame turret: owner Meshy mesh replaces the placeholder, top turns toward the target: agent-bp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-27T17:06:15Z
 - waiting_for: none
 - result: open
 
