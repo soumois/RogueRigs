@@ -1,0 +1,58 @@
+{
+  "run_id": "20261127-151047-turret-launcher-icon",
+  "asset": "turret-launcher-icon",
+  "model": "gpt-image-2-image-to-image",
+  "aspect_ratio": "1:1",
+  "resolution": "1K",
+  "variants": 4,
+  "prompt_file": "Art/Source/turret-launcher-icon/prompts/01-turret-launcher.txt",
+  "prompt": "Image 1 and Image 2 are style and proportion references: the arc turret and flame turret icons of the same game. Draw a new icon in exactly the same style, palette, lighting, facet size, proportions and magenta background, but a different turret.\nIcon of a laser turret: the same kind of squat standing post turret seen in strict side view, facing right, at the same size in the frame as Image 2: a short wide boxy base with a folded tripod foot, a thick short column, and on top a blocky turret head carrying one straight slim barrel pointing right, with a small glowing green lens ring at the barrel tip. No shot, no beam, nothing coming out of the barrel. White body with teal plates and rust chips, like Images 1 and 2; the only green is the small accent at the barrel tip. Flat-shaded low-poly game UI icon, visible facets, chunky blocky volumes with large flat facets, flat colour per material, no textures, no gradients except the small green glow. A single object, centred with a wide empty margin on all sides, filling about 60 percent of the frame height. Patched, mismatched white and teal plates with a few rust chips, repaired, bolted and improvised, rigid mechanical parts only, bold readable silhouette that reads at 64 pixels. Strong directional light with lifted shadows so everything stays readable. The background is one perfectly flat plain magenta colour (#FF00FF) with nothing else on it: no shadow, no floor, no glow on the background, no gradient, and no magenta or pink anywhere on the object. No text, no letters, no numbers, no UI frame, no hands, no characters.",
+  "refs": [
+    "Art/Source/arc-turret-icon/20261126-091506-arc-turret-icon-1.png",
+    "Art/Source/flame-turret-icon/20261126-142007-flame-turret-icon-1.png"
+  ],
+  "tasks": [
+    {
+      "task_id": "25e09083c04795c3d91b3c86d10013a9",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000a16081f9a30fd8092eb4bbde.png"
+      ]
+    },
+    {
+      "task_id": "4892410dd5e62d54cc85e827053304f2",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_0000000094d881fdb26598bb1b43ef22.png"
+      ]
+    },
+    {
+      "task_id": "e158c8c42748efeaf2191cc3b6d733a4",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_000000008fd881f5a33d7f17e79c0bd7.png"
+      ]
+    },
+    {
+      "task_id": "c26f827c283f000644e47b930f3c04f8",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000a7b881fb85bb95719f3539cd.png"
+      ]
+    }
+  ],
+  "files": [
+    "Art/Source/turret-launcher-icon/20261127-151047-turret-launcher-icon-1.png",
+    "Art/Source/turret-launcher-icon/20261127-151047-turret-launcher-icon-2.png",
+    "Art/Source/turret-launcher-icon/20261127-151047-turret-launcher-icon-3.png",
+    "Art/Source/turret-launcher-icon/20261127-151047-turret-launcher-icon-4.png"
+  ]
+}

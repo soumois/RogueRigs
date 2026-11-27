@@ -1,0 +1,34 @@
+{
+  "run_id": "20261127-151047",
+  "items": [
+    {
+      "file": "Art/Source/turret-launcher-icon/20261127-151047-turret-launcher-icon-1.png",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "Strict side view of a faceted white, teal and rust turret on a short post and splayed tripod with dark feet like the arc and flame turret icons, green ring at the muzzle, no shot, no text and no magenta on the object; the head is the smallest of the four and the barrel a thin dark tube, so at 64 px it reads lighter and less like the chunky reference bodies than c2 and c3.",
+      "correction": null
+    },
+    {
+      "file": "Art/Source/turret-launcher-icon/20261127-151047-turret-launcher-icon-2.png",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "Chunky faceted white body with a bolted teal side plate, rust chips and a side hub matching the flame turret icon, a segmented barrel ending in a white-and-teal collar with a small green lens, a short dark post and a wide low tripod with three dark feet like both references; no shot, no text, no magenta on the object, and the silhouette reads clearly at 64 px.",
+      "correction": null
+    },
+    {
+      "file": "Art/Source/turret-launcher-icon/20261127-151047-turret-launcher-icon-3.png",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "Same family as c2: big faceted white body with a teal plate and rust, a white rusty barrel sleeve with a green lens, short post and wide tripod matching the references; no shot, no text, no magenta on the object; the small dark cap on top adds a bump to the silhouette and the body is slightly taller than the references, a hair weaker than c2.",
+      "correction": null
+    },
+    {
+      "file": "Art/Source/turret-launcher-icon/20261127-151047-turret-launcher-icon-4.png",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "Faceted white, teal and rust boxy head on a post and tripod with a green muzzle ring, no shot, no text, no magenta on the object; the barrel is a long plain dark gunmetal tube and the tripod sits slightly narrower under a taller post, so it is less low and wide and less white-and-teal than the references, acceptable but the weakest family match.",
+      "correction": null
+    }
+  ],
+  "pick": "c2"
+}
