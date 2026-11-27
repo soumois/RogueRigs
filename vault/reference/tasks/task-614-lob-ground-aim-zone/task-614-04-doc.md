@@ -3,7 +3,7 @@ id: task-614-04-doc
 description: "Doc: Doc of the ground aim zone"
 parent: task-614-lob-ground-aim-zone
 kind: task
-status: todo
+status: in-progress
 ---
 # Ground aim zone for lobbed weapons: strip along the aim line and landing circle: doc
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-27T17:59:11Z
 - waiting_for: none
 - result: open
 
