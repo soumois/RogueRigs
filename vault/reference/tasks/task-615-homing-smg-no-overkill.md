@@ -18,11 +18,11 @@ Homing SMG ne doit pas tirer sur un robot si on sait qu'un autre verrouillage va
 - family: comportement
 - confirmed_by_owner: yes (2026-11-27, "Tout par défaut")
 - milestone: M2
-- next_step: task-615-02-capture
+- next_step: task-615-03-doc
 - started: 2026-11-27T18:00:52Z
 - waiting_for: none
-- executor_tokens: input 50, cache write 85828, cache read 1697037, output 17035
-- executor_usage: runs 1, turns 25, context start 17k peak 99k, resumes 0, 4 min, units 0.36 M, USD 1.11
+- executor_tokens: input 68, cache write 102925, cache read 2667988, output 21897
+- executor_usage: runs 1, turns 34, context start 17k peak 116k, resumes 0, 6 min, units 0.51 M, USD 1.49
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
 - result: open
