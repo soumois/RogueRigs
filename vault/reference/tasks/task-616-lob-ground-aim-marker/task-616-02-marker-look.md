@@ -3,7 +3,7 @@ id: task-616-02-marker-look
 description: "Bp: M_GroundAimZone adapted or reused for the small teal ring with faint fill and its dimmer beyond-range state"
 parent: task-616-lob-ground-aim-marker
 kind: task
-status: todo
+status: in-progress
 ---
 # Ground aim marker: one small circle at the cursor distance on the aim line, replacing the strip and landing circles: bp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-27T18:29:21Z
 - waiting_for: none
 - result: open
 
