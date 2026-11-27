@@ -3,7 +3,7 @@ id: task-609-05-capture
 description: "Agent-capture: one -game capture of the placed arc turret pulsing on robots in the standard level, with the before look"
 parent: task-609-arc-turret-meshy-mesh
 kind: task
-status: todo
+status: in-progress
 ---
 # Arc turret: owner Meshy mesh replaces the placeholder, glowing orb as its own material: agent-capture
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-27T17:00:02Z
 - waiting_for: none
 - result: open
 
