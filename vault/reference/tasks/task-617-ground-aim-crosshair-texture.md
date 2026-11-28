@@ -1,9 +1,9 @@
 ---
 id: task-617-ground-aim-crosshair-texture
 description: "Global task: the task-616 ground aim marker draws the owner green crosshair texture, black transparent, at about 72 uu instead of the teal ring."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Ground aim marker: the owner crosshair texture, black transparent, at least three times larger
 
@@ -15,14 +15,14 @@ status: in-progress
 - family: visuel
 - confirmed_by_owner: yes (2026-11-27, "Tout par défaut")
 - milestone: M2
-- next_step: task-617-03-doc
+- next_step: none
 - started: 2026-11-28T11:52:00Z
 - waiting_for: none
-- executor_tokens: input 118, cache write 299065, cache read 5235431, output 48600
-- executor_usage: runs 1, turns 55, context start 17k peak 150k, resumes 2, 732 min, units 1.14 M, USD 3.51
+- executor_tokens: input 124, cache write 304872, cache read 5693301, output 52965
+- executor_usage: runs 1, turns 58, context start 17k peak 156k, resumes 2, 732 min, units 1.22 M, USD 3.72
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: open
+- result: Done. sys-ground-aim-zone, bp-ground-aim-zone-material (texture T_GroundAimCrosshair and its import script, Shape 2, parameters) and the aim-indicator Look part (owner image listed, ring kept, crosshair in teal) written as built, values provisional owner 2026-11-27/28; color-code row checked (updated in da79eb0f5). Lint clean except the older aim-indicator description length warning.
 
 ## Questions
 Decided 2026-11-27 (owner "Tout par défaut"): every default below is accepted; values provisional, owner 2026-11-27.
@@ -38,7 +38,7 @@ Decided 2026-11-27 (owner "Tout par défaut"): every default below is accepted; 
 3. task-617-03-doc (vault/reference/tasks/task-617-ground-aim-crosshair-texture/task-617-03-doc.md) — doc: Doc of the crosshair texture marker
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-617-01-crosshair-slice]] — step 1, bp.
 - [[task-617-02-capture]] — step 2, capture.
 - [[task-617-03-doc]] — step 3, doc.
