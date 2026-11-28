@@ -22,7 +22,7 @@ status: done
 - executor_usage: runs 1, turns 58, context start 17k peak 156k, resumes 2, 732 min, units 1.22 M, USD 3.72
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: Done. sys-ground-aim-zone, bp-ground-aim-zone-material (texture T_GroundAimCrosshair and its import script, Shape 2, parameters) and the aim-indicator Look part (owner image listed, ring kept, crosshair in teal) written as built, values provisional owner 2026-11-27/28; color-code row checked (updated in da79eb0f5). Lint clean except the older aim-indicator description length warning.
+- result: Done. The ground aim marker is a 72 uu teal ring (9 uu wide, 0.1 fill) with the owner crosshair texture inside in the same teal (owner correction 2026-11-28 overriding Q1/Q5; teal chosen to match the ring and the player side, read on the red floor and stay off the shot green), screen-fixed, 0.6 opacity, half beyond range; position, stop, gamepad cursor, visibility and laser unchanged. Owner image kept at Art/Source/aim-indicator/owner-crosshair-2026-11-27.png, imported by Tools/unreal/import_ground_aim_crosshair.py. Tests GroundAimZone 1/1, Grenade* 6/6; owner go on Marker617e. Robot overlap not captured.
 
 ## Questions
 Decided 2026-11-27 (owner "Tout par défaut"): every default below is accepted; values provisional, owner 2026-11-27.
