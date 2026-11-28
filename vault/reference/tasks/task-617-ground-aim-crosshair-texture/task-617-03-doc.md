@@ -3,7 +3,7 @@ id: task-617-03-doc
 description: "Doc: Doc of the crosshair texture marker"
 parent: task-617-ground-aim-crosshair-texture
 kind: task
-status: todo
+status: in-progress
 ---
 # Ground aim marker: the owner crosshair texture, black transparent, at least three times larger: doc
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-28T11:52:04Z
 - waiting_for: none
 - result: open
 

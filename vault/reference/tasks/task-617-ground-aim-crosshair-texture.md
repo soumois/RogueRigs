@@ -3,7 +3,7 @@ id: task-617-ground-aim-crosshair-texture
 description: "Global task: the task-616 ground aim marker draws the owner green crosshair texture, black transparent, at about 72 uu instead of the teal ring."
 parent: tasks-to-do-index
 kind: task
-status: wait-answers
+status: in-progress
 ---
 # Ground aim marker: the owner crosshair texture, black transparent, at least three times larger
 
@@ -15,11 +15,11 @@ status: wait-answers
 - family: visuel
 - confirmed_by_owner: yes (2026-11-27, "Tout par défaut")
 - milestone: M2
-- next_step: task-617-02-capture
-- started: 2026-11-27T23:50:13Z
-- waiting_for: owner go on the ring plus crosshair look (task-617-02)
-- executor_tokens: input 38, cache write 89022, cache read 1129419, output 16515
-- executor_usage: runs 1, turns 19, context start 17k peak 89k, resumes 0, 5 min, units 0.31 M, USD 1.00
+- next_step: task-617-03-doc
+- started: 2026-11-28T11:52:00Z
+- waiting_for: none
+- executor_tokens: input 118, cache write 299065, cache read 5235431, output 48600
+- executor_usage: runs 1, turns 55, context start 17k peak 150k, resumes 2, 732 min, units 1.14 M, USD 3.51
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
 - result: open
