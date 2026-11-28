@@ -11,3 +11,4 @@ A global task moves to [[tasks-done-index]] when it is done or cancelled (`vault
 ## Relations
 - [[tasks-index]] — parent index.
 - [[task-579-rare-ore-dig-objective]] — Fourth secondary objective, something dug and picked up: rare ore veins the drone digs, shards the miner picks up, counted on the HUD; proposals and owner Meshy meshes. Status wait-answers.
+- [[task-618-tiktok-mechanics-clips]] — Five 9:16 TikTok MP4 clips of current mechanics: console hack with horde, bonus chest, rock tunnel, shuttle extraction, weapon card choice. Not published. Status wait-answers.

@@ -1,0 +1,28 @@
+---
+id: task-618-03-video-node
+description: "Doc: write the vault video node listing the five clips"
+parent: task-618-tiktok-mechanics-clips
+kind: task
+status: todo
+---
+# Five vertical TikTok clips of current mechanics: doc
+
+- goal: write the vault video node listing the five clips
+- agent: doc
+- depends_on: task-618-02-other-four-clips
+- inputs: video-index (vault/reference/communication/video/video-index.md), video-vertical-social-v1 (vault/reference/communication/video/video-vertical-social-v1.md)
+- expected_output: see done_when
+- done_when: a new node under video-index (linked from its Children) lists the five files with path, mechanic, length, source run and render method, and states that they are not published; lint clean; committed.
+- editor_state: decided by the Executor
+- token_ceiling: open
+- model: open
+- tokens: open
+- usage: open
+- runs: open
+- milestone: M2
+- started: open
+- waiting_for: none
+- result: open
+
+## Relations
+- [[task-618-tiktok-mechanics-clips]] — parent global task.
