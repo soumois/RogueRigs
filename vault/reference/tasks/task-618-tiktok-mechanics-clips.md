@@ -3,7 +3,7 @@ id: task-618-tiktok-mechanics-clips
 description: "Global task: Five 9:16 TikTok MP4 clips of current mechanics: console hack with horde, bonus chest, rock tunnel, shuttle extraction, weapon card choice. Not published."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Five vertical TikTok clips of current mechanics
 
@@ -16,7 +16,7 @@ status: todo
 - confirmed_by_owner: yes (2026-11-29, "Tout par défaut me convient")
 - milestone: M2
 - next_step: task-618-01-console-clip-slice
-- started: open
+- started: 2026-11-29T00:11:40Z
 - waiting_for: none
 - result: open
 

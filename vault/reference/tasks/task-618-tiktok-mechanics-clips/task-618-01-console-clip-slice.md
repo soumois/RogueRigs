@@ -3,7 +3,7 @@ id: task-618-01-console-clip-slice
 description: "Capture: record the console hack with horde clip end to end, from -game capture to the final MP4, to prove the capture and assembly pipeline"
 parent: task-618-tiktok-mechanics-clips
 kind: task
-status: todo
+status: in-progress
 ---
 # Five vertical TikTok clips of current mechanics: capture
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-29T00:11:40Z
 - waiting_for: none
 - result: open
 
