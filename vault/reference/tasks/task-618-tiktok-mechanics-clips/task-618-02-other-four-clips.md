@@ -3,7 +3,7 @@ id: task-618-02-other-four-clips
 description: "Capture: record the bonus chest, tunnel, extraction and weapon card clips with the pipeline of the slice"
 parent: task-618-tiktok-mechanics-clips
 kind: task
-status: todo
+status: in-progress
 ---
 # Five vertical TikTok clips of current mechanics: capture
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-11-29T00:19:46Z
 - waiting_for: none
 - result: open
 
