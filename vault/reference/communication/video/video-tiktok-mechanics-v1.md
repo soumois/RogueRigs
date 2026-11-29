@@ -6,7 +6,7 @@ kind: note
 ---
 # TikTok mechanic clips v1
 
-Made in [[task-618-tiktok-mechanics-clips]] on 2026-11-29 from the current master build (no v0.4.0 tag exists, owner Q6). Raw clips: no caption, logo or end card (owner Q2); captions are added when posting. Nothing is published: posting stays with the main session.
+Made in [[task-618-tiktok-mechanics-clips]] on 2026-11-29 from the current master build (no v0.4.0 tag exists, owner Q6). Raw clips: no caption, logo or end card (owner Q2); captions are added when posting. Posting stays with the main session: the five clips are scheduled on TikTok for 2026-12-01 to 2026-12-09, see [[tiktok-studio-publishing]].
 
 ## Files (`Art/Source/marketing-captures/`, keep)
 | File | Mechanic | Length | Source run |
