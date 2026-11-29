@@ -625,3 +625,4 @@ Archive: it exceeds the index size limits of [[_authoring]] on purpose (owner, 2
 - [[task-615-homing-smg-no-overkill]] — The homing SMG stops firing at a locked robot when its bullets already in flight will kill it, and gives the bullet to the next locked robot; the salvo ends early when every target is doomed. Status done.
 - [[task-616-lob-ground-aim-marker]] — replace the task-614 ground aim zone (strip and Radius circles) by one small teal floor circle at the mouse cursor distance on the aim line. Status done.
 - [[task-617-ground-aim-crosshair-texture]] — the ground aim marker of task-616 draws the owner-supplied green crosshair texture (black transparent) at about 72 uu instead of the 24 uu teal ring. Status done.
+- [[task-618-tiktok-mechanics-clips]] — Five 9:16 TikTok MP4 clips of current mechanics: console hack with horde, bonus chest, rock tunnel, shuttle extraction, weapon card choice. Not published. Status done.

@@ -1,9 +1,9 @@
 ---
 id: task-618-tiktok-mechanics-clips
 description: "Global task: Five 9:16 TikTok MP4 clips of current mechanics: console hack with horde, bonus chest, rock tunnel, shuttle extraction, weapon card choice. Not published."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Five vertical TikTok clips of current mechanics
 
@@ -16,14 +16,14 @@ status: in-progress
 - family: gros
 - confirmed_by_owner: yes (2026-11-29, "Tout par défaut me convient")
 - milestone: M2
-- next_step: task-618-03-video-node
+- next_step: none
 - started: 2026-11-29T00:11:40Z
 - waiting_for: none
-- executor_tokens: input 204, cache write 201397, cache read 12265736, output 49912
-- executor_usage: runs 1, turns 91, context start 17k peak 201k, resumes 8, 29 min, units 1.73 M, USD 4.46
+- executor_tokens: input 214, cache write 206205, cache read 13282412, output 52885
+- executor_usage: runs 1, turns 96, context start 17k peak 206k, resumes 8, 30 min, units 1.85 M, USD 4.75
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: open
+- result: Done. video-tiktok-mechanics-v1 written under video-index (Children updated): five files with path, mechanic, length, source run and frames, music track per clip (SW_MusicInGame.mp3 from 25 s, licence still open per video-vertical-social-v1), render method; states not published. Lint clean.
 
 ## Questions
 Decided 2026-11-29 (owner "Tout par défaut me convient"): every default below is accepted; values provisional, owner 2026-11-29.
@@ -40,7 +40,7 @@ Decided 2026-11-29 (owner "Tout par défaut me convient"): every default below i
 3. task-618-03-video-node (vault/reference/tasks/task-618-tiktok-mechanics-clips/task-618-03-video-node.md) — doc: write the vault video node listing the five clips
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-618-01-console-clip-slice]] — step 1, capture.
 - [[task-618-02-other-four-clips]] — step 2, capture.
 - [[task-618-03-video-node]] — step 3, doc.
