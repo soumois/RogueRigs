@@ -16,11 +16,11 @@ status: in-progress
 - family: gros
 - confirmed_by_owner: yes (2026-11-29, "Tout par défaut me convient")
 - milestone: M2
-- next_step: task-618-02-other-four-clips
+- next_step: task-618-03-video-node
 - started: 2026-11-29T00:11:40Z
 - waiting_for: none
-- executor_tokens: input 60, cache write 110869, cache read 2088543, output 18278
-- executor_usage: runs 1, turns 28, context start 17k peak 111k, resumes 1, 8 min, units 0.44 M, USD 1.34
+- executor_tokens: input 204, cache write 201397, cache read 12265736, output 49912
+- executor_usage: runs 1, turns 91, context start 17k peak 201k, resumes 8, 29 min, units 1.73 M, USD 4.46
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
 - result: open

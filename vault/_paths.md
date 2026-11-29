@@ -507,6 +507,7 @@ validation-checklist-2026-10-12  reference/production/validation-checklist-2026-
 verification-levels  reference/agents/verification-levels.md
 video-index  reference/communication/video/video-index.md
 video-itchio-trailer-v2  reference/communication/video/video-itchio-trailer-v2.md
+video-tiktok-mechanics-v1  reference/communication/video/video-tiktok-mechanics-v1.md
 video-vertical-social-v1  reference/communication/video/video-vertical-social-v1.md
 visual-style  reference/gdd/art-audio/visual-style.md
 wbp-alert-objectives  reference/tech/blueprints/ui/wbp-alert-objectives.md
