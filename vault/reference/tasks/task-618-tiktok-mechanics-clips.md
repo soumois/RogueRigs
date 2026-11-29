@@ -23,7 +23,7 @@ status: done
 - executor_usage: runs 1, turns 96, context start 17k peak 206k, resumes 8, 30 min, units 1.85 M, USD 4.75
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: Done. video-tiktok-mechanics-v1 written under video-index (Children updated): five files with path, mechanic, length, source run and frames, music track per clip (SW_MusicInGame.mp3 from 25 s, licence still open per video-vertical-social-v1), render method; states not published. Lint clean.
+- result: Five 9:16 clips with project music in Art/Source/marketing-captures/ (console-hack-horde 9.83 s, bonus-chest-hack 13.00 s, rock-tunnel 9.00 s, shuttle-extraction 8.67 s, weapon-card 9.07 s), 1080x1920 H.264 30 fps +faststart AAC, 2.6-6.2 MB, listed in video-tiktok-mechanics-v1; silent masters in Saved/Scratch/task-618/masters. Nothing published, no game code or content changed. ALERT: executor over the standard budget (96 turns, 1.85 M units) from 8 game runs and the probes needed by random objective placement.
 
 ## Questions
 Decided 2026-11-29 (owner "Tout par défaut me convient"): every default below is accepted; values provisional, owner 2026-11-29.
