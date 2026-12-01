@@ -12,7 +12,7 @@ status: todo
 - depends_on: task-579-05-rare-ore-capture
 - inputs: objective-variants (vault/reference/gdd/run/objective-variants.md)
 - expected_output: see done_when
-- done_when: sys-* and bp-* nodes describe the rare ore objective, its placement, pickup and meshes as built and are linked from their indexes; lint clean.
+- done_when: sys-* and bp-* nodes describe the rare ore objective, its placement, pickup and meshes as built (including how the crew-built meshes are made and can be regenerated; art-prompts-rare-ore no longer says the meshes come from Meshy) and are linked from their indexes; lint clean.
 - editor_state: decided by the Executor
 - token_ceiling: open
 - model: open
