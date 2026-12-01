@@ -27,23 +27,13 @@ ARRRareOreVein::ARRRareOreVein()
 		return Component;
 	};
 
-	// Placeholder look until the owner's Meshy mesh (task-579-04): a crystal cluster in the chip magenta, on the wall face (+X) near
-	// the rock top (cell 67 uu, rock top 153 uu).
+	// Crew-built vein seam (task-579-03, Tools/art/blender/rare_ore.py): emerald plates set into the faces and the top of the grid's own
+	// rock cell; pivot at the cell centre on the floor top, +X = the wall face to the floor. Materials are on the mesh slots.
 	Body = MakeMeshComponent(TEXT("Body"));
-	Body->SetRelativeLocation(FVector(30.f, 0.f, 110.f));
-	Body->SetRelativeScale3D(FVector(1.6f));
-	static ConstructorHelpers::FObjectFinder<UStaticMesh> VeinMesh(TEXT("/Game/RogueRigs/Art/OreChunk/SM_OreChunk_01.SM_OreChunk_01"));
-	static ConstructorHelpers::FObjectFinder<UMaterialInterface> VeinMaterial(TEXT("/Game/RogueRigs/Art/BlackBoxWreck/MI_BlackBox_Chip.MI_BlackBox_Chip"));
+	static ConstructorHelpers::FObjectFinder<UStaticMesh> VeinMesh(TEXT("/Game/RogueRigs/Art/RareOre/SM_RareOreVein_01.SM_RareOreVein_01"));
 	if (VeinMesh.Succeeded())
 	{
 		Body->SetStaticMesh(VeinMesh.Object);
-		if (VeinMaterial.Succeeded())
-		{
-			for (int32 Slot = 0; Slot < VeinMesh.Object->GetStaticMaterials().Num(); ++Slot)
-			{
-				Body->SetMaterial(Slot, VeinMaterial.Object);
-			}
-		}
 	}
 
 	// The shared blinking white beacon of secondary objective items, above the rock top.

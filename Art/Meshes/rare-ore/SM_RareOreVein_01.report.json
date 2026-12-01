@@ -1,0 +1,27 @@
+{
+  "tris": 2776,
+  "dimensions_cm": [
+    91.012,
+    92.464,
+    155.495
+  ],
+  "materials": [
+    "emerald_face",
+    "emerald_side"
+  ],
+  "uv_layers": [
+    "LightMap",
+    "UVMap"
+  ],
+  "warnings": [],
+  "task": "task-579-03-rare-ore-mesh-import",
+  "script": "Tools/art/blender/rare_ore.py",
+  "seed": 579,
+  "plates": 62,
+  "pivot": "cell centre, z = 0 floor top; +X = wall face to the floor",
+  "cell_uu": [
+    67,
+    67,
+    153.0
+  ]
+}

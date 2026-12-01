@@ -1,0 +1,26 @@
+{
+  "run_id": "task-579-03-rare-ore-mesh-import",
+  "items": [
+    {
+      "file": "vein (round 2; game: Saved/Captures/t579_03_slice4/sl_00.png, zoom: Saved/Scratch/rare-ore/slice4-zoom-a.png, blender: Art/Meshes/rare-ore/preview/rare_ore_front.png)",
+      "verdict": "pass",
+      "rule": "",
+      "reason": "The plates now read as a darker emerald, clearly darker and bluer than the bright HUD/shot green, apart from the miner teal, the cyan XP and the Duskite violet; they sit nearly flush in the lilac top with darker facet borders (A1); green on lilac reads at once from the game camera, although in this capture the miner's feet and the white beacon flare cover about a third of the vein, and from above it still reads more as a patch of plates than a long seam line (a note, not a fail: the band is one cell wide).",
+      "correction": ""
+    },
+    {
+      "file": "shard (round 2; game: Saved/Captures/t579_03_slice4/sl_00.png, zoom: Saved/Scratch/rare-ore/slice4-zoom-a.png)",
+      "verdict": "fail",
+      "rule": "color-code",
+      "reason": "The floor shard (x 880 y 425) is still one even mint-aqua shape, clearly lighter than the vein, with no deep emerald body and no visible pale mint-white core; only the popping shard at x 1060 y 370 shows a white spot on one edge, so the core facet does not face the camera when the shard rests.",
+      "correction": "Make the shard body the same deep emerald as the vein material (emissive about 0.1 like the vein, not 0.6) and orient the resting shard so its top table facet with the pale mint core faces up toward the game camera, so a small bright core shows in the middle of a dark green tablet."
+    },
+    {
+      "file": "shard (round 2; game: Saved/Captures/t579_03_slice4/sl_00.png, zoom: Saved/Scratch/rare-ore/slice4-zoom-a.png)",
+      "verdict": "fail",
+      "rule": "A1",
+      "reason": "In the 3x zoom the floor shard still reads as a flat smooth blob with a jagged dithered rim and no lighter or darker faces, unlike the faceted tablet of the Blender render.",
+      "correction": "With the body emissive lowered to the vein level, use an opaque lit material (no dithered opacity mask) and tilt the resting shard about 15-20 degrees toward the camera so its side facets show distinct light and dark faces from above."
+    }
+  ]
+}

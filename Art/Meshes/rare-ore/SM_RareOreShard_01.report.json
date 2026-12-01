@@ -1,0 +1,22 @@
+{
+  "tris": 42,
+  "dimensions_cm": [
+    35.434,
+    25.589,
+    20.0
+  ],
+  "materials": [
+    "shard_body",
+    "shard_core"
+  ],
+  "uv_layers": [
+    "LightMap",
+    "UVMap"
+  ],
+  "warnings": [],
+  "task": "task-579-03-rare-ore-mesh-import",
+  "script": "Tools/art/blender/rare_ore.py",
+  "seed": 579,
+  "pivot": "bounding-box centre",
+  "target_largest_cm": 30
+}

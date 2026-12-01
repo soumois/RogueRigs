@@ -14,8 +14,8 @@ class UStaticMeshComponent;
  * along a path (collision, dig health, destruction); the grid spawns one of these per vein at build, on the floor top at the vein
  * cell centre, turned so its +X looks at the open floor beside the wall, and calls Dig when the cell is destroyed (the grid pops
  * the shard and the pickup counts). No collision of its own, no shadow.
- * Body: the vein (crystals showing on the wall face and top). Placeholder until the owner's mesh (task-579-04): SM_OreChunk_01 with
- * the magenta chip material, BodyOffset from the cell centre toward the face. Beacon: the shared blinking white beacon
+ * Body: the vein, SM_RareOreVein_01 (task-579-03, crew-built): emerald plates set into the faces and top of the grid's rock cell,
+ * pivot at the cell centre on the floor top. Beacon: the shared blinking white beacon
  * (MI_ObjectiveBeacon) on a small sphere BeaconHeight above the floor top, over the 153 uu rock top, so it shows from the game camera.
  */
 UCLASS(Blueprintable)

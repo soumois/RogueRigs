@@ -30,6 +30,12 @@ Image-to-image from C, 16:9, 1K, 4 runs (24 credits). Keep (owner Meshy inputs, 
 - The first runs are temporary in `Saved/Scratch/rare-ore/`; sheet of both keeps: `Saved/Scratch/rare-ore/task-579-02-turnarounds-sheet.png`.
 - In game the vein actor sits in the wall cell (67 uu, rock top 153 uu): the Meshy block can be used whole or reduced to the seam plates at import (subtask 03).
 
+## Crew-built meshes (task-579-03)
+Meshy dropped (owner 2026-12-02); Blender route, no image-to-3D. Script `Tools/art/blender/rare_ore.py` (seed 579), source `Art/Source/rare-ore/rare_ore.blend`, FBX, reports and previews in `Art/Meshes/rare-ore/`; import `Tools/unreal/import_rare_ore_mesh.py` (headless) into `/Game/RogueRigs/Art/RareOre/`.
+- `SM_RareOreVein_01`: 2776 tris, emerald plates only, set into the faces and top of the grid's own rock cell (67 x 67 x 153, pivot cell centre on the floor top): a seam on each of the four faces (a quarter turn still shows one) and a band across the top. Slots `MI_RareOreVein_Face`, `MI_RareOreVein_Side` (M_DepositCrystalGlow).
+- `SM_RareOreShard_01`: 42 tris, 35 x 26 x 20 cm faceted tablet; slots `MI_RareOreShard_Body`, `MI_RareOreShard_Core` (M_XPNutGlow); pickup `BP_PickupRareOreShard` (copy of BP_PickupXPBig).
+- Critic: vein pass at round 2; shard fail twice (reads as one flat mint blob on the floor, core not visible), owner decides at the preview.
+
 ## Relations
 - [[art-prompts]] — parent: prompt method and chains.
 - [[task-579-rare-ore-dig-objective]] — the task that asked for these proposals.

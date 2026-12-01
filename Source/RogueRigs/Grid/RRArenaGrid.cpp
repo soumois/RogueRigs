@@ -80,6 +80,8 @@ ARRArenaGrid::ARRArenaGrid()
 	BlackBoxClass = ARRBlackBox::StaticClass();
 	// Rare ore veins (task-579): SpecialOre cells drawn as rock, marked by their display actors.
 	RareOreVeinClass = ARRRareOreVein::StaticClass();
+	static ConstructorHelpers::FClassFinder<ARRPickup> DefaultRareOreShardClass(TEXT("/Game/RogueRigs/Blueprints/Pickups/BP_PickupRareOreShard"));
+	RareOreShardClass = DefaultRareOreShardClass.Class;
 	static ConstructorHelpers::FClassFinder<ARRPickup> DefaultBlackBoxChipClass(TEXT("/Game/RogueRigs/Blueprints/Pickups/BP_PickupXPBig"));
 	BlackBoxChipClass = DefaultBlackBoxChipClass.Class;
 
