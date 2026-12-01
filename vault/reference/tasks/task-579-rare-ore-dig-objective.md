@@ -3,7 +3,7 @@ id: task-579-rare-ore-dig-objective
 description: "Global task: Fourth secondary objective, something dug and picked up: rare ore veins the drone digs, shards the miner picks up, counted on the HUD; proposals and meshes built by the crew."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # New secondary objective: rare ore veins dug and picked up
 
@@ -16,7 +16,7 @@ status: todo
 - confirmed_by_owner: yes (2026-12-01, "ok, défauts")
 - milestone: M2
 - next_step: task-579-03-rare-ore-mesh-import
-- started: 2026-11-21T14:23:41Z
+- started: 2026-12-01T23:30:20Z
 - waiting_for: none
 - executor_tokens: input 140, cache write 235479, cache read 11596968, output 56466
 - executor_usage: runs 1, turns 70, context start 17k peak 248k, resumes 0, 15 min, units 1.74 M, USD 4.63

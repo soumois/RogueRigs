@@ -3,7 +3,7 @@ id: task-579-03-rare-ore-mesh-import
 description: "3d: vein and shard meshes built by the crew, imported, shown in one in-game preview slice, owner go"
 parent: task-579-rare-ore-dig-objective
 kind: task
-status: todo
+status: in-progress
 ---
 # New secondary objective: rare ore veins dug and picked up: 3d
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-12-01T23:30:20Z
 - waiting_for: none
 - result: open
 
