@@ -10,6 +10,7 @@ Material that presents Rogue Rigs to players (store page, social networks). Bran
 
 ## Children
 - [[video-index]] — one node per video: its plan, sources and how it was rendered.
+- [[youtube-channel-banner]] — the 2560 x 1440 YouTube channel banner: file, source art, text, safe area.
 - [[tiktok-studio-publishing]] — how to post and schedule on TikTok Studio: validated hashtags, reach check, scheduling pitfalls, the five scheduled mechanic posts.
 
 ## Relations

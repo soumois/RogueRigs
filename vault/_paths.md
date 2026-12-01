@@ -542,6 +542,7 @@ wbp-xp-status  reference/tech/blueprints/ui/wbp-xp-status.md
 weapons-index  reference/gdd/weapons/weapons-index.md
 wishlist  reference/production/wishlist.md
 xp-level-up  reference/gdd/run/xp-level-up.md
+youtube-channel-banner  reference/communication/youtube-channel-banner.md
 ```
 
 ## Relations
