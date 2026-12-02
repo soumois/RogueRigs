@@ -3,7 +3,7 @@ id: task-621-orbit-drone-meshy-mesh
 description: "Global task: the three escort drones show the owner Meshy robot instead of white discs, facing along the orbit; gameplay unchanged; closes task-619."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Escort drones: owner Meshy robot mesh replaces the white placeholder discs
 
@@ -16,7 +16,7 @@ status: todo
 - confirmed_by_owner: yes (2026-12-02, "Tout par défaut")
 - milestone: M2
 - next_step: task-621-01-import-mesh
-- started: open
+- started: 2026-12-02T13:27:28Z
 - waiting_for: none
 - result: open
 

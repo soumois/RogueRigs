@@ -3,7 +3,7 @@ id: task-621-01-import-mesh
 description: "Agent-3d: close task-619, extract the owner zip safely, scale and pivot the robot mesh headless (Q2), import mesh, texture and material, keep sources."
 parent: task-621-orbit-drone-meshy-mesh
 kind: task
-status: todo
+status: in-progress
 ---
 # Escort drones: owner Meshy robot mesh replaces the white placeholder discs: agent-3d
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-12-02T13:27:28Z
 - waiting_for: none
 - result: open
 
