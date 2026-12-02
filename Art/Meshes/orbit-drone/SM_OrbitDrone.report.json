@@ -1,0 +1,38 @@
+{
+  "tris": 2939,
+  "dimensions_cm": [
+    37.236,
+    60.004,
+    24.14
+  ],
+  "materials": [
+    "M_OrbitDrone"
+  ],
+  "uv_layers": [
+    "UVMap"
+  ],
+  "warnings": [
+    "decimated from 6113 to 2939 triangles"
+  ],
+  "tris_in": 6113,
+  "dimensions_in": [
+    0.949,
+    0.589,
+    0.382
+  ],
+  "uv_layers_in": [
+    "UVMap"
+  ],
+  "slots_in": [
+    "Material.001"
+  ],
+  "loose_parts_in": 27,
+  "yaw_deg": 90.0,
+  "top_width_cm": 60.0,
+  "max_tris": 3000,
+  "pivot": "bounds centre",
+  "texture_px": [
+    2048,
+    2048
+  ]
+}
