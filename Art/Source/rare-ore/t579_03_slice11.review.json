@@ -1,0 +1,40 @@
+{
+  "run_id": "t579_03_slice11",
+  "items": [
+    {
+      "file": "vein_duskite_shards_no_beacon: vein (C:/Workspace/RogueRigs/Saved/Captures/t579_03_slice11/crop.png)",
+      "verdict": "fail",
+      "rule": "color-code",
+      "reason": "Same as slice10, kept by the owner for now: the vein body reads light mint-teal (jade), nearly as pale as its tips, not deep emerald, and close to the teal of the miner plates.",
+      "correction": "Darken the crystal base colour to deep emerald and halve the body emissive, keeping the strong glow on the mint tips only."
+    },
+    {
+      "file": "vein_duskite_shards_no_beacon: vein (C:/Workspace/RogueRigs/Saved/Captures/t579_03_slice11/crop.png)",
+      "verdict": "fail",
+      "rule": "color-code",
+      "reason": "Reminder only: the 'Secondary objective beacon lamps' row still lists a blinking white lamp on rare ore veins, which the owner had removed, so the vault row and the game now disagree.",
+      "correction": "No art change asked; update the beacon lamps row of color-code to drop rare ore veins (owner words relayed for slice11)."
+    },
+    {
+      "file": "vein_duskite_shards_no_beacon: vein (C:/Workspace/RogueRigs/Saved/Captures/t579_03_slice11/crop.png)",
+      "verdict": "fail",
+      "rule": "color-code",
+      "reason": "Reminder only, as in slice10: the row still describes crystal plates set in a seam, while the vein is a cluster growing out of the wall edge cell following the owner direction.",
+      "correction": "No art change asked; reword the rare ore row of color-code to the cluster growing out of the wall edge cell once the owner confirms."
+    },
+    {
+      "file": "vein_duskite_shards_no_beacon: shards (C:/Workspace/RogueRigs/Saved/Captures/t579_03_slice11/crop.png)",
+      "verdict": "fail",
+      "rule": "color-code",
+      "reason": "Same as slice10, kept by the owner for now: the shards read all pale mint with no emerald body, so the brighter mint-white core is not seen as a core.",
+      "correction": "Darken the three shard crystals to the vein deep emerald with low body emissive and keep the near-white mint glow on the central core crystal only."
+    },
+    {
+      "file": "vein_duskite_shards_no_beacon: vein and shards (C:/Workspace/RogueRigs/Saved/Captures/t579_03_slice11/crop.png)",
+      "verdict": "fail",
+      "rule": "readability-rules",
+      "reason": "Reminder only, standing deviation the owner chose on 2026-11-21: green on terrain and a pickup; the hue stays bluer than the Shooter acid green and the player shot green but drifts toward the player-side teal.",
+      "correction": "No change asked beyond the hue correction above."
+    }
+  ]
+}
