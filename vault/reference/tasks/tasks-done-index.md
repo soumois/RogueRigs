@@ -628,4 +628,5 @@ Archive: it exceeds the index size limits of [[_authoring]] on purpose (owner, 2
 - [[task-617-ground-aim-crosshair-texture]] — the ground aim marker of task-616 draws the owner-supplied green crosshair texture (black transparent) at about 72 uu instead of the 24 uu teal ring. Status done.
 - [[task-618-tiktok-mechanics-clips]] — Five 9:16 TikTok MP4 clips of current mechanics: console hack with horde, bonus chest, rock tunnel, shuttle extraction, weapon card choice. Not published. Status done.
 - [[task-619-orbit-drone-mesh-reference]] — one escort drone alone, without the ring, from the orbit drones icon, as the image the owner turns into a Meshy mesh; the HUD icon is unchanged. Status done.
+- [[task-620-rare-ore-vein-faces-tips]] — Rare ore vein and shard retouch: no crystals on the vein faces, top cluster only, tips and shard core far less bright; gameplay unchanged. Status done.
 - [[task-621-orbit-drone-meshy-mesh]] — The three escort drones show the owner Meshy robot with its texture instead of the flat white discs, facing along the orbit; gameplay unchanged; closes task-619. Status done.

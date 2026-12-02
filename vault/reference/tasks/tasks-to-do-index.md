@@ -10,4 +10,3 @@ A global task moves to [[tasks-done-index]] when it is done or cancelled (`vault
 
 ## Relations
 - [[tasks-index]] — parent index.
-- [[task-620-rare-ore-vein-faces-tips]] — Rare ore vein and shard retouch: no crystals on the vein faces, top cluster only, tips and shard core far less bright; gameplay unchanged. Status in-progress.

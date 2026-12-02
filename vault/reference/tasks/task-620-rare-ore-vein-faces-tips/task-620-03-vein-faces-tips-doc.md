@@ -3,7 +3,7 @@ id: task-620-03-vein-faces-tips-doc
 description: "Doc: rare ore art and system nodes updated to the retouched vein"
 parent: task-620-rare-ore-vein-faces-tips
 kind: task
-status: in-progress
+status: done
 ---
 # Rare ore vein: crystals on the faces, softer tips: doc
 
@@ -15,14 +15,14 @@ status: in-progress
 - done_when: art-prompts-rare-ore (crew-built meshes: vein shape, triangle count, tip material and glow, critic notes) and sys-objectives-rare-ore, where it describes the vein look, match what was built; lint clean.
 - editor_state: decided by the Executor
 - token_ceiling: open
-- model: open
-- tokens: open
-- usage: open
-- runs: open
+- model: opus
+- tokens: included in the executor run of task-620
+- usage: included in the executor run of task-620
+- runs: 1
 - milestone: M2
 - started: 2026-12-02T14:24:40Z
 - waiting_for: none
-- result: open
+- result: art-prompts-rare-ore (vein 227 tris top cluster only, near-body tips, dimmed shard core, critic notes, captures) and sys-objectives-rare-ore (quarter turn note, task-620 captures, shard capture tips) updated in 0a36d5022; lint clean. Budget ALERT carried from 620-01/02 (preview critic rounds, owner core retouch, capture relaunches).
 
 ## Relations
 - [[task-620-rare-ore-vein-faces-tips]] — parent global task.

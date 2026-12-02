@@ -1,9 +1,9 @@
 ---
 id: task-620-rare-ore-vein-faces-tips
 description: "Global task: Rare ore vein and shard retouch: no crystals on vein faces, top cluster only, tips and shard core far less bright; gameplay unchanged."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Rare ore vein and shard: no crystals on the faces, softer tips
 
@@ -15,14 +15,14 @@ status: in-progress
 - family: visuel
 - confirmed_by_owner: yes (2026-12-02, answers to Q1, Q2, Q3)
 - milestone: M2
-- next_step: task-620-03-vein-faces-tips-doc
+- next_step: none
 - started: 2026-12-02T14:07:36Z
 - waiting_for: none
-- executor_tokens: input 208, cache write 232983, cache read 8757143, output 49722
-- executor_usage: runs 2, turns 100, context start 18k peak 140k, resumes 2, 31 min, units 1.42 M, USD 3.91
+- executor_tokens: input 218, cache write 247204, cache read 9380116, output 54089
+- executor_usage: runs 2, turns 105, context start 18k peak 140k, resumes 2, 32 min, units 1.52 M, USD 4.19
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: open
+- result: Done. art-prompts-rare-ore (vein 227 tris top cluster only, near-body tips, dimmed shard core, critic notes, captures) and sys-objectives-rare-ore (quarter turn note, task-620 captures, shard capture tips) updated in 0a36d5022; lint clean. Budget ALERT carried from 620-01/02 (preview critic rounds, owner core retouch, capture relaunches).
 
 ## Questions
 Decided 2026-12-02 by the owner answers (defaults of Q1 and Q3 refused, Q2 tightened); values provisional, owner 2026-12-02.
@@ -36,7 +36,7 @@ Decided 2026-12-02 by the owner answers (defaults of Q1 and Q3 refused, Q2 tight
 3. task-620-03-vein-faces-tips-doc (vault/reference/tasks/task-620-rare-ore-vein-faces-tips/task-620-03-vein-faces-tips-doc.md) — doc: rare ore art and system nodes updated to the retouched vein
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-620-01-vein-faces-tips-preview]] — step 1, 3d.
 - [[task-620-02-vein-faces-tips-capture]] — step 2, capture.
 - [[task-620-03-vein-faces-tips-doc]] — step 3, doc.
