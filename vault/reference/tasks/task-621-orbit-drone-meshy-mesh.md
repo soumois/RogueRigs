@@ -22,7 +22,7 @@ status: done
 - executor_usage: runs 1, turns 66, context start 18k peak 126k, resumes 4, 41 min, units 0.98 M, USD 2.87
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: Done. bp-orbit-drones rewritten (SM_OrbitDrone, M_OrbitDrone, DroneScale 1, setup and import scripts, white disc unused, task-621 captures and owner go); orbit-drones: vfx_sfx already written at confirmation, mesh_reference now points to the imported mesh (task-621), relation gloss updated; owner-meshy-meshes: new appended Escort drone section (source, script, output, Unreal assets), earlier sections untouched, description and relations extended; sys-weapons unchanged (no C++ change). Integration test RogueRigs.Integration.StartLoadoutRifleOnly passes. Lint clean.
+- result: Done. task-619 closed on the owner go (this mesh). Owner Meshy robot (Rusty Space Hopper) kept in Art/Source/orbit-drone-meshy/, turned front to +X, 60 uu wide from above, pivot at centre, 6113 -> 2939 triangles (Tools/art/blender/orbit_drone_meshy.py), imported headless as /Game/RogueRigs/Art/OrbitDrone/SM_OrbitDrone + M_OrbitDrone (Tools/unreal/import_orbit_drone_mesh.py); BP_OrbitDrones uses it at scale 1 via setup_orbit_drones.py, no C++ change, gameplay values read back unchanged; tests OrbitDrones 3/3 and Integration.StartLoadoutRifleOnly pass; -game capture C1 to C6 seen, owner go 2026-12-02 (Oui, go); docs bp-orbit-drones, orbit-drones, owner-meshy-meshes updated.
 
 ## Questions
 Decided 2026-12-02 (owner "Tout par défaut"): every default below is accepted; values provisional, owner 2026-12-02.
