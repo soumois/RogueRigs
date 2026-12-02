@@ -1,0 +1,54 @@
+{
+  "run_id": "t579_03_slice14",
+  "items": [
+    {
+      "file": "shards_slice14: right shard (C:/Workspace/RogueRigs/Saved/Captures/t579_03_slice14/shards.png)",
+      "verdict": "pass",
+      "rule": "color-code",
+      "reason": "Deep bluish emerald body dominates, with a bright pale mint-white glowing tip that reads as a glow, not grey; it stays darker and bluer than the player shot green and the Shooter acid green.",
+      "correction": null
+    },
+    {
+      "file": "shards_slice14: right shard (C:/Workspace/RogueRigs/Saved/Captures/t579_03_slice14/shards.png)",
+      "verdict": "pass",
+      "rule": "A1",
+      "reason": "The emerald body shows flat light and dark faces and the tip keeps a faint face split under the glow; blocky, no smoothing.",
+      "correction": null
+    },
+    {
+      "file": "shards_slice14: left shard, lying tips toward camera (C:/Workspace/RogueRigs/Saved/Captures/t579_03_slice14/shards.png, frame.png)",
+      "verdict": "pass",
+      "rule": "color-code",
+      "reason": "Fixed since slice13: the emerald body now covers about half or more of the shard and reads as its main colour, the mint-white glow sits on the tips only; at game scale (left of the miner in frame.png) it is still the paler of the two but reads green-and-white, not a white blob.",
+      "correction": null
+    },
+    {
+      "file": "shards_slice14: left shard, lying tips toward camera (C:/Workspace/RogueRigs/Saved/Captures/t579_03_slice14/shards.png)",
+      "verdict": "fail",
+      "rule": "A1",
+      "reason": "The tip crystals facing the camera still merge into one flat mint-white patch with bloom, so their facets are not visible, while the body facets read fine.",
+      "correction": "Keep emissive 5 (4 read grey) but confine it to the inner core / tip point faces, or give the outer tip faces a pale emerald base with lower emissive, so the light and dark tip facets show again; do not lower the global value further."
+    },
+    {
+      "file": "after_slice14: vein (C:/Workspace/RogueRigs/Saved/Captures/t579_03_slice14/frame.png)",
+      "verdict": "pass",
+      "rule": "color-code",
+      "reason": "Unchanged: deep emerald faceted cluster with mint-white glowing tips, standing out against the lilac rock top.",
+      "correction": null
+    },
+    {
+      "file": "after_slice14: full frame (C:/Workspace/RogueRigs/Saved/Captures/t579_03_slice14/frame.png)",
+      "verdict": "pass",
+      "rule": "readability-rules",
+      "reason": "Both shards and the vein are spotted at once against the red-violet floor and stay distinct from the pale violet Duskite crystals, the red heal ore and the cyan XP look; no Shooter in frame to test the under-a-second rule.",
+      "correction": null
+    },
+    {
+      "file": "after_slice14: vein and shards (C:/Workspace/RogueRigs/Saved/Captures/t579_03_slice14/frame.png)",
+      "verdict": "fail",
+      "rule": "color-code",
+      "reason": "Reminder only, standing owner decisions unchanged since slice13 (rare ore and beacon rows to reword in the doc subtask, green family deviation).",
+      "correction": "No art change asked."
+    }
+  ]
+}

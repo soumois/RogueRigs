@@ -27,16 +27,16 @@ TAG = "RAREOREMESH"
 # name: (parent, {vector params}, {scalar params}); linear colours. Second pass (owner 2026-12-02): every emerald part is on the lit
 # M_DepositCrystalGlow like the Duskite crystals (facets read), the tips carry the pale mint core glow, the heaved rock is MI_RockSlab.
 MIS = {
-    "MI_RareOreVein_Face": (CRYSTAL, {"Color": (0.008, 0.20, 0.085), "GlowColor": (0.004, 0.22, 0.10)},
-                            {"GlowAmount": 0.7, "PulseAmount": 0.5, "Roughness": 0.35, "FresnelAmount": 0.0}),
+    "MI_RareOreVein_Face": (CRYSTAL, {"Color": (0.003, 0.075, 0.032), "GlowColor": (0.003, 0.11, 0.05)},
+                            {"GlowAmount": 0.35, "PulseAmount": 0.5, "Roughness": 0.35, "FresnelAmount": 0.0}),
     "MI_RareOreVein_Seam": (CRYSTAL, {"Color": (0.002, 0.04, 0.018), "GlowColor": (0.004, 0.16, 0.07)},
                             {"GlowAmount": 0.35, "PulseAmount": 0.5, "Roughness": 0.6, "FresnelAmount": 0.0}),
     "MI_RareOreVein_Tip": (CRYSTAL, {"Color": (0.45, 0.92, 0.66), "GlowColor": (0.30, 1.0, 0.60)},
                            {"GlowAmount": 2.0, "PulseAmount": 0.5, "Roughness": 0.3, "FresnelAmount": 0.0}),
-    "MI_RareOreShard_Body": (CRYSTAL, {"Color": (0.008, 0.20, 0.085), "GlowColor": (0.004, 0.22, 0.10)},
-                             {"GlowAmount": 0.9, "PulseAmount": 0.4, "Roughness": 0.35, "FresnelAmount": 0.0}),
-    "MI_RareOreShard_Tip": (CRYSTAL, {"Color": (0.45, 0.92, 0.66), "GlowColor": (0.30, 1.0, 0.60)},
-                            {"GlowAmount": 4.0, "PulseAmount": 0.4, "Roughness": 0.3, "FresnelAmount": 0.0}),
+    "MI_RareOreShard_Body": (CRYSTAL, {"Color": (0.002, 0.065, 0.036), "GlowColor": (0.003, 0.10, 0.055)},
+                             {"GlowAmount": 0.45, "PulseAmount": 0.4, "Roughness": 0.35, "FresnelAmount": 0.0}),
+    "MI_RareOreShard_Tip": (CRYSTAL, {"Color": (0.45, 0.92, 0.66), "GlowColor": (0.25, 1.0, 0.55)},
+                            {"GlowAmount": 5.0, "PulseAmount": 0.4, "Roughness": 0.3, "FresnelAmount": 0.0}),
 }
 ROCK_MI = "/Game/RogueRigs/Environment/Rock/MI_RockSlab"
 OBSOLETE = [ART + "/MI_RareOreVein_Side", ART + "/MI_RareOreShard_Core"]

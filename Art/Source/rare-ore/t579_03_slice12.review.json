@@ -1,0 +1,61 @@
+{
+  "run_id": "t579_03_slice12",
+  "items": [
+    {
+      "file": "after_slice12: vein (C:/Workspace/RogueRigs/Saved/Captures/t579_03_slice12/vein_zoom.png, compare.png)",
+      "verdict": "pass",
+      "rule": "color-code",
+      "reason": "The vein body now reads deep emerald with dark lower facets, bluer than the Shooter acid green and the player shot green and no longer close to the miner teal, with the bright near-white mint glow kept on the tips only.",
+      "correction": null
+    },
+    {
+      "file": "after_slice12: vein (C:/Workspace/RogueRigs/Saved/Captures/t579_03_slice12/vein_zoom.png)",
+      "verdict": "pass",
+      "rule": "A1",
+      "reason": "Large flat facets stay readable on every crystal, light and dark faces separate cleanly, no smoothing or painted gradient hides them.",
+      "correction": null
+    },
+    {
+      "file": "after_slice12: vein (C:/Workspace/RogueRigs/Saved/Captures/t579_03_slice12/compare.png)",
+      "verdict": "pass",
+      "rule": "readability-rules",
+      "reason": "At the full game camera the darker vein still stands out at once against the lilac rock top and the red-violet floor, its white tips marking it as glowing ore.",
+      "correction": null
+    },
+    {
+      "file": "shard_after: shard (C:/Workspace/RogueRigs/Saved/Captures/t579_03_slice12/shard_zoom.png)",
+      "verdict": "fail",
+      "rule": "color-code",
+      "reason": "The shard body is a flat mid green, less blue than the vein emerald and nearer the player shot green, and its elongated core reads as a dull grey-white bar rather than a bright glowing pale mint-white core.",
+      "correction": "Use the vein deep emerald base colour on the shard body and raise the core emissive with a slight mint tint so the core glows pale mint-white instead of grey."
+    },
+    {
+      "file": "shard_after: shard (C:/Workspace/RogueRigs/Saved/Captures/t579_03_slice12/shard_zoom.png)",
+      "verdict": "fail",
+      "rule": "color-code",
+      "reason": "A small violet facet shows at the upper end of the shard, a Duskite colour that is not in the rare ore row (a minor detail allowed by the colour principle, but it blurs the shard against the Duskite chunk pickup).",
+      "correction": "Check whether the violet comes from a material slot or a reflection; if from a slot, assign it the emerald body material."
+    },
+    {
+      "file": "after_slice12: shard (C:/Workspace/RogueRigs/Saved/Captures/t579_03_slice12/shard_zoom.png)",
+      "verdict": "pass",
+      "rule": "A1",
+      "reason": "The shard keeps a blocky tablet with flat faceted ends and no smoothing.",
+      "correction": null
+    },
+    {
+      "file": "after_slice12: vein (C:/Workspace/RogueRigs/Saved/Captures/t579_03_slice12/compare.png)",
+      "verdict": "fail",
+      "rule": "color-code",
+      "reason": "Reminder only, owner decision standing: the beacon lamps row still lists rare ore veins and the rare ore row still describes plates in a seam, while the vein has no beacon and is a cluster growing out of the wall edge cell.",
+      "correction": "No art change asked; update both color-code rows in the doc subtask as planned."
+    },
+    {
+      "file": "after_slice12: vein and shard (C:/Workspace/RogueRigs/Saved/Captures/t579_03_slice12/compare.png)",
+      "verdict": "fail",
+      "rule": "readability-rules",
+      "reason": "Reminder only, standing deviation the owner chose on 2026-11-21: green on terrain and a pickup; the darker vein now sits clearly in the emerald family, away from the acid green and the player teal.",
+      "correction": "No change asked."
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "run_id": "t579_03_slice13",
+  "items": [
+    {
+      "file": "shard_b (C:/Workspace/RogueRigs/Saved/Captures/t579_03_slice13/shards.png)",
+      "verdict": "pass",
+      "rule": "color-code",
+      "reason": "The body now reads deep bluish emerald in the vein family, clearly darker and bluer than the player shot green and the Shooter acid green, with bright pale mint-white tips that read as a glow, not grey.",
+      "correction": null
+    },
+    {
+      "file": "shard_b (C:/Workspace/RogueRigs/Saved/Captures/t579_03_slice13/shards.png)",
+      "verdict": "pass",
+      "rule": "A1",
+      "reason": "The main crystal keeps a hexagonal prism with flat light and dark faces and a faceted point; the two small crystals stay blocky.",
+      "correction": null
+    },
+    {
+      "file": "shard_a (C:/Workspace/RogueRigs/Saved/Captures/t579_03_slice13/shards.png, frame.png)",
+      "verdict": "fail",
+      "rule": "color-code",
+      "reason": "Lying tips toward the camera, the shard reads mostly as a pale mint-white blob with only a small strip of emerald body showing, so its main colour at game scale (left of the miner in frame.png) is mint-white rather than emerald.",
+      "correction": "Lower the tip crystal emissive by about a third (keep the core the brightest part) or confine the glow to the inner core, so the emerald body stays the dominant colour from every lying angle."
+    },
+    {
+      "file": "shard_a (C:/Workspace/RogueRigs/Saved/Captures/t579_03_slice13/shards.png)",
+      "verdict": "fail",
+      "rule": "A1",
+      "reason": "The glow and its bloom wash out the crystal faces, so the facets of the tips are no longer visible on this shard.",
+      "correction": "Same change as the colour fail: less tip emissive so the light and dark facets of the crystals show again."
+    },
+    {
+      "file": "shard_a and shard_b, rock nub (C:/Workspace/RogueRigs/Saved/Captures/t579_03_slice13/shards.png)",
+      "verdict": "pass",
+      "rule": "color-code",
+      "reason": "Judged as rock: the small violet facet at the base of shard_a is in the breakable rock violet family and stays a minor detail, it does not read as a Duskite crystal (no glow).",
+      "correction": null
+    },
+    {
+      "file": "after_slice13: vein (C:/Workspace/RogueRigs/Saved/Captures/t579_03_slice13/frame.png)",
+      "verdict": "pass",
+      "rule": "color-code",
+      "reason": "Unchanged since slice12: deep emerald crystal cluster with dark lower facets and mint-white glowing tips, faceted, standing out against the lilac rock top.",
+      "correction": null
+    },
+    {
+      "file": "after_slice13: full frame (C:/Workspace/RogueRigs/Saved/Captures/t579_03_slice13/frame.png)",
+      "verdict": "pass",
+      "rule": "readability-rules",
+      "reason": "Vein and both shards are spotted at once against the red-violet floor and lilac rock, and stay distinct from the violet Duskite crystals, the red heal ore and the cyan XP look; no Shooter in frame to test the under-a-second rule.",
+      "correction": null
+    },
+    {
+      "file": "after_slice13: shard (C:/Workspace/RogueRigs/Saved/Captures/t579_03_slice13/shards.png)",
+      "verdict": "fail",
+      "rule": "color-code",
+      "reason": "Reminder only, owner-approved shape: the rare ore row still describes the shard as an emerald tablet, while the shard is now a rock nub with three crystals and a glowing mint core.",
+      "correction": "No art change asked; reword the shard part of the rare ore row in the doc subtask together with the vein and beacon rows."
+    },
+    {
+      "file": "after_slice13: vein (C:/Workspace/RogueRigs/Saved/Captures/t579_03_slice13/frame.png)",
+      "verdict": "fail",
+      "rule": "color-code",
+      "reason": "Reminder only, owner decision standing: the beacon lamps row still lists rare ore veins and the rare ore row still describes plates in a seam, while the vein has no beacon and is a cluster on the wall edge.",
+      "correction": "No art change asked; update both rows in the doc subtask as planned."
+    },
+    {
+      "file": "after_slice13: vein and shards (C:/Workspace/RogueRigs/Saved/Captures/t579_03_slice13/frame.png)",
+      "verdict": "fail",
+      "rule": "readability-rules",
+      "reason": "Reminder only, standing deviation the owner chose on 2026-11-21: green on terrain and a pickup, now held in the bluish emerald family away from acid green and the player teal.",
+      "correction": "No change asked."
+    }
+  ]
+}
