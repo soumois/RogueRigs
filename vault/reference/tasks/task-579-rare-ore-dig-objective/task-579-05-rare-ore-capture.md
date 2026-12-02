@@ -3,7 +3,7 @@ id: task-579-05-rare-ore-capture
 description: "Capture: game captures of the rare ore objective from vein to pickup"
 parent: task-579-rare-ore-dig-objective
 kind: task
-status: todo
+status: in-progress
 ---
 # New secondary objective: rare ore veins dug and picked up: capture
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-12-02T11:49:10Z
 - waiting_for: none
 - result: open
 

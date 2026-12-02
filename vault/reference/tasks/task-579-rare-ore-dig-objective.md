@@ -15,11 +15,11 @@ status: in-progress
 - family: gros
 - confirmed_by_owner: yes (2026-12-01, "ok, défauts")
 - milestone: M2
-- next_step: task-579-04-rare-ore-mesh-wire
+- next_step: task-579-05-rare-ore-capture
 - started: 2026-12-02T11:33:04Z
 - waiting_for: none
-- executor_tokens: input 638, cache write 1095756, cache read 46217956, output 208557
-- executor_usage: runs 4, turns 305, context start 17k peak 335k, resumes 6, 746 min, units 7.03 M, USD 18.90
+- executor_tokens: input 666, cache write 1119068, cache read 47699577, output 214754
+- executor_usage: runs 4, turns 319, context start 17k peak 335k, resumes 6, 753 min, units 7.24 M, USD 19.43
 - planning_tokens: input 7, cache write 18874, cache read 155568, output 7714
 - planning_usage: ab66ba74 "Plan secondary objectives rework" 1/3 (tasks 577, 578, 579), units 0.08 M, USD 0.28
 - result: open
