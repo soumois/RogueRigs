@@ -3,7 +3,7 @@ id: task-621-02-drones-swap
 description: "Agent-bp: BP_OrbitDrones shows the robot mesh at the Q2 size, upright, facing along the orbit, no ring, via the rerunnable setup; tests pass."
 parent: task-621-orbit-drone-meshy-mesh
 kind: task
-status: todo
+status: in-progress
 ---
 # Escort drones: owner Meshy robot mesh replaces the white placeholder discs: agent-bp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-12-02T13:30:53Z
 - waiting_for: none
 - result: open
 
