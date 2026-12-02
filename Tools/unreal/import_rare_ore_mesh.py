@@ -131,6 +131,8 @@ for comp in cdo.get_components_by_class(unreal.StaticMeshComponent):
     if comp.get_name() == "PickupMesh":
         comp.set_editor_property("static_mesh", shard)
         comp.set_editor_property("override_materials", [])
+        # task-622-02 (owner 2026-12-02 "taille reduite"): about a Duskite chunk on screen (was 1.53 from BP_PickupXPBig)
+        comp.set_editor_property("relative_scale3d", unreal.Vector(0.92, 0.92, 0.92))
 try:
     cdo.set_editor_property("mesh_variants", [])
 except Exception as e:  # property absent or not exposed
