@@ -3,7 +3,7 @@ id: task-620-01-vein-faces-tips-preview
 description: "3d: vein mesh with crystals on the top only, vein and shard tips and shard core dimmed, reimported, one in-game preview capture, owner go"
 parent: task-620-rare-ore-vein-faces-tips
 kind: task
-status: todo
+status: in-progress
 ---
 # Rare ore vein: crystals on the faces, softer tips: 3d
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-12-02T13:28:22Z
 - waiting_for: none
 - result: open
 
