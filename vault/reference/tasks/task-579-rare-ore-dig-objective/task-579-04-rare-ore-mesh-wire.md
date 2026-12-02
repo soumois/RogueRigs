@@ -3,7 +3,7 @@ id: task-579-04-rare-ore-mesh-wire
 description: "Bp: vein and shard actors use the new meshes with beacon and pickup working"
 parent: task-579-rare-ore-dig-objective
 kind: task
-status: todo
+status: in-progress
 ---
 # New secondary objective: rare ore veins dug and picked up: bp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-12-02T11:41:46Z
 - waiting_for: none
 - result: open
 
