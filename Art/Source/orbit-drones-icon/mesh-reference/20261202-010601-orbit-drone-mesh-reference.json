@@ -1,0 +1,57 @@
+{
+  "run_id": "20261202-010601-orbit-drone-mesh-reference",
+  "asset": "orbit-drone-mesh-reference",
+  "model": "gpt-image-2-image-to-image",
+  "aspect_ratio": "1:1",
+  "resolution": "1K",
+  "variants": 4,
+  "prompt_file": "Art/Source/orbit-drones-icon/mesh-reference/prompts/01-single-escort-drone.txt",
+  "prompt": "Use this image only as the reference for the robot. Draw exactly one of the small identical teal robots from this image, alone, without the ring: same robot design, same dome head, same side thrusters, same body shape and proportions, same teal and white colours, same rust and wear details, same flat-shaded low-poly style with visible facets, same lighting. Show the whole robot, uncropped, centred and filling most of the frame with a small margin, in a three-quarter front view seen slightly from above. Remove the ring entirely: no part of the ring, no rail, no arc, no second robot. No thruster flame, no glow, no light halo, no motion trail, no sparks, no speed lines: the thruster nozzles stay as solid objects, and a lit eye or visor stays as a solid flat coloured surface without glow spilling around it. Flat plain magenta background (#FF00FF) everywhere around the robot: no shadow, no floor, no gradient on the background, no magenta or pink on the robot, no text, no letters, no numbers, no UI frame.",
+  "refs": [
+    "Art/Source/orbit-drones-icon/mesh-reference/owner-orbit-drones-ring.png"
+  ],
+  "tasks": [
+    {
+      "task_id": "5d8c3bb45bf03aeb32123b9edac3d81c",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000084c8212b8ff8ed2eaece535.png"
+      ]
+    },
+    {
+      "task_id": "eb229ab2f91b506fc3f7d9caa4663863",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/a2/eb229ab2f91b506fc3f7d9caa4663863_1796170013590.png"
+      ]
+    },
+    {
+      "task_id": "0e7e69fbb5873d6862defcb22fd9f9a4",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/a2/0e7e69fbb5873d6862defcb22fd9f9a4_1796170009483.png"
+      ]
+    },
+    {
+      "task_id": "e719ccf8750975a529a2bd925af1fc36",
+      "state": "success",
+      "credits": 6,
+      "error": null,
+      "result_urls": [
+        "https://tempfile.aiquickdraw.com/a2/e719ccf8750975a529a2bd925af1fc36_1796170007280.png"
+      ]
+    }
+  ],
+  "files": [
+    "Art/Source/orbit-drone-mesh-reference/20261202-010601-orbit-drone-mesh-reference-1.png",
+    "Art/Source/orbit-drone-mesh-reference/20261202-010601-orbit-drone-mesh-reference-2.png",
+    "Art/Source/orbit-drone-mesh-reference/20261202-010601-orbit-drone-mesh-reference-3.png",
+    "Art/Source/orbit-drone-mesh-reference/20261202-010601-orbit-drone-mesh-reference-4.png"
+  ]
+}

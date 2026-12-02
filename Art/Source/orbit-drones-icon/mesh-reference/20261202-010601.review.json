@@ -1,0 +1,37 @@
+{
+  "run_id": "20261202-010601",
+  "items": [
+    {
+      "file": "Art/Source/orbit-drone-mesh-reference/20261202-010601-orbit-drone-mesh-reference-1.png",
+      "label": "c1",
+      "verdict": "fail",
+      "rule": "acceptance A2",
+      "reason": "A different robot from src: a round teal-dominant body with a teal-and-white patched dome head instead of the grey faceted dome, a lit cyan visor in place of the three grey grille blocks, no hex bolts on a teal band, and hollow teal-ringed jet pods instead of the white capsule thrusters with grey end caps; ring removed, no flame, flat magenta, facets visible (A1, A6 hold).",
+      "correction": "Keep the src robot design: a flat white octagonal saucer body with a teal front band, two hex bolts, three grey grille blocks below, a grey faceted dome on top and white capsule side thrusters with a teal ring and grey end caps; no visor."
+    },
+    {
+      "file": "Art/Source/orbit-drone-mesh-reference/20261202-010601-orbit-drone-mesh-reference-2.png",
+      "label": "c2",
+      "verdict": "fail",
+      "rule": "acceptance A4",
+      "reason": "The design matches src closely (grey dome, white saucer, teal band with hex bolts, three grey blocks, white capsule thrusters with teal ring and grey caps, rust chips, flat facets, no ring, no glow, flat magenta), but the view is a straight front view from slightly above, not a three-quarter front view, so the side depth of the body and thrusters is hidden for the mesh.",
+      "correction": "Turn the robot about 25-30 degrees to a three-quarter front view, keeping the slight top-down angle."
+    },
+    {
+      "file": "Art/Source/orbit-drone-mesh-reference/20261202-010601-orbit-drone-mesh-reference-3.png",
+      "label": "c3",
+      "verdict": "pass",
+      "rule": null,
+      "reason": "One whole robot, no ring left, no flame, glow or shadow blob, solid grey nozzle caps; matches src (grey faceted dome, white saucer, teal band with two hex bolts, three grey grille blocks, white capsule thrusters with teal ring and grey caps, rust chips, large flat facets, A1 and A6 hold); the only candidate in a real three-quarter front view seen from above, centred and filling the frame on flat magenta with no pink on the robot; the thruster caps are a little rounder than in src. PICKED as best for the mesh: the three-quarter angle shows the body's side depth and the thruster volumes that a front view hides.",
+      "correction": null
+    },
+    {
+      "file": "Art/Source/orbit-drone-mesh-reference/20261202-010601-orbit-drone-mesh-reference-4.png",
+      "label": "c4",
+      "verdict": "fail",
+      "rule": "acceptance A4",
+      "reason": "Straight front view, not three-quarter, and the robot is drawn a little smaller than in c2 and c3; it also differs from src in details: round domed rivets on the teal band instead of hex bolts and two extra small grey studs on the top of the saucer.",
+      "correction": "Turn the robot to a three-quarter front view filling more of the frame, with hex bolts on the teal band and no studs on the top."
+    }
+  ]
+}
