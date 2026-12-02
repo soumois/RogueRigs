@@ -192,7 +192,11 @@ void ARRArenaGrid::BeginRareVeins()
 		Params.Owner = this;
 		Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
 		// +X of the actor looks at the open floor beside the wall.
-		const FRotator Facing(0.f, FMath::RadiansToDegrees(FMath::Atan2(static_cast<double>(RareVein.FloorSide.Y), static_cast<double>(RareVein.FloorSide.X))), 0.f);
+		// Variation (task-579 Q8, one mesh): a quarter turn drawn per vein from its cell, so the same layout always looks the same;
+		// every face of the mesh carries crystals, so a crystal face always looks at the floor.
+		const uint32 CellHash = HashCombine(GetTypeHash(RareVein.Cell.X), GetTypeHash(RareVein.Cell.Y) * 0x9e3779b9u);
+		const double QuarterTurn = 90.0 * static_cast<double>((CellHash >> 3) % 4u);
+		const FRotator Facing(0.f, FMath::RadiansToDegrees(FMath::Atan2(static_cast<double>(RareVein.FloorSide.Y), static_cast<double>(RareVein.FloorSide.X))) + QuarterTurn, 0.f);
 		const FTransform Transform(GetActorRotation().Quaternion() * Facing.Quaternion(), GetCellCenter(RareVein.Cell.X, RareVein.Cell.Y));
 		if (ARRRareOreVein* Actor = World->SpawnActor<ARRRareOreVein>(RareOreVeinClass, Transform, Params))
 		{

@@ -22,9 +22,8 @@ bool URRSecondaryObjectiveSubsystem::DoesSupportWorldType(const EWorldType::Type
 
 TArray<ERRSecondaryObjectiveType> URRSecondaryObjectiveSubsystem::GetBuiltTypes()
 {
-	// RareOre is out of the draw until its vein and shard meshes are integrated (owner 2026-11-22, task-583): its code, row,
-	// tests and the forced draw (-RRSecondaryObjective=4) stay; task-579 puts it back here.
-	return { ERRSecondaryObjectiveType::ArmoredCrates, ERRSecondaryObjectiveType::BlackBoxes, ERRSecondaryObjectiveType::SpecialBarrels };
+	return { ERRSecondaryObjectiveType::ArmoredCrates, ERRSecondaryObjectiveType::BlackBoxes, ERRSecondaryObjectiveType::SpecialBarrels,
+		ERRSecondaryObjectiveType::RareOre };
 }
 
 ERRSecondaryObjectiveType URRSecondaryObjectiveSubsystem::DrawType(int32 LevelIndex, int32 Seed)

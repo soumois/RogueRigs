@@ -12,7 +12,7 @@ status: todo
 - depends_on: task-579-04-rare-ore-mesh-wire
 - inputs: objective-variants (vault/reference/gdd/run/objective-variants.md)
 - expected_output: see done_when
-- done_when: C1 a rare vein with its beacon in a wall, told apart from Duskite and heal ore; C2 the drone digging it; C3 the shard on the floor; C4 after pickup RARE ORE is one higher on the HUD. Frames sent to the owner.
+- done_when: C1 a rare vein in a wall (no beacon, owner 2026-12-02), told apart from Duskite and heal ore; C2 the drone digging it; C3 the shard on the floor; C4 after pickup RARE ORE is one higher on the HUD. Frames sent to the owner.
 - editor_state: decided by the Executor
 - token_ceiling: open
 - model: open
