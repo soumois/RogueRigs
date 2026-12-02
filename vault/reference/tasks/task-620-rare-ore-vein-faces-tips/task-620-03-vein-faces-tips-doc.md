@@ -3,7 +3,7 @@ id: task-620-03-vein-faces-tips-doc
 description: "Doc: rare ore art and system nodes updated to the retouched vein"
 parent: task-620-rare-ore-vein-faces-tips
 kind: task
-status: todo
+status: in-progress
 ---
 # Rare ore vein: crystals on the faces, softer tips: doc
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-12-02T14:24:40Z
 - waiting_for: none
 - result: open
 
