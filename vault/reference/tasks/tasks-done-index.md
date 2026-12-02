@@ -587,6 +587,7 @@ Archive: it exceeds the index size limits of [[_authoring]] on purpose (owner, 2
 - [[task-576-point-blank-robot-hits]] — Close robots missed because the mouse aim lands on the floor beyond them; aim at the robot under the cursor, aim assist raised a little. Status done.
 - [[task-577-black-box-shootable]] — Black box secondary objective: 150 health destroyed by shots, clear hit feedback, free space around it, new look from proposals and the owner's Meshy mesh. Status done.
 - [[task-578-special-barrel-new-mesh]] — Special barrels secondary objective keeps its rules but gets a new silhouette that does not read as the normal barrel: proposals, owner Meshy mesh, integration. Status done.
+- [[task-579-rare-ore-dig-objective]] — Fourth secondary objective, something dug and picked up: rare ore veins the drone digs, shards the miner picks up, counted on the HUD; proposals and meshes built by the crew. Status done.
 - [[task-580-density-outside-hordes]] — Level 1 robots spawn further off screen, less ahead, with longer pauses, so the miner reaches the zone between hordes. Status done.
 - [[task-581-weapon-offer-upgrade-blue-min]] — In an offer holding a new-weapon card, every upgrade card is at least blue and its rarity is drawn with luck +7, so weapon versus upgrade is a real choice. Status done.
 - [[task-582-gdd-secondary-objectives-catchup]] — GDD update only: objective-variants and color-code brought in line with the built black box and special barrel rules and looks, rare ore colour. Status done.

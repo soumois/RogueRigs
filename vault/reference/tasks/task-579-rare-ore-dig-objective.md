@@ -1,9 +1,9 @@
 ---
 id: task-579-rare-ore-dig-objective
 description: "Global task: Fourth secondary objective, something dug and picked up: rare ore veins the drone digs, shards the miner picks up, counted on the HUD; proposals and meshes built by the crew."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # New secondary objective: rare ore veins dug and picked up
 
@@ -15,14 +15,14 @@ status: in-progress
 - family: gros
 - confirmed_by_owner: yes (2026-12-01, "ok, défauts")
 - milestone: M2
-- next_step: task-579-06-rare-ore-doc
+- next_step: none
 - started: 2026-12-02T11:33:04Z
 - waiting_for: none
-- executor_tokens: input 698, cache write 1147826, cache read 49841661, output 223387
-- executor_usage: runs 4, turns 335, context start 17k peak 335k, resumes 6, 760 min, units 7.54 M, USD 20.18
+- executor_tokens: input 746, cache write 1192721, cache read 53985582, output 238447
+- executor_usage: runs 4, turns 359, context start 17k peak 335k, resumes 6, 763 min, units 8.08 M, USD 21.53
 - planning_tokens: input 7, cache write 18874, cache read 155568, output 7714
 - planning_usage: ab66ba74 "Plan secondary objectives rework" 1/3 (tasks 577, 578, 579), units 0.08 M, USD 0.28
-- result: open
+- result: Done. Commit 1e84c064a: new sys-objectives-rare-ore and bp-pickup-rare-ore-shard, linked from sys-objectives and blueprints-fx-index; sys-objectives-secondary draw restored; art-prompts-rare-ore crew-built meshes (443/118 tris, materials) and regeneration (rare_ore.py then import_rare_ore_mesh.py), no Meshy; color-code beacon row without rare ore, rare ore row crystals out of the rock; objective-variants likewise; global A2 without beacon. Lint clean.
 
 ## Questions
 Decided 2026-12-01 (owner "ok, défauts"): the defaults of Q7, Q8 are accepted; values provisional, owner 2026-12-01.
@@ -42,7 +42,7 @@ Asked 2026-12-02 (crew-built meshes, owner drops Meshy):
 6. task-579-06-rare-ore-doc (vault/reference/tasks/task-579-rare-ore-dig-objective/task-579-06-rare-ore-doc.md) — doc: sys and bp nodes of the rare ore objective created
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-579-01-rare-ore-objective-logic]] — step 1, cpp.
 - [[task-579-02-rare-ore-look-proposals]] — step 2, art.
 - [[task-579-03-rare-ore-mesh-import]] — step 3, 3d.
