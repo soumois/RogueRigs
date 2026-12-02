@@ -41,8 +41,10 @@ MIS = {
     # (critic 620-01: a near-white specular facet).
     "MI_RareOreShard_Tip": (CRYSTAL, {"Color": (0.003, 0.078, 0.042), "GlowColor": (0.004, 0.115, 0.062)},
                             {"GlowAmount": 0.5, "PulseAmount": 0.4, "Roughness": 0.7, "FresnelAmount": 0.0}),
-    "MI_RareOreShard_Core": (CRYSTAL, {"Color": (0.02, 0.30, 0.12), "GlowColor": (0.02, 0.55, 0.22)},
-                             {"GlowAmount": 2.0, "PulseAmount": 0.4, "Roughness": 0.7, "FresnelAmount": 0.0}),
+    # Owner at the preview (2026-12-02, "il y en a un qui a encore une surface extremement clair"): the core face read light mint
+    # (Color 0.30 / GlowColor 0.55 x 2.0); now only a step lighter than the body, like the tips.
+    "MI_RareOreShard_Core": (CRYSTAL, {"Color": (0.006, 0.12, 0.055), "GlowColor": (0.006, 0.16, 0.075)},
+                             {"GlowAmount": 0.8, "PulseAmount": 0.4, "Roughness": 0.7, "FresnelAmount": 0.0}),
 }
 ROCK_MI = "/Game/RogueRigs/Environment/Rock/MI_RockSlab"
 OBSOLETE = [ART + "/MI_RareOreVein_Side"]   # MI_RareOreShard_Core is used again since task-620

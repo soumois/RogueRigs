@@ -51,10 +51,87 @@
       "correction": null
     },
     {
-      "file": "after_game_camera = C:/Workspace/RogueRigs/Saved/Scratch/task-620/after_game_camera.png",
+      "file": "after_game_camera (first frame, since replaced) = C:/Workspace/RogueRigs/Saved/Scratch/task-620/after_game_camera.png",
       "verdict": "pass",
       "rule": "color-code (rare ore vein and shard row)",
       "reason": "At the default arm length the vein reads as a deep emerald faceted cluster on top of a plain-faced cell, darker and bluer than the HUD health-bar green; the floor shard right of the miner is small but its emerald core glow stands out against the red-orange floor, so it is still findable; the UI in frame is the game HUD of an in-game capture, not reference art (A14 not applicable).",
+      "correction": null
+    },
+    {
+      "file": "recheck after_game_camera (post-fix frame, shard on the floor) = C:/Workspace/RogueRigs/Saved/Scratch/task-620/after_game_camera.png + preview_zoom_game.png",
+      "verdict": "pass",
+      "rule": "color-code (rare ore vein and shard row)",
+      "reason": "The shard lies on the floor below the miner, away from the rock top and its edges, so nothing reads as a crystal on the vein's edge or face any more; this resolves the ledge-placement fail.",
+      "correction": null
+    },
+    {
+      "file": "recheck after_game_camera (near-white facet) = C:/Workspace/RogueRigs/Saved/Scratch/task-620/after_game_camera.png + preview_zoom_game.png",
+      "verdict": "pass",
+      "rule": "color-code (rare ore vein and shard row)",
+      "reason": "With roughness 0.7 no facet of the floor shard catches a white or near-white highlight; its body and tips are matte deep emerald, which resolves the near-white facet fail.",
+      "correction": null
+    },
+    {
+      "file": "recheck after_game_camera (shard core, findable) = C:/Workspace/RogueRigs/Saved/Scratch/task-620/after_game_camera.png + preview_zoom_game.png",
+      "verdict": "pass",
+      "rule": "color-code (rare ore vein and shard row)",
+      "reason": "The core is a small, lighter emerald glow spot, not white or mint-white, and the emerald-on-red-orange contrast keeps the shard findable, though at the game camera it is a small mark near the miner's feet and shadow.",
+      "correction": null
+    },
+    {
+      "file": "recheck after_game_camera (vein faces, cluster, tips, facets) = C:/Workspace/RogueRigs/Saved/Scratch/task-620/after_game_camera.png + preview_zoom_game.png",
+      "verdict": "pass",
+      "rule": "A1",
+      "reason": "The vein cell faces are plain faceted pink-violet rock, the only crystals are one top cluster rooted on the rock top, the tips are the same deep emerald as the bodies with no lighter cap or halo, and the large flat facets stay visible.",
+      "correction": null
+    },
+    {
+      "file": "core fix: owner_zoom_before = C:/Workspace/RogueRigs/Saved/Scratch/task-620/owner-zoom-bright-face.png",
+      "verdict": "fail",
+      "rule": "color-code (rare ore vein and shard row)",
+      "reason": "Baseline only: one face of the shard is a pale glowing mint, far lighter than the deep emerald body, the 'extremely light surface' the owner refused.",
+      "correction": "None to ask: this is the before reference; the after frames replace it."
+    },
+    {
+      "file": "core fix: before_core_2.0 = C:/Workspace/RogueRigs/Saved/Scratch/task-620/bright_find-sh.png",
+      "verdict": "fail",
+      "rule": "color-code (rare ore vein and shard row)",
+      "reason": "Baseline only: the shards in flight each show a bright mint core patch with a soft halo, close to the mint-light the row forbids.",
+      "correction": "None to ask: this is the before reference; the after frames replace it."
+    },
+    {
+      "file": "core fix: after_over_rock = C:/Workspace/RogueRigs/Saved/Scratch/task-620/core_after-d3.png",
+      "verdict": "pass",
+      "rule": "color-code (rare ore vein and shard row)",
+      "reason": "Over the violet rock top, the same context as the owner zoom, the shard is deep emerald throughout, its core only a slightly lighter emerald at the base, with no white or mint-light face and no bloom halo.",
+      "correction": null
+    },
+    {
+      "file": "core fix: after_over_rock (core shape) = C:/Workspace/RogueRigs/Saved/Scratch/task-620/core_after-d3.png",
+      "verdict": "fail",
+      "rule": "A1",
+      "reason": "Once dimmed, the core shows as two rounded green lumps at the shard base that read smooth beside the flat-faceted crystal prisms (at this size the facets cannot be told apart, so this may be the low-poly mesh softened by distance and motion).",
+      "correction": "Keep the colours and glow; if the core mesh is a sphere or high-poly blob, make it a low-poly gem with a few large flat facets, like the crystal prisms."
+    },
+    {
+      "file": "core fix: after_close = C:/Workspace/RogueRigs/Saved/Scratch/task-620/core_after-d4a.png",
+      "verdict": "pass",
+      "rule": "color-code (rare ore vein and shard row)",
+      "reason": "Up close the faces lit by the miner light become a saturated mid emerald-green but none goes white, pale or mint, the tips match the body, and there is no bloom; it is the lightest the shard gets, still clearly in the emerald family, and lighter than deep emerald only on the lit faces.",
+      "correction": null
+    },
+    {
+      "file": "core fix: after_close (facets) = C:/Workspace/RogueRigs/Saved/Scratch/task-620/core_after-d4a.png",
+      "verdict": "pass",
+      "rule": "A1",
+      "reason": "The shard crystals are low-poly prisms with large flat facets that stay visible, on a faceted violet nub.",
+      "correction": null
+    },
+    {
+      "file": "core fix: after_floor = C:/Workspace/RogueRigs/Saved/Scratch/task-620/core_after-d1.png",
+      "verdict": "pass",
+      "rule": "color-code (rare ore vein and shard row)",
+      "reason": "On the floor the shard is a dark emerald mark with no white or mint face; it is dimmer than before but the green against the red-orange floor keeps it findable, which the row allows (the owner's words prevail on glow).",
       "correction": null
     }
   ]
