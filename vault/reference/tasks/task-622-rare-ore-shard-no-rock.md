@@ -22,7 +22,7 @@ status: done
 - executor_usage: runs 2, turns 96, context start 17k peak 145k, resumes 1, 135 min, units 1.46 M, USD 4.26
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: Done. art-prompts-rare-ore (shard line: 118 tris, 25x25x27 cm, slots body/tip/core, shard_rock removed, scale 0.92; task-622 captures and critic incl. the findability fail left by owner choice), sys-objectives-rare-ore (task-622 captures), bp-pickup-rare-ore-shard (scale 0.92, slots) updated; lint clean.
+- result: Shard rebuilt as emerald crystals alone (no rock, 118 tris), owner go at preview; Blueprint scale 1.53 -> 0.92 (owner 'taille reduite'), about a Duskite chunk on screen; pickup and RARE ORE count unchanged; vein unchanged; docs updated. A4 wall top waived (owner 'Mur abandonne'). Critic findability fail at camera arm 1500 (dark small specks, no visible glow) left as is: owner kept the glow; reported. Budget ALERT: 96 turns / 1.46 M units over the standard 90 turns, cause: owner wait and resume after 622-02 (C2 and size questions) plus 8 capture launches for the debug-shard magnet.
 
 ## Subtasks
 1. task-622-01-shard-no-rock-preview (vault/reference/tasks/task-622-rare-ore-shard-no-rock/task-622-01-shard-no-rock-preview.md) — 3d: shard mesh rebuilt as emerald crystals alone, reimported, one in-game preview capture of the shard on the floor, owner go
