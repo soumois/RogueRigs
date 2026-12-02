@@ -1,9 +1,9 @@
 ---
 id: task-621-orbit-drone-meshy-mesh
 description: "Global task: the three escort drones show the owner Meshy robot instead of white discs, facing along the orbit; gameplay unchanged; closes task-619."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Escort drones: owner Meshy robot mesh replaces the white placeholder discs
 
@@ -15,14 +15,14 @@ status: in-progress
 - family: comportement
 - confirmed_by_owner: yes (2026-12-02, "Tout par défaut")
 - milestone: M2
-- next_step: task-621-04-doc
+- next_step: none
 - started: 2026-12-02T14:06:39Z
 - waiting_for: none
-- executor_tokens: input 126, cache write 227639, cache read 4314789, output 27386
-- executor_usage: runs 1, turns 59, context start 18k peak 115k, resumes 4, 39 min, units 0.85 M, USD 2.55
+- executor_tokens: input 140, cache write 239193, cache read 5159003, output 32030
+- executor_usage: runs 1, turns 66, context start 18k peak 126k, resumes 4, 41 min, units 0.98 M, USD 2.87
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: Captures Saved/Captures/task621-03-od (md_00..04, game camera, chasers at 450) and task621-03-od-hits (me_00..04, chasers at 220), sheets Saved/Captures/task621-03-compare/before_after.png and before_after_zoom.png (before = task604-05 od_00 white discs). C1 seen (3 robots evenly spaced, no white disc), C2 seen (thrusters along the radius, visor toward travel, clockwise on screen), C3 seen (60 uu wide, readable, smaller-looking than the round discs because 37 uu deep), C4 seen (white and teal, dark dome; rust faint at this size), C5 seen (no ring), C6 seen (damage numbers 10 and 15 on touched chasers). Settings restored 1920x1080, pause on focus loss ON. Remains: owner go on the look, then close 03 and do 04 doc.
+- result: Done. bp-orbit-drones rewritten (SM_OrbitDrone, M_OrbitDrone, DroneScale 1, setup and import scripts, white disc unused, task-621 captures and owner go); orbit-drones: vfx_sfx already written at confirmation, mesh_reference now points to the imported mesh (task-621), relation gloss updated; owner-meshy-meshes: new appended Escort drone section (source, script, output, Unreal assets), earlier sections untouched, description and relations extended; sys-weapons unchanged (no C++ change). Integration test RogueRigs.Integration.StartLoadoutRifleOnly passes. Lint clean.
 
 ## Questions
 Decided 2026-12-02 (owner "Tout par défaut"): every default below is accepted; values provisional, owner 2026-12-02.
@@ -38,7 +38,7 @@ Decided 2026-12-02 (owner "Tout par défaut"): every default below is accepted; 
 4. task-621-04-doc (vault/reference/tasks/task-621-orbit-drone-meshy-mesh/task-621-04-doc.md) — agent-doc: update bp-orbit-drones, sys-weapons if the C++ changed, the orbit-drones gdd node, and append the escort drone section to owner-meshy-meshes
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-621-01-import-mesh]] — step 1, agent-3d.
 - [[task-621-02-drones-swap]] — step 2, agent-bp.
 - [[task-621-03-capture]] — step 3, agent-capture.
