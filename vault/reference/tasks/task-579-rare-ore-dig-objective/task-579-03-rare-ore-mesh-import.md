@@ -3,7 +3,7 @@ id: task-579-03-rare-ore-mesh-import
 description: "3d: vein and shard meshes built by the crew, imported, shown in one in-game preview slice, owner go"
 parent: task-579-rare-ore-dig-objective
 kind: task
-status: wait-answers
+status: in-progress
 ---
 # New secondary objective: rare ore veins dug and picked up: 3d
 
@@ -20,8 +20,8 @@ status: wait-answers
 - usage: open
 - runs: open
 - milestone: M2
-- started: 2026-12-02T00:01:46Z
-- waiting_for: owner go on Saved/Captures/t579_03_slice11/crop.png
+- started: 2026-12-02T11:33:04Z
+- waiting_for: none
 - result: Vein remodelled (Tools/art/blender/rare_ore.py, commit c1758341f): faceted emerald crystals growing out of the cell top and faces, dark seam, glowing, 443 tris; shard = rock nub, 3 crystals, glowing mint core, 118 tris. Owner 2026-12-02 'ce que j ai vu fonctionne, retire juste la light qui clignote': vein beacon removed (RRRareOreVein, tests RareOre 2/2), frame Saved/Captures/t579_03_slice11/crop.png; critic hue fail (jade, darken body, lower glow) left to the owner. On go: close 03, run 04 (quarter turn, draw restore, tests; beacon line of done_when now void), 05, 06 (doc: no beacon, color-code row wording).
 
 ## Relations
