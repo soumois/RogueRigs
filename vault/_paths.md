@@ -156,6 +156,7 @@ bp-objective-console  reference/tech/blueprints/world/bp-objective-console.md
 bp-orbit-drones  reference/tech/blueprints/player/bp-orbit-drones.md
 bp-pickup-heal  reference/tech/blueprints/fx/bp-pickup-heal.md
 bp-pickup-ore  reference/tech/blueprints/fx/bp-pickup-ore.md
+bp-pickup-rare-ore-shard  reference/tech/blueprints/fx/bp-pickup-rare-ore-shard.md
 bp-pickup-sparkle  reference/tech/blueprints/fx/bp-pickup-sparkle.md
 bp-pickup-xp  reference/tech/blueprints/fx/bp-pickup-xp.md
 bp-player-laser-shot-material  reference/tech/blueprints/fx/bp-player-laser-shot-material.md
@@ -418,6 +419,7 @@ sys-objectives-console-chest  reference/tech/systems/world/sys-objectives/sys-ob
 sys-objectives-elite  reference/tech/systems/world/sys-objectives/sys-objectives-elite.md
 sys-objectives-events  reference/tech/systems/world/sys-objectives/sys-objectives-events.md
 sys-objectives-ore-counter  reference/tech/systems/world/sys-objectives/sys-objectives-ore-counter.md
+sys-objectives-rare-ore  reference/tech/systems/world/sys-objectives/sys-objectives-rare-ore.md
 sys-objectives-run-flow  reference/tech/systems/world/sys-objectives/sys-objectives-run-flow.md
 sys-objectives-secondary  reference/tech/systems/world/sys-objectives/sys-objectives-secondary.md
 sys-objectives-shuttle  reference/tech/systems/world/sys-objectives/sys-objectives-shuttle.md

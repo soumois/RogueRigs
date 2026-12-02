@@ -12,6 +12,7 @@ Pickups, explosion and heal visuals, damage numbers: effects and collectibles.
 - [[bp-pickup-heal]] — BP_PickupHeal, the red heal pickup.
 - [[bp-pickup-ore]] — BP_PickupOre, the cyan ore pickup.
 - [[bp-pickup-xp]] — BP_PickupXP, the cyan XP pickup.
+- [[bp-pickup-rare-ore-shard]] — BP_PickupRareOreShard, the emerald rare ore shard pickup.
 - [[bp-pickup-sparkle]] — BP_PickupSparkle, the legacy XP collect sparkle, deleted in task-560 (history).
 - [[bp-deposit-crystal-material]] — M_DepositCrystalGlow, the lit and rim-lit crystal material of the Duskite and heal deposits.
 - [[bp-blob-shadow-material]] — M_BlobShadow and MI_BlobShadow, the unlit radial fake shadow disc under robots, miner and drone.
