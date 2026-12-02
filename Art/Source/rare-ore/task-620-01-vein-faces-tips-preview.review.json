@@ -1,0 +1,61 @@
+{
+  "run_id": "task-620-01-vein-faces-tips-preview",
+  "items": [
+    {
+      "file": "before = C:/Workspace/RogueRigs/Saved/Scratch/task-620/before_owner.png",
+      "verdict": "fail",
+      "rule": "color-code (rare ore vein and shard row)",
+      "reason": "Baseline only: crystals grow out of the faces and float near the edges, and every tip is a white glowing cap with bloom, which is what the owner refused on 2026-12-02.",
+      "correction": "None to ask: this is the before reference; the after captures replace it."
+    },
+    {
+      "file": "after_close (point 1, faces and top cluster) = C:/Workspace/RogueRigs/Saved/Scratch/task-620/after_vein_close.png",
+      "verdict": "pass",
+      "rule": "color-code (rare ore vein and shard row)",
+      "reason": "The vein cell face below the cluster is plain pink-violet faceted rock with no crystal, and the only vein crystals are one cluster on the top, its base sitting on the rock top with no gap.",
+      "correction": null
+    },
+    {
+      "file": "after_close (point 1, shard placed on the ledge corner) = C:/Workspace/RogueRigs/Saved/Scratch/task-620/after_vein_close.png",
+      "verdict": "fail",
+      "rule": "color-code (rare ore vein and shard row)",
+      "reason": "The left shard pickup sits on the top edge corner and hangs over the face, so at a glance it reads as a detached crystal on the edge of the vein, the look the owner refused in Q1 (it is the pickup, not the vein mesh).",
+      "correction": "Drop the shards on the floor in front of the vein cell (as in after_game_camera), never on the rock top or its edge."
+    },
+    {
+      "file": "after_close (point 2, vein tips) = C:/Workspace/RogueRigs/Saved/Scratch/task-620/after_vein_close.png",
+      "verdict": "pass",
+      "rule": "color-code (rare ore vein and shard row)",
+      "reason": "The vein tips are the same deep emerald as the bodies, with no white, no lighter cap and no bloom halo.",
+      "correction": null
+    },
+    {
+      "file": "after_close (point 3, shard tips and core) = C:/Workspace/RogueRigs/Saved/Scratch/task-620/after_vein_close.png",
+      "verdict": "pass",
+      "rule": "color-code (rare ore vein and shard row)",
+      "reason": "Shard tips stay deep emerald like the bodies, and the right shard's core is a lighter saturated emerald glow, not white or mint-white, much dimmer than the before caps.",
+      "correction": null
+    },
+    {
+      "file": "after_close (point 3, near-white facet on the left shard) = C:/Workspace/RogueRigs/Saved/Scratch/task-620/after_vein_close.png",
+      "verdict": "fail",
+      "rule": "color-code (rare ore vein and shard row)",
+      "reason": "A thin pale near-white facet shows on the left shard, at the ledge corner (it looks like a specular hit on a crystal facet, or the nub top catching the light), and the row says nothing white.",
+      "correction": "Raise the roughness (or cut the specular) of the shard crystal and nub materials so no facet catches a near-white highlight; keep the body, tip and core colours and glow as they are."
+    },
+    {
+      "file": "after_close (point 4, low-poly facets) = C:/Workspace/RogueRigs/Saved/Scratch/task-620/after_vein_close.png",
+      "verdict": "pass",
+      "rule": "A1",
+      "reason": "The vein and shard crystals are low-poly prisms with large flat facets that stay visible, like the Duskite crystals in the same frame, and sit on the faceted violet rock wall without clashing.",
+      "correction": null
+    },
+    {
+      "file": "after_game_camera = C:/Workspace/RogueRigs/Saved/Scratch/task-620/after_game_camera.png",
+      "verdict": "pass",
+      "rule": "color-code (rare ore vein and shard row)",
+      "reason": "At the default arm length the vein reads as a deep emerald faceted cluster on top of a plain-faced cell, darker and bluer than the HUD health-bar green; the floor shard right of the miner is small but its emerald core glow stands out against the red-orange floor, so it is still findable; the UI in frame is the game HUD of an in-game capture, not reference art (A14 not applicable).",
+      "correction": null
+    }
+  ]
+}

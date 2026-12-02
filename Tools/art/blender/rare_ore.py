@@ -18,7 +18,10 @@ Slots: emerald_body (crystal sides), emerald_tip (tip facets: pale mint core, em
 
 SM_RareOreShard_01: a broken-off piece of the vein, about 30 cm: a rock nub with a flat broken base (rests base-down) carrying three
 emerald crystals, the main one leaning about 18 degrees off vertical, and a small glowing pale mint core crystal between them. Pivot at the bounding-box centre.
-Slots: shard_body, shard_tip, shard_rock (same materials as the vein slots).
+Slots: shard_body, shard_tip, shard_rock, shard_core (task-620: the core crystal has its own slot).
+
+Third pass (task-620, owner 2026-12-02): no crystal on the four faces (FACE_CRYSTALS emptied), the top cluster leans capped so nothing
+hangs over the edge; tip colours barely apart from the body.
 
 Flat shading, flat colour per slot (final colours in the Unreal material instances), UV0 `UVMap` (planar), UV1 `LightMap`
 (smart project). FBX in centimetres (rr.export_fbx). Writes <outdir>/<name>.fbx and <name>.report.json, previews in <outdir>/preview."""
@@ -45,8 +48,9 @@ TOP_L, TOP_R = 1.35, 1.15     # top cluster length / radius scale (first in-game
 FACE_L, FACE_R = 1.2, 1.1     # face crystal length / radius scale
 SEED = 579
 
-COL = {"emerald_body": "#0B7A47", "emerald_tip": "#BFF7DD", "emerald_seam": "#043822",
-       "shard_body": "#0B7A47", "shard_tip": "#BFF7DD", "shard_rock": "#7E66A8"}
+# task-620 (owner Q2, Q3): tips barely apart from the body; the shard core is its own slot, a lighter emerald, never white.
+COL = {"emerald_body": "#0B7A47", "emerald_tip": "#108650", "emerald_seam": "#043822",
+       "shard_body": "#0B7A47", "shard_tip": "#108650", "shard_rock": "#7E66A8", "shard_core": "#23A866"}
 
 
 def face_offset(z):
@@ -180,24 +184,22 @@ def rotz(v, k):
 
 
 # Top cluster: (x, y, length above the top, radius, lean deg, lean azimuth deg)
+# task-620 (owner 2026-12-02, Q1): roots pulled in and leans capped at 30 degrees so every crystal grows out of the top and none hangs
+# over the faces or reads as detached near the edge.
 TOP_CLUSTER = [
-    (2, -2, 64, 12.5, 10, 25),
-    (-13, 11, 46, 10, 26, 135),
-    (13, 13, 40, 9, 30, 55),
-    (-11, -15, 36, 9, 30, 235),
-    (16, -14, 32, 8, 36, 315),
-    (-21, -1, 24, 7, 44, 180),
-    (23, 2, 20, 6.5, 50, 5),
-    (0, 22, 18, 6, 48, 95),
-    (-2, -24, 16, 5.5, 50, 265),
+    (2, -2, 64, 12.5, 8, 25),
+    (-12, 10, 46, 10, 20, 135),
+    (12, 12, 40, 9, 22, 55),
+    (-10, -13, 36, 9, 22, 235),
+    (14, -12, 32, 8, 26, 315),
+    (-17, -1, 24, 7, 28, 180),
+    (18, 2, 20, 6.5, 30, 5),
+    (0, 18, 18, 6, 30, 95),
+    (-2, -19, 16, 5.5, 30, 265),
 ]
 # Face crystals per face k (rotated k quarter turns): (u along the face, z where it leaves the face, length, radius, up-tilt deg, side deg)
-FACE_CRYSTALS = [
-    [(-10, 132, 38, 9.5, 42, -12), (12, 112, 28, 7.5, 32, 18), (0, 84, 18, 6, 24, 0)],     # +X: the main face to the floor
-    [(8, 128, 30, 8, 40, 10), (-12, 104, 20, 6.5, 30, -15)],
-    [(-6, 126, 32, 8.5, 42, -8), (14, 96, 18, 6, 28, 15)],
-    [(10, 134, 26, 7.5, 44, 12), (-10, 110, 22, 7, 34, -10)],
-]
+# task-620 (owner 2026-12-02, Q1 "pas de cristaux sur le versant"): no face crystal any more; the faces are plain rock.
+FACE_CRYSTALS = [[], [], [], []]
 # Heaved rock wedges on the top: (x, y, size, height, tilt deg); tilted away from the cell centre
 TOP_CHUNKS = []   # removed after critic round 3 (thin wedges read as legs); the top seam replaces them
 
@@ -229,14 +231,14 @@ def build_vein():
 
 def build_shard():
     rng = random.Random(SEED + 1)
-    m = Mesh("SM_RareOreShard_01", ["shard_body", "shard_tip", "shard_rock"])
+    m = Mesh("SM_RareOreShard_01", ["shard_body", "shard_tip", "shard_rock", "shard_core"])
     # rock nub: a low broken wedge with a flat base, the crystals set into it
     chunk(m, rng, (0, 0, 0), 11.0, 5.0, 0.0, 0.0, 2, n=6, sink=0.0)
     crystal(m, rng, (1.0, 0.0, 3.5), polar(0, 18), 26.0, 6.2, body=0, tip=1, sink=4.0)
     crystal(m, rng, (-4.5, 4.0, 3.0), polar(140, 38), 15.0, 4.2, body=0, tip=1, sink=3.0)
     crystal(m, rng, (-3.0, -5.0, 2.5), polar(235, 46), 12.0, 3.6, body=0, tip=1, sink=3.0)
-    # glowing pale mint core (critic round 3: core not visible): a small crystal all in the tip slot, up between the others
-    crystal(m, rng, (-2.5, -0.5, 4.0), polar(200, 12), 11.0, 3.4, body=1, tip=1, sink=3.0)
+    # core (critic round 3: core not visible): a small crystal all in its own core slot (task-620: lighter emerald, dimmer, not white)
+    crystal(m, rng, (-2.5, -0.5, 4.0), polar(200, 12), 11.0, 3.4, body=3, tip=3, sink=3.0)
     ob = m.build()
     bb = [ob.matrix_world @ Vector(c) for c in ob.bound_box]
     ctr = sum(bb, Vector()) / 8.0
@@ -284,7 +286,7 @@ def main():
         rr.export_fbx(fbx, [ob])
         bpy.context.scene.unit_settings.scale_length = 1.0
         rep = rr.write_report(os.path.join(OUTDIR, ob.name + ".report.json"), ob,
-                              task="task-579-03-rare-ore-mesh-import", script="Tools/art/blender/rare_ore.py", seed=SEED, **extra)
+                              task="task-620-01-vein-faces-tips-preview", script="Tools/art/blender/rare_ore.py", seed=SEED, **extra)
         out[ob.name] = {"tris": rep.get("tris"), "dimensions_cm": rep.get("dimensions_cm")}
     print("RARE_ORE " + json.dumps(out))
     if BLEND:

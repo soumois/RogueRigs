@@ -1,9 +1,9 @@
 {
-  "tris": 443,
+  "tris": 227,
   "dimensions_cm": [
-    131.669,
-    120.489,
-    165.146
+    65.794,
+    65.151,
+    108.02
   ],
   "materials": [
     "emerald_body",
@@ -15,10 +15,10 @@
     "UVMap"
   ],
   "warnings": [],
-  "task": "task-579-03-rare-ore-mesh-import",
+  "task": "task-620-01-vein-faces-tips-preview",
   "script": "Tools/art/blender/rare_ore.py",
   "seed": 579,
-  "crystals": 18,
+  "crystals": 9,
   "rock_chunks": 0,
   "pivot": "cell centre, z = 0 floor top; +X = wall face to the floor",
   "cell_uu": [

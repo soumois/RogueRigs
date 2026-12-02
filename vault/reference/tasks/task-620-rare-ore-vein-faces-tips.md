@@ -3,7 +3,7 @@ id: task-620-rare-ore-vein-faces-tips
 description: "Global task: Rare ore vein and shard retouch: no crystals on vein faces, top cluster only, tips and shard core far less bright; gameplay unchanged."
 parent: tasks-to-do-index
 kind: task
-status: in-progress
+status: wait-answers
 ---
 # Rare ore vein and shard: no crystals on the faces, softer tips
 
@@ -17,7 +17,7 @@ status: in-progress
 - milestone: M2
 - next_step: task-620-01-vein-faces-tips-preview
 - started: 2026-12-02T13:28:22Z
-- waiting_for: none
+- waiting_for: owner go on the 620-01 preview
 - result: open
 
 ## Questions
