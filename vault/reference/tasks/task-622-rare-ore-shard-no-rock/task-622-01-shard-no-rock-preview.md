@@ -3,7 +3,7 @@ id: task-622-01-shard-no-rock-preview
 description: "3d: shard mesh rebuilt as emerald crystals alone, reimported, one in-game preview capture of the shard on the floor, owner go"
 parent: task-622-rare-ore-shard-no-rock
 kind: task
-status: todo
+status: in-progress
 ---
 # Rare ore shard: emerald crystals alone, no rock: 3d
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-12-02T17:33:55Z
 - waiting_for: none
 - result: open
 
