@@ -10,5 +10,5 @@ A global task moves to [[tasks-done-index]] when it is done or cancelled (`vault
 
 ## Relations
 - [[tasks-index]] — parent index.
-- [[task-620-rare-ore-vein-faces-tips]] — Visual retouch of the rare ore vein mesh: crystals rooted in the rock on all four faces instead of floating, crystal tips far less bright; gameplay unchanged. Status wait-answers.
+- [[task-620-rare-ore-vein-faces-tips]] — Rare ore vein and shard retouch: no crystals on the vein faces, top cluster only, tips and shard core far less bright; gameplay unchanged. Status todo.
 - [[task-621-orbit-drone-meshy-mesh]] — The three escort drones show the owner Meshy robot with its texture instead of the flat white discs, facing along the orbit; gameplay unchanged; closes task-619. Status in-progress.
