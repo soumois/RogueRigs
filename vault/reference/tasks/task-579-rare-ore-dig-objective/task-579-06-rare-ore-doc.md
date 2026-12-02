@@ -3,7 +3,7 @@ id: task-579-06-rare-ore-doc
 description: "Doc: sys and bp nodes of the rare ore objective created"
 parent: task-579-rare-ore-dig-objective
 kind: task
-status: todo
+status: in-progress
 ---
 # New secondary objective: rare ore veins dug and picked up: doc
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-12-02T11:55:30Z
 - waiting_for: none
 - result: open
 
