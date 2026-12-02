@@ -1,6 +1,6 @@
 ---
 id: owner-meshy-meshes
-description: "Kept source files of the owner Meshy meshes from task-606 on (grenade, arc and flame turrets): zip contents, scripts, outputs, Unreal assets. Append, never rewrite."
+description: "Owner Meshy meshes from task-606 on (grenade, arc and flame turrets, escort drone): zip contents, scripts, outputs, Unreal assets. Append only."
 parent: pipelines-index
 kind: doc
 ---
@@ -26,6 +26,12 @@ The owner makes these meshes himself with Meshy AI and hands over the zip (one F
 - Output: `Art/Meshes/flame-turret/SM_FlameTurretBase.fbx` (6812 triangles), `SM_FlameTurretTop.fbx` (3529 triangles, nozzle tip (44.79, 0.99, 21.21) cm from its pivot in Unreal axes), one slot each, UV0; `T_FlameTurret_BaseColor.png` (the Meshy texture), `SM_FlameTurret.report.json`.
 - Unreal: `Tools/unreal/import_flame_turret_mesh.py` (headless, rerunnable): `/Game/RogueRigs/Art/FlameTurret/SM_FlameTurretBase`, `SM_FlameTurretTop` (no collision built), `T_FlameTurret_BaseColor`, `M_FlameTurretBody` (`BaseColorTex`, `Roughness` 0.7, `Metallic` 0). Used by BP_FlameTurret ([[bp-flame-turret]]).
 
+## Escort drone (task-621, owner 2026-12-02)
+- Source (keep): `Art/Source/orbit-drone-meshy/Meshy_AI_Rusty_Space_Hopper_20261202_texture.fbx` (6113 triangles, 0.949 x 0.589 x 0.382 m as delivered, one object, 27 loose parts, one slot, UV0, front (teal visor band with vents) on -Y) and `Meshy_AI_Rusty_Space_Hopper_20261202_texture.png` (2048 x 2048 base colour), from `Meshy_AI_Rusty_Space_Hopper_20261202_texture.zip`; made from the [[orbit-drones]] mesh reference.
+- Script: `Tools/art/blender/orbit_drone_meshy.py` (headless Blender, command in its header): turned 90 degrees so the front is +X; uniform scale so the largest width seen from above is 60 cm (`--width`, twice the touch radius); pivot at the bounding-box centre; decimated to 2939 triangles (`--max-tris` 3000, the chaser, shooter and kamikaze budget of [[asset-pipeline]]); same 0.01 scene unit scale as the grenade; texture unchanged.
+- Output: `Art/Meshes/orbit-drone/SM_OrbitDrone.fbx` (2939 triangles, 37.2 x 60.0 x 24.1 cm, one slot, UV0), `T_OrbitDrone_BaseColor.png` (the Meshy texture), `SM_OrbitDrone.report.json`.
+- Unreal: `Tools/unreal/import_orbit_drone_mesh.py` (headless, rerunnable): `/Game/RogueRigs/Art/OrbitDrone/SM_OrbitDrone` (no collision built), `T_OrbitDrone_BaseColor`, `M_OrbitDrone` (`BaseColorTex`, `Roughness` 0.7, `Metallic` 0). Used by BP_OrbitDrones ([[bp-orbit-drones]]).
+
 ## Relations
 - [[pipelines-index]] — parent index.
 - [[asset-pipeline]] — budgets, pivot and texture rules these meshes follow.
@@ -33,5 +39,7 @@ The owner makes these meshes himself with Meshy AI and hands over the zip (one F
 - [[bp-arc-turret]] — the Blueprint that shows the arc turret mesh.
 - [[bp-flame-turret]] — the Blueprint that shows the flame turret meshes.
 - [[flame-turret]] — the flame turret spec and its mesh reference.
+- [[bp-orbit-drones]] — the Blueprint that shows the escort drone mesh.
+- [[orbit-drones]] — the escort drones spec and its mesh reference.
 - [[black-box-mesh]] — an earlier owner Meshy mesh with its own node.
 - [[special-barrel-mesh]] — an earlier owner Meshy mesh with its own node.
