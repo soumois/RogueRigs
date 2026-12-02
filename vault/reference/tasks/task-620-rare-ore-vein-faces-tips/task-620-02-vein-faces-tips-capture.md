@@ -3,7 +3,7 @@ id: task-620-02-vein-faces-tips-capture
 description: "Capture: game captures of rare ore veins after the retouch, compared with the owner before frame"
 parent: task-620-rare-ore-vein-faces-tips
 kind: task
-status: todo
+status: in-progress
 ---
 # Rare ore vein: crystals on the faces, softer tips: capture
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-12-02T14:21:48Z
 - waiting_for: none
 - result: open
 

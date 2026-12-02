@@ -15,9 +15,13 @@ status: in-progress
 - family: visuel
 - confirmed_by_owner: yes (2026-12-02, answers to Q1, Q2, Q3)
 - milestone: M2
-- next_step: task-620-01-vein-faces-tips-preview
+- next_step: task-620-02-vein-faces-tips-capture
 - started: 2026-12-02T14:07:36Z
 - waiting_for: none
+- executor_tokens: input 188, cache write 219676, cache read 7743616, output 44337
+- executor_usage: runs 2, turns 91, context start 18k peak 140k, resumes 2, 28 min, units 1.27 M, USD 3.53
+- planning_tokens: none (no planner run attributed)
+- planning_usage: none
 - result: open
 
 ## Questions
