@@ -1,0 +1,40 @@
+{
+  "run_id": "t579_03_slice9",
+  "items": [
+    {
+      "file": "vein_duskite_shards: vein (C:/Workspace/RogueRigs/Saved/Captures/t579_03_slice9/crop.png; C:/Workspace/RogueRigs/Art/Meshes/rare-ore/preview/rare_ore_front.png)",
+      "verdict": "fail",
+      "rule": "color-code",
+      "reason": "The vein is a compact fan of tall emerald prisms standing right on the orange rim and overhanging the floor, with no seam cut into the rock top or wall face, so it reads as an object perched on the edge, not as 'emerald crystal plates set in a seam in the rock wall and over its top' (the Duskite crystals in the same frame rise from inside the rock top, set back from the edge).",
+      "correction": "Move the cluster back from the rim into the middle of the rock top and set it in a recessed seam: an emerald strip of flat crystal plates flush with the lilac top surface running to the edge and down the visible wall face, with the prisms rising out of that seam and no part overhanging the floor."
+    },
+    {
+      "file": "vein_duskite_shards: vein (C:/Workspace/RogueRigs/Saved/Captures/t579_03_slice9/crop.png)",
+      "verdict": "fail",
+      "rule": "A1",
+      "reason": "Thin dark violet curled slivers around the base of the cluster read as legs or roots from the game camera, giving it a creature or potted-plant look instead of chunky faceted rock.",
+      "correction": "Replace the base slivers with a few chunky lilac rock facets merged into the rock top (same material as the top), or remove them so the crystals emerge directly from the seam."
+    },
+    {
+      "file": "vein_duskite_shards: vein (C:/Workspace/RogueRigs/Saved/Captures/t579_03_slice9/crop.png)",
+      "verdict": "fail",
+      "rule": "readability-rules",
+      "reason": "'Ore glows': the Duskite crystals in the same frame carry a clear glow halo, while the emerald vein shows only pale tips and no glow, so it reads as dull terrain decoration rather than ore.",
+      "correction": "Give the vein crystal material an emissive emerald glow with the pale mint tips brightest, at about the Duskite glow strength, so it reads as ore next to the Duskite deposit."
+    },
+    {
+      "file": "vein_duskite_shards: shards (C:/Workspace/RogueRigs/Saved/Captures/t579_03_slice9/crop.png; C:/Workspace/RogueRigs/Art/Meshes/rare-ore/preview/rare_ore_shard.png)",
+      "verdict": "fail",
+      "rule": "color-code",
+      "reason": "The shards now read as small upright or tipped-over emerald crystals (no longer a flat blob), but the row asks for an emerald tablet with a bright pale mint-white glowing core, and what is shown is three prisms with mint tips only, no core and no visible glow on the floor.",
+      "correction": "Keep the crystal shape but give the shard a bright pale mint-white emissive core inside the main crystal, visible through or between the facets from the top-down camera, with a soft mint glow so it pops on the red-violet floor."
+    },
+    {
+      "file": "vein_duskite_shards: vein and shards (C:/Workspace/RogueRigs/Saved/Captures/t579_03_slice9/crop.png)",
+      "verdict": "fail",
+      "rule": "readability-rules",
+      "reason": "Reminder only, standing deviation the owner chose on 2026-11-21: green on terrain and a pickup sits in the green family of the Shooter and the player laser shots; in game the hue reads emerald, darker and bluer than both, and the shard render (rare_ore_shard.png) reads lighter and yellower than the in-game shard.",
+      "correction": "No change asked unless the owner reopens it; keep the in-game shard hue matched to the vein deep emerald, not the lighter green of the Blender shard render."
+    }
+  ]
+}

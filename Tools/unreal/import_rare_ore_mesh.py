@@ -3,9 +3,10 @@
 - Imports Art/Meshes/rare-ore/SM_RareOreVein_01.fbx and SM_RareOreShard_01.fbx (Tools/art/blender/rare_ore.py) into
   /Game/RogueRigs/Art/RareOre/ (no material import, combined mesh, replace existing; the vein gets no collision, the shard keeps the
   generated one for the pickup physics).
-- Material instances (colour-code rare ore row: deep emerald, darker and bluer than the player shot and Shooter greens, pale mint core):
-  MI_RareOreVein_Face and MI_RareOreVein_Side of M_DepositCrystalGlow (the Duskite and heal deposit crystal material),
-  MI_RareOreShard_Body and MI_RareOreShard_Core of M_XPNutGlow (the ore and heal chunk pickup material). Set on the mesh slots.
+- Material instances (colour-code rare ore row: deep emerald, darker and bluer than the player shot and Shooter greens, pale mint core),
+  all of M_DepositCrystalGlow (the Duskite and heal deposit crystal material): MI_RareOreVein_Face / _Tip, MI_RareOreShard_Body / _Tip;
+  the rock slots take MI_RockSlab (the wall rock). Set on the mesh slots; the first-pass MI_RareOreVein_Side and
+  MI_RareOreShard_Core are deleted.
 - BP_PickupRareOreShard: a copy of BP_PickupXPBig (the objective chip pickup) whose PickupMesh is SM_RareOreShard_01, no material
   override, no mesh variants.
 Prints "RAREOREMESH" lines read back from the saved assets. Rerunnable."""
@@ -19,24 +20,28 @@ ART = "/Game/RogueRigs/Art/RareOre"
 VEIN = ART + "/SM_RareOreVein_01"
 SHARD = ART + "/SM_RareOreShard_01"
 CRYSTAL = "/Game/RogueRigs/Art/OreDeposit/M_DepositCrystalGlow"
-GLOW = "/Game/RogueRigs/Art/XPNut/M_XPNutGlow"
 XPBIG = "/Game/RogueRigs/Blueprints/Pickups/BP_PickupXPBig"
 SHARD_BP = "/Game/RogueRigs/Blueprints/Pickups/BP_PickupRareOreShard"
 TAG = "RAREOREMESH"
 
-# name: (parent, {vector params}, {scalar params}); linear colours
+# name: (parent, {vector params}, {scalar params}); linear colours. Second pass (owner 2026-12-02): every emerald part is on the lit
+# M_DepositCrystalGlow like the Duskite crystals (facets read), the tips carry the pale mint core glow, the heaved rock is MI_RockSlab.
 MIS = {
-    "MI_RareOreVein_Face": (CRYSTAL, {"Color": (0.006, 0.16, 0.07), "GlowColor": (0.004, 0.22, 0.10)},
-                            {"GlowAmount": 0.1, "PulseAmount": 0.5, "Roughness": 0.35, "FresnelAmount": 0.0}),
-    "MI_RareOreVein_Side": (CRYSTAL, {"Color": (0.001, 0.035, 0.02), "GlowColor": (0.002, 0.08, 0.04)},
-                            {"GlowAmount": 0.05, "PulseAmount": 0.3, "Roughness": 0.6, "FresnelAmount": 0.0}),
-    "MI_RareOreShard_Body": (GLOW, {"Color": (0.006, 0.16, 0.07), "GlowColor": (0.006, 0.16, 0.07)},
-                             {"GlowAmount": 0.6, "PulseAmount": 0.4}),
-    "MI_RareOreShard_Core": (GLOW, {"Color": (0.55, 1.0, 0.75), "GlowColor": (0.55, 1.0, 0.75)},
-                             {"GlowAmount": 4.0, "PulseAmount": 0.4}),
+    "MI_RareOreVein_Face": (CRYSTAL, {"Color": (0.008, 0.20, 0.085), "GlowColor": (0.004, 0.22, 0.10)},
+                            {"GlowAmount": 0.7, "PulseAmount": 0.5, "Roughness": 0.35, "FresnelAmount": 0.0}),
+    "MI_RareOreVein_Seam": (CRYSTAL, {"Color": (0.002, 0.04, 0.018), "GlowColor": (0.004, 0.16, 0.07)},
+                            {"GlowAmount": 0.35, "PulseAmount": 0.5, "Roughness": 0.6, "FresnelAmount": 0.0}),
+    "MI_RareOreVein_Tip": (CRYSTAL, {"Color": (0.45, 0.92, 0.66), "GlowColor": (0.30, 1.0, 0.60)},
+                           {"GlowAmount": 2.0, "PulseAmount": 0.5, "Roughness": 0.3, "FresnelAmount": 0.0}),
+    "MI_RareOreShard_Body": (CRYSTAL, {"Color": (0.008, 0.20, 0.085), "GlowColor": (0.004, 0.22, 0.10)},
+                             {"GlowAmount": 0.9, "PulseAmount": 0.4, "Roughness": 0.35, "FresnelAmount": 0.0}),
+    "MI_RareOreShard_Tip": (CRYSTAL, {"Color": (0.45, 0.92, 0.66), "GlowColor": (0.30, 1.0, 0.60)},
+                            {"GlowAmount": 4.0, "PulseAmount": 0.4, "Roughness": 0.3, "FresnelAmount": 0.0}),
 }
-SLOTS = {"emerald_face": "MI_RareOreVein_Face", "emerald_side": "MI_RareOreVein_Side",
-         "shard_body": "MI_RareOreShard_Body", "shard_core": "MI_RareOreShard_Core"}
+ROCK_MI = "/Game/RogueRigs/Environment/Rock/MI_RockSlab"
+OBSOLETE = [ART + "/MI_RareOreVein_Side", ART + "/MI_RareOreShard_Core"]
+SLOTS = {"emerald_body": "MI_RareOreVein_Face", "emerald_tip": "MI_RareOreVein_Tip", "emerald_seam": "MI_RareOreVein_Seam",
+         "shard_body": "MI_RareOreShard_Body", "shard_tip": "MI_RareOreShard_Tip", "shard_rock": ROCK_MI}
 
 tools = unreal.AssetToolsHelpers.get_asset_tools()
 lib = unreal.EditorAssetLibrary
@@ -91,10 +96,15 @@ for mesh in (vein, shard):
     for index, sm in enumerate(mesh.get_editor_property("static_materials")):
         slot = str(sm.get_editor_property("material_slot_name"))
         if slot in SLOTS:
-            mesh.set_material(index, mis[SLOTS[slot]])
+            target = SLOTS[slot]
+            mesh.set_material(index, mis[target] if target in mis else lib.load_asset(target))
         else:
             log("unknown slot " + slot)
     lib.save_loaded_asset(mesh)
+
+for path in OBSOLETE:
+    if lib.does_asset_exist(path):
+        log("delete " + path + " " + str(lib.delete_asset(path)))
 
 # Shard pickup Blueprint: copy of the objective chip pickup with the shard mesh
 if not lib.does_asset_exist(SHARD_BP):

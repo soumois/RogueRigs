@@ -1,27 +1,31 @@
-"""Rare ore vein seam and shard meshes, Blender route, crew-built (task-579-03, owner 2026-12-02: no Meshy).
+"""Rare ore vein and shard meshes, Blender route, crew-built (task-579-03, owner 2026-12-02: no Meshy).
 
   "$BLENDER_EXE" -b --factory-startup -P Tools/art/blender/rare_ore.py -- [--outdir Art/Meshes/rare-ore] [--no-preview] [--blend <path>]
 
 Look reference: proposal C (Art/Source/rare-ore/20261121-152748-rare-ore-1.png vein, 20261121-152854-rare-ore-1.png shard);
 shape Q7 and variant count Q8 of task-579 (objective-variants): one vein mesh, one shard mesh.
 
-SM_RareOreVein_01 = the emerald seam only: the rock itself is the grid's own rock cell (same breakable rock as every wall), so the
-vein mesh is a set of faceted emerald plates set into the faces and the top of one 67 x 67 x 153 wall cell. Pivot = cell centre on
-the floor top (z = 0), like ARRRareOreVein. Each plate is a low prism sunk PLATE_DEPTH into the rock and standing PLATE_RISE out of it,
-following the wall profile of rock_slab_pieces.py (face offset from the cell border: 9 uu at the foot, 4 at z 73, 1.5 at z 131, then
-the 8 uu chamfer to the 153 top). All four faces carry a seam (main diagonal seam on +X, other shapes on -X, +Y, -Y) so a random
-quarter turn per vein still shows a seam to the floor (Q8); faces against other rock are buried. A band of plates crosses the top.
-Slots: emerald_face (plate top facets), emerald_side (plate sides, darker: the setting in the rock).
+Second pass (owner 2026-12-02, after the first preview: "c'est toujours posé dessus ... posé à plat sur la roche qu'intégré"): the
+flat emerald plates over the cell are replaced by ore that grows out of the rock mass, like the Duskite deposit crystals
+(ore_deposit.py): chunky faceted hexagonal emerald crystals sunk deep into the rock, a cluster bursting out of the top of the cell
+and crystals breaking out of its four faces near the top edge (they overhang the wall edge, so the wall silhouette breaks when seen
+from the steep game camera), rooted in a jagged dark emerald seam cracked into the rock top (round 3: the heaved rock wedges read as legs and were removed).
 
-SM_RareOreShard_01 = a faceted emerald tablet about 30 cm long (Duskite chunk size), pivot at the bounding-box centre.
-Slots: shard_body (emerald facets), shard_core (the top facets around the apex: pale mint core, emissive in Unreal).
+SM_RareOreVein_01: the grid draws the rock cell itself; this mesh adds the crystals and the heaved rock. Pivot = cell centre on the
+floor top (z = 0), like ARRRareOreVein; cell 67 x 67, rock top 153. Built near four-fold so a random quarter turn per vein (Q8)
+always shows crystals to the floor; crystal parts inside a neighbouring rock cell stay hidden in it.
+Slots: emerald_body (crystal sides), emerald_tip (tip facets: pale mint core, emissive in Unreal), emerald_seam (the crack in the top).
+
+SM_RareOreShard_01: a broken-off piece of the vein, about 30 cm: a rock nub with a flat broken base (rests base-down) carrying three
+emerald crystals, the main one leaning about 18 degrees off vertical, and a small glowing pale mint core crystal between them. Pivot at the bounding-box centre.
+Slots: shard_body, shard_tip, shard_rock (same materials as the vein slots).
 
 Flat shading, flat colour per slot (final colours in the Unreal material instances), UV0 `UVMap` (planar), UV1 `LightMap`
 (smart project). FBX in centimetres (rr.export_fbx). Writes <outdir>/<name>.fbx and <name>.report.json, previews in <outdir>/preview."""
 import json, math, os, random, sys
 
 import bpy, bmesh
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rr_blender as rr
@@ -34,13 +38,15 @@ PREVIEW = "--no-preview" not in argv
 
 H = 33.5            # half cell
 TOP = 153.0         # rock top (grid BlockHeight)
-CHAMFER = 8.0       # top chamfer: the face edge sits 8 uu under the top, 8 uu out from the top edge
+CHAMFER = 8.0       # top chamfer: the face edge sits 8 uu under the top
 PROFILE = [(0.0, 9.0), (73.0, 4.0), (131.0, 1.5), (TOP - CHAMFER, 0.0)]   # (z, outward offset of the face from the cell border)
-PLATE_DEPTH = 10.0  # how deep a plate sinks into the rock
-PLATE_RISE = 4.5    # apex height out of the rock
+SINK = 14.0         # how deep a crystal base goes into the rock
+TOP_L, TOP_R = 1.35, 1.15     # top cluster length / radius scale (first in-game look: the cluster read too small beside a Duskite deposit)
+FACE_L, FACE_R = 1.2, 1.1     # face crystal length / radius scale
 SEED = 579
 
-COL = {"emerald_face": "#0E9F5A", "emerald_side": "#064D33", "shard_body": "#0C8F55", "shard_core": "#BFF7DD"}
+COL = {"emerald_body": "#0B7A47", "emerald_tip": "#BFF7DD", "emerald_seam": "#043822",
+       "shard_body": "#0B7A47", "shard_tip": "#BFF7DD", "shard_rock": "#7E66A8"}
 
 
 def face_offset(z):
@@ -50,16 +56,8 @@ def face_offset(z):
         if z <= z1:
             t = (z - z0) / (z1 - z0)
             return o0 + (o1 - o0) * t
-    # chamfer: from the face edge (TOP - CHAMFER, offset 0) up to the top edge (TOP, offset -CHAMFER)
     t = min(1.0, (z - (TOP - CHAMFER)) / CHAMFER)
     return -CHAMFER * t
-
-
-def rotz(v, k):
-    x, y, z = v
-    for _ in range(k % 4):
-        x, y = -y, x
-    return Vector((x, y, z))
 
 
 class Mesh:
@@ -110,171 +108,139 @@ class Mesh:
         return ob
 
 
-def outline(rng, rx, ry, n=None):
-    n = n or rng.choice((5, 6, 6, 7))
+def frame(direction):
+    """Rotation taking +Z to `direction`."""
+    d = Vector(direction).normalized()
+    return Vector((0, 0, 1)).rotation_difference(d).to_matrix()
+
+
+def crystal(mesh, rng, base, direction, length, r, body=0, tip=1, sink=SINK):
+    """A faceted hexagonal crystal (ore_deposit.py crystal_geo): straight prism, a slightly narrower shoulder ring, pointed tip.
+    `base` is where it leaves the surface; it starts `sink` behind it along -direction (set into the rock)."""
+    m = frame(direction)
+    d = Vector(direction).normalized()
+    origin = Vector(base) - d * sink
+    L = length + sink
+    rot = rng.uniform(0, math.pi / 3)
+
+    def ring(rad, z):
+        out = []
+        for k in range(6):
+            a = rot + k * math.pi / 3
+            j = rad * rng.uniform(0.88, 1.1)
+            out.append(origin + m @ Vector((j * math.cos(a), j * math.sin(a), z)))
+        return out
+
+    shoulder = L - max(r * 1.25, length * 0.24)
+    pts = ring(r, 0) + ring(r * rng.uniform(0.86, 0.95), shoulder)
+    pts.append(origin + m @ Vector((rng.uniform(-.15, .15) * r, rng.uniform(-.15, .15) * r, L)))
+    pts.append(origin)
+    faces = []
+    for k in range(6):
+        n = (k + 1) % 6
+        faces.append(((k, n, 6 + n, 6 + k), body))
+        faces.append(((6 + k, 6 + n, 12), tip))
+        faces.append(((n, k, 13), body))
+    mesh.add(pts, faces)
+
+
+def chunk(mesh, rng, centre, size, height, tilt_dir, tilt_deg, slot, n=5, sink=6.0):
+    """A broken rock wedge: an irregular n-gon block with a faceted top, sunk `sink`, tilted `tilt_deg` toward `tilt_dir` (radians)."""
     rot = rng.uniform(0, 2 * math.pi)
-    pts = []
+    bottom, top = [], []
     for k in range(n):
-        a = rot + 2 * math.pi * k / n + rng.uniform(-0.25, 0.25)
-        j = rng.uniform(0.82, 1.08)
-        pts.append((rx * j * math.cos(a), ry * j * math.sin(a)))
-    return pts
-
-
-def plate(mesh, rng, surf, cu, cv, rx, ry, ang, rise=PLATE_RISE, face=0, side=1):
-    """One faceted plate. surf(u, v, h) -> world point on the rock surface at (u, v), h out along the outward normal."""
-    ca, sa = math.cos(ang), math.sin(ang)
-    out = outline(rng, rx, ry)
-    pts2 = [(cu + x * ca - y * sa, cv + x * sa + y * ca) for x, y in out]
-    n = len(pts2)
-    shrink = rng.uniform(0.55, 0.7)
-    au, av = cu + rng.uniform(-0.2, 0.2) * rx, cv + rng.uniform(-0.2, 0.2) * ry
-    r = rise * rng.uniform(0.8, 1.2)
-    back = [surf(u, v, -PLATE_DEPTH) for u, v in pts2]
-    rim = [surf(u, v, r * 0.45) for u, v in pts2]
-    top = [surf(au + (u - au) * shrink, av + (v - av) * shrink, r * 0.85) for u, v in pts2]
-    apex = surf(au, av, r)
-    pts = back + rim + top + [apex]
-    faces = [(tuple(range(n))[::-1], side)]
+        a = rot + 2 * math.pi * k / n + rng.uniform(-0.3, 0.3)
+        rx = size * rng.uniform(0.7, 1.1)
+        ry = size * rng.uniform(0.45, 0.75)
+        x, y = rx * math.cos(a), ry * math.sin(a)
+        bottom.append(Vector((x, y, -sink)))
+        top.append(Vector((x * rng.uniform(0.7, 0.9), y * rng.uniform(0.7, 0.9), height * rng.uniform(0.55, 1.0))))
+    peak = Vector((rng.uniform(-0.2, 0.2) * size, rng.uniform(-0.2, 0.2) * size, height * rng.uniform(1.0, 1.25)))
+    tilt = Matrix.Rotation(math.radians(tilt_deg), 3, Vector((-math.sin(tilt_dir), math.cos(tilt_dir), 0)))
+    spin = Matrix.Rotation(tilt_dir, 3, "Z")
+    pts = [Vector(centre) + tilt @ (spin @ p) for p in bottom + top + [peak]]
+    faces = [(tuple(range(n))[::-1], slot)]
     for i in range(n):
         j = (i + 1) % n
-        faces.append(((i, j, n + j, n + i), side))
-        faces.append(((n + i, n + j, 2 * n + j, 2 * n + i), face))
-        faces.append(((2 * n + i, 2 * n + j, 3 * n), face))
+        faces.append(((i, j, n + j, n + i), slot))
+        faces.append(((n + i, n + j, 2 * n), slot))
     mesh.add(pts, faces)
 
 
-def face_surf(k):
-    def s(u, v, h):
-        x = H + face_offset(v) + h
-        return rotz((x, u, v), k)
-    return s
+def polar(deg, lean_deg):
+    a, l = math.radians(deg), math.radians(lean_deg)
+    return Vector((math.sin(l) * math.cos(a), math.sin(l) * math.sin(a), math.cos(l)))
 
 
-def top_surf(u, v, h):
-    return Vector((u, v, TOP + h))
+def rotz(v, k):
+    x, y, z = v
+    for _ in range(k % 4):
+        x, y = -y, x
+    return Vector((x, y, z))
 
 
-def path_at(path, d):
-    segs = list(zip(path, path[1:]))
-    rem = d
-    for a, b in segs:
-        L = math.dist(a, b)
-        if rem <= L or (a, b) == segs[-1]:
-            t = min(1.0, rem / L)
-            return (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t), ((b[0] - a[0]) / L, (b[1] - a[1]) / L)
-        rem -= L
-
-
-def path_len(path):
-    return sum(math.dist(a, b) for a, b in zip(path, path[1:]))
-
-
-def clampv(u, v, box, mu, mv):
-    if not box:
-        return u, v
-    return min(max(u, box[0] + mu), box[1] - mu), min(max(v, box[2] + mv), box[3] - mv)
-
-
-def bed(mesh, rng, surf, path, width, box):
-    """The seam bed: a jagged dark ribbon along the path, 0.8 uu proud, its skirt sunk into the rock (the crack the plates sit in)."""
-    total = path_len(path)
-    steps = max(2, int(total / 7.0))
-    left, right = [], []
-    for i in range(steps + 1):
-        (pu, pv), (tu, tv) = path_at(path, total * i / steps)
-        nu, nv = -tv, tu
-        wl, wr = width * 0.5 * rng.uniform(0.75, 1.15), width * 0.5 * rng.uniform(0.75, 1.15)
-        left.append(clampv(pu + nu * wl, pv + nv * wl, box, 0, 0))
-        right.append(clampv(pu - nu * wr, pv - nv * wr, box, 0, 0))
-    n = steps + 1
-    pts = [surf(u, v, 0.8) for u, v in left] + [surf(u, v, 0.8) for u, v in right] +           [surf(u, v, -4.0) for u, v in left] + [surf(u, v, -4.0) for u, v in right]
-    faces = []
-    for i in range(steps):
-        faces.append(((i, i + 1, n + i + 1, n + i), 1))                       # top of the bed
-        faces.append(((2 * n + i, 2 * n + i + 1, i + 1, i), 1))               # left skirt
-        faces.append(((n + i, n + i + 1, 3 * n + i + 1, 3 * n + i), 1))       # right skirt
-        faces.append(((3 * n + i, 3 * n + i + 1, 2 * n + i + 1, 2 * n + i), 1))  # bottom
-    faces.append(((0, n, 3 * n, 2 * n), 1))
-    faces.append(((2 * n - 1, n - 1, 3 * n - 1, 4 * n - 1), 1))
-    mesh.add(pts, faces)
-
-
-def seam(mesh, rng, surf, path, width, box, rise=PLATE_RISE, r=None, rows=(1, -1)):
-    """A seam: its bed plus packed faceted plates in staggered rows along it (rows = lateral offsets in units of width / 4.5)."""
-    bed(mesh, rng, surf, path, width, box)
-    total = path_len(path)
-    r = r or width * 0.36
-    step = r * 1.15 * 2 / len(rows)
-    d, k, count = 0.0, 0, 0
-    while d <= total + 1e-6:
-        (pu, pv), (tu, tv) = path_at(path, d)
-        nu, nv = -tv, tu
-        row = rows[k % len(rows)]
-        k += 1
-        off = row * width * rng.uniform(0.17, 0.25)
-        rx, ry = r * rng.uniform(0.95, 1.25), r * rng.uniform(0.8, 1.0)
-        u, v = clampv(pu + nu * off, pv + nv * off, box, ry, ry)
-        plate(mesh, rng, surf, u, v, rx, ry, math.atan2(tv, tu) + rng.uniform(-0.35, 0.35), rise=rise)
-        count += 1
-        d += step * rng.uniform(0.8, 1.05)
-    return count
+# Top cluster: (x, y, length above the top, radius, lean deg, lean azimuth deg)
+TOP_CLUSTER = [
+    (2, -2, 64, 12.5, 10, 25),
+    (-13, 11, 46, 10, 26, 135),
+    (13, 13, 40, 9, 30, 55),
+    (-11, -15, 36, 9, 30, 235),
+    (16, -14, 32, 8, 36, 315),
+    (-21, -1, 24, 7, 44, 180),
+    (23, 2, 20, 6.5, 50, 5),
+    (0, 22, 18, 6, 48, 95),
+    (-2, -24, 16, 5.5, 50, 265),
+]
+# Face crystals per face k (rotated k quarter turns): (u along the face, z where it leaves the face, length, radius, up-tilt deg, side deg)
+FACE_CRYSTALS = [
+    [(-10, 132, 38, 9.5, 42, -12), (12, 112, 28, 7.5, 32, 18), (0, 84, 18, 6, 24, 0)],     # +X: the main face to the floor
+    [(8, 128, 30, 8, 40, 10), (-12, 104, 20, 6.5, 30, -15)],
+    [(-6, 126, 32, 8.5, 42, -8), (14, 96, 18, 6, 28, 15)],
+    [(10, 134, 26, 7.5, 44, 12), (-10, 110, 22, 7, 34, -10)],
+]
+# Heaved rock wedges on the top: (x, y, size, height, tilt deg); tilted away from the cell centre
+TOP_CHUNKS = []   # removed after critic round 3 (thin wedges read as legs); the top seam replaces them
 
 
 def build_vein():
     rng = random.Random(SEED)
-    m = Mesh("SM_RareOreVein_01", ["emerald_face", "emerald_side"])
-    fbox = (-H + 3, H - 3, 3.0, TOP - CHAMFER - 1.0)   # u, v limits on a face (v up to the chamfer)
-    tbox = (-H + 4, H - 4, -H + 4, H - 4)   # top plates reach over the chamfer (their dark sides show as the setting)
-    plates = 0
-    # +X: the main seam, low left to high right, over the chamfer, as proposal C
-    plates += seam(m, rng, face_surf(0), [(-20, 4), (-12, 50), (0, 95), (10, 142)], 34.0, fbox)
-    # +Y, -X, -Y: other seam shapes (shown when the random quarter turn puts that face to the floor)
-    plates += seam(m, rng, face_surf(1), [(18, 10), (6, 70), (-10, 142)], 26.0, fbox)
-    plates += seam(m, rng, face_surf(2), [(-20, 30), (-4, 88), (10, 142)], 26.0, fbox)
-    plates += seam(m, rng, face_surf(3), [(16, 6), (2, 60), (10, 100), (-8, 142)], 26.0, fbox)
-    # top band: from the end of the +X seam across the top to the -X edge, flush plates (lower rise)
-    plates += seam(m, rng, top_surf, [(30, 12), (12, 4), (-8, -6), (-30, -14)], 54.0, tbox, rise=2.5, r=11.0, rows=(1, -1, 0))
-    # the corner block where the +X seam goes over the edge (chunky, as the reference): one plate on the chamfer, its normal at 45 deg
-    def chamfer_surf(u, v, h):
-        x, z = H - v * 0.7071, TOP - CHAMFER + v * 0.7071   # v in uu along the 45 deg chamfer (0 .. 11.3)
-        return Vector((x + h * 0.7071, u, z + h * 0.7071))
-    plate(m, rng, chamfer_surf, 13, 5.6, 12, 9, 0.0, rise=6.0)
-    return m.build(), plates + 1
+    m = Mesh("SM_RareOreVein_01", ["emerald_body", "emerald_tip", "emerald_seam"])
+    n = 0
+    for x, y, L, r, lean, az in TOP_CLUSTER:
+        crystal(m, rng, (x, y, TOP), polar(az, lean), L * TOP_L, r * TOP_R, sink=SINK + 6)
+        n += 1
+    for k, items in enumerate(FACE_CRYSTALS):
+        for u, z, L, r, up, side in items:
+            out = Vector((math.cos(math.radians(up)) * math.cos(math.radians(side)),
+                          math.cos(math.radians(up)) * math.sin(math.radians(side)), math.sin(math.radians(up))))
+            base = Vector((H + face_offset(z), u, z))
+            crystal(m, rng, rotz(base, k), rotz(out, k), L * FACE_L, r * FACE_R)
+            n += 1
+    # Critic round 3: the heaved rock wedges read as thin legs from the game camera; replaced by the seam the crystals grow from: a
+    # jagged dark emerald crack flush with the rock top (0.4 uu proud), around and between the crystal roots.
+    seam = []
+    for k in range(11):
+        a = 2 * math.pi * k / 11 + rng.uniform(-0.12, 0.12)
+        rad = (H - CHAMFER - 1.0) * (rng.uniform(0.85, 1.0) if k % 2 == 0 else rng.uniform(0.5, 0.68))
+        seam.append(Vector((rad * math.cos(a), rad * math.sin(a), TOP + 0.4)))
+    m.add(seam + [Vector((0, 0, TOP + 0.4))], [((i, (i + 1) % 11, 11), 2) for i in range(11)])
+    return m.build(), n
 
 
 def build_shard():
     rng = random.Random(SEED + 1)
-    m = Mesh("SM_RareOreShard_01", ["shard_body", "shard_core"])
-    # tablet: an irregular 7-gon girdle, a bottom ring, a crown ring and a table apex (like a cut gem lying flat)
-    n = 7
-    rot = 0.3
-    L, W = 19.5, 13.6      # half length, half width at the girdle (1.3 x the first pass: critic, facets read on the floor)
-    girdle, bottom, crown = [], [], []
-    for k in range(n):
-        a = rot + 2 * math.pi * k / n + rng.uniform(-0.18, 0.18)
-        j = rng.uniform(0.88, 1.06)
-        x, y = L * j * math.cos(a), W * j * math.sin(a)
-        girdle.append(Vector((x, y, 0.0 + rng.uniform(-0.8, 0.8))))
-        bottom.append(Vector((x * 0.72, y * 0.72, -7.0)))
-        crown.append(Vector((x * 0.5 + 1.0, y * 0.48, 8.5 + rng.uniform(-1.0, 1.0))))
-    apex = Vector((2.5, 1.0, 11.5))
-    base = Vector((0.0, 0.0, -8.5))
-    pts = girdle + bottom + crown + [apex, base]
-    A, B = 3 * n, 3 * n + 1
-    faces = []
-    for i in range(n):
-        j = (i + 1) % n
-        faces.append(((i, j, 2 * n + j, 2 * n + i), 0))   # crown facets
-        faces.append(((2 * n + i, 2 * n + j, A), 1))       # core (table)
-        faces.append(((j, i, n + i, n + j), 0))           # pavilion
-        faces.append(((n + j, n + i, B), 0))
-    m.add(pts, faces)
+    m = Mesh("SM_RareOreShard_01", ["shard_body", "shard_tip", "shard_rock"])
+    # rock nub: a low broken wedge with a flat base, the crystals set into it
+    chunk(m, rng, (0, 0, 0), 11.0, 5.0, 0.0, 0.0, 2, n=6, sink=0.0)
+    crystal(m, rng, (1.0, 0.0, 3.5), polar(0, 18), 26.0, 6.2, body=0, tip=1, sink=4.0)
+    crystal(m, rng, (-4.5, 4.0, 3.0), polar(140, 38), 15.0, 4.2, body=0, tip=1, sink=3.0)
+    crystal(m, rng, (-3.0, -5.0, 2.5), polar(235, 46), 12.0, 3.6, body=0, tip=1, sink=3.0)
+    # glowing pale mint core (critic round 3: core not visible): a small crystal all in the tip slot, up between the others
+    crystal(m, rng, (-2.5, -0.5, 4.0), polar(200, 12), 11.0, 3.4, body=1, tip=1, sink=3.0)
     ob = m.build()
-    # pivot at the bounding-box centre
     bb = [ob.matrix_world @ Vector(c) for c in ob.bound_box]
     ctr = sum(bb, Vector()) / 8.0
-    ob.data.transform(__import__("mathutils").Matrix.Translation(-ctr))
+    ob.data.transform(Matrix.Translation(-ctr))
     return ob
 
 
@@ -291,7 +257,7 @@ def stand_in_rock():
         for i in range(4):
             j = (i + 1) % 4
             bm.faces.new((r0[i], r0[j], r1[j], r1[i]))
-    f = bm.faces.new(tr)
+    bm.faces.new(tr)
     me = bpy.data.meshes.new("rock")
     bm.to_mesh(me)
     bm.free()
@@ -303,19 +269,14 @@ def stand_in_rock():
     return ob
 
 
-def report(ob, path, **extra):
-    rr.write_report(path, ob, **extra)
-
-
 def main():
     os.makedirs(OUTDIR, exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    vein, plates = build_vein()
+    vein, crystals = build_vein()
     shard = build_shard()
-    shard.location = (0, 0, 0)
     out = {}
-    for ob, extra in ((vein, {"plates": plates, "pivot": "cell centre, z = 0 floor top; +X = wall face to the floor",
-                              "cell_uu": [67, 67, TOP]}),
+    for ob, extra in ((vein, {"crystals": crystals, "rock_chunks": len(TOP_CHUNKS),
+                              "pivot": "cell centre, z = 0 floor top; +X = wall face to the floor", "cell_uu": [67, 67, TOP]}),
                       (shard, {"pivot": "bounding-box centre", "target_largest_cm": 30})):
         bpy.ops.object.select_all(action="DESELECT")
         fbx = os.path.join(OUTDIR, ob.name + ".fbx")
@@ -333,9 +294,9 @@ def main():
         pdir = os.path.join(OUTDIR, "preview")
         os.makedirs(pdir, exist_ok=True)
         rock = stand_in_rock()
-        shard.location = (75, -30, 6.5)
-        rr.render_preview(os.path.join(pdir, "rare_ore_front.png"), ortho_scale=230, azimuth=-25, elevation=25, target=(10, -10, 80))
-        rr.render_preview(os.path.join(pdir, "rare_ore_game.png"), ortho_scale=260, azimuth=-90, elevation=62, target=(20, 0, 80))
+        shard.location = (75, -30, 8)
+        rr.render_preview(os.path.join(pdir, "rare_ore_front.png"), ortho_scale=240, azimuth=-25, elevation=25, target=(10, -10, 100))
+        rr.render_preview(os.path.join(pdir, "rare_ore_game.png"), ortho_scale=260, azimuth=-90, elevation=62, target=(20, 0, 100))
         for ob in (vein, rock):
             ob.hide_render = True
         shard.location = (0, 0, 0)
