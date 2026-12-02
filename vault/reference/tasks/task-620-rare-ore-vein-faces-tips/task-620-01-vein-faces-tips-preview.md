@@ -3,7 +3,7 @@ id: task-620-01-vein-faces-tips-preview
 description: "3d: vein mesh with crystals on the top only, vein and shard tips and shard core dimmed, reimported, one in-game preview capture, owner go"
 parent: task-620-rare-ore-vein-faces-tips
 kind: task
-status: wait-answers
+status: in-progress
 ---
 # Rare ore vein: crystals on the faces, softer tips: 3d
 
@@ -20,8 +20,8 @@ status: wait-answers
 - usage: open
 - runs: open
 - milestone: M2
-- started: 2026-12-02T13:28:22Z
-- waiting_for: owner go on C:\Workspace\RogueRigs\Saved\Scratch\task-620\preview_sheet.png
+- started: 2026-12-02T14:07:36Z
+- waiting_for: none
 - result: Vein regenerated (rare_ore.py: no face crystals, top leans capped, 227 tris) and reimported with near-body tip MIs, new MI_RareOreShard_Core (lighter emerald, GlowAmount 2.0 vs old 5.0 pale mint), shard roughness 0.7 after critic; preview frames in Saved/Scratch/task-620. Awaiting owner go on the preview sheet; then close 620-01 and run 620-02 capture and 620-03 doc.
 
 ## Relations
