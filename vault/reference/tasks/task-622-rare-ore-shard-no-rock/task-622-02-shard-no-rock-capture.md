@@ -3,7 +3,7 @@ id: task-622-02-shard-no-rock-capture
 description: "Capture: game captures of rare ore shards on the floor and on a wall top after the change, compared with the owner before frame"
 parent: task-622-rare-ore-shard-no-rock
 kind: task
-status: todo
+status: in-progress
 ---
 # Rare ore shard: emerald crystals alone, no rock: capture
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-12-02T19:37:24Z
 - waiting_for: none
 - result: open
 
