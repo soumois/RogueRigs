@@ -3,7 +3,7 @@ id: task-619-01-mesh-reference-image
 description: "Art: Single escort drone without the ring, 4 candidates image-to-image from the owner image, critic pick, keyed copy, kept and listed, owner go"
 parent: task-619-orbit-drone-mesh-reference
 kind: task
-status: in-progress
+status: wait-answers
 ---
 # Single escort drone mesh reference image, without the ring: art
 
@@ -21,8 +21,8 @@ status: in-progress
 - runs: open
 - milestone: M2
 - started: 2026-12-02T00:05:30Z
-- waiting_for: none
-- result: open
+- waiting_for: owner go on Art/Source/orbit-drones-icon/mesh-reference/20261202-010601-orbit-drone-mesh-reference-3.png
+- result: Kept c3 of 4 image-to-image candidates (critic: only pass, real three-quarter view; c1 other design, c2 and c4 front views): magenta PNG, keyed PNG (0 pink spill), owner image, prompt, run log, review in Art/Source/orbit-drones-icon/mesh-reference/, listed in orbit-drones mesh_reference; rejects in Saved/Scratch/task-619/. Awaiting owner go on the kept image; on go close the subtask and the global, on a change request regenerate from the owner remark.
 
 ## Relations
 - [[task-619-orbit-drone-mesh-reference]] — parent global task.
