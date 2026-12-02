@@ -1,9 +1,9 @@
 ---
 id: task-619-orbit-drone-mesh-reference
 description: "Global task: one escort drone alone, without the ring, as the image the owner turns into a Meshy mesh; HUD icon unchanged."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: wait-answers
+status: done
 ---
 # Single escort drone mesh reference image, without the ring
 
@@ -15,10 +15,14 @@ status: wait-answers
 - family: visuel
 - confirmed_by_owner: yes (2026-12-02, "Tout par défaut")
 - milestone: M2
-- next_step: task-619-01-mesh-reference-image
+- next_step: none
 - started: 2026-12-02T00:05:30Z
-- waiting_for: owner go on Art/Source/orbit-drones-icon/mesh-reference/20261202-010601-orbit-drone-mesh-reference-3.png
-- result: Kept c3 of 4 image-to-image candidates (critic: only pass, real three-quarter view; c1 other design, c2 and c4 front views): magenta PNG, keyed PNG (0 pink spill), owner image, prompt, run log, review in Art/Source/orbit-drones-icon/mesh-reference/, listed in orbit-drones mesh_reference; rejects in Saved/Scratch/task-619/. Awaiting owner go on the kept image; on go close the subtask and the global, on a change request regenerate from the owner remark.
+- waiting_for: none
+- executor_tokens: input 42, cache write 45639, cache read 888441, output 8613
+- executor_usage: runs 1, turns 20, context start 18k peak 59k, resumes 0, 3 min, units 0.19 M, USD 0.58
+- planning_tokens: none (no planner run attributed)
+- planning_usage: none
+- result: Done. Kept c3 of 4 image-to-image candidates (critic: only pass, real three-quarter view): magenta PNG, keyed PNG, owner image, prompt, run log, review in Art/Source/orbit-drones-icon/mesh-reference/, listed in orbit-drones mesh_reference. Owner go 2026-12-02: he made the Meshy mesh Rusty Space Hopper from 20261202-010601-orbit-drone-mesh-reference-3.png (integrated by task-621).
 
 ## Questions
 Decided 2026-12-02 (owner "Tout par défaut"): every default below is accepted; values provisional, owner 2026-12-02.
@@ -30,5 +34,5 @@ Decided 2026-12-02 (owner "Tout par défaut"): every default below is accepted; 
 1. task-619-01-mesh-reference-image (vault/reference/tasks/task-619-orbit-drone-mesh-reference/task-619-01-mesh-reference-image.md) — art: Single escort drone without the ring, 4 candidates image-to-image from the owner image, critic pick, keyed copy, kept and listed, owner go
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-619-01-mesh-reference-image]] — step 1, art.
