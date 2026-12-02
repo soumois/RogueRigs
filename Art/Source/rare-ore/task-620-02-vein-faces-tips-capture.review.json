@@ -1,0 +1,75 @@
+{
+  "run_id": "task-620-02-vein-faces-tips-capture",
+  "items": [
+    {
+      "file": "before_owner = C:/Workspace/RogueRigs/Saved/Scratch/task-620/before_owner.png",
+      "verdict": "fail",
+      "rule": "color-code (rare ore vein and shard row)",
+      "reason": "Baseline only: crystals grow out of the cell faces and float beside it, and every tip is a white glowing cap, the look the owner refused on 2026-12-02.",
+      "correction": "None to ask: this is the owner before reference; the C1 to C4 captures replace it."
+    },
+    {
+      "file": "C1_game_camera = C:/Workspace/RogueRigs/Saved/Captures/t620_02_capture/c1game_00.png",
+      "verdict": "pass",
+      "rule": "color-code (rare ore vein and shard row)",
+      "reason": "At the game camera the vein is one deep emerald cluster rooted on the rock top beside the dig hole, with no crystal on the faces or floating, tips the same emerald as the bodies, nothing white and no bloom halo; the HUD is the game's own UI in an in-game capture, not reference art (A14 not applicable).",
+      "correction": null
+    },
+    {
+      "file": "C1_game_camera (facets) = C:/Workspace/RogueRigs/Saved/Captures/t620_02_capture/c1game_00.png",
+      "verdict": "pass",
+      "rule": "A1",
+      "reason": "The cluster reads as a few chunky low-poly prisms with flat facets, matching the faceted violet walls.",
+      "correction": null
+    },
+    {
+      "file": "C1C2_vein0 = C:/Workspace/RogueRigs/Saved/Captures/t620_02_capture/c1v0_00.png",
+      "verdict": "pass",
+      "rule": "color-code (rare ore vein and shard row)",
+      "reason": "The cluster sits on the rock top with its base on the surface, the magenta-violet face below it is plain faceted rock with no crystal, and the tips differ from the bodies only by the light on their upper facets, never white and with no bloom.",
+      "correction": null
+    },
+    {
+      "file": "C1C2_vein0 (facets) = C:/Workspace/RogueRigs/Saved/Captures/t620_02_capture/c1v0_00.png",
+      "verdict": "pass",
+      "rule": "A1",
+      "reason": "Large flat facets stay visible on every crystal of the cluster; no smooth or painted surface.",
+      "correction": null
+    },
+    {
+      "file": "C1C2_vein5 = C:/Workspace/RogueRigs/Saved/Captures/t620_02_capture/c1v5_00.png",
+      "verdict": "pass",
+      "rule": "color-code (rare ore vein and shard row)",
+      "reason": "Same result on a second vein: one deep emerald cluster rooted on top, plain faces below, tips matching the bodies, nothing white, no halo; the dark crack lines and tilted slab left of the hole belong to the cell being dug (damage, per readability-rules), not to the vein.",
+      "correction": null
+    },
+    {
+      "file": "C1C2_vein5 (facets) = C:/Workspace/RogueRigs/Saved/Captures/t620_02_capture/c1v5_00.png",
+      "verdict": "pass",
+      "rule": "A1",
+      "reason": "The tall prisms show crisp flat facets with clear light and dark planes.",
+      "correction": null
+    },
+    {
+      "file": "C3_shard_floor = C:/Workspace/RogueRigs/Saved/Scratch/task-620/c3_floor-c3_floor.png (crop of Saved/Captures/t620_02_shard/c3_00.png)",
+      "verdict": "pass",
+      "rule": "color-code (rare ore vein and shard row)",
+      "reason": "The floor shard is a lilac rock nub with deep emerald crystals, tips the same emerald as the bodies, its lighter part only a slightly lighter emerald with no white or mint face and no bloom, and the green on the red-orange floor keeps it findable.",
+      "correction": null
+    },
+    {
+      "file": "C3_shard_floor (facets) = C:/Workspace/RogueRigs/Saved/Scratch/task-620/c3_floor-c3_floor.png",
+      "verdict": "pass",
+      "rule": "A1",
+      "reason": "Even in the soft zoomed crop the crystals and the nub read as flat-faceted low-poly planes, with no rounded lump.",
+      "correction": null
+    },
+    {
+      "file": "C4_dig_count = C:/Workspace/RogueRigs/Saved/Captures/t620_02_capture/c4dig_01.png",
+      "verdict": "pass",
+      "rule": "color-code (rare ore vein and shard row)",
+      "reason": "No vein is in frame (the walls show only violet Duskite crystals), and the one emerald object, at the miner's waist, is deep emerald with no white or bloom; this frame cannot confirm the vein rules, and the count shown in the HUD is for the validator, not this review.",
+      "correction": null
+    }
+  ]
+}
