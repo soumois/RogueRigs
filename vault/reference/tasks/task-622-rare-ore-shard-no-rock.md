@@ -1,9 +1,9 @@
 ---
 id: task-622-rare-ore-shard-no-rock
 description: "Global task: the pickable rare ore shard loses its lilac rock nub, becoming emerald crystals alone; colours, vein and gameplay unchanged."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Rare ore shard: emerald crystals alone, no rock
 
@@ -15,14 +15,14 @@ status: in-progress
 - family: visuel
 - confirmed_by_owner: yes (2026-12-02, "Retirer la roche": the owner decided, no question left; preview go still required)
 - milestone: M2
-- next_step: task-622-03-shard-no-rock-doc
+- next_step: none
 - started: 2026-12-02T20:14:54Z
 - waiting_for: none
-- executor_tokens: input 184, cache write 325462, cache read 7294775, output 43904
-- executor_usage: runs 2, turns 88, context start 17k peak 145k, resumes 1, 134 min, units 1.36 M, USD 3.97
+- executor_tokens: input 200, cache write 339066, cache read 7907022, output 48919
+- executor_usage: runs 2, turns 96, context start 17k peak 145k, resumes 1, 135 min, units 1.46 M, USD 4.26
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: open
+- result: Done. art-prompts-rare-ore (shard line: 118 tris, 25x25x27 cm, slots body/tip/core, shard_rock removed, scale 0.92; task-622 captures and critic incl. the findability fail left by owner choice), sys-objectives-rare-ore (task-622 captures), bp-pickup-rare-ore-shard (scale 0.92, slots) updated; lint clean.
 
 ## Subtasks
 1. task-622-01-shard-no-rock-preview (vault/reference/tasks/task-622-rare-ore-shard-no-rock/task-622-01-shard-no-rock-preview.md) — 3d: shard mesh rebuilt as emerald crystals alone, reimported, one in-game preview capture of the shard on the floor, owner go
@@ -30,7 +30,7 @@ status: in-progress
 3. task-622-03-shard-no-rock-doc (vault/reference/tasks/task-622-rare-ore-shard-no-rock/task-622-03-shard-no-rock-doc.md) — doc: rare ore art and system nodes updated to the shard without rock
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-622-01-shard-no-rock-preview]] — step 1, 3d.
 - [[task-622-02-shard-no-rock-capture]] — step 2, capture.
 - [[task-622-03-shard-no-rock-doc]] — step 3, doc.

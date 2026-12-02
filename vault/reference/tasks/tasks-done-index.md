@@ -630,3 +630,4 @@ Archive: it exceeds the index size limits of [[_authoring]] on purpose (owner, 2
 - [[task-619-orbit-drone-mesh-reference]] — one escort drone alone, without the ring, from the orbit drones icon, as the image the owner turns into a Meshy mesh; the HUD icon is unchanged. Status done.
 - [[task-620-rare-ore-vein-faces-tips]] — Rare ore vein and shard retouch: no crystals on the vein faces, top cluster only, tips and shard core far less bright; gameplay unchanged. Status done.
 - [[task-621-orbit-drone-meshy-mesh]] — The three escort drones show the owner Meshy robot with its texture instead of the flat white discs, facing along the orbit; gameplay unchanged; closes task-619. Status done.
+- [[task-622-rare-ore-shard-no-rock]] — the pickable rare ore shard loses its lilac rock nub and becomes a small cluster of emerald crystals alone; colours, vein and gameplay unchanged. Status done.
