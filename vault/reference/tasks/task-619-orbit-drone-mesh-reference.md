@@ -3,7 +3,7 @@ id: task-619-orbit-drone-mesh-reference
 description: "Global task: one escort drone alone, without the ring, as the image the owner turns into a Meshy mesh; HUD icon unchanged."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Single escort drone mesh reference image, without the ring
 
@@ -16,7 +16,7 @@ status: todo
 - confirmed_by_owner: yes (2026-12-02, "Tout par défaut")
 - milestone: M2
 - next_step: task-619-01-mesh-reference-image
-- started: open
+- started: 2026-12-02T00:05:30Z
 - waiting_for: none
 - result: open
 

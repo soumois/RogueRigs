@@ -11,4 +11,4 @@ A global task moves to [[tasks-done-index]] when it is done or cancelled (`vault
 ## Relations
 - [[tasks-index]] — parent index.
 - [[task-579-rare-ore-dig-objective]] — Fourth secondary objective, something dug and picked up: rare ore veins the drone digs, shards the miner picks up, counted on the HUD; proposals and meshes built by the crew. Status in-progress.
-- [[task-619-orbit-drone-mesh-reference]] — one escort drone alone, without the ring, from the orbit drones icon, as the image the owner turns into a Meshy mesh; the HUD icon is unchanged. Status todo.
+- [[task-619-orbit-drone-mesh-reference]] — one escort drone alone, without the ring, from the orbit drones icon, as the image the owner turns into a Meshy mesh; the HUD icon is unchanged. Status in-progress.

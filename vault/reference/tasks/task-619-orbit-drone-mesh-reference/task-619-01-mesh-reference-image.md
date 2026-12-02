@@ -3,7 +3,7 @@ id: task-619-01-mesh-reference-image
 description: "Art: Single escort drone without the ring, 4 candidates image-to-image from the owner image, critic pick, keyed copy, kept and listed, owner go"
 parent: task-619-orbit-drone-mesh-reference
 kind: task
-status: todo
+status: in-progress
 ---
 # Single escort drone mesh reference image, without the ring: art
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-12-02T00:05:30Z
 - waiting_for: none
 - result: open
 
