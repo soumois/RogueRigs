@@ -3,7 +3,7 @@ id: task-622-rare-ore-shard-no-rock
 description: "Global task: the pickable rare ore shard loses its lilac rock nub, becoming emerald crystals alone; colours, vein and gameplay unchanged."
 parent: tasks-to-do-index
 kind: task
-status: in-progress
+status: wait-answers
 ---
 # Rare ore shard: emerald crystals alone, no rock
 
@@ -17,7 +17,7 @@ status: in-progress
 - milestone: M2
 - next_step: task-622-01-shard-no-rock-preview
 - started: 2026-12-02T17:33:55Z
-- waiting_for: none
+- waiting_for: owner go on the shard preview (task-622-01)
 - result: open
 
 ## Subtasks

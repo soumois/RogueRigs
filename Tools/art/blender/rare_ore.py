@@ -16,9 +16,10 @@ floor top (z = 0), like ARRRareOreVein; cell 67 x 67, rock top 153. Built near f
 always shows crystals to the floor; crystal parts inside a neighbouring rock cell stay hidden in it.
 Slots: emerald_body (crystal sides), emerald_tip (tip facets: pale mint core, emissive in Unreal), emerald_seam (the crack in the top).
 
-SM_RareOreShard_01: a broken-off piece of the vein, about 30 cm: a rock nub with a flat broken base (rests base-down) carrying three
-emerald crystals, the main one leaning about 18 degrees off vertical, and a small glowing pale mint core crystal between them. Pivot at the bounding-box centre.
-Slots: shard_body, shard_tip, shard_rock, shard_core (task-620: the core crystal has its own slot).
+SM_RareOreShard_01: a broken-off piece of the vein, about 30 cm, emerald crystals alone (task-622, owner 2026-12-02 "Retirer la
+roche": the lilac rock nub is gone): four crystals from one root, cut flat at z = 0 (the broken base it rests on, body slot), the
+main one leaning about 18 degrees off vertical, and a small lighter emerald core crystal between them. Pivot at the bounding-box centre.
+Slots: shard_body, shard_tip, shard_core (task-620: the core crystal has its own slot; task-622: shard_rock removed).
 
 Third pass (task-620, owner 2026-12-02): no crystal on the four faces (FACE_CRYSTALS emptied), the top cluster leans capped so nothing
 hangs over the edge; tip colours barely apart from the body.
@@ -76,7 +77,7 @@ class Mesh:
             self.faces.append(tuple(i + o for i in f))
             self.mats.append(m)
 
-    def build(self):
+    def build(self, clip_z=None):
         me = bpy.data.meshes.new(self.name)
         me.from_pydata(self.verts, [], self.faces)
         me.update()
@@ -87,6 +88,14 @@ class Mesh:
             p.material_index = m
         bm = bmesh.new()
         bm.from_mesh(me)
+        if clip_z is not None:
+            # task-622: a flat broken base. Everything under clip_z is cut away and each cut loop is capped (slot 0, body).
+            res = bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], dist=1e-4,
+                                         plane_co=(0, 0, clip_z), plane_no=(0, 0, 1), clear_inner=True)
+            cut = [e for e in res["geom_cut"] if isinstance(e, bmesh.types.BMEdge)]
+            caps = bmesh.ops.holes_fill(bm, edges=cut, sides=0)["faces"]
+            for f in caps:
+                f.material_index = 0
         bmesh.ops.triangulate(bm, faces=bm.faces)
         bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
         bm.to_mesh(me)
@@ -231,15 +240,16 @@ def build_vein():
 
 def build_shard():
     rng = random.Random(SEED + 1)
-    m = Mesh("SM_RareOreShard_01", ["shard_body", "shard_tip", "shard_rock", "shard_core"])
-    # rock nub: a low broken wedge with a flat base, the crystals set into it
-    chunk(m, rng, (0, 0, 0), 11.0, 5.0, 0.0, 0.0, 2, n=6, sink=0.0)
-    crystal(m, rng, (1.0, 0.0, 3.5), polar(0, 18), 26.0, 6.2, body=0, tip=1, sink=4.0)
-    crystal(m, rng, (-4.5, 4.0, 3.0), polar(140, 38), 15.0, 4.2, body=0, tip=1, sink=3.0)
-    crystal(m, rng, (-3.0, -5.0, 2.5), polar(235, 46), 12.0, 3.6, body=0, tip=1, sink=3.0)
-    # core (critic round 3: core not visible): a small crystal all in its own core slot (task-620: lighter emerald, dimmer, not white)
-    crystal(m, rng, (-2.5, -0.5, 4.0), polar(200, 12), 11.0, 3.4, body=3, tip=3, sink=3.0)
-    ob = m.build()
+    m = Mesh("SM_RareOreShard_01", ["shard_body", "shard_tip", "shard_core"])
+    # task-622 (owner "Retirer la roche"): no rock nub; the crystals share one root just under z = 0 and the cut at z = 0 is the
+    # flat broken base. A low fourth crystal widens the footprint the nub used to give.
+    crystal(m, rng, (1.0, 0.0, 0.0), polar(0, 18), 28.0, 6.4, body=0, tip=1, sink=5.0)
+    crystal(m, rng, (-4.0, 4.0, 0.0), polar(140, 38), 17.0, 4.6, body=0, tip=1, sink=4.0)
+    crystal(m, rng, (-3.0, -4.5, 0.0), polar(235, 48), 14.0, 4.0, body=0, tip=1, sink=4.0)
+    crystal(m, rng, (4.0, -3.5, 0.0), polar(320, 60), 11.0, 3.6, body=0, tip=1, sink=4.0)
+    # core: a small crystal all in its own core slot (task-620: lighter emerald, dimmer, not white)
+    crystal(m, rng, (-2.0, -0.5, 0.0), polar(200, 14), 15.0, 3.6, body=2, tip=2, sink=4.0)
+    ob = m.build(clip_z=0.0)
     bb = [ob.matrix_world @ Vector(c) for c in ob.bound_box]
     ctr = sum(bb, Vector()) / 8.0
     ob.data.transform(Matrix.Translation(-ctr))
@@ -286,7 +296,7 @@ def main():
         rr.export_fbx(fbx, [ob])
         bpy.context.scene.unit_settings.scale_length = 1.0
         rep = rr.write_report(os.path.join(OUTDIR, ob.name + ".report.json"), ob,
-                              task="task-620-01-vein-faces-tips-preview", script="Tools/art/blender/rare_ore.py", seed=SEED, **extra)
+                              task="task-622-01-shard-no-rock-preview", script="Tools/art/blender/rare_ore.py", seed=SEED, **extra)
         out[ob.name] = {"tris": rep.get("tris"), "dimensions_cm": rep.get("dimensions_cm")}
     print("RARE_ORE " + json.dumps(out))
     if BLEND:

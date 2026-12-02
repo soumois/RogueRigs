@@ -1,0 +1,54 @@
+{
+  "run_id": "task-622-01-shard-no-rock-preview",
+  "items": [
+    {
+      "file": "before: C:\\Workspace\\RogueRigs\\Saved\\Scratch\\task-622\\before-owner.png",
+      "verdict": "fail",
+      "rule": "color-code (Rare ore vein and shard)",
+      "reason": "Baseline only: the old shard carries the lilac-violet rock nub that the owner removed on 2026-12-02 (\"Retirer la roche\").",
+      "correction": "None needed: this is the state the after captures replace."
+    },
+    {
+      "file": "after_right: C:\\Workspace\\RogueRigs\\Saved\\Scratch\\task-622\\after-crop-right.png",
+      "verdict": "pass",
+      "rule": "color-code (Rare ore vein and shard)",
+      "reason": "Only emerald crystals show, with no lilac, violet or grey rock part, no white or light mint, no bloom halo, the tips the same tone as the body and a slightly lighter centre facet.",
+      "correction": null
+    },
+    {
+      "file": "after_right: C:\\Workspace\\RogueRigs\\Saved\\Scratch\\task-622\\after-crop-right.png",
+      "verdict": "pass",
+      "rule": "A1",
+      "reason": "Flat facets read as two or three distinct green tones per crystal, with no smoothing.",
+      "correction": null
+    },
+    {
+      "file": "after_left: C:\\Workspace\\RogueRigs\\Saved\\Scratch\\task-622\\after-crop-left.png",
+      "verdict": "pass",
+      "rule": "color-code (Rare ore vein and shard)",
+      "reason": "Only emerald crystals show, with no rock part, nothing white or mint and no halo; the colour matches the task-620 green of the before capture.",
+      "correction": null
+    },
+    {
+      "file": "after_left: C:\\Workspace\\RogueRigs\\Saved\\Scratch\\task-622\\after-crop-left.png",
+      "verdict": "pass",
+      "rule": "A1",
+      "reason": "Faceted low-poly crystals with visible flat tone changes; the silhouette reads more as a flat cross or leaf shape than a crystal cluster, which no rule covers for pickups (see the readability note).",
+      "correction": null
+    },
+    {
+      "file": "after-game: C:\\Workspace\\RogueRigs\\Saved\\Scratch\\task-622\\after-game.png",
+      "verdict": "pass",
+      "rule": "readability-rules (ore glows; terrain separates by brightness)",
+      "reason": "Both shards read as green on the dark maroon floor outside the miner light, the worst case, but they are small (about 30 px on 1600x900) and the low glow adds little; at x 300 the shard reads as a green leaf or sprout rather than a crystal cluster.",
+      "correction": "If the owner finds them hard to spot in motion, raise the central crystal a little higher than the side ones so the cluster reads as upright crystals from the top view, without raising the glow."
+    },
+    {
+      "file": "after-game: C:\\Workspace\\RogueRigs\\Saved\\Scratch\\task-622\\after-game.png",
+      "verdict": "ambiguous",
+      "rule": "color-code (Ore pickup, Duskite chunk: size reference from the brief)",
+      "reason": "No Duskite chunk lies on the floor in this frame, so the \"about the size of a Duskite chunk\" claim cannot be checked; the shards look smaller than the Duskite +1 icons beside the miner.",
+      "correction": "Capture one frame with a Duskite chunk and a rare ore shard on the floor side by side at game zoom."
+    }
+  ]
+}

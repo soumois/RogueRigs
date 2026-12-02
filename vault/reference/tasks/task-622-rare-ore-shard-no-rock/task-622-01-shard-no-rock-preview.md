@@ -3,7 +3,7 @@ id: task-622-01-shard-no-rock-preview
 description: "3d: shard mesh rebuilt as emerald crystals alone, reimported, one in-game preview capture of the shard on the floor, owner go"
 parent: task-622-rare-ore-shard-no-rock
 kind: task
-status: in-progress
+status: wait-answers
 ---
 # Rare ore shard: emerald crystals alone, no rock: 3d
 
@@ -21,8 +21,8 @@ status: in-progress
 - runs: open
 - milestone: M2
 - started: 2026-12-02T17:33:55Z
-- waiting_for: none
-- result: open
+- waiting_for: owner go on C:\Workspace\RogueRigs\Saved\Scratch\task-622\preview-sheet.png
+- result: Shard rebuilt without rock (rare_ore.py build_shard: 5 crystals cut flat at z=0, slots shard_body/tip/core, 118 tris, 25x25x27 cm), reimported (stale shard_rock slot asset deleted first, vein FBX and MIs untouched); preview frame Saved/Scratch/task-622/after-game.png with sheet preview-sheet.png beside the owner before frame, critic 5 pass 0 fail, size vs Duskite chunk ambiguous (not side by side). Awaiting owner go; then 622-02 captures (floor, wall top, vein) and 622-03 doc.
 
 ## Relations
 - [[task-622-rare-ore-shard-no-rock]] — parent global task.

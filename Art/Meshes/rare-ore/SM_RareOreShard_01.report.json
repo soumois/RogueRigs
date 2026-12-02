@@ -1,14 +1,13 @@
 {
   "tris": 118,
   "dimensions_cm": [
-    24.232,
-    22.94,
-    30.115
+    24.897,
+    25.194,
+    26.723
   ],
   "materials": [
     "shard_body",
     "shard_core",
-    "shard_rock",
     "shard_tip"
   ],
   "uv_layers": [
@@ -16,7 +15,7 @@
     "UVMap"
   ],
   "warnings": [],
-  "task": "task-620-01-vein-faces-tips-preview",
+  "task": "task-622-01-shard-no-rock-preview",
   "script": "Tools/art/blender/rare_ore.py",
   "seed": 579,
   "pivot": "bounding-box centre",

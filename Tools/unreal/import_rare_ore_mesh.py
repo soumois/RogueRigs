@@ -82,6 +82,13 @@ def run_import(filename, name, collision):
 
 
 run_import(SRC_DIR + "/SM_RareOreVein_01.fbx", "SM_RareOreVein_01", False)
+# task-622 (owner "Retirer la roche"): the shard FBX has no shard_rock slot any more, and a replace-existing import keeps the old
+# slots; a shard asset still carrying it is deleted first (the pickup Blueprint gets the mesh again below).
+if lib.does_asset_exist(SHARD):
+    old = lib.load_asset(SHARD)
+    if any(str(sm.get_editor_property("material_slot_name")) == "shard_rock" for sm in old.get_editor_property("static_materials")):
+        old = None
+        log("delete stale shard (shard_rock slot) " + str(lib.delete_asset(SHARD)))
 run_import(SRC_DIR + "/SM_RareOreShard_01.fbx", "SM_RareOreShard_01", True)
 vein, shard = lib.load_asset(VEIN), lib.load_asset(SHARD)
 if vein is None or shard is None:
