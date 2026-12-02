@@ -3,7 +3,7 @@ id: task-621-03-capture
 description: "Agent-capture: one -game capture of the three robots orbiting the miner in the standard level, with the before look"
 parent: task-621-orbit-drone-meshy-mesh
 kind: task
-status: todo
+status: in-progress
 ---
 # Escort drones: owner Meshy robot mesh replaces the white placeholder discs: agent-capture
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-12-02T13:34:46Z
 - waiting_for: none
 - result: open
 

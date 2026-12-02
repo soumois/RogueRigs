@@ -15,11 +15,11 @@ status: in-progress
 - family: comportement
 - confirmed_by_owner: yes (2026-12-02, "Tout par défaut")
 - milestone: M2
-- next_step: task-621-02-drones-swap
+- next_step: task-621-03-capture
 - started: 2026-12-02T13:27:28Z
 - waiting_for: none
-- executor_tokens: input 56, cache write 77566, cache read 1502149, output 13216
-- executor_usage: runs 1, turns 28, context start 18k peak 78k, resumes 0, 3 min, units 0.31 M, USD 0.95
+- executor_tokens: input 84, cache write 91082, cache read 2700836, output 18494
+- executor_usage: runs 1, turns 42, context start 18k peak 91k, resumes 0, 7 min, units 0.48 M, USD 1.37
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
 - result: open
