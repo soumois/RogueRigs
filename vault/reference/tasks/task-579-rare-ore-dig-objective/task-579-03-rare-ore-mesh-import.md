@@ -3,7 +3,7 @@ id: task-579-03-rare-ore-mesh-import
 description: "3d: vein and shard meshes built by the crew, imported, shown in one in-game preview slice, owner go"
 parent: task-579-rare-ore-dig-objective
 kind: task
-status: wait-answers
+status: in-progress
 ---
 # New secondary objective: rare ore veins dug and picked up: 3d
 
@@ -20,8 +20,8 @@ status: wait-answers
 - usage: open
 - runs: open
 - milestone: M2
-- started: 2026-12-01T23:30:20Z
-- waiting_for: owner go on C:/Workspace/RogueRigs/Saved/Captures/t579_03_slice4/sl_00.png (and whether to apply the shard fix)
+- started: 2026-12-02T00:01:46Z
+- waiting_for: none
 - result: Commit 10acbebc4: SM_RareOreVein_01 (2776 tris, emerald seam plates over the grid rock cell, Tools/art/blender/rare_ore.py) and SM_RareOreShard_01 (42 tris) imported with 4 MIs, BP_PickupRareOreShard wired on the grid and vein actor for the slice; preview frame Saved/Captures/t579_03_slice4/sl_00.png. Critic: vein pass round 2, shard fail twice (flat mint blob on the floor, core not visible; proposed fix: shard body on the lit M_DepositCrystalGlow like the vein and a resting tilt). Awaiting the owner go or his choice on the shard fix; then close 03 and run 04 (quarter turn per vein, draw restore, tests), 05, 06.
 
 ## Relations
