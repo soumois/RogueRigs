@@ -10,3 +10,4 @@ A global task moves to [[tasks-done-index]] when it is done or cancelled (`vault
 
 ## Relations
 - [[tasks-index]] — parent index.
+- [[task-622-rare-ore-shard-no-rock]] — the pickable rare ore shard loses its lilac rock nub and becomes a small cluster of emerald crystals alone; colours, vein and gameplay unchanged. Status todo.
