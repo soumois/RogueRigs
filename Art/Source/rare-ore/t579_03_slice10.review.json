@@ -1,0 +1,40 @@
+{
+  "run_id": "t579_03_slice10",
+  "items": [
+    {
+      "file": "vein_duskite_shards: vein (C:/Workspace/RogueRigs/Saved/Captures/t579_03_slice10/crop.png)",
+      "verdict": "fail",
+      "rule": "color-code",
+      "reason": "With the new glow the whole vein body reads light mint-teal (jade), not deep emerald; the dark emerald is gone, the body is nearly as pale as the tips, and the hue now sits close to the teal of the miner plates (player side) next to it.",
+      "correction": "Darken the crystal base colour back to deep emerald and lower the body emissive (about half of now), keeping the strong glow only on the pale mint tips, so the body reads dark emerald under bright mint tips."
+    },
+    {
+      "file": "vein_duskite_shards: vein (C:/Workspace/RogueRigs/Saved/Captures/t579_03_slice10/crop.png)",
+      "verdict": "fail",
+      "rule": "color-code",
+      "reason": "Reminder only: the rare ore row still says 'crystal plates set in a seam in the rock wall and over its top', while the vein now follows the relayed owner direction (crystals growing out of the rock mass and breaking the block silhouette) and the new flush seam is not readable at game scale, so the vault row and the asset disagree.",
+      "correction": "No art change asked; have the owner confirm the direction and update the rare ore row of color-code to 'emerald crystal cluster growing out of the wall edge cell'."
+    },
+    {
+      "file": "vein_duskite_shards: vein (C:/Workspace/RogueRigs/Saved/Captures/t579_03_slice10/crop.png)",
+      "verdict": "pass",
+      "rule": "",
+      "reason": "A1 and readability-rules faults of the previous round fixed: the leg-like slivers are gone and the vein now glows at about the Duskite strength.",
+      "correction": ""
+    },
+    {
+      "file": "vein_duskite_shards: shards (C:/Workspace/RogueRigs/Saved/Captures/t579_03_slice10/crop.png; C:/Workspace/RogueRigs/Art/Meshes/rare-ore/preview/rare_ore_shard.png)",
+      "verdict": "fail",
+      "rule": "color-code",
+      "reason": "The shards now glow and read as pickups, but their body is as pale mint as the new core, so at game scale they read as all-mint pieces and the row's emerald body with a brighter pale mint-white core is not seen; the core crystal is not distinguishable from the tips.",
+      "correction": "Darken the three shard crystals to the same deep emerald as the vein with low body emissive, and keep the strongest near-white mint emissive on the central core crystal only, so a bright core shows inside a dark emerald shard."
+    },
+    {
+      "file": "vein_duskite_shards: vein and shards (C:/Workspace/RogueRigs/Saved/Captures/t579_03_slice10/crop.png)",
+      "verdict": "fail",
+      "rule": "readability-rules",
+      "reason": "Reminder only, standing deviation the owner chose on 2026-11-21: green on terrain and a pickup; in this frame the hue is bluer than the Shooter acid green and the player shot green, so it stays apart from both, but it has drifted toward the player-side teal.",
+      "correction": "No change asked beyond the hue correction above."
+    }
+  ]
+}

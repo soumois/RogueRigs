@@ -1,5 +1,5 @@
-// Rogue Rigs - rare ore vein display actor (task-579, objective-variants): the vein look on a wall cell of the grid and the
-// blinking white beacon of secondary objective items, removed when the drone digs the vein.
+// Rogue Rigs - rare ore vein display actor (task-579, objective-variants): the vein look on a wall cell of the grid,
+// removed when the drone digs the vein.
 
 #pragma once
 
@@ -14,9 +14,9 @@ class UStaticMeshComponent;
  * along a path (collision, dig health, destruction); the grid spawns one of these per vein at build, on the floor top at the vein
  * cell centre, turned so its +X looks at the open floor beside the wall, and calls Dig when the cell is destroyed (the grid pops
  * the shard and the pickup counts). No collision of its own, no shadow.
- * Body: the vein, SM_RareOreVein_01 (task-579-03, crew-built): emerald plates set into the faces and top of the grid's rock cell,
- * pivot at the cell centre on the floor top. Beacon: the shared blinking white beacon
- * (MI_ObjectiveBeacon) on a small sphere BeaconHeight above the floor top, over the 153 uu rock top, so it shows from the game camera.
+ * Body: the vein, SM_RareOreVein_01 (task-579-03, crew-built): faceted emerald crystals growing out of the top and faces of the grid's
+ * rock cell, pivot at the cell centre on the floor top. No beacon (owner 2026-12-02: the blinking light removed; the glowing
+ * crystals mark the vein).
  */
 UCLASS(Blueprintable)
 class ROGUERIGS_API ARRRareOreVein : public AActor
@@ -44,7 +44,6 @@ public:
 	void Dig();
 
 	UStaticMeshComponent* GetBody() const { return Body; }
-	UStaticMeshComponent* GetBeacon() const { return Beacon; }
 
 protected:
 	virtual void Dig_Implementation();
@@ -53,9 +52,6 @@ protected:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Rare Ore")
 	TObjectPtr<UStaticMeshComponent> Body;
 
-	/** Blinking white beacon of secondary objective items, no collision, no shadow. */
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Rare Ore")
-	TObjectPtr<UStaticMeshComponent> Beacon;
 
 	/** Seconds the hidden actor lives after Dig (lets a Blueprint effect finish). */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Rare Ore", meta = (ClampMin = "0"))

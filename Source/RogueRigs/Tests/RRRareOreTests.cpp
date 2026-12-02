@@ -161,7 +161,7 @@ bool FRRRareOrePlacementTest::RunTest(const FString& Parameters)
 			const ARRRareOreVein* Actor = Grid->GetRareVeinActor(Id);
 			if (TestNotNull(*FString::Printf(TEXT("%s rare vein %d: display actor"), Layout, Id), Actor))
 			{
-				TestNotNull(*FString::Printf(TEXT("%s rare vein %d: beacon mesh"), Layout, Id), Actor->GetBeacon()->GetStaticMesh().Get());
+				TestNotNull(*FString::Printf(TEXT("%s rare vein %d: vein mesh"), Layout, Id), Actor->GetBody()->GetStaticMesh().Get());
 			}
 			Report += FString::Printf(TEXT(" (%d, %d);"), Cell.X, Cell.Y);
 		}

@@ -1,10 +1,9 @@
-// Rogue Rigs - rare ore vein display actor (task-579): vein look, beacon, removal when dug.
+// Rogue Rigs - rare ore vein display actor (task-579): vein look, removal when dug.
 
 #include "Objectives/RRRareOreVein.h"
 
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
-#include "Materials/MaterialInterface.h"
 #include "UObject/ConstructorHelpers.h"
 
 #include UE_INLINE_GENERATED_CPP_BY_NAME(RRRareOreVein)
@@ -27,29 +26,15 @@ ARRRareOreVein::ARRRareOreVein()
 		return Component;
 	};
 
-	// Crew-built vein seam (task-579-03, Tools/art/blender/rare_ore.py): emerald plates set into the faces and the top of the grid's own
-	// rock cell; pivot at the cell centre on the floor top, +X = the wall face to the floor. Materials are on the mesh slots.
+	// Crew-built vein (task-579-03, Tools/art/blender/rare_ore.py): faceted emerald crystals growing out of the top and faces of the
+	// grid's own rock cell; pivot at the cell centre on the floor top, +X = the wall face to the floor. Materials are on the mesh slots.
 	Body = MakeMeshComponent(TEXT("Body"));
 	static ConstructorHelpers::FObjectFinder<UStaticMesh> VeinMesh(TEXT("/Game/RogueRigs/Art/RareOre/SM_RareOreVein_01.SM_RareOreVein_01"));
 	if (VeinMesh.Succeeded())
 	{
 		Body->SetStaticMesh(VeinMesh.Object);
 	}
-
-	// The shared blinking white beacon of secondary objective items, above the rock top.
-	Beacon = MakeMeshComponent(TEXT("Beacon"));
-	Beacon->SetRelativeLocation(FVector(0.f, 0.f, 175.f));
-	Beacon->SetRelativeScale3D(FVector(0.18f));
-	static ConstructorHelpers::FObjectFinder<UStaticMesh> BeaconMesh(TEXT("/Engine/BasicShapes/Sphere.Sphere"));
-	static ConstructorHelpers::FObjectFinder<UMaterialInterface> BeaconMaterial(TEXT("/Game/RogueRigs/Art/ArmoredCrate/MI_ObjectiveBeacon.MI_ObjectiveBeacon"));
-	if (BeaconMesh.Succeeded())
-	{
-		Beacon->SetStaticMesh(BeaconMesh.Object);
-		if (BeaconMaterial.Succeeded())
-		{
-			Beacon->SetMaterial(0, BeaconMaterial.Object);
-		}
-	}
+	// No beacon (owner 2026-12-02: "retire juste la light qui clignote"): the glowing crystals mark the vein.
 }
 
 void ARRRareOreVein::Dig_Implementation()
