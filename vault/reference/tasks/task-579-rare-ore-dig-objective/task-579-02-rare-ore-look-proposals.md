@@ -15,10 +15,10 @@ status: done
 - done_when: Four proposals of a rare vein in a rock wall with its shard, each with a main colour not yet used in color-code and clearly different from Duskite ore and heal ore, were shown to the owner and he picked one; front/side/back turnarounds of the vein and the shard are saved as keep in Art/Source/rare-ore/ and the prompts recorded in an art-prompts node; rejected variants go to Saved/Scratch/; the chosen colour is written in color-code. Ends on the owner go.
 - editor_state: decided by the Executor
 - token_ceiling: open
-- model: open
-- tokens: counted in the global executor_tokens (one executor run covered 579-01 and 579-02)
-- usage: open
-- runs: open
+- model: opus
+- tokens: input 22, cache write 82122, cache read 134907, output 16398
+- usage: turns 10, context start 9k peak 38k, resumes 1 (message x1), 5 min, units 0.20 M, USD 0.77
+- runs: 1
 - milestone: M2
 - started: 2026-11-21T14:23:41Z
 - waiting_for: none
