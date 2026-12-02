@@ -15,11 +15,11 @@ status: in-progress
 - family: visuel
 - confirmed_by_owner: yes (2026-12-02, "Retirer la roche": the owner decided, no question left; preview go still required)
 - milestone: M2
-- next_step: task-622-02-shard-no-rock-capture
+- next_step: task-622-03-shard-no-rock-doc
 - started: 2026-12-02T20:14:54Z
 - waiting_for: none
-- executor_tokens: input 90, cache write 221060, cache read 3280927, output 21900
-- executor_usage: runs 1, turns 43, context start 17k peak 111k, resumes 1, 123 min, units 0.71 M, USD 2.20
+- executor_tokens: input 184, cache write 325462, cache read 7294775, output 43904
+- executor_usage: runs 2, turns 88, context start 17k peak 145k, resumes 1, 134 min, units 1.36 M, USD 3.97
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
 - result: open

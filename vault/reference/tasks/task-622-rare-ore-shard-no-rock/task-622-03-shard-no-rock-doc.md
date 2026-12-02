@@ -3,7 +3,7 @@ id: task-622-03-shard-no-rock-doc
 description: "Doc: rare ore art and system nodes updated to the shard without rock"
 parent: task-622-rare-ore-shard-no-rock
 kind: task
-status: todo
+status: in-progress
 ---
 # Rare ore shard: emerald crystals alone, no rock: doc
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-12-02T20:19:19Z
 - waiting_for: none
 - result: open
 
