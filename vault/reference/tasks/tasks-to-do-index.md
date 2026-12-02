@@ -11,3 +11,4 @@ A global task moves to [[tasks-done-index]] when it is done or cancelled (`vault
 ## Relations
 - [[tasks-index]] — parent index.
 - [[task-619-orbit-drone-mesh-reference]] — one escort drone alone, without the ring, from the orbit drones icon, as the image the owner turns into a Meshy mesh; the HUD icon is unchanged. Status wait-answers.
+- [[task-620-rare-ore-vein-faces-tips]] — Visual retouch of the rare ore vein mesh: crystals rooted in the rock on all four faces instead of floating, crystal tips far less bright; gameplay unchanged. Status wait-answers.
