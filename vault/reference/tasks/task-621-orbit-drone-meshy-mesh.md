@@ -3,7 +3,7 @@ id: task-621-orbit-drone-meshy-mesh
 description: "Global task: the three escort drones show the owner Meshy robot instead of white discs, facing along the orbit; gameplay unchanged; closes task-619."
 parent: tasks-to-do-index
 kind: task
-status: wait-answers
+status: in-progress
 ---
 # Escort drones: owner Meshy robot mesh replaces the white placeholder discs
 
@@ -15,11 +15,11 @@ status: wait-answers
 - family: comportement
 - confirmed_by_owner: yes (2026-12-02, "Tout par défaut")
 - milestone: M2
-- next_step: task-621-03-capture
-- started: 2026-12-02T13:27:28Z
-- waiting_for: owner go on the in-game look: Saved/Captures/task621-03-compare/before_after_zoom.png
-- executor_tokens: input 84, cache write 91082, cache read 2700836, output 18494
-- executor_usage: runs 1, turns 42, context start 18k peak 91k, resumes 0, 7 min, units 0.48 M, USD 1.37
+- next_step: task-621-04-doc
+- started: 2026-12-02T14:06:39Z
+- waiting_for: none
+- executor_tokens: input 126, cache write 227639, cache read 4314789, output 27386
+- executor_usage: runs 1, turns 59, context start 18k peak 115k, resumes 4, 39 min, units 0.85 M, USD 2.55
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
 - result: Captures Saved/Captures/task621-03-od (md_00..04, game camera, chasers at 450) and task621-03-od-hits (me_00..04, chasers at 220), sheets Saved/Captures/task621-03-compare/before_after.png and before_after_zoom.png (before = task604-05 od_00 white discs). C1 seen (3 robots evenly spaced, no white disc), C2 seen (thrusters along the radius, visor toward travel, clockwise on screen), C3 seen (60 uu wide, readable, smaller-looking than the round discs because 37 uu deep), C4 seen (white and teal, dark dome; rust faint at this size), C5 seen (no ring), C6 seen (damage numbers 10 and 15 on touched chasers). Settings restored 1920x1080, pause on focus loss ON. Remains: owner go on the look, then close 03 and do 04 doc.

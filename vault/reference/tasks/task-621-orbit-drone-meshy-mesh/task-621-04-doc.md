@@ -3,7 +3,7 @@ id: task-621-04-doc
 description: "Agent-doc: update bp-orbit-drones, sys-weapons if the C++ changed, the orbit-drones gdd node, and append the escort drone section to owner-meshy-meshes"
 parent: task-621-orbit-drone-meshy-mesh
 kind: task
-status: todo
+status: in-progress
 ---
 # Escort drones: owner Meshy robot mesh replaces the white placeholder discs: agent-doc
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-12-02T14:06:43Z
 - waiting_for: none
 - result: open
 

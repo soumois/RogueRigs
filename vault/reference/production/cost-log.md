@@ -1604,21 +1604,22 @@ kind: note
 | [[task-619-01-mesh-reference-image]] | opus | 1 | 0k | 33k | 64k | 4k | 0.07 | 4 | 1 |
 | [[task-621-01-import-mesh]] | opus | 1 | 0k | 0k | 0k | 0k | 0.00 | 0 | 0 |
 | [[task-621-02-drones-swap]] | opus | 1 | 0k | 0k | 0k | 0k | 0.00 | 0 | 0 |
+| [[task-621-03-capture]] | opus | 1 | 0k | 0k | 0k | 0k | 0.00 | 0 | 0 |
 
 ## Totals
 Rebuilt by `record-cost.js` at each closing; do not edit. USD is the API list price of each model (`prices` in `vault/scripts/cost-rates.json`, the API equivalent on a subscription); units are the legacy input-token equivalents that `token_ceiling` and the executor budgets are written in. Subtask rows are rounded to k; the lines below them come from the usage snapshot (exact).
 
 | Scope | USD | Units (M) | Input | Cache write | Cache read | Output |
 |---|---|---|---|---|---|---|
-| All subtask rows above (workers) | 405.61 | 391.85 | 0k | 93.29 M | 1899.65 M | 17066k |
+| All subtask rows above (workers) | 406.06 | 391.85 | 0k | 93.29 M | 1899.65 M | 17066k |
 | model mixed | — | 9.51 | 0k | 3.29 M | 29.11 M | 497k |
 | model none | — | 0.00 | 0k | 0.00 M | 0.00 M | 0k |
 | model opus | — | 213.92 | 0k | 48.61 M | 1053.34 M | 9565k |
 | model sonnet | — | 168.42 | 0k | 41.39 M | 817.20 M | 7004k |
-| Executors and legacy orchestrators that ran a task (pilot) | 816.45 | 314.43 | 31k | 49.47 M | 2013.79 M | 10235k |
+| Executors and legacy orchestrators that ran a task (pilot) | 818.82 | 315.27 | 31k | 49.65 M | 2018.80 M | 10258k |
 | Planning runs (planners and legacy planning passes) | 192.86 | 57.96 | 6k | 17.58 M | 194.87 M | 3298k |
 | Agents without a subtask id (other) | 48.37 | 18.76 | 2k | 4.02 M | 107.16 M | 604k |
-| Main sessions (all of them, also chat outside tasks) | 1214.12 | 377.63 | 90k | 74.09 M | 2360.87 M | 9767k |
+| Main sessions (all of them, also chat outside tasks) | 1215.41 | 378.19 | 90k | 74.12 M | 2365.27 M | 9784k |
 
 ## Lessons for estimates
 - Per C++ subtask: output 20k to 115k, cache write 50k to 250k, cache read 0.5 M to 11 M.
