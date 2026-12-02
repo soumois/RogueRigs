@@ -20,6 +20,7 @@ Fourth secondary objective type, built in [[task-579-rare-ore-dig-objective]] (r
 - tests: `RogueRigs.RareOre.Placement` (row, built type, drawn at least once over 64 level-seed pairs, placement on the 4 layouts), `RogueRigs.RareOre.DigAndPickup`; `RogueRigs.SecondaryObjective.Sample` samples it ([[sys-automation-tests]]).
 - seen in game (task-579-05): Saved/Captures/t579_05_capture2 (vein beside Duskite and heal ore, drone dig, shard on the floor, RARE ORE 0/5 to 1/5); Saved/Captures/t579_05_reach: 6 veins dug by the drone, every shard on path floor, none on a wall top.
 - seen in game (task-620-02): Saved/Captures/t620_02_capture (veins at different quarter turns: plain faces, top cluster only; dig 4 pops a shard, RARE ORE 0/5 to 1/5) and t620_02_shard (shard on the floor, dim lighter emerald core).
+- seen in game (task-622-02): Saved/Captures/t622_02_size (shard without rock, scale 0.92, beside a Duskite chunk) and t622_02_pick (dig 4 pops the shard, RARE ORE 0/5 to 1/5; pickup radius is the miner's, unchanged).
 - gotchas: a shard flies across the path and can land at the foot of the opposite wall; shards placed by `rr.Debug.SpawnNear` can sit on wall tops, real pops did not, and are pulled in by the magnet within a second. For a shard frame that stays put, `rr.Stress.PickupBigClass <BP_PickupRareOreShard class>` then `rr.Stress.Pickups 0 N` spawns uncollected shards outside the pickup radius. In a capture run, `rr.Debug.PauseMenu resume` after each move: the game pauses when the window loses focus.
 
 ## Relations
@@ -32,3 +33,4 @@ Fourth secondary objective type, built in [[task-579-rare-ore-dig-objective]] (r
 - [[art-prompts-rare-ore]] — look, meshes and how to regenerate them.
 - [[task-579-rare-ore-dig-objective]] — the task that built it.
 - [[task-620-rare-ore-vein-faces-tips]] — the look retouch (top cluster only, softer tips and core).
+- [[task-622-rare-ore-shard-no-rock]] — the shard without rock, smaller.
