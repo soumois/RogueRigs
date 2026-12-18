@@ -1,9 +1,9 @@
 ---
 id: task-623-flow-field-benchmark
 description: "Same-conditions flow field benchmark: A 827fc8e08, B e0f9d26df, C HEAD Async 1, HEAD controls; perf node left uncommitted."
-parent: tasks-to-do-index
+parent: tasks-done-index
 kind: task
-status: in-progress
+status: done
 ---
 # Flow field benchmark: before slicing, sliced, worker thread
 
@@ -55,14 +55,14 @@ J'ai choisi le flow field, puis le découpage sur plusieurs frames : c'est sûr 
 - family: gros
 - confirmed_by_owner: yes (2026-12-18, "Deux test à faire de performance pour garder un historique, je ne serais pas là. Je te laisse faire au mieux.")
 - milestone: M2
-- next_step: task-623-03-bench-node
+- next_step: none
 - started: 2026-12-18T01:24:55Z
 - waiting_for: none
-- executor_tokens: input 124, cache write 402106, cache read 8358092, output 63376
-- executor_usage: runs 1, turns 61, context start 21k peak 216k, resumes 0, 120 min, units 1.66 M, USD 4.95
+- executor_tokens: input 136, cache write 409357, cache read 9676263, output 68310
+- executor_usage: runs 1, turns 67, context start 21k peak 223k, resumes 0, 121 min, units 1.82 M, USD 5.35
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
-- result: open
+- result: Done. Perf node perf-flow-field-benchmark written (vault/reference/tech/performance/perf-stress-grid-cells/perf-flow-field-benchmark.md) with its link in perf-stress-grid-cells Relations; lint clean; both left UNCOMMITTED for the owner review (Q9), _paths.md entry too. Drift flagged (HEAD draw +1.1 ms, D vs B game thread +0.33 ms in S0 100 and Dig 100). Verdict: A to B flow peak 2.7 to 0.31 ms per frame; B/D to C game-thread averages in noise, gains in real-game flow peak (0.06 vs 0.37-0.61 ms) and goal lag (2 vs 9-14 frames). ALERT: executor run over the standard budget (1.66 M units at subtask 2): a three-worktree campaign of 87 runs, a measurement probe written for three code states and trace analysis.
 
 ## Questions
 Decided 2026-12-18 (owner "Deux test à faire de performance pour garder un historique, je ne serais pas là. Je te laisse faire au mieux."): every default below is accepted; values provisional, owner 2026-12-18.
@@ -82,7 +82,7 @@ Decided 2026-12-18 (owner "Deux test à faire de performance pour garder un hist
 3. task-623-03-bench-node (vault/reference/tasks/task-623-flow-field-benchmark/task-623-03-bench-node.md) — doc: Perf node under perf-stress-grid-cells with conditions, medians, controls, drift verdict and verdict; 3-line owner summary.
 
 ## Relations
-- [[tasks-to-do-index]] — parent index.
+- [[tasks-done-index]] — parent index.
 - [[task-623-01-bench-setup]] — step 1, cpp.
 - [[task-623-02-bench-runs]] — step 2, cpp.
 - [[task-623-03-bench-node]] — step 3, doc.
