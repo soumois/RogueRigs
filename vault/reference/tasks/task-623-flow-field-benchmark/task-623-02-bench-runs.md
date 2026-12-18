@@ -3,7 +3,7 @@ id: task-623-02-bench-runs
 description: "Cpp: Full interleaved campaign: five configurations, all scenarios, 3 runs each, plus the Dig 400 Insights traces."
 parent: task-623-flow-field-benchmark
 kind: task
-status: todo
+status: in-progress
 ---
 # Flow field benchmark: before slicing, sliced, worker thread: cpp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-12-18T01:42:55Z
 - waiting_for: none
 - result: open
 
