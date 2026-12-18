@@ -3,11 +3,11 @@ id: task-623-flow-field-benchmark
 description: "Same-conditions flow field benchmark: A 827fc8e08, B e0f9d26df, C HEAD Async 1, HEAD controls; perf node left uncommitted."
 parent: tasks-to-do-index
 kind: task
-status: wait-answers
+status: todo
 ---
 # Flow field benchmark: before slicing, sliced, worker thread
 
-- request: Owner (2026-12-18, away for the whole run): "Deux test à faire de performance pour garder un historique, je ne serais pas là. Je te laisse faire au mieux."
+- request: Owner (2026-12-18, away for the whole run): "Deux test à faire de performance pour garder un historique, je ne serais pas là. Je te laisse faire au mieux.". Owner answer 2026-12-18 (relayed by the main session, verbatim): "Deux test à faire de performance pour garder un historique, je ne serais pas là. Je te laisse faire au mieux." = the plan and the defaults of Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9 accepted.
 
 Brief, verbatim:
 # Brief : benchmark avant/après du flow field de Rogue Rigs
@@ -53,15 +53,15 @@ J'ai choisi le flow field, puis le découpage sur plusieurs frames : c'est sûr 
 - gdd_check: No gdd node touched: measurement only, no game rule, asset or system change; within scope (it re-measures existing systems). Read (tech, because the questions depend on them): perf-stress-grid-cells, perf-stress-grid-fine-grid, perf-stress-grid-perf-session, sys-flow-field, sys-stress, perf-stress-test-m1, verification-levels. No code read. Points found: (1) brief asks for the same apps closed, orchestrator-lessons says do not close the owner's apps, his everyday profile is the reference: Q1. (2) Frame pacing at 60 Hz happened unpredictably in task-063 and not in task-066: Q2. (3) Real-game stress mode came with task-067, after B (e0f9d26df) and A; porting it needs the pacing bot, not only stress tooling: Q3. (4) 'BudgetMs très élevé': sys-flow-field says <= 0 means no budget, already used as 'budget 0' in task-029-02: Q4. (5) The stress tooling does not log the field age (perf-stress-grid-perf-session): Q5, Q6. (6) Traces and worktree place: Q7, Q8. (7) No-commit rule against the usual per-subtask commits: Q9. No open value needed. Owner away: every question carries a safe default, confirmed through task-confirm.js by the main session. Out of this task: the pasted brief also held a second request (replay of an earlier session's cost, step 1 report then owner go); it was not handed to the Planner and is not planned here.
 - verification_level: standard
 - family: gros
-- confirmed_by_owner: no (plan and questions handed back 2026-12-18)
+- confirmed_by_owner: yes (2026-12-18, "Deux test à faire de performance pour garder un historique, je ne serais pas là. Je te laisse faire au mieux.")
 - milestone: M2
 - next_step: task-623-01-bench-setup
 - started: open
-- waiting_for: Owner answers to Q1-Q9 (owner away: defaults expected through task-confirm.js)
+- waiting_for: none
 - result: open
 
 ## Questions
-Asked 2026-12-18, each with a default; open until the owner answers.
+Decided 2026-12-18 (owner "Deux test à faire de performance pour garder un historique, je ne serais pas là. Je te laisse faire au mieux."): every default below is accepted; values provisional, owner 2026-12-18.
 - Q1 Applications : ta règle habituelle dit de ne rien fermer (ton profil de tous les jours est la référence), le brief dit « mêmes applications fermées ». Default: ne rien fermer ; lister les processus qui tournent et la charge CPU au repos avant chaque série ; les cinq configurations sont mesurées dans la même session en ordre mélangé, ce qui donne les mêmes conditions.
 - Q2 Cadence : 60 Hz plafonné ou non ? Default: non plafonné (`t.MaxFPS 0`, `r.VSync 0`) partout ; si l'écran impose quand même 60 Hz à la fenêtre (comme task-063), le game thread devient la valeur comparée et c'est écrit.
 - Q3 Partie réelle : le mode game de `rr.Stress.Run` est arrivé avec task-067, après A et B, et il dépend du bot de pacing (pas seulement de l'outillage de stress). Default: Partie réelle seulement sur HEAD (C, D, E), A et B notés « non disponible » ; paliers 150, 250, 400, stabilisation 30 s, mesure 60 s comme task-067-01, graines 1, 2, 3 pour les trois runs.
