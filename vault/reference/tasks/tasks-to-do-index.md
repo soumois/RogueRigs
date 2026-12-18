@@ -10,4 +10,4 @@ A global task moves to [[tasks-done-index]] when it is done or cancelled (`vault
 
 ## Relations
 - [[tasks-index]] — parent index.
-- [[task-623-flow-field-benchmark]] — Reproducible same-conditions benchmark of the flow field at 827fc8e08 (A), e0f9d26df (B) and HEAD Async 1 (C), with HEAD Async 0 and no-budget controls; uncommitted perf node. Status todo.
+- [[task-623-flow-field-benchmark]] — Reproducible same-conditions benchmark of the flow field at 827fc8e08 (A), e0f9d26df (B) and HEAD Async 1 (C), with HEAD Async 0 and no-budget controls; uncommitted perf node. Status in-progress.

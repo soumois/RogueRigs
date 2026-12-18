@@ -3,7 +3,7 @@ id: task-623-01-bench-setup
 description: "Cpp: Three worktrees built, stress tooling and measurement aligned in every state, FlowField tests run on each."
 parent: task-623-flow-field-benchmark
 kind: task
-status: todo
+status: in-progress
 ---
 # Flow field benchmark: before slicing, sliced, worker thread: cpp
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-12-18T01:24:55Z
 - waiting_for: none
 - result: open
 

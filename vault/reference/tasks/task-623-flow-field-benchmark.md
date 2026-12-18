@@ -3,7 +3,7 @@ id: task-623-flow-field-benchmark
 description: "Same-conditions flow field benchmark: A 827fc8e08, B e0f9d26df, C HEAD Async 1, HEAD controls; perf node left uncommitted."
 parent: tasks-to-do-index
 kind: task
-status: todo
+status: in-progress
 ---
 # Flow field benchmark: before slicing, sliced, worker thread
 
@@ -56,7 +56,7 @@ J'ai choisi le flow field, puis le découpage sur plusieurs frames : c'est sûr 
 - confirmed_by_owner: yes (2026-12-18, "Deux test à faire de performance pour garder un historique, je ne serais pas là. Je te laisse faire au mieux.")
 - milestone: M2
 - next_step: task-623-01-bench-setup
-- started: open
+- started: 2026-12-18T01:24:55Z
 - waiting_for: none
 - result: open
 
