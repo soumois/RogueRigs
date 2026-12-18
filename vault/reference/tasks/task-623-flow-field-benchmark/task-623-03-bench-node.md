@@ -3,7 +3,7 @@ id: task-623-03-bench-node
 description: "Doc: Perf node under perf-stress-grid-cells with conditions, medians, controls, drift verdict and verdict; 3-line owner summary."
 parent: task-623-flow-field-benchmark
 kind: task
-status: todo
+status: in-progress
 ---
 # Flow field benchmark: before slicing, sliced, worker thread: doc
 
@@ -20,7 +20,7 @@ status: todo
 - usage: open
 - runs: open
 - milestone: M2
-- started: open
+- started: 2026-12-18T03:21:12Z
 - waiting_for: none
 - result: open
 

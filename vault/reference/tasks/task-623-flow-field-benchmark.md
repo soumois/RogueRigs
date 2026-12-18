@@ -55,11 +55,11 @@ J'ai choisi le flow field, puis le découpage sur plusieurs frames : c'est sûr 
 - family: gros
 - confirmed_by_owner: yes (2026-12-18, "Deux test à faire de performance pour garder un historique, je ne serais pas là. Je te laisse faire au mieux.")
 - milestone: M2
-- next_step: task-623-02-bench-runs
+- next_step: task-623-03-bench-node
 - started: 2026-12-18T01:24:55Z
 - waiting_for: none
-- executor_tokens: input 96, cache write 180972, cache read 6044414, output 53169
-- executor_usage: runs 1, turns 48, context start 21k peak 181k, resumes 0, 21 min, units 1.10 M, USD 3.18
+- executor_tokens: input 124, cache write 402106, cache read 8358092, output 63376
+- executor_usage: runs 1, turns 61, context start 21k peak 216k, resumes 0, 120 min, units 1.66 M, USD 4.95
 - planning_tokens: none (no planner run attributed)
 - planning_usage: none
 - result: open
