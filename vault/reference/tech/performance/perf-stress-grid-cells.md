@@ -42,6 +42,7 @@ Insights trace (67 uu chain): 3.0 of 3.1 s explosion time is `UInstancedStaticMe
 - [[perf-stress-grid-perf-session]] — Perf session 063-01, worker-thread flow field 066-02 and real-game stress limits 067-01 (2026-10-09). Open for the limits found in game.
 - [[perf-stress-grid-packaged-movement]] — Packaged build and spike causes (068-01) and robot light movement (071-01), 2026-10-10. Open for editor versus packaged and movement cost.
 - [[perf-stress-grid-pools-hud]] — Robot pool (091-01), XP pickup pool (092-01), passive hit capsule (093-01), HUD after the refactor (105-01). Open for pool and HUD costs.
+- [[perf-flow-field-benchmark]] — Same-session flow field benchmark (task-623, 2026-12-18): full BFS, time-sliced, worker thread, HEAD controls. Open to compare the three update paths.
 - [[sys-pickups]] — the pooled pickups measured in the XP pool section.
 - [[performance-index]] — parent index.
 - [[sys-stress]] — subdivide, bench, chain and dig tools used here.
