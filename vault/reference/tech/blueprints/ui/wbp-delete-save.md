@@ -1,11 +1,12 @@
 ---
 id: wbp-delete-save
-description: "WBP_DeleteSave: delete save confirmation modal with its texts, Delete save data and Cancel buttons; open to change its look or texts."
+description: "WBP_DeleteSave: removed 2026-12-23, the delete confirmation is now a dialog inside WBP_Saves; history only."
 parent: blueprints-ui-index
 kind: doc
 ---
 # WBP_DeleteSave
 
+- removed (2026-12-23): asset and class `URRDeleteSaveModalWidget` deleted; see ConfirmDialog of [[wbp-saves]]. The lines below are history.
 - asset_path: /Game/RogueRigs/UI/WBP_DeleteSave
 - parent_class: `URRDeleteSaveModalWidget` ([[sys-main-menu]])
 - purpose: the modal a full trash hold opens over [[wbp-saves]] ([[main-menu]]); Delete save data empties the slot, Cancel or Escape keeps it; focus starts on Cancel.

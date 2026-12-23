@@ -22,7 +22,7 @@ Requested by the owner 2026-11-06 ([[task-484-death-screen]]). Values provisiona
 - Title and subtitle in the company voice ([[company-voice]]) from the screen text file ([[sys-text-content]]), as the run-won screen; first proposal "CONTRACT TERMINATED" and one subtitle line, checked by the style guide; fallback title "RUN LOST".
 
 ## Recap (Q5)
-- Level reached ("Level N of 4"), robots destroyed over the run (total), Duskite lost (the balance held at death, [[ore-economy]]).
+- Level reached ("Level N of 4"), robots destroyed over the run (total), Duskite lost (the balance held at death, [[ore-economy]]), Aurelite kept ("26 of 32": added to the save slot, of the run stock; owner 2026-12-23).
 
 ## Buttons (Q6, Q7, Q8)
 - "Retry" and "Main Menu", English, hardcoded in the widget. Keyboard and gamepad focus on Retry; mouse cursor shown; no confirmation.

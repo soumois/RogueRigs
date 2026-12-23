@@ -36,6 +36,8 @@ kind: doc
 - button_hover (task-485-04, fd4ec0ae): ContinueButton (NEXT LEVEL, CASH OUT on the last level) attached in URRIntermissionWidget::NativeOnInitialized; at runtime the 1.3 hovered tint is replaced by the eased plate brightening. Asset unchanged. Verified: -game at the four resolutions (Saved/Captures/task485_b1080/c_st.png, task485_resB/sheet_st.png and sheet_co.png, task485_resB1200). See [[sys-button-hover]]; values of [[ui-button-hover]] (scale 1.05, about +25 %, 0.1 s real time).
 - removed (task-560): T_LevelEnd_DividerH, T_LevelEnd_DividerV deleted as unused (no referencer in a map, Blueprint, C++, config, data file or tool script); the mentions above are history.
 
+- aurelite (2026-12-23), in OreRow after OreValue: AureliteIcon (T_Icon_Aurelite, left padding 24), AureliteLabel "Aurelite:", `AureliteValue` (set by the C++ base: the run stock, or "48 (+8)" once the run is won). Sizes reduced so that both fit: icons 64, labels 22, OreValue 38, AureliteValue 32. Verified -game, level 1 and run won (`Saved/Captures/AUR_e_1920`, `AUR_w_1920`).
+
 ## Relations
 - [[blueprints-ui-index]] — parent index.
 - [[sys-run-transition]] — the C++ events, the recap struct and NextLevel.

@@ -44,3 +44,5 @@ Built by [[task-549-ui-shared-patterns]] (commit 685bc5ea). Rule (Q15, owner 202
 - [[umg-layout]] — layout rule the presets follow.
 - [[task-549-ui-shared-patterns]] — the task that made this inventory.
 - [[task-551-options-graphics-divider-bolts]] — moved the options Graphics divider to the bolted bar.
+- [[wbp-saves]] — plate, frame and title bars reused.
+- [[wbp-upgrades]] — plate, frame and title bars reused.

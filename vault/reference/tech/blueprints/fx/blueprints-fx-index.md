@@ -11,6 +11,7 @@ Pickups, explosion and heal visuals, damage numbers: effects and collectibles.
 ## Children
 - [[bp-pickup-heal]] — BP_PickupHeal, the red heal pickup.
 - [[bp-pickup-ore]] — BP_PickupOre, the cyan ore pickup.
+- [[bp-pickup-aurelite]] — BP_PickupAurelite, the golden meta ore pickup, its materials, trail and icon.
 - [[bp-pickup-xp]] — BP_PickupXP, the cyan XP pickup.
 - [[bp-pickup-rare-ore-shard]] — BP_PickupRareOreShard, the emerald rare ore shard pickup.
 - [[bp-pickup-sparkle]] — BP_PickupSparkle, the legacy XP collect sparkle, deleted in task-560 (history).

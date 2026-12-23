@@ -16,7 +16,7 @@ kind: doc
 | BackgroundImage (Image) | (0,0)-(1,1), offsets 0 | T_MainMenuBackground |
 | GradientRow (HorizontalBox) | (0,0)-(0,1), offset right 1000 | `GradientBand0..4` (Border, colour 0.01/0.012/0.03, alpha 0.85/0.65/0.45/0.22/0.07), each Fill; stepped stand-in for a smooth gradient |
 | MenuColumn (VerticalBox) | point (0,0.5), align (0,0.5), offset left 120, auto size | `LogoImage` (Image, T_Meta_Logo 1024 x 289 drawn at 640 x 181, HitTestInvisible, slot HAlign Left, bottom padding 40; task-595, replaced the TitleText "ROGUE RIGS"), then `ButtonColumn` |
-| ButtonColumn (VerticalBox) | MenuColumn slot HAlign Left | `NewRunButton`, `UpgradesButton` (task-593-07), `OptionsButton`, `ExitButton`, slots HAlign Fill, padding 8 top and bottom: all take the width of the widest |
+| ButtonColumn (VerticalBox) | MenuColumn slot HAlign Left | `NewRunButton`, `UpgradesButton` (task-593-07), `SavesButton`, `OptionsButton`, `ExitButton`, slots HAlign Fill, padding 8 top and bottom: all take the width of the widest |
 
 - plate buttons (task-487-01, 663c7c6a): style as [[wbp-pause-menu]] (T_Shop_ButtonContinue, Box, margin L/R 0.155, image 640x163; Pressed tint 0.7; Disabled tint 0.5 alpha 0.85 = greyed plate), Normal and Pressed padding 0, BackgroundColor white; size from content: each button holds `<Name>Content` (Overlay, fill) with `<Name>Text` (Roboto Bold 36, no outline, dark brown 0.05/0.04/0.03, centred, padding 125 left/right, 30 top/bottom; about 440 x 105 at 1080p). Options is enabled since task-510-08 (8ef36596): bIsEnabled true, bound by the C++ base, opens [[wbp-options]].
 - focus look: none (task-540-01, 2f08ef00, owner 2026-11-13). The orange outline images `NewRunFocus` and `ExitFocus` (task-487) and the `RefreshColours` function were removed; the engine navigation focus rectangle is off project-wide (`RenderFocusRule=Never`, [[sys-main-menu]] data). Keyboard focus still exists but is invisible.
@@ -35,7 +35,9 @@ kind: doc
 
 - verified (task-595-01): -game, no map, slot 2, 1920 x 1080: logo in place of the text above the four buttons, nothing clipped (`Saved/Captures/T595_Menu/before_after.png`). Other resolutions not captured (light level).
 
-- upgrades_button (task-593-07): `UpgradesButton` second in the column, same plate style and slot as New Run, label `UpgradesText` "Upgrades" (Roboto Bold 36 dark brown, padding 125/30, directly in the button); bound by the C++ base (`OpenUpgrades`, [[wbp-upgrades]]) with the plate hover; verified -game 1920 x 1080 (`Saved/Captures/T593_Flow3/ha_00.png`).
+- upgrades_button (task-593-07): `UpgradesButton` second in the column, same plate style and slot as New Run, label `UpgradesText` "Upgrades" (Roboto Bold 36 dark brown, padding 125/30, directly in the button); bound by the C++ base ([[wbp-upgrades]]) with the plate hover; verified -game 1920 x 1080 (`Saved/Captures/T593_Flow3/ha_00.png`).
+
+- saves_button (2026-12-23): `SavesButton` third in the column, same plate and slot as UpgradesButton, label `SavesText` "Saves"; bound by the C++ base ([[wbp-saves]]) with the plate hover. Five buttons fit under the logo at 1920 x 1080 and 2560 x 1080 (`Saved/Captures/AUR_m_1920`).
 
 ## Relations
 - [[blueprints-ui-index]] — parent index.
@@ -47,4 +49,5 @@ kind: doc
 - [[wbp-pause-menu]] — source of the plate button style.
 - [[wbp-options]] — the options screen its Options button opens.
 - [[wbp-upgrades]] — the Upgrades screen its Upgrades button opens.
+- [[wbp-saves]] — the saves screen its Saves button opens.
 - [[meta-progression-ui-assets]] — the logo.

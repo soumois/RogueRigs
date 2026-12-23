@@ -1,6 +1,6 @@
 ---
 id: wbp-upgrade-tile
-description: "WBP_UpgradeTile: one tile of the Upgrades grid, icon, name, level n/15, teal selection and gold max outlines; created by C++ per MetaUpgrades.csv row."
+description: "WBP_UpgradeTile: one tile of the Upgrades grid, icon, level n/15, level bar, amber selection frame; created by C++ per MetaUpgrades.csv row."
 parent: blueprints-ui-index
 kind: doc
 ---
@@ -8,23 +8,12 @@ kind: doc
 
 - asset_path: /Game/RogueRigs/UI/WBP_UpgradeTile
 - parent_class: `URRUpgradeTileWidget` ([[sys-main-menu]])
-- purpose: one upgrade of [[wbp-upgrades]]; a click selects it.
-- components (Root CanvasPanel):
-
-| Widget | Anchors / slot | Notes |
-|---|---|---|
-| TileButton | (0,0)-(1,1) | T_Meta_TileFrame Box, margins 0.24 (hover tint 1.2, pressed 0.8) |
-| MaxedFrame (Image) | same slot as SelectedFrame | RoundedBox outline 5, radius 14, gold (1, 0.72, 0.18); shown by C++ when the upgrade is at max (task-594-05) |
-| SelectedFrame (Image) | (0,0)-(1,1), insets -3 | RoundedBox outline 5, radius 14, teal (0.1, 0.95, 0.9), transparent fill; shown on the selected tile, drawn over MaxedFrame |
-| IconImage | point (0.5,0.37), 76 x 76 | row icon (T_Meta_Icon_*) |
-| NameText | point (0.5,0.64), auto size | name, Roboto Bold 18, outline 1 |
-| LevelText | point (0.5,0.78), auto size | "n/15", 22, orange |
-
-- exposed_defaults: none.
-- events: none in the graph; C++ binds TileButton (select) and its hover (no plate brightening); `MaxedFrame` is an optional binding of `URRUpgradeTileWidget` (commit 144c070a), visible when the row is maxed.
-- logic_in_bp: none.
-- assets: T_Meta_TileFrame ([[meta-progression-ui-assets]]).
+- purpose: one upgrade of [[wbp-upgrades]]; the focus selects it, a click moves on to Buy.
+- origin: WBP_UpgradeTile of the single-agent trial (copy RogueRigs-simple, 459d642), reparented; replaces the layout of tasks 593 and 594.
+- components (SizeBox > Tile canvas): TileButton, SelectedFrame (amber), Icon 92 x 92, LevelText "n/15", LevelBar 140 x 8.
+- exposed_defaults: none. events: none in the graph. logic_in_bp: none.
 - owner_agent: agent-bp
+- verified (2026-12-23): -game 1920 x 1080 and 2560 x 1080, compared with the captures of the trial (`Saved/Captures/AUR_m_1920`, `AUR_m_2560`).
 
 ## Relations
 - [[blueprints-ui-index]] — parent index.

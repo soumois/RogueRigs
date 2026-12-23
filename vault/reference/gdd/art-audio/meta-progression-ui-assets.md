@@ -1,6 +1,6 @@
 ---
 id: meta-progression-ui-assets
-description: "Kept ROGUE RIGS game logo and meta-progression UI art: frames, plates, 12 upgrade icons, trash and Riftstone icons, sources and cut script."
+description: "ROGUE RIGS game logo (in use) and the meta-progression UI art of task-594, unused since 2026-12-23: frames, plates, icons, sources, cut script."
 parent: art-audio-index
 kind: spec
 status: provisional
@@ -8,6 +8,8 @@ status: provisional
 # Game logo and meta-progression UI assets
 
 Made in [[task-594-meta-progression-look]] (task-594-02, owner go on the mockups 2026-11-24, "Go, Riftstone A"), provisional. Cut from Kie.ai images drawn after the validated mockups in `Art/Source/meta-progression-look/` (title -173556, saves -173722, modal -173846, upgrades -174012).
+
+- In use since 2026-12-23: T_Meta_Logo only. The owner preferred the trial screens, built from the shared pieces ([[ui-shared-pieces]]) and the T_Icon_Stat_* icons. The other textures below and the MI_Riftstone* materials stay in the project without a user; deleting them is the owner's call.
 
 ## Files
 Sources and run logs in `Art/Source/meta-progression-ui/` (prompts in `prompts/`, run ids in `scripts/runs.json`); textures in `Art/UI/Meta/`, made by `node Art/Source/meta-progression-ui/scripts/cut_ui.js` (magenta key through `Tools/art/ui_icon_prepare.js`), imported in `/Game/RogueRigs/UI/Meta/` (UI group, no mips, EditorIcon compression).
@@ -29,7 +31,7 @@ Sources and run logs in `Art/Source/meta-progression-ui/` (prompts in `prompts/`
 
 ## Relations
 - [[art-audio-index]] — parent index.
-- [[color-code]] — Riftstone colour row.
-- [[main-menu]] — the screens that use them.
+- [[color-code]] — colour rows.
+- [[main-menu]] — the screens that use the logo.
 - [[kessler-voss-logo]] — the company logo, a different mark.
 - [[task-594-meta-progression-look]] — the task that made them.

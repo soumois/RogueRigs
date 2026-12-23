@@ -28,16 +28,16 @@ WBP_HUD and its eight panels plus the HUD refactor audit.
 - [[wbp-shop-screen-indicator]] — IndicatorRessource of the shop, the ore counter: tree, anchors of icon and value, icon-font ratio, capture check.
 - [[hud-refactor-audit]] — audit of WBP_HUD: tick cost, per-feature tables, sub-widget plan, missing C++ events.
 - [[m-card-burn]] — M_CardBurn and MI_CardBurn, the dissolve material with fire edge for discarded cards.
-- [[wbp-main-menu]] — WBP_MainMenu, the main menu screen: background, title, New Run, Options, Exit.
+- [[wbp-main-menu]] — WBP_MainMenu, the main menu screen: background, logo, New Run, Upgrades, Saves, Options, Exit.
 - [[wbp-options]] — WBP_Options, the options screen: tabs Sound, Graphics, Gameplay, keep-or-revert dialog, anchors table.
 - [[wbp-pause-menu]] — WBP_PauseMenu, the pause screen: miner stats, weapon blocks, Resume and Exit, anchors table.
 - [[wbp-ui-bolted-bar]] — WBP_UI_BoltedBarV/H, shared divider bars with a round bolt on each end for the framed screens, and their textures.
 - [[wbp-title]] — WBP_Title, the title screen at start-up: background, ROGUE RIGS, pulsing press-any-key prompt.
-- [[wbp-saves]] — WBP_Saves, the saves screen over the blurred title with three slot cards.
-- [[wbp-save-card]] — WBP_SaveCard, one save slot card: values and hold-to-delete trash, or Create Save.
-- [[wbp-delete-save]] — WBP_DeleteSave, the delete save confirmation modal.
+- [[wbp-saves]] — WBP_Saves, the saves screen: three slot cards, Back, delete confirmation dialog.
+- [[wbp-save-card]] — WBP_SaveCard, one save slot: figures, Create Save or unreadable message, hold to delete.
+- [[wbp-delete-save]] — WBP_DeleteSave, removed, history only.
 - [[wbp-ui-trash-icon]] — WBP_UI_TrashIcon, temporary trash can icon of the saves screens.
-- [[wbp-upgrades]] — WBP_Upgrades, the main menu Upgrades screen: Riftstone balance, 12 tiles, detail panel, Upgrade, Refund All.
+- [[wbp-upgrades]] — WBP_Upgrades, the main menu Upgrades screen: 12 tiles, Aurelite balance, detail panel, Buy, Refund All.
 - [[wbp-upgrade-tile]] — WBP_UpgradeTile, one tile of the Upgrades grid.
 - [[wbp-run-lost]] — WBP_RunLost, the run-lost screen after a death or a missed shuttle: recap, Retry, Main Menu, appearance, anchors table.
 

@@ -154,6 +154,7 @@ bp-miner  reference/tech/blueprints/player/bp-miner.md
 bp-muzzle-flash  reference/tech/blueprints/fx/bp-muzzle-flash.md
 bp-objective-console  reference/tech/blueprints/world/bp-objective-console.md
 bp-orbit-drones  reference/tech/blueprints/player/bp-orbit-drones.md
+bp-pickup-aurelite  reference/tech/blueprints/fx/bp-pickup-aurelite.md
 bp-pickup-heal  reference/tech/blueprints/fx/bp-pickup-heal.md
 bp-pickup-ore  reference/tech/blueprints/fx/bp-pickup-ore.md
 bp-pickup-rare-ore-shard  reference/tech/blueprints/fx/bp-pickup-rare-ore-shard.md
@@ -363,6 +364,7 @@ sys-actor-pool  reference/tech/systems/world/sys-actor-pool.md
 sys-aim-indicator  reference/tech/systems/combat/sys-aim-indicator.md
 sys-audio  reference/tech/systems/core/sys-audio.md
 sys-audio-distance-sounds  reference/tech/systems/core/sys-audio-distance-sounds.md
+sys-aurelite  reference/tech/systems/core/sys-aurelite.md
 sys-auto-fire  reference/tech/systems/combat/sys-auto-fire.md
 sys-automation-tests  reference/tech/systems/tools/sys-automation-tests.md
 sys-blob-shadow  reference/tech/systems/world/sys-blob-shadow.md
@@ -435,7 +437,6 @@ sys-player-classes  reference/tech/systems/core/sys-player/sys-player-classes.md
 sys-player-input-aim  reference/tech/systems/core/sys-player/sys-player-input-aim.md
 sys-progression  reference/tech/systems/core/sys-progression.md
 sys-projectiles  reference/tech/systems/combat/sys-projectiles.md
-sys-riftstone  reference/tech/systems/core/sys-riftstone.md
 sys-run  reference/tech/systems/world/sys-run.md
 sys-run-layout  reference/tech/systems/world/sys-run/sys-run-layout.md
 sys-run-log  reference/tech/systems/world/sys-run-log.md
