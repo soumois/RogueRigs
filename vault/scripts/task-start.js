@@ -55,7 +55,7 @@ const files = ['vault/_paths.md', 'vault/reference/tasks/tasks-to-do-index.md', 
   `vault/reference/tasks/${globalId}.md`, `vault/reference/tasks/${subRel}`];
 // a node not yet tracked fails a commit by path: add it by name first
 for (const f of files) if (!gitData('ls-files', '--', f).trim()) git('add', '--', f);
-git('commit', '-q', '-m', `${sub}: in-progress\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`, '--', ...files);
+git('commit', '-q', '-m', `${sub}: in-progress\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`, '--', ...files);
 process.stdout.write(gitData('log', '--oneline', '-1'));
 leftovers(files);
 nextLine(subFile(sub));

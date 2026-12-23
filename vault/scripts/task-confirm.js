@@ -92,6 +92,6 @@ const list = [...files];
 for (const f of list) if (!gitData('ls-files', '--', f).trim()) git('add', '--', f);
 const ids = plan.map(p => p.id);
 const head = ids.length > 1 ? `${ids[0]}..${ids[ids.length - 1].match(/^task-(\d+)/)[1]}` : ids[0];
-git('commit', '-q', '-m', `${head}: owner confirmed (${w}), questions decided, todo\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`, '--', ...list);
+git('commit', '-q', '-m', `${head}: owner confirmed (${w}), questions decided, todo\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`, '--', ...list);
 process.stdout.write(gitData('log', '--oneline', '-1'));
 leftovers(list);

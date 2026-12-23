@@ -1,0 +1,19 @@
+{
+ "agent-context.js": "13799b2b88fe",
+ "agent-usage.js": "a53dfae57c4e",
+ "descend.js": "59a7dca98514",
+ "hooks/pre-commit": "746254d47326",
+ "lint.js": "22314f6c7428",
+ "path-of.js": "3c333179107f",
+ "pricing.js": "964b9ff664d9",
+ "record-cost.js": "45214b7077b2",
+ "task-brief.js": "2ae790699cb6",
+ "task-confirm.js": "93c496cc6d48",
+ "task-cost.js": "65b1e83336b5",
+ "task-create.js": "4b9a652a521a",
+ "task-next.js": "8f24849dc09b",
+ "task-quiet.js": "c910d7359789",
+ "task-reglage.js": "b4f07c15372a",
+ "task-start.js": "a86ea4e3c522",
+ "task-status.js": "5cc315342b29"
+}

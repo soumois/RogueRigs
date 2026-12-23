@@ -3,12 +3,11 @@
 // start to read the same role, protocol and task nodes; owner: "for the tasks the reading protocol can be bypassed").
 // Runs `git status --short` and task-start.js (same refusals, same idempotence), then writes ONE file,
 // Saved/Brief/<global-id>.md (git-ignored), holding everything the Executor reads before working:
-//   - the tools to use instead of raw command lines (Tools/unreal/ue.js, mcp-client.js, capture, task scripts);
+//   - the tools to use instead of raw command lines (brief-config.js of the project, tools of the crew kit);
 //   - the global task node, every open subtask node in full, one line per done or cancelled subtask;
 //   - agent-executor, execution-protocol, verification-levels;
 //   - for each role named by an open subtask (`- agent:`): its agent-<role> node and the nodes that role always reads
-//     (cpp: build-toolchain; bp: bp-mcp-lessons and Tools/unreal/mcp-tool-sheet.md; capture: tool-capture; doc: _authoring;
-//     art, 3d: art-3d-lessons).
+//     (ROLE_EXTRAS of brief-config.js).
 // Role and protocol nodes are copied without frontmatter and without their "## Relations" section (links only); a node
 // they link is still resolved with path-of.js when the work needs it.
 // Output: the modified files of `git status --short` (20 lines at most), the task-start.js lines, then last
@@ -24,27 +23,14 @@ const TASKS = path.join(ROOT, 'vault', 'reference', 'tasks');
 const globalId = (process.argv[2] || '').replace(/\.md$/, '');
 if (!globalId) { console.error('usage: task-brief.js <global-id>'); process.exit(2); }
 
-const ROLE_EXTRAS = {
-  cpp: ['build-toolchain'],
-  bp: ['bp-mcp-lessons', 'file:Tools/unreal/mcp-tool-sheet.md'],
-  capture: ['tool-capture'],
-  doc: ['_authoring'],
-  art: ['art-3d-lessons'],
-  '3d': ['art-3d-lessons'],
-};
-
-const TOOLS = `## Tools: use these, never the raw command lines or a script of your own
-- Build, tests, editor (same call from Bash and PowerShell, short answer; raw output in Saved/Logs/ue-last.log):
-  \`node Tools/unreal/ue.js build\` | \`test <prefix> [--render]\` | \`py <script.py>\` | \`editor status|open|close\`
-  (\`editor open\` returns when the MCP server answers: no sleep or polling loop; \`build\` refuses while the editor runs).
-- Unreal MCP when the mcp__unreal tools are not loaded (usual: the editor was closed when you started):
-  \`node Tools/unreal/mcp-client.js call <toolset> <tool> '<json>'\` | \`batch <calls.json>\` | \`describe <toolset> [filter] [--schema]\`
-  | \`toolsets\` | \`tree <WBP>\` | \`brushes\`, or \`require\` it in a Node script. Never write your own JSON-RPC client.
-- Captures: \`node Tools/capture/capture.js\` (game frames), \`node Tools/capture/sheet.js --out <png> [--crop x,y,w,h] [--zoom Z] <label>=<image> ...\`
-  (comparison sheets, crops and zooms: no ffmpeg or Python image script by hand).
-- Close a subtask: \`node vault/scripts/task-next.js <global> <subtask> <runs> "<result>"\`; the next open subtask is started
-  by itself, its path is on the last line \`next: <path>\` (its node is already below).
-- A vault node by id: \`node vault/scripts/path-of.js <id> [<id>...]\`.`;
+// What differs between projects: { ROLE_EXTRAS: { role: [node ids] }, TOOLS: '## Tools ...' }
+const { ROLE_EXTRAS, TOOLS: PROJECT_TOOLS } = require('./brief-config');
+const KIT = process.env.CREW_KIT || 'C:/Workspace/crew-kit';
+const TOOLS = !fs.existsSync(KIT) ? PROJECT_TOOLS : `${PROJECT_TOOLS}
+- Wait for a job (never a sleep to look at it again): \`node ${KIT}/wait.js --agent --in <log> --until "<regex>" [--pid <n>]\`, or \`--pid <n>\` |
+  \`--exists <file>\` | \`--count <folder> <n>\`. It stops on an error line. On "run the same command again", do so: your cache is kept.
+- Several frames at once: \`node ${KIT}/shots.js sheet --out <png> <folder|video|label=image> ...\` (one labelled image, frames that look the same left out),
+  \`check <folder>\` (black, flat or frozen frames, without looking), \`diff <before> <after> [--out <png>]\` (what changed and where).`;
 
 // git status: what is already modified (partial work of this task, or another agent's files)
 const st = spawnSync('git', ['status', '--short'], { cwd: ROOT, encoding: 'utf8' });

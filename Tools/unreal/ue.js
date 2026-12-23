@@ -9,6 +9,8 @@
 //   node Tools/unreal/ue.js test <prefix> [--render]   headless automation tests, e.g. RogueRigs.Dig (see build-toolchain
 //                                                      for the test scope); --render = -RenderOffScreen (Niagara checks)
 //   node Tools/unreal/ue.js py <script.py> [--render]  headless -ExecutePythonScript, prints the LogPython lines only
+//   node Tools/unreal/ue.js assets <sheet.json>       icons, material instances, Blueprints and weapon entry from a JSON sheet
+//                                                      (format: head of Tools/unreal/assets.py), instead of a script per asset
 //   node Tools/unreal/ue.js editor status              process and MCP server state, one line
 //   node Tools/unreal/ue.js editor open                launches the editor if needed and waits until the MCP server answers
 //   node Tools/unreal/ue.js editor close [--kill]      asks the editor to close and waits for the process to end
@@ -146,11 +148,24 @@ async function py() {
   const t0 = Date.now();
   const r = await run(EDITOR_CMD, [UPROJECT, `-ExecutePythonScript=${path.resolve(script)}`, ...headlessArgs(render)], { timeout: TIMEOUT || 600 });
   const out = r.lines.filter((l) => /LogPython:/.test(l)).map((l) => l.replace(/^.*LogPython:\s?/, ''));
+  // the engine's own start-up lines (about 25 per run) and deprecation notices say nothing about the script
+  const NOISE = /^(Python enabled via|Using Python \d|registering <class|Display: (No pip-enabled|Running start-up script))|DeprecationWarning:/;
+  for (let i = out.length - 1; i >= 0; i--) if (NOISE.test(out[i])) out.splice(i, 1);
   for (const l of out.slice(0, 300)) console.log(l);
   if (out.length > 300) console.log(`... ${out.length - 300} more lines in ${path.relative(REPO, LAST_LOG)}`);
   const failed = r.code !== 0 || out.some((l) => /^Error: |Traceback \(most recent call last\)/.test(l));
   console.log(`py ${failed ? 'FAILED' : 'OK'} (exit ${r.code}${r.timedOut ? ', timeout' : ''}, ${secs(t0)})`);
   return failed ? 1 : 0;
+}
+
+// The sheet replaces the setup_*.py and import_*_icon.py scripts written again for each weapon.
+async function assets() {
+  const sheet = argv[1];
+  if (!sheet || !fs.existsSync(sheet)) bad(`usage: ue.js assets <sheet.json> (no file ${sheet || ''})`);
+  try { JSON.parse(fs.readFileSync(sheet, 'utf8').replace(/^\uFEFF/, '')); } catch (e) { bad(`${sheet}: ${e.message}`); }
+  process.env.RR_ASSETS = path.resolve(sheet);
+  argv[1] = path.join(__dirname, 'assets.py');
+  return py();
 }
 
 async function editor() {
@@ -196,8 +211,8 @@ async function editor() {
 }
 
 (async () => {
-  const modes = { build, test, py, editor };
+  const modes = { build, test, py, assets, editor };
   const mode = modes[argv[0]];
-  if (!mode) bad('usage: ue.js build [--force] | test <prefix> [--render] | py <script.py> [--render] | editor status|open|close [--kill]  (options: --timeout <s>, --raw)');
+  if (!mode) bad('usage: ue.js build [--force] | test <prefix> [--render] | py <script.py> [--render] | assets <sheet.json> | editor status|open|close [--kill]  (options: --timeout <s>, --raw)');
   process.exit(await mode());
 })().catch((e) => { console.error(`ue: ${e.stack || e.message}`); process.exit(1); });

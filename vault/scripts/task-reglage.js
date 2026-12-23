@@ -39,7 +39,7 @@ const spec = {
     description: 'Réglage (no planner): ' + short,
     request: `Owner ${today}, verbatim: "${flat}". Family réglage, picked or forced at the entry; node written by task-reglage.js before the executor run, no planner.`,
     goal: 'The setting the owner names is changed on the existing system, nothing else.',
-    acceptance: 'A1 the change named in the request is in place, checked at light size (verification-levels); A2 no new asset, no new system, no gdd value decided by the executor; A3 lint clean, committed.',
+    acceptance: 'A1 the change named in the request is in place, checked at light size (verification-levels); A2 no new asset, no new system, no game value decided by the executor; A3 lint clean, committed.',
     gdd_check: 'Not done: réglage family, no planner (request-families). The executor stops before editing on a new asset or system, an open value or a design question, and reports for a relaunch through the planner (agent-executor wrong_family).',
     confirmed_by_owner: `yes (${today}, the request itself, réglage family)`,
     relations: [['request-families', 'the family path this task follows.']],
@@ -60,7 +60,7 @@ const gid = `task-${num}-${slug}`;
 if (!noCommit) {
   const all = [...files, 'vault/_paths.md'];
   git('add', '--', ...files);
-  git('commit', '-q', '-m', `${gid}: réglage node from the owner words (no planner)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`, '--', ...all);
+  git('commit', '-q', '-m', `${gid}: réglage node from the owner words (no planner)\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`, '--', ...all);
   git('log', '--oneline', '-1');
 }
 console.log('id: ' + gid);

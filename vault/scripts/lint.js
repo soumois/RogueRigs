@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Rogue Rigs vault lint (adapted from kb-vault) — enforces the invariants stated in _navigation.md and _authoring.md.
+// Project vault lint (adapted from kb-vault) — enforces the invariants stated in _navigation.md and _authoring.md.
 //
 //   node scripts/lint.js          check only (exit 1 on any problem)
 //   node scripts/lint.js --write  also regenerate _paths.md (the id -> path map)

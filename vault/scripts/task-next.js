@@ -133,7 +133,7 @@ if (!gitData('status', '--porcelain', '--', ...committed).trim()) {
 }
 // a node not yet tracked fails a commit by path: add it by name first
 for (const f of committed) if (fs.existsSync(path.join(ROOT, f)) && !gitData('ls-files', '--', f).trim()) git('add', '--', f);
-git('commit', '-q', '-m', `${doneSub}: done; next ${nextSub || 'none'}\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`, '--', ...committed);
+git('commit', '-q', '-m', `${doneSub}: done; next ${nextSub || 'none'}\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`, '--', ...committed);
 process.stdout.write(gitData('log', '--oneline', '-1'));
 leftovers(committed);
 nextLine(nextAbs);

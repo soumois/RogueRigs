@@ -11,6 +11,7 @@ kind: doc
 - Compiler: MSVC 14.50 (Visual Studio 2026, workload "Game development with C++"). MSVC 14.40–14.43 are rejected by UE 5.8.
 - After a toolchain change: right-click `RogueRigs.uproject` → Generate Visual Studio project files.
 - Agents run build, tests, headless Python and the editor through `node Tools/unreal/ue.js` (owner 2026-11-15; same call from Bash and PowerShell, short answer, full output in `Saved/Logs/ue-last.log`): `build` (refuses while the editor runs), `test <prefix> [--render]` (passed and failed counts, each failed test with its error lines), `py <script.py>` (LogPython lines), `editor status | open | close` (`open` returns once the MCP server answers: no sleep loop). The raw commands below are what it runs; type them only if the script fails, with a comment holding `rr-raw` and the reason (the `tool-guard` hook of `.claude/settings.json` refuses them otherwise).
+- Icons, material instances, simple Blueprints and weapon catalogue entries: `node Tools/unreal/ue.js assets <sheet.json>`, a JSON sheet instead of a script per asset (format: head of `Tools/unreal/assets.py`; owner 2026-12-23).
 - Command-line build, editor closed (exit code 0 = success, compiler errors on stdout):
   `"C:\Program Files\Epic Games\UE_5.8\Engine\Build\BatchFiles\Build.bat" RogueRigsEditor Win64 Development -Project="C:\Workspace\RogueRigs\RogueRigs.uproject" -WaitMutex`
   From Git Bash, run it through PowerShell (verified in task-001-03 and task-002-04):
