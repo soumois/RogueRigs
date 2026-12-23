@@ -59,6 +59,12 @@ protected:
 	/** The focus goes to the card of the loaded slot (else slot 1), or to Cancel. */
 	virtual FReply NativeOnFocusReceived(const FGeometry& InGeometry, const FFocusEvent& InFocusEvent) override;
 
+	/**
+	 * Swallows the repeats of a held accept key before any button gets them: a key held on the title, or to the end of a delete
+	 * button, must not press the button focused next. The first press and the release still reach the buttons.
+	 */
+	virtual FReply NativeOnPreviewKeyDown(const FGeometry& InGeometry, const FKeyEvent& InKeyEvent) override;
+
 	/** Escape or gamepad back: closes the confirmation, else OnBack. */
 	virtual FReply NativeOnKeyDown(const FGeometry& InGeometry, const FKeyEvent& InKeyEvent) override;
 

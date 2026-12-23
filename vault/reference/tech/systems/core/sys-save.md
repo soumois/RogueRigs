@@ -18,7 +18,7 @@ kind: doc
 - depends_on: [[sys-run]] (run start and reset), [[sys-objectives-run-flow]] (run ends).
 - implements: [[ore-economy]] (Save), [[main-menu]] (saves screen data).
 - gotchas:
-  - Tests: `RogueRigs.Save.Slots`, `RogueRigs.Save.Unreadable` (random, empty and cut files, every cut length, every byte damaged in turn; temporary folder under `Saved/Automation`, never the user slots).
+  - Tests: `RogueRigs.Save.Slots`, `RogueRigs.Save.Unreadable` (random, empty and cut files, every cut length, every byte damaged in turn; temporary folder under `Saved/Automation`, never the user slots), `RogueRigs.Save.HeldKey` (saves screen, held accept key).
   - Closing the game mid-run writes play time and last save but credits no Aurelite (the run end was not recorded).
   - Verified (task-593): -game launches on a scratch folder: create, relaunch with the card kept, delete then relaunch empty; log line `slot N written (<reason>)` at each moment.
 

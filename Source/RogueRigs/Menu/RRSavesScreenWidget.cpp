@@ -5,6 +5,7 @@
 #include "Components/Button.h"
 #include "Components/PanelWidget.h"
 #include "Components/TextBlock.h"
+#include "Framework/Application/SlateApplication.h"
 #include "InputCoreTypes.h"
 #include "Menu/RRSaveCardWidget.h"
 #include "RogueRigs.h"
@@ -93,6 +94,15 @@ FReply URRSavesScreenWidget::NativeOnFocusReceived(const FGeometry& InGeometry, 
 		Card->GetMainButton()->SetFocus();
 	}
 	return FReply::Handled();
+}
+
+FReply URRSavesScreenWidget::NativeOnPreviewKeyDown(const FGeometry& InGeometry, const FKeyEvent& InKeyEvent)
+{
+	if (InKeyEvent.IsRepeat() && FSlateApplication::Get().GetNavigationActionFromKey(InKeyEvent) == EUINavigationAction::Accept)
+	{
+		return FReply::Handled();
+	}
+	return Super::NativeOnPreviewKeyDown(InGeometry, InKeyEvent);
 }
 
 FReply URRSavesScreenWidget::NativeOnKeyDown(const FGeometry& InGeometry, const FKeyEvent& InKeyEvent)

@@ -1,17 +1,22 @@
 // Rogue Rigs - automation tests of the save slots (task-593-01): create, list, load, delete, data kept by a new subsystem (relaunch),
-// runs started, play time, last save, run end recorded once, card texts; damaged and cut files (never loaded, overwritten or fatal).
+// runs started, play time, last save, run end recorded once, card texts; damaged and cut files (never loaded, overwritten or fatal);
+// a key held on the saves screen.
 
 #include "Misc/AutomationTest.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
 
+#include "Blueprint/UserWidget.h"
 #include "Engine/Engine.h"
 #include "Engine/GameInstance.h"
 #include "HAL/FileManager.h"
+#include "InputCoreTypes.h"
+#include "Menu/RRSavesScreenWidget.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
 #include "Save/RRSaveSlotData.h"
 #include "Save/RRSaveSubsystem.h"
+#include "Tests/RRTestHarness.h"
 #include "UObject/StrongObjectPtr.h"
 
 namespace RRSaveTests
@@ -36,6 +41,15 @@ namespace RRSaveTests
 	struct FSlotReadAccess : public URRSaveSubsystem
 	{
 		static URRSaveSlotData* Read(const TArray<uint8>& Bytes) { return DeserializeSlot(Bytes); }
+	};
+
+	/** Gives the tests the protected key filter of the saves screen: true when the buttons never see the key. */
+	struct FSavesKeyAccess : public URRSavesScreenWidget
+	{
+		static bool Swallows(URRSavesScreenWidget* Screen, const FKey& Key, bool bRepeat)
+		{
+			return (Screen->*(&FSavesKeyAccess::NativeOnPreviewKeyDown))(FGeometry(), FKeyEvent(Key, FModifierKeysState(), 0, bRepeat, 0, 0)).IsEventHandled();
+		}
 	};
 
 	FString MakeTestDirectory()
@@ -213,6 +227,29 @@ bool FRRSaveUnreadableTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("created again"), Save->CreateSlot(1));
 	Save->DeleteSlot(1);
 	IFileManager::Get().DeleteDirectory(*Directory, false, true);
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRRSavesHeldKeyTest, "RogueRigs.Save.HeldKey",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+
+bool FRRSavesHeldKeyTest::RunTest(const FString& Parameters)
+{
+	using namespace RRSaveTests;
+	// The key held to the end of a delete button, or on the title, repeats once the next button has the focus.
+	RRTestHarness::FTestWorld TestWorld;
+	UClass* Class = RRTestHarness::LoadTestClass<URRSavesScreenWidget>(*this, TEXT("/Game/RogueRigs/UI/WBP_Saves.WBP_Saves_C"));
+	URRSavesScreenWidget* Screen = Class ? CreateWidget<URRSavesScreenWidget>(TestWorld.Get(), Class) : nullptr;
+	if (!TestNotNull(TEXT("saves screen created"), Screen))
+	{
+		return false;
+	}
+	for (const FKey& Key : { EKeys::Enter, EKeys::SpaceBar, EKeys::Virtual_Accept })
+	{
+		TestTrue(FString::Printf(TEXT("%s held is swallowed"), *Key.ToString()), FSavesKeyAccess::Swallows(Screen, Key, true));
+		TestFalse(FString::Printf(TEXT("%s pressed reaches the button"), *Key.ToString()), FSavesKeyAccess::Swallows(Screen, Key, false));
+	}
+	TestFalse(TEXT("a held arrow still moves"), FSavesKeyAccess::Swallows(Screen, EKeys::Down, true));
 	return true;
 }
 
