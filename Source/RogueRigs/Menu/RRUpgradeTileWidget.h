@@ -1,4 +1,5 @@
-// Rogue Rigs - one tile of the Upgrades screen grid (main-menu gdd, task-593-07): icon, name, level "n/15", selection frame.
+// Rogue Rigs - one tile of the Upgrades screen grid (main-menu gdd, task-593-07, look of 2026-12-23): icon, level "n/15" and bar,
+// selection frame.
 
 #pragma once
 
@@ -9,63 +10,62 @@
 
 class UButton;
 class UImage;
+class UProgressBar;
 class UTextBlock;
-class URRUpgradesScreenWidget;
+class UWidget;
 
-/** Tile created by URRUpgradesScreenWidget for each MetaUpgrades.csv row; a click selects it. Layout in WBP_UpgradeTile. */
+/** Tile created by URRUpgradesScreenWidget for each MetaUpgrades.csv row, layout in WBP_UpgradeTile. The focus selects its upgrade, a click (or Enter, or the gamepad A button) goes on to Buy. */
 UCLASS(Abstract)
 class ROGUERIGS_API URRUpgradeTileWidget : public UUserWidget
 {
 	GENERATED_BODY()
 
 public:
-	/** Shows Info (icon, name, level) and remembers the screen and the upgrade id. */
-	void ShowUpgrade(URRUpgradesScreenWidget* InScreen, const FRRMetaUpgradeInfo& Info);
+	/** Shows Info (icon, level) and the selection frame, and remembers the upgrade id. */
+	void ShowUpgrade(const FRRMetaUpgradeInfo& Info, bool bSelected);
 
-	/** Shows or hides the selection frame. */
-	void SetSelected(bool bSelected);
-
-	/** Upgrade id of the tile. */
+	/** MetaUpgrades.csv row of the tile. */
 	FName GetUpgradeId() const { return UpgradeId; }
 
-	/** The tile button (focus). */
+	/** The tile button (focus and navigation). */
 	UButton* GetTileButton() const { return TileButton; }
 
+	/** The tile was reached with the mouse, the keyboard or the gamepad. */
+	TDelegate<void(FName)> OnSelected;
+
+	/** The tile was clicked: selected, and the next step is Buy. */
+	TDelegate<void(FName)> OnConfirmed;
+
 protected:
-	/** Binds the click and the hover. */
 	virtual void NativeOnInitialized() override;
 
-	/** TileButton click: the screen selects this upgrade. */
+	/** The focus reaches the tile: it is selected. */
+	virtual void NativeOnAddedToFocusPath(const FFocusEvent& InFocusEvent) override;
+
+	/** TileButton click. */
 	UFUNCTION()
 	void HandleClicked();
 
 	/** Whole tile. */
-	UPROPERTY(BlueprintReadOnly, Category = "Upgrade Tile", meta = (BindWidget))
+	UPROPERTY(BlueprintReadOnly, Category = "Upgrades", meta = (BindWidget))
 	TObjectPtr<UButton> TileButton;
 
-	/** Upgrade icon (hidden without one). */
-	UPROPERTY(BlueprintReadOnly, Category = "Upgrade Tile", meta = (BindWidgetOptional))
-	TObjectPtr<UImage> IconImage;
+	/** Upgrade icon. */
+	UPROPERTY(BlueprintReadOnly, Category = "Upgrades", meta = (BindWidget))
+	TObjectPtr<UImage> Icon;
 
-	/** Upgrade name. */
-	UPROPERTY(BlueprintReadOnly, Category = "Upgrade Tile", meta = (BindWidgetOptional))
-	TObjectPtr<UTextBlock> NameText;
-
-	/** "n/15". */
-	UPROPERTY(BlueprintReadOnly, Category = "Upgrade Tile", meta = (BindWidget))
+	/** "3/15". */
+	UPROPERTY(BlueprintReadOnly, Category = "Upgrades", meta = (BindWidget))
 	TObjectPtr<UTextBlock> LevelText;
 
-	/** Selection frame (visible on the selected tile). */
-	UPROPERTY(BlueprintReadOnly, Category = "Upgrade Tile", meta = (BindWidgetOptional))
+	/** Level over the highest level. */
+	UPROPERTY(BlueprintReadOnly, Category = "Upgrades", meta = (BindWidget))
+	TObjectPtr<UProgressBar> LevelBar;
+
+	/** Shown on the selected tile. */
+	UPROPERTY(BlueprintReadOnly, Category = "Upgrades", meta = (BindWidget))
 	TObjectPtr<UWidget> SelectedFrame;
 
-	/** Maxed frame (visible when the upgrade is at its max level; look of task-594). */
-	UPROPERTY(BlueprintReadOnly, Category = "Upgrade Tile", meta = (BindWidgetOptional))
-	TObjectPtr<UWidget> MaxedFrame;
-
-	/** Owner screen. */
-	TWeakObjectPtr<URRUpgradesScreenWidget> Screen;
-
-	/** Upgrade id. */
+	/** MetaUpgrades.csv row of the tile. */
 	FName UpgradeId;
 };

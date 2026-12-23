@@ -1,4 +1,4 @@
-// Rogue Rigs - content of one save slot (ore-economy Meta-progression, task-593): Riftstone balance, meta upgrade levels, runs
+// Rogue Rigs - content of one save slot (ore-economy Meta-progression, task-593): Aurelite balance, meta upgrade levels, runs
 // started, play time and last save date.
 
 #pragma once
@@ -21,11 +21,12 @@ public:
 	UPROPERTY()
 	int32 Version = 1;
 
-	/** Riftstone held by the slot, spent on the Upgrades screen. */
+	/** Aurelite held by the slot, spent on the Upgrades screen. The name is the one written in the save files (the ore was called
+	 * Riftstone until 2026-12-23): renaming the property would lose the balance of every existing save. */
 	UPROPERTY()
 	int32 RiftstoneBalance = 0;
 
-	/** Riftstone spent on upgrades since the last Refund All (what Refund All gives back). */
+	/** Aurelite spent on upgrades since the last Refund All (what Refund All gives back). Same rule for the name. */
 	UPROPERTY()
 	int32 RiftstoneSpent = 0;
 

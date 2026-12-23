@@ -125,11 +125,12 @@ void URRRunLostSubsystem::ShowRunLost(const FRRRunLostRecap& InRecap)
 {
 	Recap = InRecap;
 	bRunLostShown = true;
-	// Run end of a lost run (death or missed shuttle): 80 % of the Riftstone run stock kept, save slot written (task-593-01, -03).
+	// Run end of a lost run (death or missed shuttle): 80 % of the Aurelite run stock kept, save slot written (task-593-01, -03).
 	if (URRRunFlowSubsystem* RunFlow = GetWorld() ? GetWorld()->GetSubsystem<URRRunFlowSubsystem>() : nullptr)
 	{
-		Recap.RiftstoneKept = RunFlow->CreditRiftstoneAtRunEnd(/*bRunWon*/ false, Recap.bMinerDied ? TEXT("miner died") : TEXT("shuttle missed"));
-		Recap.RiftstoneKeptText = FText::AsNumber(Recap.RiftstoneKept, &FNumberFormattingOptions::DefaultNoGrouping());
+		Recap.AureliteKept = RunFlow->CreditAureliteAtRunEnd(/*bRunWon*/ false, Recap.bMinerDied ? TEXT("miner died") : TEXT("shuttle missed"));
+		Recap.AureliteCollected = RunFlow->GetAureliteRunStock();
+		Recap.AureliteText = FText::FromString(FString::Printf(TEXT("%d of %d"), Recap.AureliteKept, Recap.AureliteCollected));
 	}
 	UE_LOG(LogRogueRigs, Log, TEXT("URRRunLostSubsystem: run lost (%s): '%s' / '%s', %s, robots destroyed %d, Duskite held %d."),
 		Recap.bMinerDied ? TEXT("miner died") : TEXT("shuttle missed"), *Recap.Title.ToString(), *Recap.Subtitle.ToString(),

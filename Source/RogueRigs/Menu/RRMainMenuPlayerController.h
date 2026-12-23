@@ -10,6 +10,9 @@
 class URRLoadingScreenWidget;
 class URRMainMenuWidget;
 class URRRunTransitionSubsystem;
+class URRSavesScreenWidget;
+class URRTitleScreenWidget;
+class URRUpgradesScreenWidget;
 
 /**
  * Controller of the main menu (main-menu gdd): shows the mouse cursor and, for the local player, asks ARRMainMenuGameMode to
@@ -17,6 +20,8 @@ class URRRunTransitionSubsystem;
  * DesiredFocusWidget, the New Run button, so Enter starts a run). No gameplay input. On
  * URRRunTransitionSubsystem::OnLoadingStarted (New Run, task-379-01) it shows the game mode's loading screen above the menu and
  * the menu stops taking input; the widget lives until the travel destroys the menu world.
+ * Screens over the menu (main-menu gdd): the title while no save slot is loaded, the saves screen over the title or the menu, the
+ * upgrades screen over the menu. Closing one gives the focus back to the screen under it.
  */
 UCLASS()
 class ROGUERIGS_API ARRMainMenuPlayerController : public APlayerController
@@ -31,8 +36,30 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Menu")
 	URRLoadingScreenWidget* GetLoadingScreenWidget() const { return LoadingScreenWidget; }
 
-	/** Creates the main menu widget (once) and focuses it: at BeginPlay with a slot loaded, or after the saves screen loaded one. */
+	/** Closes every screen over the main menu, creates its widget (once) and focuses it. */
+	UFUNCTION(BlueprintCallable, Category = "Menu")
 	void ShowMainMenu();
+
+	/** Title screen ("Press any key to continue"); the menu when its class does not load. */
+	UFUNCTION(BlueprintCallable, Category = "Menu")
+	void ShowTitle();
+
+	/** Saves screen over the title (no slot loaded yet) or over the menu. */
+	UFUNCTION(BlueprintCallable, Category = "Menu")
+	void ShowSaves();
+
+	/** Upgrades screen over the menu; refused (logged) without a loaded slot. */
+	UFUNCTION(BlueprintCallable, Category = "Menu")
+	void ShowUpgrades();
+
+	/** Title screen while shown (null otherwise). */
+	URRTitleScreenWidget* GetTitleScreen() const { return TitleWidget; }
+
+	/** Saves screen while shown (null otherwise). */
+	URRSavesScreenWidget* GetSavesScreen() const { return SavesWidget; }
+
+	/** Upgrades screen while shown (null otherwise). */
+	URRUpgradesScreenWidget* GetUpgradesScreen() const { return UpgradesWidget; }
 
 	/** Main menu widget (null before ShowMainMenu). */
 	URRMainMenuWidget* GetMainMenuWidget() const { return MainMenuWidget; }
@@ -48,13 +75,32 @@ protected:
 	UFUNCTION()
 	void HandleLoadingStarted(int32 LevelIndex, const FString& LayoutName);
 
-	/**
-	 * Title screen first (task-593-04, main-menu gdd): when no save slot is loaded (first arrival in the menu map of the session) and
-	 * URRMenuSettings::TitleScreenWidgetClass loads, the title screen is shown instead of the menu. Returns true when shown.
-	 */
-	bool ShowTitleScreen();
+	/** Back on the saves screen: the menu with a loaded slot, else the title. */
+	void HandleSavesBack();
 
-	/** Menu widget created at BeginPlay. */
+	/** Back on the upgrades screen: the menu, focus on its Upgrades button. */
+	void HandleUpgradesBack();
+
+	/** Removes Screen from the viewport and forgets it. */
+	template <typename T>
+	static void CloseScreen(TObjectPtr<T>& Screen);
+
+	/** Menu drawn (under the blur of a screen) or hidden, never clickable while a screen is over it. */
+	void SetMainMenuState(bool bVisible, bool bInteractive);
+
+	/** Title screen while shown. */
+	UPROPERTY(Transient)
+	TObjectPtr<URRTitleScreenWidget> TitleWidget;
+
+	/** Saves screen while shown. */
+	UPROPERTY(Transient)
+	TObjectPtr<URRSavesScreenWidget> SavesWidget;
+
+	/** Upgrades screen while shown. */
+	UPROPERTY(Transient)
+	TObjectPtr<URRUpgradesScreenWidget> UpgradesWidget;
+
+	/** Menu widget created by the first ShowMainMenu. */
 	UPROPERTY(Transient)
 	TObjectPtr<URRMainMenuWidget> MainMenuWidget;
 

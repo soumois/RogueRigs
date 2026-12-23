@@ -1,5 +1,5 @@
-// Rogue Rigs - automation tests of Riftstone (task-593-03): deposits on the 4 run layouts (OreTypes.csv row Riftstone, own pickup
-// class), a Riftstone chunk counts on the run stock and not on the Duskite, credit rules at the run end (80 % lost, x 1.2 won).
+// Rogue Rigs - automation tests of Aurelite (task-593-03): deposits on the 4 run layouts (OreTypes.csv row Aurelite, own pickup
+// class), an Aurelite chunk counts on the run stock and not on the Duskite, credit rules at the run end (80 % lost, x 1.2 won).
 
 #include "Misc/AutomationTest.h"
 
@@ -15,12 +15,12 @@
 #include "Tests/RRTestAccess.h"
 #include "Tests/RRTestHarness.h"
 
-namespace RRRiftstoneTests
+namespace RRAureliteTests
 {
 	using namespace RRTestHarness;
 	using namespace RRTestAccess;
 
-	const FName RiftstoneId(TEXT("Riftstone"));
+	const FName AureliteId(TEXT("Aurelite"));
 	const TCHAR* const OrePickupClassPath = TEXT("/Game/RogueRigs/Blueprints/Pickups/BP_PickupOre.BP_PickupOre_C");
 
 	/** BP_ArenaGrid on a level layout at the game cell size, items off. */
@@ -48,14 +48,14 @@ namespace RRRiftstoneTests
 	}
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRRRiftstonePlacementTest, "RogueRigs.Riftstone.Placement",
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRRAurelitePlacementTest, "RogueRigs.Aurelite.Placement",
 	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FRRRiftstonePlacementTest::RunTest(const FString& Parameters)
+bool FRRAurelitePlacementTest::RunTest(const FString& Parameters)
 {
-	using namespace RRRiftstoneTests;
+	using namespace RRAureliteTests;
 	FRROreTypeRow Row;
-	if (!TestTrue(TEXT("OreTypes.csv row Riftstone"), ARRArenaGrid::GetOreType(RiftstoneId, Row)))
+	if (!TestTrue(TEXT("OreTypes.csv row Aurelite"), ARRArenaGrid::GetOreType(AureliteId, Row)))
 	{
 		return false;
 	}
@@ -68,27 +68,27 @@ bool FRRRiftstonePlacementTest::RunTest(const FString& Parameters)
 		{
 			return false;
 		}
-		const int32 Placed = Grid->GetPlacedDepositCount(RiftstoneId);
-		const int32 Riftstone = Placed * BlocksPerDeposit * Row.ChunkValue;
-		AddInfo(FString::Printf(TEXT("%s: %d Riftstone deposits, %d Riftstone, %d Duskite deposits."), *Layout, Placed, Riftstone,
+		const int32 Placed = Grid->GetPlacedDepositCount(AureliteId);
+		const int32 Aurelite = Placed * BlocksPerDeposit * Row.ChunkValue;
+		AddInfo(FString::Printf(TEXT("%s: %d Aurelite deposits, %d Aurelite, %d Duskite deposits."), *Layout, Placed, Aurelite,
 			Grid->GetPlacedDepositCount(FName(TEXT("Duskite")))));
-		TestTrue(FString::Printf(TEXT("%s: about the row target of Riftstone blocks (%d)"), *Layout, Riftstone),
+		TestTrue(FString::Printf(TEXT("%s: about the row target of Aurelite blocks (%d)"), *Layout, Aurelite),
 			Placed * BlocksPerDeposit >= Row.VeinBlockTarget - BlocksPerDeposit && Placed <= Row.VeinCountMax);
 		TestTrue(FString::Printf(TEXT("%s: Duskite still placed"), *Layout), Grid->GetPlacedDepositCount(FName(TEXT("Duskite"))) > 0);
 		int32 Checked = 0;
 		for (int32 Id = 0; Id < Grid->GetDepositCount(); ++Id)
 		{
 			const FRRGridDeposit* Deposit = Grid->GetDeposit(Id);
-			if (Deposit->OreId != RiftstoneId)
+			if (Deposit->OreId != AureliteId)
 			{
 				continue;
 			}
 			++Checked;
-			TestEqual(TEXT("Riftstone deposit is an ore block deposit"), Deposit->CellType, ERRCellType::Ore);
-			TestTrue(TEXT("Riftstone deposit drops a Riftstone pickup"), Deposit->PickupClass && Deposit->PickupClass->GetDefaultObject<ARRPickup>()->IsRiftstone());
-			TestNotNull(TEXT("Riftstone deposit has its crystal material"), Deposit->CrystalMaterial.Get());
+			TestEqual(TEXT("Aurelite deposit is an ore block deposit"), Deposit->CellType, ERRCellType::Ore);
+			TestTrue(TEXT("Aurelite deposit drops an Aurelite pickup"), Deposit->PickupClass && Deposit->PickupClass->GetDefaultObject<ARRPickup>()->IsAurelite());
+			TestNotNull(TEXT("Aurelite deposit has its crystal material"), Deposit->CrystalMaterial.Get());
 		}
-		TestEqual(TEXT("every placed Riftstone deposit listed"), Checked, Placed);
+		TestEqual(TEXT("every placed Aurelite deposit listed"), Checked, Placed);
 		for (int32 Id = 0; Id < Grid->GetDepositCount(); ++Id)
 		{
 			const FRRGridDeposit* Deposit = Grid->GetDeposit(Id);
@@ -102,49 +102,49 @@ bool FRRRiftstonePlacementTest::RunTest(const FString& Parameters)
 	return true;
 }
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRRRiftstonePickupTest, "RogueRigs.Riftstone.PickupAndCredit",
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRRAurelitePickupTest, "RogueRigs.Aurelite.PickupAndCredit",
 	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
-bool FRRRiftstonePickupTest::RunTest(const FString& Parameters)
+bool FRRAurelitePickupTest::RunTest(const FString& Parameters)
 {
-	using namespace RRRiftstoneTests;
+	using namespace RRAureliteTests;
 	// Credit rules: floor(0.8 x stock) lost, floor(1.2 x stock) won (URRRunSettings).
 	const URRRunSettings* Settings = GetDefault<URRRunSettings>();
 	for (const int32 Stock : { 0, 1, 7, 10, 83 })
 	{
-		TestEqual(FString::Printf(TEXT("lost credit of %d"), Stock), URRRunFlowSubsystem::ComputeRiftstoneCredit(Stock, false),
-			FMath::FloorToInt32(Stock * Settings->RiftstoneKeptOnLoss + 1e-6));
-		TestEqual(FString::Printf(TEXT("won credit of %d"), Stock), URRRunFlowSubsystem::ComputeRiftstoneCredit(Stock, true),
-			FMath::FloorToInt32(Stock * Settings->RiftstoneWonMultiplier + 1e-6));
+		TestEqual(FString::Printf(TEXT("lost credit of %d"), Stock), URRRunFlowSubsystem::ComputeAureliteCredit(Stock, false),
+			FMath::FloorToInt32(Stock * Settings->AureliteKeptOnLoss + 1e-6));
+		TestEqual(FString::Printf(TEXT("won credit of %d"), Stock), URRRunFlowSubsystem::ComputeAureliteCredit(Stock, true),
+			FMath::FloorToInt32(Stock * Settings->AureliteWonMultiplier + 1e-6));
 	}
-	TestEqual(TEXT("10 lost keeps 8"), URRRunFlowSubsystem::ComputeRiftstoneCredit(10, false), 8);
-	TestEqual(TEXT("10 won gives 12"), URRRunFlowSubsystem::ComputeRiftstoneCredit(10, true), 12);
+	TestEqual(TEXT("10 lost keeps 8"), URRRunFlowSubsystem::ComputeAureliteCredit(10, false), 8);
+	TestEqual(TEXT("10 won gives 12"), URRRunFlowSubsystem::ComputeAureliteCredit(10, true), 12);
 
 	FTestWorld TestWorld;
 	ARRArenaGrid* Grid = SpawnGrid(*this, TestWorld);
 	ARRMiner* Miner = Grid ? SpawnMiner(*this, TestWorld, Grid, RockWestFloorCell) : nullptr;
 	URRRunFlowSubsystem* RunFlow = TestWorld.Get()->GetSubsystem<URRRunFlowSubsystem>();
 	FRROreTypeRow Row;
-	if (!TestNotNull(TEXT("miner"), Miner) || !TestNotNull(TEXT("run flow"), RunFlow) || !TestTrue(TEXT("row"), ARRArenaGrid::GetOreType(RiftstoneId, Row)))
+	if (!TestNotNull(TEXT("miner"), Miner) || !TestNotNull(TEXT("run flow"), RunFlow) || !TestTrue(TEXT("row"), ARRArenaGrid::GetOreType(AureliteId, Row)))
 	{
 		return false;
 	}
 	StopMinerWeapons(Miner);
-	UClass* RiftClass = Row.PickupClass.TryLoadClass<ARRPickup>();
-	ARRPickup* Chunk = RiftClass ? TestWorld.Spawn<ARRPickup>(RiftClass, Miner->GetActorLocation() + FVector(300.f, 0.f, 0.f)) : nullptr;
-	if (!TestNotNull(TEXT("Riftstone pickup spawned"), Chunk))
+	UClass* ChunkClass = Row.PickupClass.TryLoadClass<ARRPickup>();
+	ARRPickup* Chunk = ChunkClass ? TestWorld.Spawn<ARRPickup>(ChunkClass, Miner->GetActorLocation() + FVector(300.f, 0.f, 0.f)) : nullptr;
+	if (!TestNotNull(TEXT("Aurelite pickup spawned"), Chunk))
 	{
 		return false;
 	}
 	const int32 CarriedBefore = RunFlow->GetCarriedOre();
-	const int32 StockBefore = RunFlow->GetRiftstoneRunStock();
+	const int32 StockBefore = RunFlow->GetAureliteRunStock();
 	FPickupAccess::CollectBy(Chunk, Miner);
-	TestEqual(TEXT("Riftstone run stock + chunk value"), RunFlow->GetRiftstoneRunStock(), StockBefore + Chunk->GetOreValue());
+	TestEqual(TEXT("Aurelite run stock + chunk value"), RunFlow->GetAureliteRunStock(), StockBefore + Chunk->GetOreValue());
 	TestEqual(TEXT("carried Duskite unchanged"), RunFlow->GetCarriedOre(), CarriedBefore);
-	const int32 Stock = RunFlow->GetRiftstoneRunStock();
-	TestEqual(TEXT("run end credit (no save slot: computed only)"), RunFlow->CreditRiftstoneAtRunEnd(false, TEXT("test")),
-		URRRunFlowSubsystem::ComputeRiftstoneCredit(Stock, false));
-	TestEqual(TEXT("last credit kept for the screens"), RunFlow->GetLastRiftstoneCredit(), URRRunFlowSubsystem::ComputeRiftstoneCredit(Stock, false));
+	const int32 Stock = RunFlow->GetAureliteRunStock();
+	TestEqual(TEXT("run end credit (no save slot: computed only)"), RunFlow->CreditAureliteAtRunEnd(false, TEXT("test")),
+		URRRunFlowSubsystem::ComputeAureliteCredit(Stock, false));
+	TestEqual(TEXT("last credit kept for the screens"), RunFlow->GetLastAureliteCredit(), URRRunFlowSubsystem::ComputeAureliteCredit(Stock, false));
 	return true;
 }
 

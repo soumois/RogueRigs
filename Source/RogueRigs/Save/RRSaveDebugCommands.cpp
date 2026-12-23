@@ -32,16 +32,16 @@ namespace RRSaveDebug
 	/** rr.Save.List: logs each slot (used or empty, card values) and the loaded slot. */
 	FAutoConsoleCommand ListCommand(
 		TEXT("rr.Save.List"),
-		TEXT("rr.Save.List: logs the 3 save slots (Last Save, Play Time, Runs Started, Riftstone) and the loaded slot."),
+		TEXT("rr.Save.List: logs the 3 save slots (Last Save, Play Time, Runs Started, Aurelite) and the loaded slot."),
 		FConsoleCommandDelegate::CreateLambda([]()
 		{
 			if (URRSaveSubsystem* Save = FindSave(TEXT("rr.Save.List")))
 			{
 				for (const FRRSaveSlotSummary& Slot : Save->ListSlots())
 				{
-					UE_LOG(LogRogueRigs, Log, TEXT("rr.Save.List: slot %d %s%s"), Slot.SlotIndex, Slot.bUsed ? TEXT("used") : TEXT("empty"),
-						Slot.bUsed ? *FString::Printf(TEXT(": Last Save %s, Play Time %s, Runs Started %s, Riftstone %d"), *Slot.LastSaveText.ToString(),
-							*Slot.PlayTimeText.ToString(), *Slot.RunsStartedText.ToString(), Slot.RiftstoneBalance) : TEXT(""));
+					UE_LOG(LogRogueRigs, Log, TEXT("rr.Save.List: slot %d %s%s"), Slot.SlotIndex, Slot.bUsed ? TEXT("used") : (Slot.bUnreadable ? TEXT("unreadable") : TEXT("empty")),
+						Slot.bUsed ? *FString::Printf(TEXT(": Last Save %s, Play Time %s, Runs Started %s, Aurelite %d"), *Slot.LastSaveText.ToString(),
+							*Slot.PlayTimeText.ToString(), *Slot.RunsStartedText.ToString(), Slot.AureliteBalance) : TEXT(""));
 				}
 				UE_LOG(LogRogueRigs, Log, TEXT("rr.Save.List: loaded slot %d, folder %s."), Save->GetActiveSlotIndex(), *Save->GetSaveDirectory());
 			}

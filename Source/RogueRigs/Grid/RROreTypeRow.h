@@ -61,14 +61,14 @@ struct ROGUERIGS_API FRROreTypeRow : public FTableRowBase
 	FLinearColor Color = FLinearColor::White;
 
 	/**
-	 * Pickup class the blocks of this ore drop (task-593-03: Riftstone drops BP_PickupRiftstone); empty = the grid's pickup class
+	 * Pickup class the blocks of this ore drop (task-593-03: Aurelite drops BP_PickupAurelite); empty = the grid's pickup class
 	 * of CellType (OrePickupClass for Ore).
 	 */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ore Type")
 	FSoftClassPath PickupClass;
 
 	/**
-	 * Material of the crystal slot (DepositCrystalSlotName) of this ore's deposit formations (task-593-03: Riftstone's own colour on
+	 * Material of the crystal slot (DepositCrystalSlotName) of this ore's deposit formations (task-593-03: Aurelite's own colour on
 	 * the Duskite meshes); empty = the grid's material of CellType (OreDepositMaterial, else the mesh's own).
 	 */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Ore Type")

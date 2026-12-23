@@ -2,162 +2,97 @@
 
 #include "Menu/RRSavesScreenWidget.h"
 
-#include "Menu/RRDeleteSaveModalWidget.h"
-#include "Menu/RRMainMenuPlayerController.h"
-#include "Menu/RRMenuSettings.h"
+#include "Components/Button.h"
+#include "Components/PanelWidget.h"
+#include "Components/TextBlock.h"
+#include "InputCoreTypes.h"
 #include "Menu/RRSaveCardWidget.h"
-#include "Menu/RRTitleScreenWidget.h"
 #include "RogueRigs.h"
 #include "Save/RRSaveSubsystem.h"
-
-TWeakObjectPtr<URRSavesScreenWidget> URRSavesScreenWidget::OpenScreen;
+#include "UI/RRButtonHover.h"
 
 void URRSavesScreenWidget::NativeOnInitialized()
 {
 	Super::NativeOnInitialized();
 	SetIsFocusable(true);
-	OpenScreen = this;
-	for (URRSaveCardWidget* Card : { Card1.Get(), Card2.Get(), Card3.Get() })
+	for (UWidget* Child : SlotsRow->GetAllChildren())
 	{
-		if (Card)
+		if (URRSaveCardWidget* Card = Cast<URRSaveCardWidget>(Child))
 		{
-			Card->SetSavesScreen(this);
+			Card->Setup(this, Cards.Add(Card) + 1);
 		}
 	}
+	BackButton->OnClicked.AddUniqueDynamic(this, &URRSavesScreenWidget::HandleBackClicked);
+	ConfirmDeleteButton->OnClicked.AddUniqueDynamic(this, &URRSavesScreenWidget::HandleDeleteConfirmed);
+	ConfirmCancelButton->OnClicked.AddUniqueDynamic(this, &URRSavesScreenWidget::HandleDeleteCancelled);
+	URRButtonHoverSubsystem::AttachNamed(this, {TEXT("BackButton"), TEXT("ConfirmDeleteButton"), TEXT("ConfirmCancelButton")});
+	ConfirmDialog->SetVisibility(ESlateVisibility::Collapsed);
 	Refresh();
 }
 
 void URRSavesScreenWidget::NativeConstruct()
 {
 	Super::NativeConstruct();
-	if (URRSaveCardWidget* Card = GetCard(1))
-	{
-		if (UWidget* Button = Card->GetMainButton())
-		{
-			Button->SetKeyboardFocus();
-		}
-	}
-}
-
-void URRSavesScreenWidget::NativeDestruct()
-{
-	if (OpenScreen.Get() == this)
-	{
-		OpenScreen.Reset();
-	}
-	Super::NativeDestruct();
-}
-
-URRSavesScreenWidget* URRSavesScreenWidget::FindOpen(const UWorld* World)
-{
-	URRSavesScreenWidget* Screen = OpenScreen.Get();
-	return Screen && Screen->GetWorld() == World && Screen->IsInViewport() ? Screen : nullptr;
-}
-
-void URRSavesScreenWidget::SetTitleScreen(URRTitleScreenWidget* InTitle)
-{
-	TitleScreen = InTitle;
+	SetNavigation();
 }
 
 URRSaveCardWidget* URRSavesScreenWidget::GetCard(int32 SlotIndex) const
 {
-	switch (SlotIndex)
-	{
-	case 1: return Card1;
-	case 2: return Card2;
-	case 3: return Card3;
-	default: return nullptr;
-	}
+	return Cards.IsValidIndex(SlotIndex - 1) ? Cards[SlotIndex - 1].Get() : nullptr;
 }
 
 void URRSavesScreenWidget::Refresh()
 {
 	const URRSaveSubsystem* Save = URRSaveSubsystem::Get(this);
-	for (int32 SlotIndex = 1; SlotIndex <= 3; ++SlotIndex)
+	for (URRSaveCardWidget* Card : Cards)
 	{
-		if (URRSaveCardWidget* Card = GetCard(SlotIndex))
+		Card->ShowSlot(Save ? Save->GetSlotSummary(Card->GetSlotIndex()) : FRRSaveSlotSummary());
+	}
+	SetNavigation();
+}
+
+void URRSavesScreenWidget::SetNavigation()
+{
+	for (int32 Index = 0; Index < Cards.Num(); ++Index)
+	{
+		UButton* Main = Cards[Index]->GetMainButton();
+		UButton* Delete = Cards[Index]->GetDeleteButton();
+		UButton* Left = Cards[FMath::Max(Index - 1, 0)]->GetMainButton();
+		UButton* Right = Cards[FMath::Min(Index + 1, Cards.Num() - 1)]->GetMainButton();
+		for (UButton* Button : { Main, Delete })
 		{
-			FRRSaveSlotSummary Summary;
-			Summary.SlotIndex = SlotIndex;
-			Card->ShowSlot(Save ? Save->GetSlotSummary(Card->GetSlotIndex()) : Summary);
+			if (Button)
+			{
+				Button->SetNavigationRuleExplicit(EUINavigation::Left, Left);
+				Button->SetNavigationRuleExplicit(EUINavigation::Right, Right);
+				Button->SetNavigationRuleExplicit(EUINavigation::Up, Main);
+				Button->SetNavigationRuleExplicit(EUINavigation::Down, Button == Main && Delete && Delete != Main ? Delete : BackButton.Get());
+			}
 		}
 	}
+	if (!Cards.IsEmpty())
+	{
+		BackButton->SetNavigationRuleExplicit(EUINavigation::Up, Cards[Cards.Num() / 2]->GetMainButton());
+	}
+	for (const EUINavigation Direction : { EUINavigation::Up, EUINavigation::Down, EUINavigation::Left, EUINavigation::Right })
+	{
+		ConfirmDeleteButton->SetNavigationRuleExplicit(Direction, Direction == EUINavigation::Right ? ConfirmCancelButton : ConfirmDeleteButton);
+		ConfirmCancelButton->SetNavigationRuleExplicit(Direction, Direction == EUINavigation::Left ? ConfirmDeleteButton : ConfirmCancelButton);
+	}
 }
 
-bool URRSavesScreenWidget::ChooseSlot(int32 SlotIndex)
-{
-	URRSaveSubsystem* Save = URRSaveSubsystem::Get(this);
-	if (bChosen || DeleteModal || !Save || !Save->LoadOrCreateSlot(SlotIndex))
-	{
-		UE_LOG(LogRogueRigs, Warning, TEXT("Saves: slot %d refused (%s)."), SlotIndex,
-			bChosen ? TEXT("already chosen") : (DeleteModal ? TEXT("delete modal open") : TEXT("no save subsystem or load failed")));
-		return false;
-	}
-	bChosen = true;
-	UE_LOG(LogRogueRigs, Log, TEXT("Saves: slot %d loaded, opening the main menu."), SlotIndex);
-	ARRMainMenuPlayerController* Controller = Cast<ARRMainMenuPlayerController>(GetOwningPlayer());
-	if (URRTitleScreenWidget* Title = TitleScreen.Get())
-	{
-		Title->RemoveFromParent();
-	}
-	RemoveFromParent();
-	if (Controller)
-	{
-		Controller->ShowMainMenu();
-	}
-	return true;
-}
-
-URRDeleteSaveModalWidget* URRSavesScreenWidget::OpenDeleteModal(int32 SlotIndex)
+FReply URRSavesScreenWidget::NativeOnFocusReceived(const FGeometry& InGeometry, const FFocusEvent& InFocusEvent)
 {
 	const URRSaveSubsystem* Save = URRSaveSubsystem::Get(this);
-	if (DeleteModal || !Save || !Save->IsSlotUsed(SlotIndex))
+	if (PendingDelete != 0)
 	{
-		return nullptr;
+		ConfirmCancelButton->SetFocus();
 	}
-	const URRMenuSettings* Settings = GetDefault<URRMenuSettings>();
-	UClass* Class = Settings->DeleteSaveModalWidgetClass.LoadSynchronous();
-	if (!Class || !GetOwningPlayer())
+	else if (const URRSaveCardWidget* Card = GetCard(Save ? FMath::Max(Save->GetActiveSlotIndex(), 1) : 1))
 	{
-		UE_LOG(LogRogueRigs, Warning, TEXT("Saves: delete modal refused (class %s does not load)."), *Settings->DeleteSaveModalWidgetClass.ToString());
-		return nullptr;
+		Card->GetMainButton()->SetFocus();
 	}
-	DeleteModal = CreateWidget<URRDeleteSaveModalWidget>(GetOwningPlayer(), Class);
-	DeleteModal->Setup(this, SlotIndex);
-	DeleteModal->AddToViewport(Settings->DeleteModalZOrder);
-	SetVisibility(ESlateVisibility::HitTestInvisible);
-	DeleteModal->FocusCancel();
-	UE_LOG(LogRogueRigs, Log, TEXT("Saves: delete modal opened for slot %d."), SlotIndex);
-	return DeleteModal;
-}
-
-void URRSavesScreenWidget::HandleDeleteModalClosed(int32 SlotIndex, bool bDeleted)
-{
-	DeleteModal = nullptr;
-	SetVisibility(ESlateVisibility::SelfHitTestInvisible);
-	Refresh();
-	if (URRSaveCardWidget* Card = GetCard(SlotIndex))
-	{
-		if (UWidget* Button = Card->GetMainButton())
-		{
-			Button->SetKeyboardFocus();
-		}
-	}
-	UE_LOG(LogRogueRigs, Log, TEXT("Saves: delete modal of slot %d closed (%s)."), SlotIndex, bDeleted ? TEXT("deleted") : TEXT("cancelled"));
-}
-
-void URRSavesScreenWidget::Back()
-{
-	if (bChosen)
-	{
-		return;
-	}
-	URRTitleScreenWidget* Title = TitleScreen.Get();
-	RemoveFromParent();
-	if (Title)
-	{
-		Title->HandleSavesClosed();
-	}
+	return FReply::Handled();
 }
 
 FReply URRSavesScreenWidget::NativeOnKeyDown(const FGeometry& InGeometry, const FKeyEvent& InKeyEvent)
@@ -165,11 +100,97 @@ FReply URRSavesScreenWidget::NativeOnKeyDown(const FGeometry& InGeometry, const 
 	const FKey Key = InKeyEvent.GetKey();
 	if (Key == EKeys::Escape || Key == EKeys::Gamepad_FaceButton_Right || Key == EKeys::Gamepad_Special_Right)
 	{
-		if (!DeleteModal)
+		if (!CancelDelete())
 		{
-			Back();
+			OnBack.ExecuteIfBound();
 		}
 		return FReply::Handled();
 	}
 	return Super::NativeOnKeyDown(InGeometry, InKeyEvent);
+}
+
+bool URRSavesScreenWidget::ChooseSlot(int32 SlotIndex)
+{
+	URRSaveSubsystem* Save = URRSaveSubsystem::Get(this);
+	if (PendingDelete != 0 || !Save)
+	{
+		return false;
+	}
+	if (!Save->LoadOrCreateSlot(SlotIndex))
+	{
+		UE_LOG(LogRogueRigs, Warning, TEXT("Saves: slot %d refused."), SlotIndex);
+		Refresh();
+		return false;
+	}
+	UE_LOG(LogRogueRigs, Log, TEXT("Saves: slot %d loaded, opening the main menu."), SlotIndex);
+	OnSaveSelected.ExecuteIfBound();
+	return true;
+}
+
+bool URRSavesScreenWidget::AskDelete(int32 SlotIndex)
+{
+	const URRSaveSubsystem* Save = URRSaveSubsystem::Get(this);
+	if (PendingDelete != 0 || !GetCard(SlotIndex) || !Save || !Save->IsSlotUsed(SlotIndex))
+	{
+		return false;
+	}
+	PendingDelete = SlotIndex;
+	ConfirmQuestion->SetText(FText::FromString(FString::Printf(TEXT("Delete save %d?"), SlotIndex)));
+	SlotsRow->SetIsEnabled(false);
+	BackButton->SetIsEnabled(false);
+	ConfirmDialog->SetVisibility(ESlateVisibility::SelfHitTestInvisible);
+	ConfirmCancelButton->SetFocus();
+	UE_LOG(LogRogueRigs, Log, TEXT("Saves: delete confirmation of slot %d."), SlotIndex);
+	return true;
+}
+
+void URRSavesScreenWidget::CloseDialog()
+{
+	const URRSaveCardWidget* Card = GetCard(PendingDelete);
+	PendingDelete = 0;
+	ConfirmDialog->SetVisibility(ESlateVisibility::Collapsed);
+	SlotsRow->SetIsEnabled(true);
+	BackButton->SetIsEnabled(true);
+	if (Card)
+	{
+		Card->GetMainButton()->SetFocus();
+	}
+}
+
+bool URRSavesScreenWidget::ConfirmDelete()
+{
+	URRSaveSubsystem* Save = URRSaveSubsystem::Get(this);
+	if (PendingDelete == 0 || !Save)
+	{
+		return false;
+	}
+	Save->DeleteSlot(PendingDelete);
+	Refresh();
+	CloseDialog();
+	return true;
+}
+
+bool URRSavesScreenWidget::CancelDelete()
+{
+	if (PendingDelete == 0)
+	{
+		return false;
+	}
+	CloseDialog();
+	return true;
+}
+
+void URRSavesScreenWidget::HandleDeleteConfirmed()
+{
+	ConfirmDelete();
+}
+
+void URRSavesScreenWidget::HandleDeleteCancelled()
+{
+	CancelDelete();
+}
+
+void URRSavesScreenWidget::HandleBackClicked()
+{
+	OnBack.ExecuteIfBound();
 }

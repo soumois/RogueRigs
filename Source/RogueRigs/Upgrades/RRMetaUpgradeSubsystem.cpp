@@ -142,7 +142,7 @@ bool URRMetaUpgradeSubsystem::Buy(FName Id)
 	Data->RiftstoneBalance -= Info.NextCost;
 	Data->RiftstoneSpent += Info.NextCost;
 	Data->UpgradeLevels.FindOrAdd(Id) = Info.Level + 1;
-	UE_LOG(LogRogueRigs, Log, TEXT("URRMetaUpgradeSubsystem: %s bought level %d/%d for %d Riftstone, balance %d."), *Id.ToString(), Info.Level + 1,
+	UE_LOG(LogRogueRigs, Log, TEXT("URRMetaUpgradeSubsystem: %s bought level %d/%d for %d Aurelite, balance %d."), *Id.ToString(), Info.Level + 1,
 		Info.MaxLevel, Info.NextCost, Data->RiftstoneBalance);
 	Save->WriteActiveSlot(TEXT("upgrade bought"));
 	OnMetaUpgradesChanged.Broadcast(Data->RiftstoneBalance);
@@ -161,7 +161,7 @@ int32 URRMetaUpgradeSubsystem::RefundAll()
 	Data->RiftstoneBalance += Refunded;
 	Data->RiftstoneSpent = 0;
 	Data->UpgradeLevels.Reset();
-	UE_LOG(LogRogueRigs, Log, TEXT("URRMetaUpgradeSubsystem: Refund All gave back %d Riftstone, balance %d."), Refunded, Data->RiftstoneBalance);
+	UE_LOG(LogRogueRigs, Log, TEXT("URRMetaUpgradeSubsystem: Refund All gave back %d Aurelite, balance %d."), Refunded, Data->RiftstoneBalance);
 	Save->WriteActiveSlot(TEXT("upgrades refunded"));
 	OnMetaUpgradesChanged.Broadcast(Data->RiftstoneBalance);
 	return Refunded;

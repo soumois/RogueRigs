@@ -4,54 +4,38 @@
 
 #include "Components/Button.h"
 #include "Components/Image.h"
+#include "Components/ProgressBar.h"
 #include "Components/TextBlock.h"
 #include "Engine/Texture2D.h"
-#include "Menu/RRUpgradesScreenWidget.h"
 #include "UI/RRButtonHover.h"
 
 void URRUpgradeTileWidget::NativeOnInitialized()
 {
 	Super::NativeOnInitialized();
-	if (TileButton)
-	{
-		TileButton->OnClicked.AddUniqueDynamic(this, &URRUpgradeTileWidget::HandleClicked);
-	}
-	URRButtonHoverSubsystem::AttachNamed(this, {TEXT("TileButton")}, /*bBrightenPlate*/ false);
-	SetSelected(false);
+	TileButton->OnClicked.AddUniqueDynamic(this, &URRUpgradeTileWidget::HandleClicked);
+	URRButtonHoverSubsystem::AttachNamed(this, {TEXT("TileButton")});
 }
 
-void URRUpgradeTileWidget::ShowUpgrade(URRUpgradesScreenWidget* InScreen, const FRRMetaUpgradeInfo& Info)
+void URRUpgradeTileWidget::ShowUpgrade(const FRRMetaUpgradeInfo& Info, bool bSelected)
 {
-	Screen = InScreen;
 	UpgradeId = Info.Id;
-	if (IconImage)
+	Icon->SetVisibility(Info.Icon ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Hidden);
+	if (Info.Icon)
 	{
-		IconImage->SetBrushFromTexture(Info.Icon, /*bMatchSize*/ false);
-		IconImage->SetVisibility(Info.Icon ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Hidden);
-	}
-	if (NameText)
-	{
-		NameText->SetText(Info.DisplayName);
+		Icon->SetBrushResourceObject(Info.Icon);
 	}
 	LevelText->SetText(Info.LevelText);
-	if (MaxedFrame)
-	{
-		MaxedFrame->SetVisibility(Info.bMaxed ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Hidden);
-	}
+	LevelBar->SetPercent(Info.MaxLevel > 0 ? static_cast<float>(Info.Level) / static_cast<float>(Info.MaxLevel) : 0.f);
+	SelectedFrame->SetVisibility(bSelected ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Hidden);
 }
 
-void URRUpgradeTileWidget::SetSelected(bool bSelected)
+void URRUpgradeTileWidget::NativeOnAddedToFocusPath(const FFocusEvent& InFocusEvent)
 {
-	if (SelectedFrame)
-	{
-		SelectedFrame->SetVisibility(bSelected ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Hidden);
-	}
+	Super::NativeOnAddedToFocusPath(InFocusEvent);
+	OnSelected.ExecuteIfBound(UpgradeId);
 }
 
 void URRUpgradeTileWidget::HandleClicked()
 {
-	if (URRUpgradesScreenWidget* Owner = Screen.Get())
-	{
-		Owner->SelectUpgrade(UpgradeId);
-	}
+	OnConfirmed.ExecuteIfBound(UpgradeId);
 }

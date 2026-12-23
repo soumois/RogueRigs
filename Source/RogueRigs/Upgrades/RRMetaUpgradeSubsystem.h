@@ -1,4 +1,4 @@
-// Rogue Rigs - meta upgrades (ore-economy Meta-progression, task-593-02): levels bought with the Riftstone of the save slot,
+// Rogue Rigs - meta upgrades (ore-economy Meta-progression, task-593-02): levels bought with the Aurelite of the save slot,
 // Refund All, and the bonuses given to every run.
 
 #pragma once
@@ -71,12 +71,12 @@ struct ROGUERIGS_API FRRMetaUpgradeInfo
 	FText CostText;
 };
 
-/** Broadcast after a purchase or a refund: the new Riftstone balance. */
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FRROnMetaUpgradesChangedSignature, int32, RiftstoneBalance);
+/** Broadcast after a purchase or a refund: the new Aurelite balance. */
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FRROnMetaUpgradesChangedSignature, int32, AureliteBalance);
 
 /**
  * Meta upgrades of the loaded save slot (URRSaveSubsystem). Rows, max levels and costs come from MetaUpgrades.csv (re-read when
- * the file changes). Buy takes the cost of the next level from the slot balance; RefundAll gives back every Riftstone spent and
+ * the file changes). Buy takes the cost of the next level from the slot balance; RefundAll gives back every Aurelite spent and
  * resets the levels; both write the slot. At run start URRRunSubsystem calls ApplyToMiner: each bought level becomes a stat
  * card (n x step, adding like a level-up card; weapon stats on every weapon) and Starting Duskite is added to the run Duskite.
  */
@@ -110,14 +110,14 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Meta Upgrades")
 	int32 GetLevel(FName Id) const;
 
-	/** Riftstone cost of Level (1-based) of Row: FirstLevelCost for 1, else CostStep x (Level - 1). */
+	/** Aurelite cost of Level (1-based) of Row: FirstLevelCost for 1, else CostStep x (Level - 1). */
 	static int32 GetLevelCost(const FRRMetaUpgradeRow& Row, int32 Level);
 
-	/** Riftstone balance of the loaded slot (0 without one). */
+	/** Aurelite balance of the loaded slot (0 without one). */
 	UFUNCTION(BlueprintPure, Category = "Meta Upgrades")
 	int32 GetBalance() const;
 
-	/** Riftstone spent since the last refund (0 without a slot). */
+	/** Aurelite spent since the last refund (0 without a slot). */
 	UFUNCTION(BlueprintPure, Category = "Meta Upgrades")
 	int32 GetSpent() const;
 
@@ -125,7 +125,7 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Meta Upgrades")
 	bool Buy(FName Id);
 
-	/** Gives back every Riftstone spent and resets every level to 0; returns the amount refunded. Writes the slot. */
+	/** Gives back every Aurelite spent and resets every level to 0; returns the amount refunded. Writes the slot. */
 	UFUNCTION(BlueprintCallable, Category = "Meta Upgrades")
 	int32 RefundAll();
 

@@ -10,6 +10,7 @@
 #include "RRRunLostWidget.generated.h"
 
 class UButton;
+class UTextBlock;
 
 /**
  * Run-lost screen (death-screen gdd). Created by ARRPlayerController (RunLostWidgetClass) on URRRunLostSubsystem::OnRunLost, game
@@ -94,6 +95,10 @@ protected:
 	/** Optional Main Menu button of the Blueprint layout (name MainMenuButton): click calls ReturnToMainMenu. */
 	UPROPERTY(BlueprintReadOnly, Category = "Run Lost", meta = (BindWidgetOptional))
 	TObjectPtr<UButton> MainMenuButton;
+
+	/** Optional value of the recap row "Aurelite kept" (name AureliteValue): "26 of 32", kept of collected. */
+	UPROPERTY(BlueprintReadOnly, Category = "Run Lost", meta = (BindWidgetOptional))
+	TObjectPtr<UTextBlock> AureliteValue;
 
 	/** Recap of ShowRunLost. */
 	UPROPERTY(Transient)

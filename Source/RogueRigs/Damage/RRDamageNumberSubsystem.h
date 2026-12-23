@@ -169,6 +169,9 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Damage Numbers")
 	void AddOre(FVector Location, float Amount, float InSpawnRadius = -1.f);
 
+	/** Records an Aurelite gain of Amount at Location: one "+N" number in AureliteColor, otherwise as AddHeal (no icon). */
+	void AddAurelite(FVector Location, float Amount, float InSpawnRadius = -1.f);
+
 	/** True when the player setting shows damage numbers (true when the game user settings are not URRGameUserSettings). */
 	UFUNCTION(BlueprintPure, Category = "Damage Numbers")
 	bool AreNumbersShown() const;
@@ -267,6 +270,8 @@ protected:
 		bool bHeal = false;
 		/** Ore number (OreGlyph icon and "+" glyph, OreColor). */
 		bool bOre = false;
+		/** Aurelite number (laid out as a heal number, AureliteColor). */
+		bool bAurelite = false;
 	};
 
 	/** One pushed number still on screen: avoided by the stacking until it expires. */
@@ -352,6 +357,10 @@ protected:
 	/** Color of the "+N" of an ore number (damage-numbers and color-code: white, the icon carries the Duskite violet; provisional, owner 2026-11-04). */
 	UPROPERTY(Config)
 	FLinearColor OreColor = FLinearColor::White;
+
+	/** Color of the "+N" of an Aurelite number (color-code: golden amber). */
+	UPROPERTY(Config)
+	FLinearColor AureliteColor = FLinearColor(1.f, 0.62f, 0.08f, 1.f);
 
 	/**
 	 * Distance between the ore icon centre and the "+" centre, as a fraction of the glyph size: wider than DigitAdvance so the

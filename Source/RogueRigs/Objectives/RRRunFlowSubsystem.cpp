@@ -1208,8 +1208,8 @@ bool URRRunFlowSubsystem::ShowRunWonEndScreen()
 	// The end screen ore line reads GetSecuredOre, the balance held, the same figure as the stats screen Total Ore (task-391-04).
 	UE_LOG(LogRogueRigs, Log, TEXT("URRRunFlowSubsystem: run ended, miner extracted, run won (after the stats screen): secured ore balance %d (ore secured by this extraction %d), console marked rocks %d/%d."),
 		GetSecuredOre(), ExtractionSecuredOre, Console ? Console->GetMarkedRockCount() : -1, Console ? Console->GetInitialMarkedRockCount() : -1);
-	// Run end of a won run: Riftstone credit x 1.2, save slot written (task-593-01, task-593-03).
-	CreditRiftstoneAtRunEnd(/*bRunWon*/ true, TEXT("run won"));
+	// Run end of a won run: Aurelite credit x 1.2, save slot written (task-593-01, task-593-03).
+	CreditAureliteAtRunEnd(/*bRunWon*/ true, TEXT("run won"));
 	OnRunEnded.Broadcast(true);
 	return true;
 }
@@ -1252,7 +1252,7 @@ bool URRRunFlowSubsystem::ReturnToMainMenu()
 		URRSaveSubsystem* Save = URRSaveSubsystem::Get(this);
 		if (Save && Run->IsRunInProgress() && !Save->IsRunEndRecorded())
 		{
-			CreditRiftstoneAtRunEnd(/*bRunWon*/ false, TEXT("pause menu Exit"));
+			CreditAureliteAtRunEnd(/*bRunWon*/ false, TEXT("pause menu Exit"));
 		}
 		Run->ResetRun();
 	}
@@ -1501,13 +1501,13 @@ void URRRunFlowSubsystem::GrantStartingOre(int32 Amount)
 	OnOreChanged.Broadcast(CarriedOre, Secured);
 }
 
-int32 URRRunFlowSubsystem::GetRiftstoneRunStock() const
+int32 URRRunFlowSubsystem::GetAureliteRunStock() const
 {
 	const URROreBankSubsystem* Bank = URROreBankSubsystem::Get(this);
-	return Bank ? Bank->GetRiftstoneRunStock() : LocalRiftstone;
+	return Bank ? Bank->GetAureliteRunStock() : LocalAurelite;
 }
 
-void URRRunFlowSubsystem::AddRiftstone(int32 Amount)
+void URRRunFlowSubsystem::AddAurelite(int32 Amount)
 {
 	if (Amount <= 0)
 	{
@@ -1516,36 +1516,36 @@ void URRRunFlowSubsystem::AddRiftstone(int32 Amount)
 	int32 Stock = 0;
 	if (URROreBankSubsystem* Bank = URROreBankSubsystem::Get(this))
 	{
-		Stock = Bank->AddRiftstone(Amount);
+		Stock = Bank->AddAurelite(Amount);
 	}
 	else
 	{
-		LocalRiftstone += Amount;
-		Stock = LocalRiftstone;
+		LocalAurelite += Amount;
+		Stock = LocalAurelite;
 	}
-	UE_LOG(LogRogueRigs, Verbose, TEXT("URRRunFlowSubsystem: +%d Riftstone, run stock %d."), Amount, Stock);
-	OnRiftstoneChanged.Broadcast(Stock);
+	UE_LOG(LogRogueRigs, Verbose, TEXT("URRRunFlowSubsystem: +%d Aurelite, run stock %d."), Amount, Stock);
+	OnAureliteChanged.Broadcast(Stock);
 }
 
-int32 URRRunFlowSubsystem::ComputeRiftstoneCredit(int32 Stock, bool bRunWon)
+int32 URRRunFlowSubsystem::ComputeAureliteCredit(int32 Stock, bool bRunWon)
 {
 	const URRRunSettings* Settings = GetDefault<URRRunSettings>();
-	const double Factor = bRunWon ? Settings->RiftstoneWonMultiplier : Settings->RiftstoneKeptOnLoss;
+	const double Factor = bRunWon ? Settings->AureliteWonMultiplier : Settings->AureliteKeptOnLoss;
 	return FMath::Max(0, FMath::FloorToInt32(static_cast<double>(FMath::Max(0, Stock)) * Factor + 1e-6));
 }
 
-int32 URRRunFlowSubsystem::CreditRiftstoneAtRunEnd(bool bRunWon, const TCHAR* Reason)
+int32 URRRunFlowSubsystem::CreditAureliteAtRunEnd(bool bRunWon, const TCHAR* Reason)
 {
 	URRSaveSubsystem* Save = URRSaveSubsystem::Get(this);
-	if (LastRiftstoneCredit != INDEX_NONE && (!Save || Save->IsRunEndRecorded()))
+	if (LastAureliteCredit != INDEX_NONE && (!Save || Save->IsRunEndRecorded()))
 	{
-		return LastRiftstoneCredit;
+		return LastAureliteCredit;
 	}
-	const int32 Stock = GetRiftstoneRunStock();
-	const int32 Credit = ComputeRiftstoneCredit(Stock, bRunWon);
+	const int32 Stock = GetAureliteRunStock();
+	const int32 Credit = ComputeAureliteCredit(Stock, bRunWon);
 	const bool bRecorded = Save && Save->RecordRunEnd(bRunWon, Credit, Reason);
-	LastRiftstoneCredit = Credit;
-	UE_LOG(LogRogueRigs, Log, TEXT("URRRunFlowSubsystem: run end (%s, %s): Riftstone run stock %d, credit %d (%s)."), bRunWon ? TEXT("won") : TEXT("lost"),
+	LastAureliteCredit = Credit;
+	UE_LOG(LogRogueRigs, Log, TEXT("URRRunFlowSubsystem: run end (%s, %s): Aurelite run stock %d, credit %d (%s)."), bRunWon ? TEXT("won") : TEXT("lost"),
 		Reason, Stock, Credit, bRecorded ? TEXT("added to the save slot") : TEXT("no save slot loaded or already recorded"));
 	return Credit;
 }

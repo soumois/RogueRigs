@@ -141,12 +141,12 @@ namespace RRUIDebug
 		ECVF_Cheat);
 
 	/**
-	 * rr.Debug.SlateKey <Key> (task-593-04): sends Key down then up through Slate to the focused widget, as a real key press reaches
+	 * rr.Debug.SlateKey <Key> [down|up] (task-593-04): sends Key down then up (or only that half) through Slate to the focused widget, as a real key press reaches
 	 * UMG screens in UI-only input (rr.Debug.PressKey goes to the player controller input instead).
 	 */
 	FAutoConsoleCommand SlateKeyCommand(
 		TEXT("rr.Debug.SlateKey"),
-		TEXT("rr.Debug.SlateKey <Key>: a key press (e.g. SpaceBar, Escape, Enter) through Slate to the focused widget."),
+		TEXT("rr.Debug.SlateKey <Key> [down|up]: a key press (e.g. SpaceBar, Escape, Enter) through Slate to the focused widget."),
 		FConsoleCommandWithArgsDelegate::CreateLambda([](const TArray<FString>& Args)
 		{
 			const FKey Key(Args.Num() > 0 ? FName(*Args[0]) : FName(TEXT("SpaceBar")));
@@ -156,8 +156,12 @@ namespace RRUIDebug
 				return;
 			}
 			const FKeyEvent Down(Key, FSlateApplication::Get().GetModifierKeys(), 0, false, 0, 0);
-			const bool bHandled = FSlateApplication::Get().ProcessKeyDownEvent(Down);
-			FSlateApplication::Get().ProcessKeyUpEvent(Down);
+			const FString Half = Args.Num() > 1 ? Args[1].ToLower() : FString();
+			bool bHandled = Half != TEXT("up") && FSlateApplication::Get().ProcessKeyDownEvent(Down);
+			if (Half != TEXT("down"))
+			{
+				bHandled |= FSlateApplication::Get().ProcessKeyUpEvent(Down);
+			}
 			UE_LOG(LogRogueRigs, Log, TEXT("rr.Debug.SlateKey: %s %s."), *Key.ToString(), bHandled ? TEXT("handled") : TEXT("not handled"));
 		}),
 		ECVF_Cheat);

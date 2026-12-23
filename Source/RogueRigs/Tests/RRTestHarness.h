@@ -138,7 +138,8 @@ namespace RRTestHarness
 	 * Spawns BP_ArenaGrid at the origin with LayoutName and CellSize set before its construction script and BeginPlay, and
 	 * checks it built (CheckCell is not void). Used by SpawnGrid (legacy 200 uu layout) and SpawnFineGrid (game defaults).
 	 */
-	inline ARRArenaGrid* SpawnGridWithLayout(FAutomationTestBase& Test, const FTestWorld& TestWorld, const TCHAR* LayoutName, float CellSize, FIntPoint CheckCell)
+	inline ARRArenaGrid* SpawnGridWithLayout(FAutomationTestBase& Test, const FTestWorld& TestWorld, const TCHAR* LayoutName, float CellSize, FIntPoint CheckCell,
+		bool bOreDeposits = true)
 	{
 		UClass* GridClass = LoadTestClass<ARRArenaGrid>(Test, ArenaGridClassPath);
 		if (!GridClass)
@@ -153,6 +154,7 @@ namespace RRTestHarness
 		}
 		RRTestAccess::FGridAccess::LayoutNameOf(Grid) = LayoutName;
 		RRTestAccess::FGridAccess::CellSizeOf(Grid) = CellSize;
+		RRTestAccess::FGridAccess::PlaceOreDepositsOf(Grid) = bOreDeposits;
 		Grid->FinishSpawning(Origin);
 		Test.TestTrue(TEXT("grid has begun play"), Grid->HasActorBegunPlay());
 		Test.TestTrue(*FString::Printf(TEXT("grid layout %s loaded"), LayoutName), Grid->GetCellType(CheckCell) != ERRCellType::Void);
@@ -162,11 +164,12 @@ namespace RRTestHarness
 	/**
 	 * Spawns BP_ArenaGrid at the origin on the legacy layout arena_m1 (80 x 80) at LegacyCellSize (200 uu). Logic tests keep it:
 	 * their cells were chosen on that layout and their rules do not depend on the cell size. Every other grid property keeps
-	 * the game default (block health, drops). Tests of cell-counted tunables use SpawnFineGrid.
+	 * the game default (block health, drops). Tests of cell-counted tunables use SpawnFineGrid. bOreDeposits false = plain rock: for
+	 * tests that count blocks one by one, since a 2 x 2 deposit breaks as one and its place depends on the OreTypes.csv rows.
 	 */
-	inline ARRArenaGrid* SpawnGrid(FAutomationTestBase& Test, const FTestWorld& TestWorld)
+	inline ARRArenaGrid* SpawnGrid(FAutomationTestBase& Test, const FTestWorld& TestWorld, bool bOreDeposits = true)
 	{
-		return SpawnGridWithLayout(Test, TestWorld, LegacyLayoutName, LegacyCellSize, RockCell);
+		return SpawnGridWithLayout(Test, TestWorld, LegacyLayoutName, LegacyCellSize, RockCell, bOreDeposits);
 	}
 
 	/** Spawns BP_ArenaGrid at the origin with the game layout and cell size (arena_m1_fine, 240 x 240 cells of 67 uu). */

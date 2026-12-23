@@ -102,7 +102,7 @@ bool FRRExplosionBlocksInRadiusTest::RunTest(const FString& Parameters)
 	using namespace RRExplosionTests;
 
 	FTestWorld TestWorld(TEXT("RRExplosionBlocksInRadius"));
-	ARRArenaGrid* Grid = SpawnGrid(*this, TestWorld);
+	ARRArenaGrid* Grid = SpawnGrid(*this, TestWorld, /*bOreDeposits*/ false);
 	TStrongObjectPtr<URRTestEventRecorder> Recorder(NewObject<URRTestEventRecorder>());
 	URRExplosionSubsystem* Subsystem = Grid ? GetSubsystem(*this, TestWorld, Recorder.Get()) : nullptr;
 	if (!Subsystem)
@@ -486,7 +486,7 @@ bool FRRExplosionBlocksSpreadTest::RunTest(const FString& Parameters)
 	using namespace RRExplosionTests;
 
 	FTestWorld TestWorld(TEXT("RRExplosionBlocksSpread"));
-	ARRArenaGrid* Grid = SpawnGrid(*this, TestWorld);
+	ARRArenaGrid* Grid = SpawnGrid(*this, TestWorld, /*bOreDeposits*/ false);
 	ARRMiner* Miner = Grid ? SpawnTestMiner(*this, TestWorld, Grid, RockWestFloorCell) : nullptr;
 	TStrongObjectPtr<URRTestEventRecorder> Recorder(NewObject<URRTestEventRecorder>());
 	URRExplosionSubsystem* Subsystem = Miner ? GetSubsystem(*this, TestWorld, Recorder.Get()) : nullptr;

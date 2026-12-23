@@ -9,6 +9,8 @@
 #include "UI/RRScreenEntrance.h"
 #include "RRIntermissionWidget.generated.h"
 
+class UTextBlock;
+
 /**
  * End-of-level stats screen (intermission gdd, task-317-01). Created by ARRPlayerController (IntermissionWidgetClass) on
  * URRRunTransitionSubsystem::OnIntermissionStarted, game paused, and removed on OnShopScreenStarted, OnRunWonScreenStarted or
@@ -57,6 +59,10 @@ protected:
 	 */
 	UFUNCTION(BlueprintImplementableEvent, Category = "Run|Transition")
 	void OnRecapShown(const FRRIntermissionRecap& InRecap);
+
+	/** Optional Aurelite figure of OreRow (name AureliteValue): the run's total; once won the credited amount, "48 (+8)". */
+	UPROPERTY(BlueprintReadOnly, Category = "Run|Transition", meta = (BindWidgetOptional))
+	TObjectPtr<UTextBlock> AureliteValue;
 
 	/** Recap given to ShowRecap. */
 	UPROPERTY(Transient)

@@ -76,7 +76,7 @@ namespace RROreDepositTests
 	}
 
 	/** Ids of every deposit placed from the ore table. */
-	/** Duskite deposits placed from the ore table (the Riftstone row of task-593-03 has its own test, RogueRigs.Riftstone.Placement). */
+	/** Duskite deposits placed from the ore table (the Aurelite row of task-593-03 has its own test, RogueRigs.Aurelite.Placement). */
 	TArray<int32> GetTableDepositIds(const ARRArenaGrid* Grid)
 	{
 		TArray<int32> Ids;

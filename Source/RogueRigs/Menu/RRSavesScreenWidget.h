@@ -1,5 +1,5 @@
-// Rogue Rigs - saves screen (main-menu gdd, task-593-05): 3 slot cards over the blurred title screen; a card or Create Save loads or
-// creates the slot and opens the main menu; Escape goes back to the title; a held trash opens the delete modal.
+// Rogue Rigs - saves screen (main-menu gdd, task-593-05, look of 2026-12-23): the save slot cards, Back, and the delete confirmation,
+// over the blurred title screen or main menu.
 
 #pragma once
 
@@ -7,15 +7,15 @@
 #include "Blueprint/UserWidget.h"
 #include "RRSavesScreenWidget.generated.h"
 
-class URRDeleteSaveModalWidget;
+class UButton;
+class UPanelWidget;
 class URRSaveCardWidget;
-class URRTitleScreenWidget;
+class UTextBlock;
 
 /**
- * Saves screen, opened by URRTitleScreenWidget::OpenSaves. Layout in WBP_Saves (BackgroundBlur and dark veil over the title, title
- * "SAVES", cards Card1..Card3 of WBP_SaveCard). Refresh reads URRSaveSubsystem::ListSlots into the cards. ChooseSlot loads or creates
- * the slot, closes the title and this screen and asks ARRMainMenuPlayerController for the main menu. OpenDeleteModal shows the
- * delete modal; after a delete the cards refresh.
+ * Saves screen, created by ARRMainMenuPlayerController::ShowSaves. Layout in WBP_Saves: SlotsRow holds the URRSaveCardWidget cards, slot 1
+ * first. ChooseSlot loads or creates the slot, then OnSaveSelected; a held delete button opens ConfirmDialog, whose Delete is
+ * final. Every figure comes from URRSaveSubsystem.
  */
 UCLASS(Abstract)
 class ROGUERIGS_API URRSavesScreenWidget : public UUserWidget
@@ -23,71 +23,91 @@ class ROGUERIGS_API URRSavesScreenWidget : public UUserWidget
 	GENERATED_BODY()
 
 public:
-	/** Title screen under this one (Escape returns to it). */
-	void SetTitleScreen(URRTitleScreenWidget* InTitle);
+	/** A save is loaded: go on to the main menu. */
+	FSimpleDelegate OnSaveSelected;
 
-	/** Reads the 3 slots into the cards. */
-	UFUNCTION(BlueprintCallable, Category = "Saves")
-	void Refresh();
+	/** Back button, or Escape without the confirmation. */
+	FSimpleDelegate OnBack;
 
-	/** Loads or creates SlotIndex and opens the main menu. False when refused. */
+	/** Loads the save of SlotIndex, or creates it in an empty slot. False when refused (unreadable file, confirmation open). */
 	UFUNCTION(BlueprintCallable, Category = "Saves")
 	bool ChooseSlot(int32 SlotIndex);
 
-	/** Opens the delete modal for the used SlotIndex. Returns it, or null when refused. */
-	URRDeleteSaveModalWidget* OpenDeleteModal(int32 SlotIndex);
+	/** Opens the delete confirmation of SlotIndex (a used or unreadable slot). False when refused. */
+	bool AskDelete(int32 SlotIndex);
 
-	/** Called by the modal when it closes (deleted or not): cards refreshed, focus back on the card. */
-	void HandleDeleteModalClosed(int32 SlotIndex, bool bDeleted);
+	/** Delete button of the confirmation: deletes the slot file, closes. False without an open confirmation. */
+	bool ConfirmDelete();
 
-	/** Escape: closes this screen, focus back on the title. */
+	/** Cancel button or Escape: closes the confirmation, the slot is kept. False without an open confirmation. */
+	bool CancelDelete();
+
+	/** Reads every slot again. */
 	UFUNCTION(BlueprintCallable, Category = "Saves")
-	void Back();
+	void Refresh();
 
-	/** Card of SlotIndex (null when missing). */
+	/** Card of SlotIndex (1-based), null when missing. */
 	URRSaveCardWidget* GetCard(int32 SlotIndex) const;
 
-	/** The open saves screen of World, if any (debug commands). */
-	static URRSavesScreenWidget* FindOpen(const UWorld* World);
-
-	/** The open delete modal (null when none). */
-	URRDeleteSaveModalWidget* GetDeleteModal() const { return DeleteModal; }
-
 protected:
-	/** Focusable, links the cards, first refresh. */
+	/** Focusable; binds the cards and the buttons, first refresh. */
 	virtual void NativeOnInitialized() override;
 
-	/** Focus on the first card when shown. */
+	/** Navigation rules need the Slate widgets, which exist from here on. */
 	virtual void NativeConstruct() override;
 
-	/** Forgets the open screen. */
-	virtual void NativeDestruct() override;
+	/** The focus goes to the card of the loaded slot (else slot 1), or to Cancel. */
+	virtual FReply NativeOnFocusReceived(const FGeometry& InGeometry, const FFocusEvent& InFocusEvent) override;
 
-	/** Escape or gamepad back: Back (or the modal's Cancel when it is open). */
+	/** Escape or gamepad back: closes the confirmation, else OnBack. */
 	virtual FReply NativeOnKeyDown(const FGeometry& InGeometry, const FKeyEvent& InKeyEvent) override;
 
-	/** Card of slot 1. */
-	UPROPERTY(BlueprintReadOnly, Category = "Saves", meta = (BindWidget))
-	TObjectPtr<URRSaveCardWidget> Card1;
+	/** Closes the confirmation and focuses the card it was about. */
+	void CloseDialog();
 
-	/** Card of slot 2. */
-	UPROPERTY(BlueprintReadOnly, Category = "Saves", meta = (BindWidget))
-	TObjectPtr<URRSaveCardWidget> Card2;
+	/** Keyboard and gamepad path between the buttons as shown: cards side by side, each delete button under its card, Back under all. */
+	void SetNavigation();
 
-	/** Card of slot 3. */
-	UPROPERTY(BlueprintReadOnly, Category = "Saves", meta = (BindWidget))
-	TObjectPtr<URRSaveCardWidget> Card3;
+	/** BackButton click. */
+	UFUNCTION()
+	void HandleBackClicked();
 
-	/** Delete modal while open. */
+	/** ConfirmDeleteButton click. */
+	UFUNCTION()
+	void HandleDeleteConfirmed();
+
+	/** ConfirmCancelButton click. */
+	UFUNCTION()
+	void HandleDeleteCancelled();
+
+	/** Panel of the cards. */
+	UPROPERTY(BlueprintReadOnly, Category = "Saves", meta = (BindWidget))
+	TObjectPtr<UPanelWidget> SlotsRow;
+
+	/** Back to the previous screen. */
+	UPROPERTY(BlueprintReadOnly, Category = "Saves", meta = (BindWidget))
+	TObjectPtr<UButton> BackButton;
+
+	/** Full-screen confirmation, collapsed until a delete button is held to the end. */
+	UPROPERTY(BlueprintReadOnly, Category = "Saves", meta = (BindWidget))
+	TObjectPtr<UWidget> ConfirmDialog;
+
+	/** "Delete save 2?". */
+	UPROPERTY(BlueprintReadOnly, Category = "Saves", meta = (BindWidget))
+	TObjectPtr<UTextBlock> ConfirmQuestion;
+
+	/** Deletes the save for good. */
+	UPROPERTY(BlueprintReadOnly, Category = "Saves", meta = (BindWidget))
+	TObjectPtr<UButton> ConfirmDeleteButton;
+
+	/** Closes the confirmation; focused when it opens. */
+	UPROPERTY(BlueprintReadOnly, Category = "Saves", meta = (BindWidget))
+	TObjectPtr<UButton> ConfirmCancelButton;
+
+	/** Cards in slot order. */
 	UPROPERTY(Transient)
-	TObjectPtr<URRDeleteSaveModalWidget> DeleteModal;
+	TArray<TObjectPtr<URRSaveCardWidget>> Cards;
 
-	/** Title screen under this one. */
-	TWeakObjectPtr<URRTitleScreenWidget> TitleScreen;
-
-	/** True once a slot was chosen (no second choice). */
-	bool bChosen = false;
-
-	/** The open saves screen. */
-	static TWeakObjectPtr<URRSavesScreenWidget> OpenScreen;
+	/** Slot the confirmation is about; 0 when closed. */
+	int32 PendingDelete = 0;
 };

@@ -13,7 +13,7 @@
 #include "Run/RRRunTransitionSubsystem.h"
 #include "Components/Button.h"
 #include "UI/RROptionsWidget.h"
-#include "Menu/RRUpgradesScreenWidget.h"
+#include "Menu/RRMainMenuPlayerController.h"
 
 void URRMainMenuWidget::NativeOnInitialized()
 {
@@ -31,17 +31,27 @@ void URRMainMenuWidget::NativeOnInitialized()
 	{
 		UpgradesButton->OnClicked.AddUniqueDynamic(this, &URRMainMenuWidget::HandleUpgradesClicked);
 	}
-	URRButtonHoverSubsystem::AttachNamed(this, {TEXT("NewRunButton"), TEXT("UpgradesButton"), TEXT("OptionsButton"), TEXT("ExitButton")});
-}
-
-bool URRMainMenuWidget::OpenUpgrades()
-{
-	return URRUpgradesScreenWidget::OpenUpgrades(this) != nullptr;
+	if (SavesButton)
+	{
+		SavesButton->OnClicked.AddUniqueDynamic(this, &URRMainMenuWidget::HandleSavesClicked);
+	}
+	URRButtonHoverSubsystem::AttachNamed(this, {TEXT("NewRunButton"), TEXT("UpgradesButton"), TEXT("SavesButton"), TEXT("OptionsButton"), TEXT("ExitButton")});
 }
 
 void URRMainMenuWidget::HandleUpgradesClicked()
 {
-	OpenUpgrades();
+	if (ARRMainMenuPlayerController* Controller = GetOwningPlayer<ARRMainMenuPlayerController>())
+	{
+		Controller->ShowUpgrades();
+	}
+}
+
+void URRMainMenuWidget::HandleSavesClicked()
+{
+	if (ARRMainMenuPlayerController* Controller = GetOwningPlayer<ARRMainMenuPlayerController>())
+	{
+		Controller->ShowSaves();
+	}
 }
 
 bool URRMainMenuWidget::StartNewRun()

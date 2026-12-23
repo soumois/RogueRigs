@@ -814,12 +814,19 @@ void ARRPickup::Collect(ARRMiner* Miner)
 		{
 			ApplyHeal(Miner);
 		}
-		if (PickupType == ERRPickupType::Ore && OreValue > 0 && bRiftstone)
+		if (PickupType == ERRPickupType::Ore && OreValue > 0 && bAurelite)
 		{
-			// Riftstone (task-593-03): the run stock, credited to the save slot at the run end.
+			// Aurelite (task-593-03): the run stock, credited to the save slot at the run end.
 			if (URRRunFlowSubsystem* RunFlow = GetWorld() ? GetWorld()->GetSubsystem<URRRunFlowSubsystem>() : nullptr)
 			{
-				RunFlow->AddRiftstone(OreValue);
+				RunFlow->AddAurelite(OreValue);
+			}
+			// Amber "+N" above the capsule top, like the ore number.
+			URRDamageNumberSubsystem* Numbers = GetWorld() ? GetWorld()->GetSubsystem<URRDamageNumberSubsystem>() : nullptr;
+			if (Numbers && Miner->GetCapsuleComponent())
+			{
+				const float CapsuleTop = Miner->GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
+				Numbers->AddAurelite(Miner->GetActorLocation() + FVector(0.f, 0.f, CapsuleTop + HealNumberHeight), static_cast<float>(OreValue));
 			}
 		}
 		else if (PickupType == ERRPickupType::Ore && OreValue > 0)

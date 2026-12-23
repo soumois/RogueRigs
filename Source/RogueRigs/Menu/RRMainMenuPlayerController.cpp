@@ -7,7 +7,9 @@
 #include "Menu/RRMainMenuGameMode.h"
 #include "Menu/RRMainMenuWidget.h"
 #include "Menu/RRMenuSettings.h"
+#include "Menu/RRSavesScreenWidget.h"
 #include "Menu/RRTitleScreenWidget.h"
+#include "Menu/RRUpgradesScreenWidget.h"
 #include "Save/RRSaveSubsystem.h"
 #include "Player/RRInputModes.h"
 #include "RogueRigs.h"
@@ -37,31 +39,106 @@ void ARRMainMenuPlayerController::BeginPlay()
 
 	// A slot already loaded (back from a run) opens the menu; otherwise the title screen, then the saves screen.
 	const URRSaveSubsystem* Save = URRSaveSubsystem::Get(this);
-	if ((Save && Save->HasActiveSlot()) || !ShowTitleScreen())
+	if (Save && Save->HasActiveSlot())
 	{
 		ShowMainMenu();
+	}
+	else
+	{
+		ShowTitle();
 	}
 	SetShowMouseCursor(true);
 }
 
-bool ARRMainMenuPlayerController::ShowTitleScreen()
+template <typename T>
+void ARRMainMenuPlayerController::CloseScreen(TObjectPtr<T>& Screen)
+{
+	if (Screen)
+	{
+		Screen->RemoveFromParent();
+		Screen = nullptr;
+	}
+}
+
+void ARRMainMenuPlayerController::SetMainMenuState(bool bVisible, bool bInteractive)
+{
+	if (MainMenuWidget)
+	{
+		MainMenuWidget->SetVisibility(!bVisible ? ESlateVisibility::Collapsed
+			: (bInteractive ? ESlateVisibility::SelfHitTestInvisible : ESlateVisibility::HitTestInvisible));
+	}
+}
+
+void ARRMainMenuPlayerController::ShowTitle()
 {
 	const URRMenuSettings* Settings = GetDefault<URRMenuSettings>();
 	UClass* Class = Settings->TitleScreenWidgetClass.LoadSynchronous();
-	URRTitleScreenWidget* Title = Class ? CreateWidget<URRTitleScreenWidget>(this, Class) : nullptr;
-	if (!Title)
+	if (!TitleWidget)
 	{
-		UE_LOG(LogRogueRigs, Warning, TEXT("%s: no title screen (class %s does not load); main menu at once."), *GetName(), *Settings->TitleScreenWidgetClass.ToString());
-		return false;
+		TitleWidget = Class ? CreateWidget<URRTitleScreenWidget>(this, Class) : nullptr;
+		if (!TitleWidget)
+		{
+			UE_LOG(LogRogueRigs, Warning, TEXT("%s: no title screen (class %s does not load); main menu at once."), *GetName(), *Settings->TitleScreenWidgetClass.ToString());
+			ShowMainMenu();
+			return;
+		}
+		TitleWidget->OnContinue.BindUObject(this, &ARRMainMenuPlayerController::ShowSaves);
+		TitleWidget->AddToViewport(Settings->TitleZOrder);
 	}
-	Title->AddToViewport(Settings->TitleZOrder);
-	RRInputModes::SetUIOnly(*this, Title);
-	UE_LOG(LogRogueRigs, Log, TEXT("title screen shown (%s)."), *Title->GetClass()->GetName());
-	return true;
+	CloseScreen(SavesWidget);
+	CloseScreen(UpgradesWidget);
+	SetMainMenuState(/*bVisible*/ false, /*bInteractive*/ false);
+	TitleWidget->SetTextsVisible(true);
+	RRInputModes::SetUIOnly(*this, TitleWidget);
+	UE_LOG(LogRogueRigs, Log, TEXT("title screen shown (%s)."), *TitleWidget->GetClass()->GetName());
+}
+
+void ARRMainMenuPlayerController::ShowSaves()
+{
+	if (SavesWidget)
+	{
+		return;
+	}
+	const URRMenuSettings* Settings = GetDefault<URRMenuSettings>();
+	UClass* Class = Settings->SavesScreenWidgetClass.LoadSynchronous();
+	URRSavesScreenWidget* Screen = Class ? CreateWidget<URRSavesScreenWidget>(this, Class) : nullptr;
+	if (!Screen)
+	{
+		UE_LOG(LogRogueRigs, Warning, TEXT("%s: no saves screen (class %s does not load); main menu at once."), *GetName(), *Settings->SavesScreenWidgetClass.ToString());
+		ShowMainMenu();
+		return;
+	}
+	CloseScreen(UpgradesWidget);
+	SetMainMenuState(/*bVisible*/ !TitleWidget, /*bInteractive*/ false);
+	if (TitleWidget)
+	{
+		// The background stays under the blur, without the logo behind the cards.
+		TitleWidget->SetTextsVisible(false);
+	}
+	SavesWidget = Screen;
+	SavesWidget->OnSaveSelected.BindUObject(this, &ARRMainMenuPlayerController::ShowMainMenu);
+	SavesWidget->OnBack.BindUObject(this, &ARRMainMenuPlayerController::HandleSavesBack);
+	SavesWidget->AddToViewport(Settings->SavesZOrder);
+	RRInputModes::SetUIOnly(*this, SavesWidget);
+	UE_LOG(LogRogueRigs, Log, TEXT("saves screen shown (%s)."), *SavesWidget->GetClass()->GetName());
+}
+
+void ARRMainMenuPlayerController::HandleSavesBack()
+{
+	const URRSaveSubsystem* Save = URRSaveSubsystem::Get(this);
+	if (Save && Save->HasActiveSlot())
+	{
+		ShowMainMenu();
+		return;
+	}
+	ShowTitle();
 }
 
 void ARRMainMenuPlayerController::ShowMainMenu()
 {
+	CloseScreen(TitleWidget);
+	CloseScreen(SavesWidget);
+	CloseScreen(UpgradesWidget);
 	if (!MainMenuWidget)
 	{
 		if (ARRMainMenuGameMode* GameMode = GetWorld() ? GetWorld()->GetAuthGameMode<ARRMainMenuGameMode>() : nullptr)
@@ -69,7 +146,42 @@ void ARRMainMenuPlayerController::ShowMainMenu()
 			MainMenuWidget = GameMode->CreateMainMenuWidget(this);
 		}
 	}
+	SetMainMenuState(/*bVisible*/ true, /*bInteractive*/ true);
 	RRInputModes::SetUIOnly(*this, MainMenuWidget);
+}
+
+void ARRMainMenuPlayerController::ShowUpgrades()
+{
+	if (UpgradesWidget)
+	{
+		return;
+	}
+	const URRSaveSubsystem* Save = URRSaveSubsystem::Get(this);
+	const URRMenuSettings* Settings = GetDefault<URRMenuSettings>();
+	UClass* Class = Settings->UpgradesScreenWidgetClass.LoadSynchronous();
+	URRUpgradesScreenWidget* Screen = Class && Save && Save->HasActiveSlot() ? CreateWidget<URRUpgradesScreenWidget>(this, Class) : nullptr;
+	if (!Screen)
+	{
+		UE_LOG(LogRogueRigs, Warning, TEXT("%s: upgrades screen refused (%s)."), *GetName(), Class ? TEXT("no save slot loaded") : TEXT("class does not load"));
+		return;
+	}
+	CloseScreen(TitleWidget);
+	CloseScreen(SavesWidget);
+	SetMainMenuState(/*bVisible*/ true, /*bInteractive*/ false);
+	UpgradesWidget = Screen;
+	UpgradesWidget->OnBack.BindUObject(this, &ARRMainMenuPlayerController::HandleUpgradesBack);
+	UpgradesWidget->AddToViewport(Settings->UpgradesZOrder);
+	RRInputModes::SetUIOnly(*this, UpgradesWidget);
+	UE_LOG(LogRogueRigs, Log, TEXT("upgrades screen shown (%s)."), *UpgradesWidget->GetClass()->GetName());
+}
+
+void ARRMainMenuPlayerController::HandleUpgradesBack()
+{
+	ShowMainMenu();
+	if (UWidget* Button = MainMenuWidget ? MainMenuWidget->GetWidgetFromName(TEXT("UpgradesButton")) : nullptr)
+	{
+		Button->SetFocus();
+	}
 }
 
 void ARRMainMenuPlayerController::EndPlay(const EEndPlayReason::Type EndPlayReason)
@@ -84,6 +196,9 @@ void ARRMainMenuPlayerController::EndPlay(const EEndPlayReason::Type EndPlayReas
 
 void ARRMainMenuPlayerController::HandleLoadingStarted(int32 LevelIndex, const FString& LayoutName)
 {
+	CloseScreen(TitleWidget);
+	CloseScreen(SavesWidget);
+	CloseScreen(UpgradesWidget);
 	// The menu stays drawn under the loading screen but takes no click or key any more (no second New Run).
 	if (MainMenuWidget)
 	{

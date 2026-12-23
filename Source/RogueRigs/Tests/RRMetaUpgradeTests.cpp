@@ -79,7 +79,7 @@ bool FRRMetaUpgradeBuyRefundTest::RunTest(const FString& Parameters)
 	TestFalse(TEXT("buy refused without a slot"), Meta->Buy(FName(TEXT("Damage"))));
 
 	TestTrue(TEXT("slot created"), T.Save->CreateSlot(1));
-	TestFalse(TEXT("buy refused with 0 Riftstone"), Meta->Buy(FName(TEXT("Damage"))));
+	TestFalse(TEXT("buy refused with 0 Aurelite"), Meta->Buy(FName(TEXT("Damage"))));
 
 	FRRMetaUpgradeRow Row;
 	if (!TestTrue(TEXT("Damage row"), Meta->GetRow(FName(TEXT("Damage")), Row)))
@@ -102,7 +102,7 @@ bool FRRMetaUpgradeBuyRefundTest::RunTest(const FString& Parameters)
 		TestTrue(FString::Printf(TEXT("buy level %d"), Level), Meta->Buy(FName(TEXT("Damage"))));
 	}
 	const FRRMetaUpgradeInfo Short = Meta->GetUpgradeInfo(FName(TEXT("Damage")));
-	TestFalse(TEXT("last level greyed when 1 Riftstone short"), Short.bCanBuy);
+	TestFalse(TEXT("last level greyed when 1 Aurelite short"), Short.bCanBuy);
 	TestFalse(TEXT("last level refused when short"), Meta->Buy(FName(TEXT("Damage"))));
 	T.Save->GetActiveSlotData()->RiftstoneBalance += 1;
 	TestTrue(TEXT("last level bought"), Meta->Buy(FName(TEXT("Damage"))));
@@ -113,7 +113,7 @@ bool FRRMetaUpgradeBuyRefundTest::RunTest(const FString& Parameters)
 	TestEqual(TEXT("balance 0 after buying every level"), Meta->GetBalance(), 0);
 	TestEqual(TEXT("spent = sum of the costs"), Meta->GetSpent(), Total);
 
-	TestEqual(TEXT("Refund All gives back every Riftstone spent"), Meta->RefundAll(), Total);
+	TestEqual(TEXT("Refund All gives back every Aurelite spent"), Meta->RefundAll(), Total);
 	TestEqual(TEXT("balance restored"), Meta->GetBalance(), Total);
 	TestEqual(TEXT("level 0 after refund"), Meta->GetLevel(FName(TEXT("Damage"))), 0);
 

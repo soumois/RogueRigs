@@ -117,6 +117,14 @@ struct ROGUERIGS_API FRRIntermissionRecap
 	UPROPERTY(BlueprintReadOnly, Category = "Run|Transition")
 	int32 RunSecuredOre = 0;
 
+	/** Aurelite picked up since the run started, this level included. */
+	UPROPERTY(BlueprintReadOnly, Category = "Run|Transition")
+	int32 RunAurelite = 0;
+
+	/** Aurelite the won run gives to the save slot (bonus included, credited by the run won screen); 0 before the last level. */
+	UPROPERTY(BlueprintReadOnly, Category = "Run|Transition")
+	int32 AureliteCredit = 0;
+
 	/** Layout of the next level (already requested); empty when the run is won. */
 	UPROPERTY(BlueprintReadOnly, Category = "Run|Transition")
 	FString NextLayoutName;

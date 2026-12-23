@@ -1,5 +1,5 @@
-// Rogue Rigs - Upgrades screen of the main menu (main-menu gdd, task-593-07): Riftstone balance, 12 upgrade tiles, detail panel,
-// Upgrade, Refund All, Back.
+// Rogue Rigs - Upgrades screen of the main menu (main-menu gdd, task-593-07, look of 2026-12-23): Aurelite balance, upgrade grid,
+// detail panel, Buy, Refund All, Back.
 
 #pragma once
 
@@ -14,11 +14,9 @@ class UUniformGridPanel;
 class URRUpgradeTileWidget;
 
 /**
- * Upgrades screen, opened over the main menu by OpenUpgrades (menu collapsed, screen at URRMenuSettings::UpgradesZOrder). Layout in
- * WBP_Upgrades. Tiles (URRMenuSettings::UpgradeTileWidgetClass) are created into TileGrid in table order, UpgradeGridColumns per
- * row, from URRMetaUpgradeSubsystem; the selected tile fills the detail panel (name, description, current => next, cost) and
- * UpgradeButton (disabled when the balance is short, label "MAX" and disabled at the max level). Refund All gives back every
- * Riftstone spent. Back or Escape restores the menu and focuses its UpgradesButton.
+ * Upgrades screen, opened by ARRMainMenuPlayerController::ShowUpgrades over the blurred main menu. Layout in WBP_Upgrades. One tile
+ * (URRMenuSettings::UpgradeTileWidgetClass) per MetaUpgrades.csv row, in file order, UpgradeGridColumns per line; the selected tile
+ * fills the detail panel. Every figure is read back from URRMetaUpgradeSubsystem.
  */
 UCLASS(Abstract)
 class ROGUERIGS_API URRUpgradesScreenWidget : public UUserWidget
@@ -26,54 +24,49 @@ class ROGUERIGS_API URRUpgradesScreenWidget : public UUserWidget
 	GENERATED_BODY()
 
 public:
-	/** Opens the screen over FromMenu (or returns the open one). Null when the class does not load. */
-	static URRUpgradesScreenWidget* OpenUpgrades(UUserWidget* FromMenu);
+	/** Back button or Escape. */
+	FSimpleDelegate OnBack;
 
-	/** The open screen of World, if any. */
-	static URRUpgradesScreenWidget* FindOpen(const UWorld* World);
-
-	/** Selects the upgrade Id: tile frame and detail panel. */
+	/** Selects upgrade Id and shows its detail. */
 	UFUNCTION(BlueprintCallable, Category = "Upgrades")
 	void SelectUpgrade(FName Id);
 
-	/** Upgrade button: buys the next level of the selected upgrade. */
+	/** A tile was clicked: selects its upgrade and gives the focus to Buy when it can be bought. */
+	void ConfirmUpgrade(FName Id);
+
+	/** Buy button: buys the next level of the selected upgrade. */
 	UFUNCTION(BlueprintCallable, Category = "Upgrades")
 	bool BuySelected();
 
-	/** Refund All button. */
+	/** Refund All button: gives back every Aurelite spent. */
 	UFUNCTION(BlueprintCallable, Category = "Upgrades")
 	int32 RefundAll();
 
-	/** Back button or Escape. */
-	UFUNCTION(BlueprintCallable, Category = "Upgrades")
-	void Back();
-
-	/** Re-reads the balance, the tiles and the detail panel. */
-	UFUNCTION(BlueprintCallable, Category = "Upgrades")
-	void Refresh();
-
-	/** Selected upgrade id. */
-	FName GetSelectedId() const { return SelectedId; }
-
 protected:
-	/** Binds the buttons, builds the tiles. */
 	virtual void NativeOnInitialized() override;
 
-	/** Forgets the open screen. */
+	/** Navigation rules need the Slate widgets, which exist from here on. */
+	virtual void NativeConstruct() override;
 	virtual void NativeDestruct() override;
-
-	/** Escape or gamepad back: Back. */
+	virtual FReply NativeOnFocusReceived(const FGeometry& InGeometry, const FFocusEvent& InFocusEvent) override;
 	virtual FReply NativeOnKeyDown(const FGeometry& InGeometry, const FKeyEvent& InKeyEvent) override;
 
 	/** Creates one tile per upgrade into TileGrid. */
 	void BuildTiles();
 
-	/** Writes the selected upgrade into the detail panel. */
-	void UpdateDetail();
+	/** Tiles per line (URRMenuSettings::UpgradeGridColumns, at least 1). */
+	static int32 GetColumns();
 
-	/** UpgradeButton click. */
+	/** Reads every figure again. */
+	void Refresh();
+
+	/** URRMetaUpgradeSubsystem::OnMetaUpgradesChanged: a purchase or a refund. */
 	UFUNCTION()
-	void HandleUpgradeClicked();
+	void HandleMetaUpgradesChanged(int32 AureliteBalance);
+
+	/** BuyButton click. */
+	UFUNCTION()
+	void HandleBuyClicked();
 
 	/** RefundButton click. */
 	UFUNCTION()
@@ -83,74 +76,60 @@ protected:
 	UFUNCTION()
 	void HandleBackClicked();
 
-	/** Riftstone balance. */
-	UPROPERTY(BlueprintReadOnly, Category = "Upgrades", meta = (BindWidget))
-	TObjectPtr<UTextBlock> BalanceText;
+	/** Keyboard and gamepad path: the grid, then Buy, Refund All and Back at its right (a disabled button is skipped). */
+	void SetNavigation();
 
-	/** Grid of tiles. */
+	/** Tile of the selected upgrade; null without tiles. */
+	URRUpgradeTileWidget* GetSelectedTile() const;
+
+	/** Grid filled with the tiles. */
 	UPROPERTY(BlueprintReadOnly, Category = "Upgrades", meta = (BindWidget))
 	TObjectPtr<UUniformGridPanel> TileGrid;
 
-	/** Detail icon. */
-	UPROPERTY(BlueprintReadOnly, Category = "Upgrades", meta = (BindWidgetOptional))
+	/** Aurelite available. */
+	UPROPERTY(BlueprintReadOnly, Category = "Upgrades", meta = (BindWidget))
+	TObjectPtr<UTextBlock> AureliteText;
+
+	/** Icon of the selected upgrade. */
+	UPROPERTY(BlueprintReadOnly, Category = "Upgrades", meta = (BindWidget))
 	TObjectPtr<UImage> DetailIcon;
 
-	/** Detail name. */
+	/** Name of the selected upgrade. */
 	UPROPERTY(BlueprintReadOnly, Category = "Upgrades", meta = (BindWidget))
-	TObjectPtr<UTextBlock> DetailNameText;
+	TObjectPtr<UTextBlock> DetailName;
 
-	/** Detail level "n/15". */
-	UPROPERTY(BlueprintReadOnly, Category = "Upgrades", meta = (BindWidgetOptional))
-	TObjectPtr<UTextBlock> DetailLevelText;
-
-	/** One-line description. */
+	/** "Level 3 of 15". */
 	UPROPERTY(BlueprintReadOnly, Category = "Upgrades", meta = (BindWidget))
-	TObjectPtr<UTextBlock> DetailDescriptionText;
+	TObjectPtr<UTextBlock> DetailLevel;
 
-	/** "+4% => +6%" ("+30" at max). */
+	/** Description of the selected upgrade. */
 	UPROPERTY(BlueprintReadOnly, Category = "Upgrades", meta = (BindWidget))
-	TObjectPtr<UTextBlock> DetailValueText;
+	TObjectPtr<UTextBlock> DetailDescription;
 
-	/** Cost of the next level (empty at max). */
+	/** Bonus now, then after the next level: "+4%  >  +6%". */
+	UPROPERTY(BlueprintReadOnly, Category = "Upgrades", meta = (BindWidget))
+	TObjectPtr<UTextBlock> DetailBonus;
+
+	/** Cost of the next level, "MAX" at the top. */
 	UPROPERTY(BlueprintReadOnly, Category = "Upgrades", meta = (BindWidget))
 	TObjectPtr<UTextBlock> CostText;
 
-	/** Panel of the cost (icon and number), hidden at max. */
-	UPROPERTY(BlueprintReadOnly, Category = "Upgrades", meta = (BindWidgetOptional))
-	TObjectPtr<UWidget> CostPanel;
-
-	/** "Upgrade" / "MAX". */
+	/** Buys the next level; disabled when it cannot be paid. */
 	UPROPERTY(BlueprintReadOnly, Category = "Upgrades", meta = (BindWidget))
-	TObjectPtr<UButton> UpgradeButton;
+	TObjectPtr<UButton> BuyButton;
 
-	/** Label of UpgradeButton. */
-	UPROPERTY(BlueprintReadOnly, Category = "Upgrades", meta = (BindWidget))
-	TObjectPtr<UTextBlock> UpgradeButtonText;
-
-	/** "Refund All". */
+	/** Gives back every upgrade; disabled when nothing was bought. */
 	UPROPERTY(BlueprintReadOnly, Category = "Upgrades", meta = (BindWidget))
 	TObjectPtr<UButton> RefundButton;
 
-	/** Back arrow. */
+	/** Back to the main menu. */
 	UPROPERTY(BlueprintReadOnly, Category = "Upgrades", meta = (BindWidget))
 	TObjectPtr<UButton> BackButton;
 
-	/** Tiles, in table order. */
+	/** Tiles in CSV order. */
 	UPROPERTY(Transient)
 	TArray<TObjectPtr<URRUpgradeTileWidget>> Tiles;
 
 	/** Selected upgrade. */
 	FName SelectedId;
-
-	/** Menu under this screen. */
-	TWeakObjectPtr<UUserWidget> FromMenu;
-
-	/** Menu visibility before opening. */
-	ESlateVisibility FromMenuVisibility = ESlateVisibility::SelfHitTestInvisible;
-
-	/** True once closing. */
-	bool bClosing = false;
-
-	/** The open screen. */
-	static TWeakObjectPtr<URRUpgradesScreenWidget> OpenScreen;
 };

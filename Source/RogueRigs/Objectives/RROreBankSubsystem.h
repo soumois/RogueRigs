@@ -36,19 +36,19 @@ public:
 	/** Clears the secured total (ore lasts one run, ore-economy); returns the amount cleared. Called by URRRunSubsystem::ResetRun. */
 	int32 ResetSecuredOre();
 
-	/** Riftstone picked up this run (task-593-03), kept across the levels of the run. */
-	int32 GetRiftstoneRunStock() const { return RiftstoneRunStock; }
+	/** Aurelite picked up this run (task-593-03), kept across the levels of the run. */
+	int32 GetAureliteRunStock() const { return AureliteRunStock; }
 
-	/** Adds Amount (> 0) to the Riftstone run stock; returns the new stock. */
-	int32 AddRiftstone(int32 Amount);
+	/** Adds Amount (> 0) to the Aurelite run stock; returns the new stock. */
+	int32 AddAurelite(int32 Amount);
 
-	/** Clears the Riftstone run stock (run reset, after the run end credited it); returns the amount cleared. */
-	int32 ResetRiftstone();
+	/** Clears the Aurelite run stock (run reset, after the run end credited it); returns the amount cleared. */
+	int32 ResetAurelite();
 
 protected:
 	/** Ore secured this session (starts at 0 with the game instance). */
 	int32 SecuredOre = 0;
 
-	/** Riftstone picked up this run. */
-	int32 RiftstoneRunStock = 0;
+	/** Aurelite picked up this run. */
+	int32 AureliteRunStock = 0;
 };

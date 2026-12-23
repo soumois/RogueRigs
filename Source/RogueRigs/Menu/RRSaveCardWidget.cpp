@@ -13,48 +13,51 @@
 void URRSaveCardWidget::NativeOnInitialized()
 {
 	Super::NativeOnInitialized();
-	if (CardButton)
-	{
-		CardButton->OnClicked.AddUniqueDynamic(this, &URRSaveCardWidget::HandleChosen);
-	}
-	if (CreateButton)
-	{
-		CreateButton->OnClicked.AddUniqueDynamic(this, &URRSaveCardWidget::HandleChosen);
-	}
-	if (TrashButton)
-	{
-		TrashButton->OnPressed.AddUniqueDynamic(this, &URRSaveCardWidget::HandleTrashPressed);
-		TrashButton->OnReleased.AddUniqueDynamic(this, &URRSaveCardWidget::HandleTrashReleased);
-	}
-	URRButtonHoverSubsystem::AttachNamed(this, {TEXT("CardButton"), TEXT("CreateButton"), TEXT("TrashButton")});
-	if (SlotNumberText)
-	{
-		SlotNumberText->SetText(FText::AsNumber(SlotIndex));
-	}
-	UpdateTrashFill();
+	SaveButton->OnClicked.AddUniqueDynamic(this, &URRSaveCardWidget::HandleChosen);
+	CreateButton->OnClicked.AddUniqueDynamic(this, &URRSaveCardWidget::HandleChosen);
+	URRButtonHoverSubsystem::AttachNamed(this, {TEXT("SaveButton"), TEXT("CreateButton")});
+	// The bar and the label lie over the button: the whole group grows.
+	URRButtonHoverSubsystem::Attach(DeleteButton, /*bBrightenPlate*/ true, DeleteGroup);
+}
+
+void URRSaveCardWidget::Setup(URRSavesScreenWidget* InScreen, int32 InSlotIndex)
+{
+	SavesScreen = InScreen;
+	SlotIndex = InSlotIndex;
 }
 
 void URRSaveCardWidget::ShowSlot(const FRRSaveSlotSummary& Summary)
 {
-	bUsed = Summary.bUsed;
-	UsedPanel->SetVisibility(bUsed ? ESlateVisibility::SelfHitTestInvisible : ESlateVisibility::Collapsed);
-	EmptyPanel->SetVisibility(bUsed ? ESlateVisibility::Collapsed : ESlateVisibility::SelfHitTestInvisible);
-	LastSaveValue->SetText(Summary.LastSaveText);
-	PlayTimeValue->SetText(Summary.PlayTimeText);
-	RunsStartedValue->SetText(Summary.RunsStartedText);
-	if (SlotNumberText)
+	HeldSeconds = 0.f;
+	bHoldForced = false;
+	DeleteFill->SetPercent(0.f);
+
+	auto Show = [](UWidget* Widget, bool bShown, ESlateVisibility Shown = ESlateVisibility::Visible)
 	{
-		SlotNumberText->SetText(FText::AsNumber(SlotIndex));
-	}
-	bTrashHeld = false;
-	bTrashForced = false;
-	TrashHold = 0.f;
-	UpdateTrashFill();
+		Widget->SetVisibility(bShown ? Shown : ESlateVisibility::Collapsed);
+	};
+	const bool bHasFile = Summary.bUsed || Summary.bUnreadable;
+	Show(SaveButton, Summary.bUsed);
+	Show(CreateButton, !bHasFile);
+	Show(DeleteGroup, bHasFile, ESlateVisibility::SelfHitTestInvisible);
+	Show(UnreadableText, Summary.bUnreadable, ESlateVisibility::HitTestInvisible);
+
+	const int64 Seconds = static_cast<int64>(Summary.PlayTimeSeconds);
+	NumberText->SetText(FText::AsNumber(SlotIndex));
+	PlayTimeValue->SetText(FText::FromString(FString::Printf(TEXT("%lld:%02lld:%02lld"), Seconds / 3600, Seconds / 60 % 60, Seconds % 60)));
+	RunsValue->SetText(Summary.RunsStartedText);
+	LastSavedDate->SetText(FText::FromString(Summary.LastSaveAt.ToFormattedString(TEXT("%d %b %Y"))));
+	LastSavedTime->SetText(FText::FromString(Summary.LastSaveAt.ToFormattedString(TEXT("%H:%M"))));
 }
 
-UWidget* URRSaveCardWidget::GetMainButton() const
+UButton* URRSaveCardWidget::GetMainButton() const
 {
-	return bUsed ? static_cast<UWidget*>(CardButton) : static_cast<UWidget*>(CreateButton);
+	return SaveButton->IsVisible() ? SaveButton : (CreateButton->IsVisible() ? CreateButton : DeleteButton);
+}
+
+UButton* URRSaveCardWidget::GetDeleteButton() const
+{
+	return DeleteGroup->IsVisible() ? DeleteButton : nullptr;
 }
 
 void URRSaveCardWidget::HandleChosen()
@@ -65,63 +68,38 @@ void URRSaveCardWidget::HandleChosen()
 	}
 }
 
-void URRSaveCardWidget::HandleTrashPressed()
+void URRSaveCardWidget::SetDeleteHoldForCapture(float Fraction)
 {
-	bTrashHeld = true;
-	bTrashForced = false;
-	TrashHold = 0.f;
-	UpdateTrashFill();
-}
-
-void URRSaveCardWidget::HandleTrashReleased()
-{
-	// An early release empties the bar (main-menu gdd).
-	bTrashHeld = false;
-	TrashHold = 0.f;
-	UpdateTrashFill();
-}
-
-void URRSaveCardWidget::SetTrashHoldForCapture(float Fraction)
-{
-	bTrashForced = true;
-	bTrashHeld = false;
-	TrashHold = FMath::Clamp(Fraction, 0.f, 1.f);
-	UpdateTrashFill();
+	bHoldForced = true;
+	DeleteFill->SetPercent(FMath::Clamp(Fraction, 0.f, 1.f));
 }
 
 void URRSaveCardWidget::NativeTick(const FGeometry& MyGeometry, float InDeltaTime)
 {
 	Super::NativeTick(MyGeometry, InDeltaTime);
-	if (!bTrashHeld || bTrashForced)
+	if (!DeleteButton->IsPressed())
+	{
+		// An early release empties the bar (main-menu gdd).
+		HeldSeconds = 0.f;
+	}
+	else if (HeldSeconds >= 0.f)
+	{
+		HeldSeconds += InDeltaTime;
+		bHoldForced = false;
+	}
+	if (bHoldForced)
 	{
 		return;
 	}
-	// A press that left the button without a release event (focus lost) stops the hold.
-	if (TrashButton && !TrashButton->IsPressed())
+	const float HoldSeconds = FMath::Max(0.1f, GetDefault<URRMenuSettings>()->TrashHoldSeconds);
+	DeleteFill->SetPercent(FMath::Clamp(HeldSeconds / HoldSeconds, 0.f, 1.f));
+	if (HeldSeconds >= HoldSeconds)
 	{
-		HandleTrashReleased();
-		return;
-	}
-	TrashHold = FMath::Min(1.f, TrashHold + InDeltaTime / FMath::Max(0.1f, GetDefault<URRMenuSettings>()->TrashHoldSeconds));
-	UpdateTrashFill();
-	if (TrashHold >= 1.f)
-	{
-		bTrashHeld = false;
-		UE_LOG(LogRogueRigs, Log, TEXT("Saves: trash of slot %d held to the end, delete modal."), SlotIndex);
+		HeldSeconds = -1.f;
+		UE_LOG(LogRogueRigs, Log, TEXT("Saves: delete button of slot %d held to the end."), SlotIndex);
 		if (URRSavesScreenWidget* Screen = SavesScreen.Get())
 		{
-			Screen->OpenDeleteModal(SlotIndex);
+			Screen->AskDelete(SlotIndex);
 		}
-		TrashHold = 0.f;
-		UpdateTrashFill();
-	}
-}
-
-void URRSaveCardWidget::UpdateTrashFill()
-{
-	if (TrashFill)
-	{
-		TrashFill->SetPercent(TrashHold);
-		TrashFill->SetVisibility(TrashHold > 0.f ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Hidden);
 	}
 }

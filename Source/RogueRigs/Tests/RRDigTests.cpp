@@ -2403,7 +2403,7 @@ bool FRRDigRockDamageDataTest::RunTest(const FString& Parameters)
 	FGridAccess::Rebuild(Grid);
 	for (const FRRGridDepositVisual& Visual : FGridAccess::DepositVisualsOf(Grid))
 	{
-		// An ore type with its own deposit material (Riftstone, task-593-03) keeps it over the per-type material.
+		// An ore type with its own deposit material (Aurelite, task-593-03) keeps it over the per-type material.
 		if (!Visual.Render || Visual.Render->GetStaticMesh()->GetName() != TEXT("SM_OreChunk_01")
 			|| (Visual.InstanceDeposits.Num() > 0 && Grid->GetDeposit(Visual.InstanceDeposits[0])->CrystalMaterial))
 		{

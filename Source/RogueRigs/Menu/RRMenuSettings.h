@@ -1,5 +1,5 @@
-// Rogue Rigs - tunables of the start-up screens (main-menu gdd, task-593): widget classes of the title, saves, delete modal and
-// upgrades screens, trash hold time, title pulse.
+// Rogue Rigs - tunables of the start-up screens (main-menu gdd, task-593): widget classes of the title, saves and upgrades
+// screens, delete hold time, title pulse.
 
 #pragma once
 
@@ -10,7 +10,6 @@
 
 class URRTitleScreenWidget;
 class URRSavesScreenWidget;
-class URRDeleteSaveModalWidget;
 class URRUpgradesScreenWidget;
 class URRUpgradeTileWidget;
 
@@ -30,13 +29,9 @@ public:
 	UPROPERTY(Config, EditAnywhere, Category = "Start-up")
 	TSoftClassPtr<URRTitleScreenWidget> TitleScreenWidgetClass;
 
-	/** Saves screen opened from the title screen (WBP_Saves). */
+	/** Saves screen opened from the title screen and from the main menu (WBP_Saves). */
 	UPROPERTY(Config, EditAnywhere, Category = "Start-up")
 	TSoftClassPtr<URRSavesScreenWidget> SavesScreenWidgetClass;
-
-	/** Delete confirmation modal of the saves screen (WBP_DeleteSave). */
-	UPROPERTY(Config, EditAnywhere, Category = "Start-up")
-	TSoftClassPtr<URRDeleteSaveModalWidget> DeleteSaveModalWidgetClass;
 
 	/** Upgrades screen of the main menu (WBP_Upgrades). */
 	UPROPERTY(Config, EditAnywhere, Category = "Upgrades")
@@ -50,7 +45,7 @@ public:
 	UPROPERTY(Config, EditAnywhere, Category = "Upgrades", meta = (ClampMin = "1"))
 	int32 UpgradeGridColumns = 4;
 
-	/** Seconds the trash button is held to fill its bar and open the delete modal (owner 2026-11-24: 1.5). */
+	/** Seconds "Hold to delete" is held to fill its bar and open the confirmation (owner 2026-11-24: 1.5). */
 	UPROPERTY(Config, EditAnywhere, Category = "Start-up", meta = (ClampMin = "0.1"))
 	float TrashHoldSeconds = 1.5f;
 
@@ -62,17 +57,13 @@ public:
 	UPROPERTY(Config, EditAnywhere, Category = "Start-up", meta = (ClampMin = "0", ClampMax = "1"))
 	float TitlePulseMinOpacity = 0.3f;
 
-	/** Z order of the title (0, under the menu z range), the saves screen and the delete modal; the upgrades screen sits at 45 like the options. */
+	/** Z order of the title (0, under the menu z range). */
 	UPROPERTY(Config, EditAnywhere, Category = "Start-up")
 	int32 TitleZOrder = 0;
 
-	/** Z order of the saves screen, over the title. */
+	/** Z order of the saves screen, over the title or the main menu. */
 	UPROPERTY(Config, EditAnywhere, Category = "Start-up")
 	int32 SavesZOrder = 10;
-
-	/** Z order of the delete modal, over the saves screen. */
-	UPROPERTY(Config, EditAnywhere, Category = "Start-up")
-	int32 DeleteModalZOrder = 20;
 
 	/** Z order of the upgrades screen, over the main menu. */
 	UPROPERTY(Config, EditAnywhere, Category = "Upgrades")

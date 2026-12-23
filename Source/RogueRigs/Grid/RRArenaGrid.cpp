@@ -318,7 +318,7 @@ void ARRArenaGrid::BuildDeposits()
 	PlacedDepositCounts.Reset();
 	PlacedVeinCounts.Reset();
 
-	// Ore type rows sorted by id, so placement order (and result) never depends on the table's map order.
+	// Ore type rows sorted by id, the ores with their own pickup (Aurelite) last on the rock left, so placement order (and result) never depends on the table's map order.
 	const UDataTable* Table = FRRBaseStatsLoader::GetCachedTable(OreTypesPath, FRROreTypeRow::StaticStruct());
 	TArray<TPair<FName, const FRROreTypeRow*>> Rows;
 	if (Table)
@@ -329,7 +329,9 @@ void ARRArenaGrid::BuildDeposits()
 		}
 		Rows.Sort([](const TPair<FName, const FRROreTypeRow*>& A, const TPair<FName, const FRROreTypeRow*>& B)
 		{
-			return A.Key.LexicalLess(B.Key);
+			const bool bOwnPickupA = !A.Value->PickupClass.IsNull();
+			const bool bOwnPickupB = !B.Value->PickupClass.IsNull();
+			return bOwnPickupA != bOwnPickupB ? bOwnPickupB : A.Key.LexicalLess(B.Key);
 		});
 	}
 
@@ -2068,7 +2070,7 @@ void ARRArenaGrid::BuildDepositCrystals()
 		}
 
 		// Gather per (variant, crystal material), then add each batch at once: instance i of a batch gets index i (fresh ISM). An ore
-		// type row with its own deposit material (task-593-03, Riftstone) gets its own ISMs on the same meshes.
+		// type row with its own deposit material (task-593-03, Aurelite) gets its own ISMs on the same meshes.
 		TArray<UMaterialInterface*> BatchMaterials;
 		TArray<int32> BatchVariants;
 		TArray<TArray<int32>> BatchDeposits;

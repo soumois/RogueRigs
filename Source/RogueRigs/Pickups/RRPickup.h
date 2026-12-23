@@ -202,9 +202,9 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Pickup")
 	int32 GetOreValue() const { return OreValue; }
 
-	/** True for a Riftstone chunk (see bRiftstone). */
+	/** True for an Aurelite chunk (see bAurelite). */
 	UFUNCTION(BlueprintPure, Category = "Pickup")
-	bool IsRiftstone() const { return bRiftstone; }
+	bool IsAurelite() const { return bAurelite; }
 
 	/** Health restored on collection by a Heal pickup (0 = none). */
 	UFUNCTION(BlueprintPure, Category = "Pickup")
@@ -444,11 +444,11 @@ protected:
 	int32 OreValue = 1;
 
 	/**
-	 * Riftstone chunk (ore-economy Meta-progression, task-593-03): an Ore pickup of this class adds its OreValue to the Riftstone
-	 * run stock (URRRunFlowSubsystem::AddRiftstone) instead of the carried Duskite, with no Duskite number. Set on BP_PickupRiftstone.
+	 * Aurelite chunk (ore-economy Meta-progression, task-593-03): an Ore pickup of this class adds its OreValue to the Aurelite
+	 * run stock (URRRunFlowSubsystem::AddAurelite) instead of the carried Duskite, with an amber "+N" instead of the Duskite number. Set on BP_PickupAurelite.
 	 */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Pickup")
-	bool bRiftstone = false;
+	bool bAurelite = false;
 
 	/**
 	 * Health a Heal pickup restores on collection, through HealEffectClass (SetByCaller Data.Heal, clamped to MaxHealth).

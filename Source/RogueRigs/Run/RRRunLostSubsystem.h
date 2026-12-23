@@ -57,13 +57,17 @@ struct ROGUERIGS_API FRRRunLostRecap
 	UPROPERTY(BlueprintReadOnly, Category = "Run Lost")
 	FText DuskiteText;
 
-	/** Riftstone added to the save slot by this lost run (floor of 80 % of the run stock, task-593-03). */
+	/** Aurelite picked up over the run. */
 	UPROPERTY(BlueprintReadOnly, Category = "Run Lost")
-	int32 RiftstoneKept = 0;
+	int32 AureliteCollected = 0;
 
-	/** RiftstoneKept as text. */
+	/** Aurelite added to the save slot by this lost run (floor of 80 % of the run stock, task-593-03). */
 	UPROPERTY(BlueprintReadOnly, Category = "Run Lost")
-	FText RiftstoneKeptText;
+	int32 AureliteKept = 0;
+
+	/** "26 of 32" (kept of collected). */
+	UPROPERTY(BlueprintReadOnly, Category = "Run Lost")
+	FText AureliteText;
 };
 
 /** Fired once per world when the run-lost screen must show (after the death sequence, or at once for a missed shuttle). */

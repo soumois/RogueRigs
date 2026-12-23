@@ -43,15 +43,15 @@ int32 URROreBankSubsystem::ResetSecuredOre()
 	return Cleared;
 }
 
-int32 URROreBankSubsystem::AddRiftstone(int32 Amount)
+int32 URROreBankSubsystem::AddAurelite(int32 Amount)
 {
-	RiftstoneRunStock += FMath::Max(0, Amount);
-	return RiftstoneRunStock;
+	AureliteRunStock += FMath::Max(0, Amount);
+	return AureliteRunStock;
 }
 
-int32 URROreBankSubsystem::ResetRiftstone()
+int32 URROreBankSubsystem::ResetAurelite()
 {
-	const int32 Cleared = RiftstoneRunStock;
-	RiftstoneRunStock = 0;
+	const int32 Cleared = AureliteRunStock;
+	AureliteRunStock = 0;
 	return Cleared;
 }

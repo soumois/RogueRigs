@@ -92,12 +92,14 @@ bool URRRunTransitionSubsystem::HandleLevelExtracted(ARRMiner* Miner)
 	Recap = FRRIntermissionRecap();
 	Recap.FinishedLevelIndex = Run->GetLevelIndex();
 	Recap.LevelCount = Run->GetLevelCount();
+	Recap.RunAurelite = RunFlow ? RunFlow->GetAureliteRunStock() : 0;
 
 	if (Run->IsLastLevel())
 	{
 		// Last level (task-317-01): stats screen with the run won flag; its button leads to the run won end screen, no shop.
 		bRunWon = true;
 		Recap.bRunWon = true;
+		Recap.AureliteCredit = URRRunFlowSubsystem::ComputeAureliteCredit(Recap.RunAurelite, /*bRunWon*/ true);
 		// Total Ore = the balance held (task-391-04), the same figure as the run won end screen line.
 		Recap.OreSecuredThisLevel = RunFlow ? RunFlow->GetExtractionSecuredOre() : 0;
 		Recap.RunSecuredOre = RunFlow ? RunFlow->GetSecuredOre() : 0;

@@ -1,5 +1,5 @@
 // Rogue Rigs - meta upgrade debug console commands (task-593-02, compiled out of shipping): rr.Meta.List, rr.Meta.Buy <Id> [count],
-// rr.Meta.Refund, rr.Meta.Grant <Riftstone>.
+// rr.Meta.Refund, rr.Meta.Grant <Aurelite>.
 
 #include "CoreMinimal.h"
 
@@ -17,7 +17,7 @@ namespace RRMetaUpgradeDebug
 	/** rr.Meta.List: logs the balance and each upgrade (level, next cost, current => next). */
 	FAutoConsoleCommand ListCommand(
 		TEXT("rr.Meta.List"),
-		TEXT("rr.Meta.List: logs the Riftstone balance and each meta upgrade of the loaded save slot."),
+		TEXT("rr.Meta.List: logs the Aurelite balance and each meta upgrade of the loaded save slot."),
 		FConsoleCommandDelegate::CreateLambda([]()
 		{
 			URRMetaUpgradeSubsystem* Meta = URRMetaUpgradeSubsystem::Get(RRCheats::FindCheatWorld());
@@ -59,20 +59,20 @@ namespace RRMetaUpgradeDebug
 	/** rr.Meta.Refund: presses Refund All. */
 	FAutoConsoleCommand RefundCommand(
 		TEXT("rr.Meta.Refund"),
-		TEXT("rr.Meta.Refund: Refund All (every Riftstone spent back, levels reset)."),
+		TEXT("rr.Meta.Refund: Refund All (every Aurelite spent back, levels reset)."),
 		FConsoleCommandDelegate::CreateLambda([]()
 		{
 			if (URRMetaUpgradeSubsystem* Meta = URRMetaUpgradeSubsystem::Get(RRCheats::FindCheatWorld()))
 			{
-				UE_LOG(LogRogueRigs, Log, TEXT("rr.Meta.Refund: %d Riftstone refunded."), Meta->RefundAll());
+				UE_LOG(LogRogueRigs, Log, TEXT("rr.Meta.Refund: %d Aurelite refunded."), Meta->RefundAll());
 			}
 		}),
 		ECVF_Cheat);
 
-	/** rr.Meta.Grant <n>: adds n Riftstone to the loaded slot balance and writes it. */
+	/** rr.Meta.Grant <n>: adds n Aurelite to the loaded slot balance and writes it. */
 	FAutoConsoleCommand GrantCommand(
 		TEXT("rr.Meta.Grant"),
-		TEXT("rr.Meta.Grant <n>: adds n Riftstone to the balance of the loaded save slot."),
+		TEXT("rr.Meta.Grant <n>: adds n Aurelite to the balance of the loaded save slot."),
 		FConsoleCommandWithArgsDelegate::CreateLambda([](const TArray<FString>& Args)
 		{
 			URRSaveSubsystem* Save = URRSaveSubsystem::Get(RRCheats::FindCheatWorld());

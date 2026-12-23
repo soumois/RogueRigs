@@ -3,6 +3,7 @@
 
 #include "UI/RRIntermissionWidget.h"
 
+#include "Components/TextBlock.h"
 #include "UI/RRButtonHover.h"
 
 URRIntermissionWidget::URRIntermissionWidget(const FObjectInitializer& ObjectInitializer)
@@ -45,6 +46,11 @@ void URRIntermissionWidget::ShowRecap(const FRRIntermissionRecap& InRecap)
 	Recap = InRecap;
 	bHasRecap = true;
 	OnRecapShown(Recap);
+	if (AureliteValue)
+	{
+		AureliteValue->SetText(FText::FromString(!Recap.bRunWon ? FString::FromInt(Recap.RunAurelite)
+			: FString::Printf(TEXT("%d (%+d)"), Recap.AureliteCredit, Recap.AureliteCredit - Recap.RunAurelite)));
+	}
 	if (Entrance)
 	{
 		Entrance->Start();

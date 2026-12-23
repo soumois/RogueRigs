@@ -1,4 +1,4 @@
-// Rogue Rigs - DataTable row of the meta upgrade table (MetaUpgrades.csv, task-593-02): one permanent upgrade bought with Riftstone.
+// Rogue Rigs - DataTable row of the meta upgrade table (MetaUpgrades.csv, task-593-02): one permanent upgrade bought with Aurelite.
 
 #pragma once
 
@@ -37,7 +37,7 @@ struct ROGUERIGS_API FRRMetaUpgradeRow : public FTableRowBase
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Meta Upgrade", meta = (ClampMin = 0))
 	int32 MaxLevel = 15;
 
-	/** Riftstone cost of level 1. */
+	/** Aurelite cost of level 1. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Meta Upgrade", meta = (ClampMin = 0))
 	int32 FirstLevelCost = 2;
 

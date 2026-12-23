@@ -1,4 +1,4 @@
-// Rogue Rigs - C++ base of the main menu screen (WBP_MainMenu, task-338-01): New Run, Options (task-500-04), Exit.
+// Rogue Rigs - C++ base of the main menu screen (WBP_MainMenu, task-338-01): New Run, Upgrades, Saves, Options, Exit.
 
 #pragma once
 
@@ -41,10 +41,6 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Menu")
 	bool OpenOptions();
 
-	/** Upgrades button: opens the Upgrades screen over this menu (URRUpgradesScreenWidget::OpenUpgrades). False when refused. */
-	UFUNCTION(BlueprintCallable, Category = "Menu")
-	bool OpenUpgrades();
-
 	/**
 	 * Shared New Run action (widget button and rr.Menu.NewRun): URRRunTransitionSubsystem::StartNewRun on
 	 * URRRunSettings::NewRunMapName (ResetRun, loading phase for level 1 with the loading screen, paint wait, OpenLevel; the arena
@@ -69,13 +65,21 @@ protected:
 	UFUNCTION()
 	void HandleOptionsClicked();
 
-	/** Optional Upgrades button (name UpgradesButton, task-593-07): opens the Upgrades screen over this menu. */
+	/** Optional Upgrades button (name UpgradesButton, task-593-07): ARRMainMenuPlayerController::ShowUpgrades. */
 	UPROPERTY(BlueprintReadOnly, Category = "Menu", meta = (BindWidgetOptional))
 	TObjectPtr<UButton> UpgradesButton;
 
 	/** UpgradesButton click. */
 	UFUNCTION()
 	void HandleUpgradesClicked();
+
+	/** Optional Saves button (name SavesButton): ARRMainMenuPlayerController::ShowSaves. */
+	UPROPERTY(BlueprintReadOnly, Category = "Menu", meta = (BindWidgetOptional))
+	TObjectPtr<UButton> SavesButton;
+
+	/** SavesButton click. */
+	UFUNCTION()
+	void HandleSavesClicked();
 
 	/** True once StartNewRun requested the travel: guards against a double press. */
 	bool bNewRunRequested = false;

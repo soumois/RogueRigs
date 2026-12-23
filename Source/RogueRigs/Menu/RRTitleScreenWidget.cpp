@@ -2,12 +2,7 @@
 
 #include "Menu/RRTitleScreenWidget.h"
 
-#include "Components/TextBlock.h"
 #include "Menu/RRMenuSettings.h"
-#include "Menu/RRSavesScreenWidget.h"
-#include "RogueRigs.h"
-
-TWeakObjectPtr<URRTitleScreenWidget> URRTitleScreenWidget::OpenScreen;
 
 void URRTitleScreenWidget::NativeOnInitialized()
 {
@@ -15,94 +10,35 @@ void URRTitleScreenWidget::NativeOnInitialized()
 	SetIsFocusable(true);
 	// Hit-testable everywhere, so a click anywhere reaches NativeOnMouseButtonDown.
 	SetVisibility(ESlateVisibility::Visible);
-	OpenScreen = this;
 }
 
-void URRTitleScreenWidget::NativeDestruct()
+void URRTitleScreenWidget::SetTextsVisible(bool bVisible)
 {
-	if (OpenScreen.Get() == this)
-	{
-		OpenScreen.Reset();
-	}
-	Super::NativeDestruct();
-}
-
-URRTitleScreenWidget* URRTitleScreenWidget::FindOpen(const UWorld* World)
-{
-	URRTitleScreenWidget* Screen = OpenScreen.Get();
-	return Screen && Screen->GetWorld() == World && Screen->IsInViewport() ? Screen : nullptr;
+	Texts->SetVisibility(bVisible ? ESlateVisibility::HitTestInvisible : ESlateVisibility::Collapsed);
 }
 
 void URRTitleScreenWidget::NativeTick(const FGeometry& MyGeometry, float InDeltaTime)
 {
 	Super::NativeTick(MyGeometry, InDeltaTime);
-	if (!PressKeyText)
-	{
-		return;
-	}
 	const URRMenuSettings* Settings = GetDefault<URRMenuSettings>();
 	PulseTime += InDeltaTime;
 	const double Wave = 0.5 + 0.5 * FMath::Cos(2.0 * UE_DOUBLE_PI * PulseTime / FMath::Max(0.1f, Settings->TitlePulsePeriod));
-	PressKeyText->SetRenderOpacity(FMath::Lerp(Settings->TitlePulseMinOpacity, 1.f, static_cast<float>(Wave)));
-}
-
-URRSavesScreenWidget* URRTitleScreenWidget::OpenSaves()
-{
-	if (SavesScreen && SavesScreen->IsInViewport())
-	{
-		SavesScreen->SetKeyboardFocus();
-		return SavesScreen;
-	}
-	const URRMenuSettings* Settings = GetDefault<URRMenuSettings>();
-	UClass* Class = Settings->SavesScreenWidgetClass.LoadSynchronous();
-	if (!Class || !GetOwningPlayer())
-	{
-		UE_LOG(LogRogueRigs, Warning, TEXT("Title: saves screen refused (class %s does not load or no owning player)."), *Settings->SavesScreenWidgetClass.ToString());
-		return nullptr;
-	}
-	SavesScreen = CreateWidget<URRSavesScreenWidget>(GetOwningPlayer(), Class);
-	if (!SavesScreen)
-	{
-		return nullptr;
-	}
-	SavesScreen->SetTitleScreen(this);
-	SavesScreen->AddToViewport(Settings->SavesZOrder);
-	SavesScreen->SetKeyboardFocus();
-	if (PressKeyText)
-	{
-		PressKeyText->SetVisibility(ESlateVisibility::Hidden);
-	}
-	UE_LOG(LogRogueRigs, Log, TEXT("Title: saves screen opened."));
-	return SavesScreen;
-}
-
-void URRTitleScreenWidget::HandleSavesClosed()
-{
-	SavesScreen = nullptr;
-	if (PressKeyText)
-	{
-		PressKeyText->SetVisibility(ESlateVisibility::HitTestInvisible);
-	}
-	SetKeyboardFocus();
-	UE_LOG(LogRogueRigs, Log, TEXT("Title: back from the saves screen."));
+	PromptText->SetRenderOpacity(FMath::Lerp(Settings->TitlePulseMinOpacity, 1.f, static_cast<float>(Wave)));
 }
 
 FReply URRTitleScreenWidget::NativeOnKeyDown(const FGeometry& InGeometry, const FKeyEvent& InKeyEvent)
 {
-	if (!SavesScreen)
+	// Alt + Enter, Alt + F4 and the like stay window shortcuts; a held key does not skip the screen it opened.
+	if (InKeyEvent.IsAltDown() || InKeyEvent.IsRepeat())
 	{
-		OpenSaves();
-		return FReply::Handled();
+		return Super::NativeOnKeyDown(InGeometry, InKeyEvent);
 	}
-	return Super::NativeOnKeyDown(InGeometry, InKeyEvent);
+	OnContinue.ExecuteIfBound();
+	return FReply::Handled();
 }
 
 FReply URRTitleScreenWidget::NativeOnMouseButtonDown(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent)
 {
-	if (!SavesScreen)
-	{
-		OpenSaves();
-		return FReply::Handled();
-	}
-	return Super::NativeOnMouseButtonDown(InGeometry, InMouseEvent);
+	OnContinue.ExecuteIfBound();
+	return FReply::Handled();
 }

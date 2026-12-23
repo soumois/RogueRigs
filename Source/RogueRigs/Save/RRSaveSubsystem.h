@@ -19,9 +19,14 @@ struct ROGUERIGS_API FRRSaveSlotSummary
 	UPROPERTY(BlueprintReadOnly, Category = "Save")
 	int32 SlotIndex = 0;
 
-	/** True when the slot holds a save; false = the card shows Create Save. */
+	/** True when the slot holds a readable save. */
 	UPROPERTY(BlueprintReadOnly, Category = "Save")
 	bool bUsed = false;
+
+	/** True when the slot has a file that cannot be read (damaged or cut): never loaded nor overwritten, only deleted. Neither bUsed
+	 * nor bUnreadable = the slot is empty, the card shows Create Save. */
+	UPROPERTY(BlueprintReadOnly, Category = "Save")
+	bool bUnreadable = false;
 
 	/** Local date and time of the last write. */
 	UPROPERTY(BlueprintReadOnly, Category = "Save")
@@ -35,9 +40,9 @@ struct ROGUERIGS_API FRRSaveSlotSummary
 	UPROPERTY(BlueprintReadOnly, Category = "Save")
 	int32 RunsStarted = 0;
 
-	/** Riftstone balance of the slot. */
+	/** Aurelite balance of the slot. */
 	UPROPERTY(BlueprintReadOnly, Category = "Save")
-	int32 RiftstoneBalance = 0;
+	int32 AureliteBalance = 0;
 
 	/** LastSaveAt as dd-mm-yyyy HH:MM:SS (empty when unused). */
 	UPROPERTY(BlueprintReadOnly, Category = "Save")
@@ -88,7 +93,7 @@ public:
 	/** True when SlotIndex (1-based) is a valid slot number. */
 	static bool IsValidSlotIndex(int32 SlotIndex) { return SlotIndex >= 1 && SlotIndex <= GetSlotCount(); }
 
-	/** Card data of SlotIndex read from disk (the loaded slot from memory, play time included); bUsed false for an empty or bad slot. */
+	/** Card data of SlotIndex read from disk (the loaded slot from memory, play time included); bUnreadable for a damaged file. */
 	UFUNCTION(BlueprintCallable, Category = "Save")
 	FRRSaveSlotSummary GetSlotSummary(int32 SlotIndex) const;
 
@@ -96,7 +101,7 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Save")
 	TArray<FRRSaveSlotSummary> ListSlots() const;
 
-	/** True when SlotIndex has a save file. */
+	/** True when SlotIndex has a save file, readable or not. */
 	UFUNCTION(BlueprintPure, Category = "Save")
 	bool IsSlotUsed(int32 SlotIndex) const;
 
@@ -137,10 +142,10 @@ public:
 	void NotifyRunStarted();
 
 	/**
-	 * Run end (run lost on death or missed shuttle, run won screen, pause Exit): recorded once per run. Adds RiftstoneCredit to the
+	 * Run end (run lost on death or missed shuttle, run won screen, pause Exit): recorded once per run. Adds AureliteCredit to the
 	 * balance and writes the slot. Returns false (nothing done) when the end of this run was already recorded or no slot is loaded.
 	 */
-	bool RecordRunEnd(bool bRunWon, int32 RiftstoneCredit, const TCHAR* Reason);
+	bool RecordRunEnd(bool bRunWon, int32 AureliteCredit, const TCHAR* Reason);
 
 	/** True once RecordRunEnd ran for the current run (reset by NotifyRunStarted and by a direct run start). */
 	bool IsRunEndRecorded() const { return bRunEndRecorded; }
@@ -172,8 +177,15 @@ public:
 	FRROnSaveSlotChangedSignature OnSlotChanged;
 
 protected:
-	/** Reads and deserializes the file of SlotIndex; null when missing or unreadable. */
+	/** Reads and deserializes the file of SlotIndex; null when missing or unreadable (DeserializeSlot). */
 	URRSaveSlotData* ReadSlotFile(int32 SlotIndex) const;
+
+	/**
+	 * Slot data of the bytes of a slot file (format of UGameplayStatics::SaveGameToMemory); null unless the whole file reads without an
+	 * error up to its last byte. UGameplayStatics::LoadGameFromMemory cannot be used: it crashes the game on random bytes and
+	 * returns a half filled object for a file cut short.
+	 */
+	static URRSaveSlotData* DeserializeSlot(const TArray<uint8>& Bytes);
 
 	/** Serializes Data to the file of SlotIndex (temporary file, then move). */
 	bool WriteSlotFile(int32 SlotIndex, URRSaveSlotData* Data) const;

@@ -146,6 +146,18 @@ void URRDamageNumberSubsystem::AddOre(FVector Location, float Amount, float InSp
 	AddPendingNumber(Amount, /*bCritical*/ false, /*bHeal*/ false, Location, InSpawnRadius, World->GetTimeSeconds(), /*bOre*/ true);
 }
 
+void URRDamageNumberSubsystem::AddAurelite(FVector Location, float Amount, float InSpawnRadius)
+{
+	const UWorld* World = GetWorld();
+	if (!World || Amount <= 0.f || !AreNumbersShown())
+	{
+		return;
+	}
+	// Laid out as a heal number ("+N", no icon); only the colour differs.
+	AddPendingNumber(Amount, /*bCritical*/ false, /*bHeal*/ true, Location, InSpawnRadius, World->GetTimeSeconds());
+	Pending.Last().bAurelite = true;
+}
+
 void URRDamageNumberSubsystem::AddPendingNumber(float Value, bool bCritical, bool bHeal, const FVector& Location, float InSpawnRadius, double Now, bool bOre)
 {
 	FPendingNumber& Entry = Pending.AddDefaulted_GetRef();
@@ -200,7 +212,7 @@ void URRDamageNumberSubsystem::Tick(float DeltaTime)
 		Number.bHeal = Entry.bHeal;
 		Number.bOre = Entry.bOre;
 		Number.Size = GetHitSize(Entry.Value, Entry.bCritical);
-		Number.Color = Entry.bOre ? OreColor : (Entry.bHeal ? HealColor : (Entry.bCritical ? CriticalColor : NormalColor));
+		Number.Color = Entry.bAurelite ? AureliteColor : Entry.bOre ? OreColor : (Entry.bHeal ? HealColor : (Entry.bCritical ? CriticalColor : NormalColor));
 		Number.SpawnTime = static_cast<float>(Now);
 		// One draw per number: its digits share it (AppendDigits). The stacking keeps the mean RiseVelocity.
 		Number.Velocity = DrawRiseVelocity();

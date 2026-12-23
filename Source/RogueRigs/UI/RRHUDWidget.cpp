@@ -286,7 +286,7 @@ void URRHUDWidget::BindToRunFlow(URRRunFlowSubsystem* RunFlow)
 		Previous->OnConsoleDropped.RemoveDynamic(this, &URRHUDWidget::HandleConsoleDropped);
 		Previous->OnBonusChestDropped.RemoveDynamic(this, &URRHUDWidget::HandleBonusChestDropped);
 		Previous->OnShuttleLanded.RemoveDynamic(this, &URRHUDWidget::HandleShuttleLanded);
-		Previous->OnRiftstoneChanged.RemoveDynamic(this, &URRHUDWidget::HandleRiftstoneChanged);
+		Previous->OnAureliteChanged.RemoveDynamic(this, &URRHUDWidget::HandleAureliteChanged);
 	}
 	if (URRRunLostSubsystem* PreviousRunLost = BoundRunLost.Get())
 	{
@@ -317,8 +317,8 @@ void URRHUDWidget::BindToRunFlow(URRRunFlowSubsystem* RunFlow)
 	RunFlow->OnConsoleDropped.AddUniqueDynamic(this, &URRHUDWidget::HandleConsoleDropped);
 	RunFlow->OnBonusChestDropped.AddUniqueDynamic(this, &URRHUDWidget::HandleBonusChestDropped);
 	RunFlow->OnShuttleLanded.AddUniqueDynamic(this, &URRHUDWidget::HandleShuttleLanded);
-	RunFlow->OnRiftstoneChanged.AddUniqueDynamic(this, &URRHUDWidget::HandleRiftstoneChanged);
-	HandleRiftstoneChanged(RunFlow->GetRiftstoneRunStock());
+	RunFlow->OnAureliteChanged.AddUniqueDynamic(this, &URRHUDWidget::HandleAureliteChanged);
+	HandleAureliteChanged(RunFlow->GetAureliteRunStock());
 	// Death (task-484): the HUD hides behind the run-lost screen, after the death sequence, not at the lethal hit.
 	URRRunLostSubsystem* RunLost = URRRunLostSubsystem::Get(RunFlow);
 	BoundRunLost = RunLost;
@@ -820,25 +820,25 @@ void URRHUDWidget::HandleRunEnded(bool bSuccess)
 	ShowEndScreen(bSuccess, false);
 }
 
-void URRHUDWidget::HandleRiftstoneChanged(int32 RiftstoneRunStock)
+void URRHUDWidget::HandleAureliteChanged(int32 AureliteRunStock)
 {
-	if (UTextBlock* Text = Cast<UTextBlock>(FindWidgetInTree(this, TEXT("RiftstoneText"))))
+	if (UTextBlock* Text = Cast<UTextBlock>(FindWidgetInTree(this, TEXT("AureliteText"))))
 	{
-		Text->SetText(FText::AsNumber(RiftstoneRunStock, &FNumberFormattingOptions::DefaultNoGrouping()));
+		Text->SetText(FText::AsNumber(AureliteRunStock, &FNumberFormattingOptions::DefaultNoGrouping()));
 	}
 }
 
-void URRHUDWidget::ShowRiftstoneEarned()
+void URRHUDWidget::ShowAureliteEarned()
 {
-	UTextBlock* Text = Cast<UTextBlock>(FindWidgetInTree(this, TEXT("EndRiftstoneText")));
+	UTextBlock* Text = Cast<UTextBlock>(FindWidgetInTree(this, TEXT("EndAureliteText")));
 	const URRRunFlowSubsystem* RunFlow = BoundRunFlow.Get();
 	if (!Text || !RunFlow)
 	{
 		return;
 	}
-	const int32 Credit = FMath::Max(0, RunFlow->GetLastRiftstoneCredit());
-	const int32 BonusPercent = FMath::RoundToInt32((GetDefault<URRRunSettings>()->RiftstoneWonMultiplier - 1.0) * 100.0);
-	Text->SetText(FText::FromString(FString::Printf(TEXT("Riftstone earned: %d (%+d %%)"), Credit, BonusPercent)));
+	const int32 Credit = FMath::Max(0, RunFlow->GetLastAureliteCredit());
+	const int32 BonusPercent = FMath::RoundToInt32((GetDefault<URRRunSettings>()->AureliteWonMultiplier - 1.0) * 100.0);
+	Text->SetText(FText::FromString(FString::Printf(TEXT("Aurelite earned: %d (%+d%%)"), Credit, BonusPercent)));
 	Text->SetVisibility(ESlateVisibility::HitTestInvisible);
 }
 
@@ -855,10 +855,10 @@ void URRHUDWidget::ShowEndScreen(bool bRunWon, bool bGameOver)
 		bGameOver ? TEXT("game over") : (bRunWon ? TEXT("run won") : TEXT("shuttle missed")));
 	OnEndScreenShown(bRunWon, bGameOver);
 	OnEndScreenShownDelegate.Broadcast(bRunWon, bGameOver);
-	// Run won (task-593-08): the Riftstone credited x 1.2 under the Duskite line of the end screen.
+	// Run won (task-593-08): the Aurelite credited x 1.2 under the Duskite line of the end screen.
 	if (bRunWon && !bGameOver)
 	{
-		ShowRiftstoneEarned();
+		ShowAureliteEarned();
 	}
 }
 
